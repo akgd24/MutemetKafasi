@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../site.config';
 import { getPosts, getNews } from '../utils';
 const posts = await getPosts();
@@ -13,8 +14,8 @@ const news = (await getNews()).slice(0, 4);
   <section class="hero">
     <div class="container">
       <p class="eyebrow">Merhaba 👋</p>
-      <h1>{SITE.title}</h1>
-      <p class="lead muted">{SITE.description} Burada aklımdan geçenleri yazıyor, dikkatimi çeken gelişmeleri paylaşıyorum.</p>
+      <h1>Mutemet<span class="accent">Kafası</span></h1>
+      <p class="lead muted">{SITE.tagline} Burada aklımdan geçenleri yazıyor, dikkatimi çeken gelişmeleri paylaşıyorum.</p>
       <div class="cta">
         <a class="btn" href="/blog">Yazıları oku</a>
         <a class="btn ghost" href="/hakkimda">Hakkımda</a>
@@ -44,11 +45,7 @@ const news = (await getNews()).slice(0, 4);
   </div>
 
   <section class="container">
-    <div class="newsletter card">
-      <h3>Yeni yazılardan haberdar ol</h3>
-      <p>RSS ile takip edebilir ya da ileride eklenecek bülten listesine katılabilirsin.</p>
-      <div><a class="btn" href="/rss.xml">RSS'e abone ol</a></div>
-    </div>
+    <Newsletter />
   </section>
 </Base>
 <style>
@@ -62,6 +59,6 @@ const news = (await getNews()).slice(0, 4);
   .featured p { margin: 0; }
   .two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; }
   .stack { display: flex; flex-direction: column; gap: 16px; }
-  .newsletter { text-align: center; align-items: center; padding: 36px; }
+  .accent { color: var(--accent); }
   @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } .hero { padding-top: 40px; } }
 </style>

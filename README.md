@@ -1,6 +1,6 @@
-# Kişisel Site (Blog + Haberler + Hakkımda)
+# MutemetKafası
 
-[Astro](https://astro.build) ile yapılmış, hızlı ve kolayca geliştirilebilir kişisel site.
+Blog, güncel haberler ve hakkımda bölümleri olan kişisel site. [Astro](https://astro.build) ile yapıldı, Netlify'da yayınlanmak üzere ayarlandı.
 
 ## Çalıştırma
 
@@ -17,7 +17,7 @@ npm run build    # yayın dosyaları dist/ klasörüne
 | Blog yazısı   | `src/content/blog/yazi-adi.md` |
 | Haber         | `src/content/haberler/haber-adi.md` |
 | Hakkımda      | `src/pages/hakkimda.astro`    |
-| Site adı, sosyal linkler, menü | `src/site.config.ts` |
+| Site adı, sosyal linkler, yorum / istatistik ayarları | `src/site.config.ts` |
 | Görseller     | `public/images/`              |
 
 **Blog yazısı şablonu:**
@@ -57,6 +57,35 @@ Kısa yorumun...
 - Açık/koyu tema, mobil uyumlu menü
 - Taslak (draft) desteği, iletişim formu
 
-## Yayına alma
-`astro.config.mjs` içindeki `site` adresini kendi alan adınla değiştir. Netlify, Vercel, Cloudflare Pages
-veya GitHub Pages'e ücretsiz yüklenebilir (build komutu: `npm run build`, çıktı klasörü: `dist`).
+## Yayına alma (Netlify — ücretsiz)
+1. https://app.netlify.com → GitHub ile giriş yap.
+2. **Add new site → Import an existing project → GitHub** → `mutemetkafasi` deposunu seç.
+3. Ayarlar `netlify.toml`'dan otomatik gelir → **Deploy**.
+4. **Site configuration → Change site name** → `mutemetkafasi` (adres: `mutemetkafasi.netlify.app`).
+5. Farklı bir adres aldıysan `astro.config.mjs` ve `public/admin/config.yml` içindeki adresi güncelle.
+
+Bundan sonra GitHub'a gönderilen her değişiklik siteyi otomatik günceller.
+
+### Kendi alan adı (ör. mutemetkafasi.com)
+Bir alan adı satın al (Netlify içinden de alınabilir) → Netlify'da **Domain management → Add a domain**.
+HTTPS sertifikası otomatik gelir. Sonra `astro.config.mjs` → `site` adresini yeni alan adıyla değiştir.
+
+## Formlar (iletişim + bülten)
+Netlify Forms otomatik algılar. Mesajlar ve abone e-postaları **Netlify → Forms** altında görünür.
+E-posta bildirimi için: **Forms → Form notifications → Add notification → Email**.
+
+## Yönetim paneli (tarayıcıdan yazı ekleme) — `/admin`
+1. GitHub → Settings → Developer settings → **OAuth Apps → New OAuth App**
+   - Homepage URL: `https://mutemetkafasi.netlify.app`
+   - Callback URL: `https://api.netlify.com/auth/done`
+2. Çıkan **Client ID** ve **Client Secret**'ı Netlify → **Site configuration → Access & security → OAuth → Install provider → GitHub** alanına gir.
+3. `public/admin/config.yml` içindeki `repo:` satırını `kullaniciadin/mutemetkafasi` yap.
+4. `siteadresi/admin` adresine git, GitHub ile giriş yap, yazmaya başla.
+
+## Yorumlar (Giscus)
+Depo **public** olmalı. Depoda Settings → Features → **Discussions**'ı aç, "Yorumlar" kategorisi oluştur,
+https://github.com/apps/giscus uygulamasını depoya kur. https://giscus.app sayfasından `repoId` ve `categoryId`
+değerlerini al, `src/site.config.ts` → `COMMENTS` içine yaz.
+
+## İstatistikler (GoatCounter — ücretsiz, çerezsiz)
+https://www.goatcounter.com → hesap aç (kod: `mutemetkafasi`) → `src/site.config.ts` → `ANALYTICS.goatcounter` alanına yaz.

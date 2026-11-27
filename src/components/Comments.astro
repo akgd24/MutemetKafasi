@@ -1,0 +1,27 @@
+---
+import { COMMENTS } from '../site.config';
+const on = COMMENTS.repo && COMMENTS.repoId && COMMENTS.categoryId;
+---
+{on && (
+  <section class="comments">
+    <h2>Yorumlar</h2>
+    <div id="giscus"></div>
+    <script is:inline define:vars={{ c: COMMENTS }}>
+      const s = document.createElement('script');
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      Object.entries({
+        'data-repo': c.repo, 'data-repo-id': c.repoId, 'data-category': c.category,
+        'data-category-id': c.categoryId, 'data-mapping': 'pathname', 'data-reactions-enabled': '1',
+        'data-input-position': 'top', 'data-theme': theme, 'data-lang': 'tr', 'data-loading': 'lazy',
+        crossorigin: 'anonymous',
+      }).forEach(([k, v]) => s.setAttribute(k, v));
+      s.src = 'https://giscus.app/client.js';
+      s.async = true;
+      document.getElementById('giscus').appendChild(s);
+    </script>
+  </section>
+)}
+<style>
+  .comments { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .comments h2 { font-size: 1.3rem; }
+</style>

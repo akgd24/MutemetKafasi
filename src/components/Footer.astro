@@ -1,22 +1,22 @@
 ---
 import { SITE } from '../site.config';
 const year = new Date().getFullYear();
+const s = SITE.social;
+const links = [
+  ['GitHub', s.github], ['X', s.x], ['LinkedIn', s.linkedin], ['Instagram', s.instagram],
+  ['E-posta', s.email && `mailto:${s.email}`], ['RSS', '/rss.xml'],
+].filter(([, href]) => href);
 ---
 <footer>
   <div class="container foot">
-    <span class="muted">© {year} {SITE.author}</span>
-    <div class="links">
-      <a href={SITE.social.github}>GitHub</a>
-      <a href={SITE.social.x}>X</a>
-      <a href={SITE.social.linkedin}>LinkedIn</a>
-      <a href="/rss.xml">RSS</a>
-    </div>
+    <span class="muted">© {year} {SITE.title}</span>
+    <div class="links">{links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
   </div>
 </footer>
 <style>
   footer { border-top: 1px solid var(--border); padding: 28px 0; margin-top: 48px; font-size: .9rem; }
   .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  .links { display: flex; gap: 16px; }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; }
   .links a { color: var(--muted); text-decoration: none; }
   .links a:hover { color: var(--accent); }
 </style>

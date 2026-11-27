@@ -5,7 +5,7 @@ const active = (href: string) => href === '/' ? path === '/' : path.startsWith(h
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo">{SITE.title}</a>
+    <a href="/" class="logo">Mutemet<span>Kafası</span></a>
     <nav id="nav" class="nav">
       {NAV.map((n) => <a href={n.href} class:list={[{ active: active(n.href) }]}>{n.label}</a>)}
     </nav>
@@ -40,6 +40,7 @@ const active = (href: string) => href === '/' ? path === '/' : path.startsWith(h
   .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
   .bar { display: flex; align-items: center; gap: 24px; height: 64px; }
   .logo { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
   .nav { display: flex; gap: 4px; margin-left: auto; }
   .nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: .95rem; }
   .nav a:hover, .nav a.active { color: var(--text); background: var(--accent-soft); }

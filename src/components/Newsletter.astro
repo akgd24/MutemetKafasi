@@ -1,0 +1,19 @@
+---
+// Netlify Forms ile çalışır: kayıt olan e-postalar Netlify panelinde "Forms > bulten" altında listelenir.
+---
+<div class="newsletter card">
+  <h3>Yeni yazılardan haberdar ol</h3>
+  <p>E-postanı bırak, yeni yazı çıktığında haber vereyim. İstersen <a href="/rss.xml">RSS</a> ile de takip edebilirsin.</p>
+  <form name="bulten" method="POST" action="/tesekkurler" data-netlify="true" netlify-honeypot="bot-field" class="nl-form">
+    <input type="hidden" name="form-name" value="bulten" />
+    <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
+    <input type="email" name="email" placeholder="e-posta adresin" required aria-label="E-posta adresin" />
+    <button class="btn" type="submit">Abone ol</button>
+  </form>
+</div>
+<style>
+  .newsletter { text-align: center; align-items: center; padding: 36px 20px; }
+  .nl-form { display: flex; gap: 8px; width: 100%; max-width: 440px; margin-top: 8px; }
+  .nl-form input[type=email] { flex: 1; min-width: 0; }
+  @media (max-width: 480px) { .nl-form { flex-direction: column; } }
+</style>

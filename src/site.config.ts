@@ -1,16 +1,33 @@
-// Sitenin genel ayarları — isim, açıklama, sosyal bağlantılar buradan değişir.
+// Sitenin genel ayarları — isim, açıklama, sosyal bağlantılar ve servisler buradan yönetilir.
 export const SITE = {
-  title: 'Benim Köşem',
-  author: 'Adın Soyadın',
-  description: 'Yazılar, düşünceler ve güncel haberler.',
+  title: 'MutemetKafası',
+  author: 'MutemetKafası',          // Kendi adınla değiştirebilirsin
+  tagline: 'Hesabı kitabı tutulmuş yazılar, güncel gelişmeler.',
+  description: 'MutemetKafası — yazılar, düşünceler ve güncel haberler.',
   lang: 'tr',
   postsPerPage: 6,
   social: {
-    github: 'https://github.com/',
-    x: 'https://x.com/',
-    linkedin: 'https://linkedin.com/',
-    email: 'mailto:ornek@ornek.com',
+    github: '',     // Boş bırakılanlar sitede görünmez
+    x: '',
+    linkedin: '',
+    instagram: '',
+    email: '',      // ör. 'merhaba@mutemetkafasi.com'
   },
+};
+
+// Yorumlar (Giscus — GitHub Discussions). Değerleri https://giscus.app adresinden al.
+// repoId boş kaldıkça yorum bölümü gösterilmez.
+export const COMMENTS = {
+  repo: '',          // 'kullanici/mutemetkafasi'
+  repoId: '',
+  category: 'Yorumlar',
+  categoryId: '',
+};
+
+// Ziyaretçi istatistikleri (GoatCounter — ücretsiz, çerezsiz). https://www.goatcounter.com
+// 'mutemetkafasi' gibi kod girildiğinde aktif olur.
+export const ANALYTICS = {
+  goatcounter: '',
 };
 
 export const NAV = [

@@ -2,36 +2,39 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
 ---
-<Base title="Hakkımda" description={`${SITE.author} kimdir?`}>
+<Base title="Hakkımda" description="MutemetKafası nedir, kim yazıyor?">
   <div class="narrow section">
     <div class="intro">
-      <div class="avatar" aria-hidden="true">{SITE.author.charAt(0)}</div>
+      <div class="avatar" aria-hidden="true">M</div>
       <div>
         <h1>Hakkımda</h1>
-        <p class="muted">Merhaba, ben {SITE.author}.</p>
+        <p class="muted">{SITE.tagline}</p>
       </div>
     </div>
     <div class="prose">
-      <p>Burası senin hikâyen için ayrılmış alan. Kim olduğunu, neyle uğraştığını, bu siteyi neden açtığını birkaç paragrafla anlatabilirsin.</p>
-      <h2>Neler yapıyorum?</h2>
+      <p>Merhaba, <strong>MutemetKafası</strong>'na hoş geldin.</p>
+      <!-- ✏️ Aşağıdaki paragrafları kendi hikâyenle değiştir. -->
+      <p>Burası, kafamdan geçenleri düzenli bir deftere döktüğüm yer. Tıpkı iyi bir mutemetin hesabı kuruşu kuruşuna tutması gibi, ben de düşüncelerimi, okuduklarımı ve gündemde dikkatimi çeken gelişmeleri burada kayda geçiriyorum.</p>
+      <h2>Neden “MutemetKafası”?</h2>
+      <p>[Bu ismin hikâyesini buraya yaz.]</p>
+      <h2>Burada neler bulacaksın?</h2>
       <ul>
-        <li>İlgi alanı 1 — kısa açıklama</li>
-        <li>İlgi alanı 2 — kısa açıklama</li>
-        <li>İlgi alanı 3 — kısa açıklama</li>
+        <li><strong>Yazılar</strong> — uzun soluklu düşünceler, deneyimler ve öğrendiklerim.</li>
+        <li><strong>Haberler</strong> — gündemden seçtiğim gelişmeler, kısa özetler ve yorumlarım.</li>
+        <li><strong>Notlar</strong> — aklıma takılan, paylaşmaya değer küçük şeyler.</li>
       </ul>
-      <h2>Yolculuğum</h2>
+      <h2>Yolculuk</h2>
     </div>
     <ol class="timeline">
-      <li><strong>2026</strong><span>Bu siteyi kurdum ve yazmaya başladım.</span></li>
-      <li><strong>2024</strong><span>Önemli bir dönüm noktası.</span></li>
-      <li><strong>2020</strong><span>Başlangıç.</span></li>
+      <li><strong>Kasım 2026</strong><span>MutemetKafası yayına girdi, ilk yazı yazıldı.</span></li>
+      <li><strong>[Yıl]</strong><span>[Senin için önemli bir dönüm noktası]</span></li>
     </ol>
     <div class="prose"><h2>Bana ulaş</h2><p>Bir fikrin, önerin ya da sorun varsa <a href="/iletisim">iletişim sayfasından</a> yazabilirsin.</p></div>
   </div>
 </Base>
 <style>
   .intro { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
-  .avatar { width: 88px; height: 88px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 2.2rem; font-weight: 700; color: #fff; background: var(--accent); }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 2.4rem; font-weight: 700; font-family: var(--serif); color: #fff; background: var(--accent); }
   .intro h1 { margin: 0; }
   .intro p { margin: 4px 0 0; }
   .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }

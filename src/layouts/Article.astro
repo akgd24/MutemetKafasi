@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import { formatDate, slugify } from '../utils';
+import Comments from '../components/Comments.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber'; source?: string; sourceUrl?: string;
@@ -41,6 +42,7 @@ const shareText = encodeURIComponent(p.title);
         {p.prev ? <a href={p.prev.href} class="r"><small>Daha eski →</small>{p.prev.title}</a> : <span />}
       </nav>
     )}
+    <Comments />
   </article>
 </Base>
 <script>

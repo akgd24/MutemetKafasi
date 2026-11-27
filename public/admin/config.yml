@@ -1,0 +1,54 @@
+# Decap CMS — tarayıcıdan yazı/haber ekleme paneli (siteadresi/admin)
+# Kurulum: README'deki "Yönetim paneli" bölümüne bak.
+backend:
+  name: github
+  repo: KULLANICI/mutemetkafasi   # GitHub deposu (kullanıcıadı/depo)
+  branch: main
+  base_url: https://api.netlify.com  # Netlify üzerinden GitHub girişi
+
+locale: tr
+site_url: https://mutemetkafasi.netlify.app
+display_url: https://mutemetkafasi.netlify.app
+media_folder: public/images
+public_folder: /images
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog Yazıları
+    label_singular: Yazı
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date | date('DD.MM.YYYY')}}"
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Kısa açıklama, name: description, widget: text }
+      - { label: Tarih, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Etiketler, name: tags, widget: list, default: [] }
+      - { label: Kapak görseli, name: cover, widget: image, required: false }
+      - { label: Öne çıkar, name: featured, widget: boolean, default: false, required: false }
+      - { label: Taslak (yayında gizli), name: draft, widget: boolean, default: false, required: false }
+      - { label: İçerik, name: body, widget: markdown }
+
+  - name: haberler
+    label: Haberler
+    label_singular: Haber
+    folder: src/content/haberler
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{category}}"
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Özet, name: summary, widget: text }
+      - { label: Tarih, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Kategori, name: category, widget: select, options: [Genel, Gündem, Ekonomi, Teknoloji, Spor, Kültür-Sanat, Duyuru], default: Genel }
+      - { label: Kaynak adı, name: source, widget: string, required: false }
+      - { label: Kaynak bağlantısı, name: sourceUrl, widget: string, required: false }
+      - { label: Etiketler, name: tags, widget: list, default: [] }
+      - { label: Taslak, name: draft, widget: boolean, default: false, required: false }
+      - { label: Yorumun, name: body, widget: markdown }
