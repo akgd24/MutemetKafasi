@@ -11,7 +11,7 @@ export const SITE = {
     x: '',
     linkedin: '',
     instagram: '',
-    email: '',      // ör. 'merhaba@mutemetkafasi.com'
+    email: 'adegirmenci013@gmail.com',
   },
 };
 
