@@ -2,7 +2,7 @@
 # Kurulum: README'deki "Yönetim paneli" bölümüne bak.
 backend:
   name: github
-  repo: KULLANICI/mutemetkafasi   # GitHub deposu (kullanıcıadı/depo)
+  repo: akgd24/MutemetKafasi
   branch: main
   base_url: https://api.netlify.com  # Netlify üzerinden GitHub girişi
 

@@ -79,7 +79,7 @@ E-posta bildirimi için: **Forms → Form notifications → Add notification →
    - Homepage URL: `https://mutemetkafasi.netlify.app`
    - Callback URL: `https://api.netlify.com/auth/done`
 2. Çıkan **Client ID** ve **Client Secret**'ı Netlify → **Site configuration → Access & security → OAuth → Install provider → GitHub** alanına gir.
-3. `public/admin/config.yml` içindeki `repo:` satırını `kullaniciadin/mutemetkafasi` yap.
+3. `public/admin/config.yml` içindeki `repo:` satırını `akgd24/MutemetKafasi` yap.
 4. `siteadresi/admin` adresine git, GitHub ile giriş yap, yazmaya başla.
 
 ## Yorumlar (Giscus)
