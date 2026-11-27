@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../utils';
+import { SITE } from '../../site.config';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getPosts(), { pageSize: SITE.postsPerPage });
+}) satisfies GetStaticPaths;
+const { page } = Astro.props;
+---
+<Base title="Blog" description="Tüm blog yazıları">
+  <div class="container section">
+    <h1>Blog</h1>
+    <p class="muted">Toplam {page.total} yazı</p>
+    <div class="grid" style="margin-top:24px">{page.data.map((p) => <PostCard post={p} />)}</div>
+    <nav class="pagination">
+      {page.url.prev ? <a href={page.url.prev}>← Daha yeni</a> : <span />}
+      {page.url.next ? <a href={page.url.next}>Daha eski →</a> : <span />}
+    </nav>
+  </div>
+</Base>

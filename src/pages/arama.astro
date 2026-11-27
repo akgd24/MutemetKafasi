@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Ara">
+  <div class="narrow section">
+    <h1>Ara</h1>
+    <input id="q" type="search" placeholder="Yazı veya haber ara…" autofocus />
+    <div id="results" style="margin-top:20px"></div>
+  </div>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const out = document.getElementById('results')!;
+  const norm = (s: string) => s.toLocaleLowerCase('tr-TR');
+  let data: any[] = [];
+  fetch('/search.json').then((r) => r.json()).then((d) => { data = d; if (q.value) run(); });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  function run() {
+    const term = norm(q.value.trim());
+    if (!term) { out.innerHTML = ''; return; }
+    const hits = data.filter((d) => norm(d.title + ' ' + d.text + ' ' + d.tags.join(' ')).includes(term));
+    out.innerHTML = hits.length
+      ? hits.map((h) => `<div class="card" style="margin-bottom:12px"><div class="meta"><span class="tag ${h.kind === 'Haber' ? 'news' : ''}">${h.kind}</span></div><h3><a href="${h.url}">${esc(h.title)}</a></h3><p>${esc(h.text)}</p></div>`).join('')
+      : '<p class="muted">Sonuç bulunamadı.</p>';
+  }
+  q.addEventListener('input', run);
+</script>

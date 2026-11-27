@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsItem from '../../components/NewsItem.astro';
+import { getNews } from '../../utils';
+const news = await getNews();
+const categories = [...new Set(news.map((n) => n.data.category))];
+---
+<Base title="Haberler" description="Takip ettiğim güncel gelişmeler ve kısa notlar">
+  <div class="narrow section">
+    <h1>Güncel Haberler</h1>
+    <p class="muted">Dikkatimi çeken gelişmeler, kısa özetler ve yorumlarım.</p>
+    <div class="filters">
+      <button class="tag news active" data-cat="all">Tümü</button>
+      {categories.map((c) => <button class="tag news" data-cat={c}>{c}</button>)}
+    </div>
+    <div id="list">{news.map((n) => <div data-cat={n.data.category}><NewsItem item={n} /></div>)}</div>
+  </div>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('active', x === b));
+    document.querySelectorAll<HTMLElement>('#list > div').forEach((el) => {
+      el.hidden = b.dataset.cat !== 'all' && el.dataset.cat !== b.dataset.cat;
+    });
+  }));
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+  .filters button { border: 1px solid transparent; cursor: pointer; font: inherit; font-size: .85rem; }
+  .filters button.active { border-color: var(--news); }
+</style>

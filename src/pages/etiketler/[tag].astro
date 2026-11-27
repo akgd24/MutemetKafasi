@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import NewsItem from '../../components/NewsItem.astro';
+import { getAllTags, getPosts, getNews, slugify } from '../../utils';
+
+export async function getStaticPaths() {
+  const [tags, posts, news] = await Promise.all([getAllTags(), getPosts(), getNews()]);
+  return tags.map((t) => ({
+    params: { tag: t.slug },
+    props: {
+      name: t.name,
+      posts: posts.filter((p) => p.data.tags.some((x) => slugify(x) === t.slug)),
+      news: news.filter((n) => n.data.tags.some((x) => slugify(x) === t.slug)),
+    },
+  }));
+}
+const { name, posts, news } = Astro.props;
+---
+<Base title={`#${name}`}>
+  <div class="container section">
+    <a href="/etiketler">← Tüm etiketler</a>
+    <h1 style="margin-top:12px">#{name}</h1>
+    {posts.length > 0 && <><h2>Yazılar</h2><div class="grid">{posts.map((p) => <PostCard post={p} />)}</div></>}
+    {news.length > 0 && <><h2 style="margin-top:40px">Haberler</h2><div class="narrow" style="margin:0;padding:0">{news.map((n) => <NewsItem item={n} />)}</div></>}
+  </div>
+</Base>

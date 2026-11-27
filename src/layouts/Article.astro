@@ -1,0 +1,63 @@
+---
+import Base from './Base.astro';
+import { formatDate, slugify } from '../utils';
+interface Props {
+  title: string; description: string; date: Date; updated?: Date; tags: string[];
+  minutes?: number; cover?: string; kind: 'blog' | 'haber'; source?: string; sourceUrl?: string;
+  category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
+}
+const p = Astro.props;
+const shareUrl = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).toString());
+const shareText = encodeURIComponent(p.title);
+---
+<Base title={p.title} description={p.description} image={p.cover} type="article">
+  <article class="narrow section">
+    <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>
+    <header>
+      {p.category && <span class="tag news">{p.category}</span>}
+      <h1>{p.title}</h1>
+      <div class="meta">
+        <time datetime={p.date.toISOString()}>{formatDate(p.date)}</time>
+        {p.updated && <span>· Güncellendi: {formatDate(p.updated)}</span>}
+        {p.minutes && <span>· {p.minutes} dk okuma</span>}
+      </div>
+    </header>
+    {p.cover && <img src={p.cover} alt="" class="cover" />}
+    <div class="prose"><slot /></div>
+    {p.source && (
+      <p class="source">Kaynak: {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener" target="_blank">{p.source}</a> : p.source}</p>
+    )}
+    <div class="tags">{p.tags.map((t) => <a class={`tag ${p.kind === 'haber' ? 'news' : ''}`} href={`/etiketler/${slugify(t)}`}>{t}</a>)}</div>
+    <div class="share">
+      <span class="muted">Paylaş:</span>
+      <a href={`https://x.com/intent/post?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener">X</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener">LinkedIn</a>
+      <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a>
+      <button class="copy" data-url={decodeURIComponent(shareUrl)}>Bağlantıyı kopyala</button>
+    </div>
+    {(p.prev || p.next) && (
+      <nav class="pn">
+        {p.next ? <a href={p.next.href}><small>← Daha yeni</small>{p.next.title}</a> : <span />}
+        {p.prev ? <a href={p.prev.href} class="r"><small>Daha eski →</small>{p.prev.title}</a> : <span />}
+      </nav>
+    )}
+  </article>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'Kopyalandı ✓'; } catch {}
+  }));
+</script>
+<style>
+  .back { font-size: .9rem; text-decoration: none; }
+  header { margin: 20px 0 28px; }
+  header h1 { margin-top: 10px; }
+  .cover { margin-bottom: 24px; }
+  .source { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  .share { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 28px 0; font-size: .9rem; }
+  .copy { font: inherit; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; color: var(--text); cursor: pointer; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--border); padding-top: 24px; }
+  .pn a { text-decoration: none; color: var(--text); display: flex; flex-direction: column; font-weight: 600; }
+  .pn small { color: var(--muted); font-weight: 400; }
+  .pn .r { text-align: right; }
+</style>

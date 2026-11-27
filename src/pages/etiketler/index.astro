@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllTags } from '../../utils';
+const tags = await getAllTags();
+---
+<Base title="Etiketler">
+  <div class="narrow section">
+    <h1>Etiketler</h1>
+    <div class="tags" style="margin-top:20px">
+      {tags.map((t) => <a class="tag" style="font-size:.95rem;padding:6px 14px" href={`/etiketler/${t.slug}`}>{t.name} ({t.count})</a>)}
+    </div>
+  </div>
+</Base>

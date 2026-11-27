@@ -1,0 +1,20 @@
+---
+import { formatDate } from '../utils';
+const { item } = Astro.props;
+---
+<article class="news-item">
+  <div class="meta">
+    <span class="tag news">{item.data.category}</span>
+    <time datetime={item.data.date.toISOString()}>{formatDate(item.data.date)}</time>
+    {item.data.source && <span>· Kaynak: {item.data.source}</span>}
+  </div>
+  <h3><a href={`/haberler/${item.id}`}>{item.data.title}</a></h3>
+  <p class="muted">{item.data.summary}</p>
+</article>
+<style>
+  .news-item { padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .news-item h3 { margin: 6px 0 4px; font-size: 1.1rem; }
+  .news-item h3 a { color: var(--text); text-decoration: none; }
+  .news-item h3 a:hover { color: var(--news); }
+  .news-item p { margin: 0; font-size: .95rem; }
+</style>

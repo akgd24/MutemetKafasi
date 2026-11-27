@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+<Base title="İletişim">
+  <div class="narrow section">
+    <h1>İletişim</h1>
+    <p class="muted">Mesajını bırak, en kısa sürede dönüş yapayım.</p>
+    <!-- Form şimdilik e-posta istemcisini açar. Yayına alınca Formspree / Netlify Forms bağlanabilir. -->
+    <form id="contact" class="form">
+      <label>Adın <input name="name" required /></label>
+      <label>E-posta <input name="email" type="email" required /></label>
+      <label>Mesajın <textarea name="message" rows="6" required></textarea></label>
+      <button class="btn" type="submit">Gönder</button>
+    </form>
+    <p class="muted" style="margin-top:32px">Veya doğrudan: <a href={SITE.social.email}>{SITE.social.email.replace('mailto:', '')}</a></p>
+  </div>
+</Base>
+<script define:vars={{ mail: SITE.social.email }}>
+  document.getElementById('contact').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = encodeURIComponent(`${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`);
+    location.href = `${mail}?subject=${encodeURIComponent('Siteden mesaj')}&body=${body}`;
+  });
+</script>
+<style>
+  .form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
+  .form .btn { align-self: flex-start; }
+</style>
