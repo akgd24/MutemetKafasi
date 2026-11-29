@@ -159,7 +159,7 @@ def schedule(ep):
                 s["t_show"] = t0 + s.pop("delay", 0)
                 props[s["id"]] = s
             if e.label is not None:
-                label = None if e.label == "" else (e.label[0], e.label[1], t0)
+                label = None if (e.label == "" or not e.label[0]) else (e.label[0], e.label[1], t0)
             pos_before = dict(pos)
             pos.update(e.move)
             evs.append(dict(t0=t0, t1=t1, speaker=e.speaker, text=e.text, wav=path, env=env, alen=alen,
@@ -461,8 +461,9 @@ class Renderer:
         draw_props("front")
 
         # büyük etiket
-        if ev and ev["label"]:
+        if ev and ev["label"] and ev["label"][0]:
             txt, cc, t0 = ev["label"]
+            cc = cc or "#ff6fb1"
             k = ease_out_back((t - t0) / 0.5)
             ctx.save()
             ctx.translate(640, 105 + math.sin(t * 3) * 5)

@@ -106,6 +106,19 @@ def ep1():
     color_quiz(ep, ["kirmizi", "mavi", "sari"], "balon", asker="anne")
     color_quiz(ep, ["sari", "kirmizi", "mavi"], "top", asker="baba", scene="park")
 
+    # Parkta renkli arabalar
+    s = ep.shot("park", cast={"bulut": 200, "pofuduk": 1080}, music="bedg")
+    s.say("pofuduk", "Bulut, bak! Yoldan arabalar geçiyor! Düt düt!", act="point_l")
+    for i, (c, ad, etk) in enumerate([("kirmizi", "Kırmızı", "KIRMIZI"), ("mavi", "Mavi", "MAVİ"), ("sari", "Sarı", "SARI")]):
+        s.say("pofuduk", "Bu araba ne renk?", show=P("araba", 440 + i * 200, 420, 150, c, id=f"ar{i}"), label=("", None), sfx="boing")
+        s.wait(2.0, acts={"bulut": "think"})
+        s.say("bulut", f"{ad} araba! Düt düt!", act="jump", hl=[f"ar{i}"], label=(etk, c), sfx="ding")
+        s.say("hep", f"{ad}!", act="pump", hl=[f"ar{i}"])
+    s.say("pofuduk", "Üç renkli araba! Hepsini bildin!", act="cheer", fx="confetti", sfx="tada", label=("", None))
+    s.say("bulut", "Hoşça kalın arabalar!", act="wave", hide="all", sfx="whoosh")
+
+    color_quiz(ep, ["mavi", "sari", "kirmizi"], "ordek", asker="zipzip", scene="bahce")
+
     s = ep.shot("salon", cast={"anne": 300, "bulut": 640, "baba": 980}, music="bedf")
     s.say("baba", "Bulut, bugün hangi renkleri öğrendin?")
     s.say("bulut", "Kırmızı!", act="pump", label=("KIRMIZI", "kirmizi"), show=P("elma", 640, 300, 120, "kirmizi", id="e"))
