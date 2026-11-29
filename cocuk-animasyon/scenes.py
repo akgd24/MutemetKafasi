@@ -1,5 +1,6 @@
 """Arka planlar. Statik kısım bir kere çizilip önbelleğe alınır, hareketli süsler her karede çizilir."""
 import math
+import os
 import random
 import cairo
 from gfx import W, H, col, fill_stroke, limb, ellipse, circle, rrect, polygon, star, heart, hexc, lighten, darken, text, OUTLINE
@@ -489,7 +490,33 @@ def depth_of_field(surf, radius=1.8, sat=0.88, haze=0.06):
     return res
 
 
+IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "varliklar", "arka_plan")
+IMG_MAP = {"sahne": "bahce", "title": "bahce"}
+
+
+def image_background(name):
+    import ayarlar
+    if not ayarlar.AI_GORSELLER:
+        return None
+    p = os.path.join(IMG_DIR, IMG_MAP.get(name, name) + ".jpg")
+    return p if os.path.exists(p) else None
+
+
 def background(name):
+    if name not in _cache and image_background(name):
+        import numpy as np
+        from PIL import Image, ImageFilter
+        im = Image.open(image_background(name)).convert("RGB").resize((W, H), Image.LANCZOS)
+        im = im.filter(ImageFilter.GaussianBlur(0.8))
+        a = np.asarray(im)
+        out = np.zeros((H, W, 4), np.uint8)
+        out[:, :, 0], out[:, :, 1], out[:, :, 2], out[:, :, 3] = a[:, :, 2], a[:, :, 1], a[:, :, 0], 255
+        s0 = cairo.ImageSurface.create_for_data(bytearray(out.tobytes()), cairo.FORMAT_ARGB32, W, H, W * 4)
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        c = cairo.Context(s)
+        c.set_source_surface(s0, 0, 0)
+        c.paint()
+        _cache[name] = s
     if name not in _cache:
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         c = cairo.Context(s)
@@ -502,6 +529,10 @@ def background(name):
 
 def draw_dynamic(ctx, name, t):
     """Her karede değişen süsler."""
+    if image_background(name):
+        if name in ("bahce", "park", "sahne", "title"):
+            P.butterfly(ctx, 300 + 120 * math.sin(t * 0.4), 380 + 40 * math.sin(t * 1.3), 40, "#ff6fb1", t)
+        return
     if name in ("bahce", "park", "ciftlik", "title"):
         if name != "title":
             P.sun(ctx, 1110 if name != "ciftlik" else 640, 95, 130, None, t)

@@ -13,9 +13,13 @@ import props as PR
 import scenes as SC
 import tts
 import ayarlar
+import sprites
 from characters import CAST, DEFAULT_SCALE
 from gfx import (W, H, FONT, col, text, ease_out_back, ease_in_out, lerp, star, circle,
                  rrect, hexc, heart, fill_stroke, OUTLINE)
+
+if ayarlar.AI_GORSELLER and sprites.available():
+    CAST = sprites.load_all()
 
 FPS = 24
 SR = M.SR
@@ -427,7 +431,11 @@ def draw_title(ctx, ov, t):
             ctx.save()
             ctx.translate(640, 245)
             ctx.scale(k, k)
-            rrect(ctx, -330, -50, 660, 100, 50)
+            ctx.select_font_face(FONT)
+            ctx.set_font_size(52)
+            tw = ctx.text_extents(f"{sub}: {title}").width
+            bw = max(660, tw + 90)
+            rrect(ctx, -bw / 2, -50, bw, 100, 50)
             fill_stroke(ctx, "#ffffff", lw=5)
             text(ctx, f"{sub}: {title}", 0, 0, 52, "#ff6fb1", None)
             ctx.restore()

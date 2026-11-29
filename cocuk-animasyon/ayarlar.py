@@ -14,3 +14,6 @@ EFEKT_DB = 0.0        # balon patlaması, alkış, sifon gibi ses efektleri
 
 # ElevenLabs gibi bir uygulamadan gelen ses dosyalarının yüksekliğini otomatik eşitle
 DIS_SESLERI_ESITLE = True
+
+# ElevenLabs'te üretilmiş karakter ve arka plan görsellerini kullan (varliklar/ klasörü)
+AI_GORSELLER = True

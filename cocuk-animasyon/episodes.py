@@ -49,8 +49,8 @@ def ep1():
     s.say("anne", "Babana sor bakalım!", act="point_r")
     s = ep.shot("salon", cast={"bulut": 640, "anne": 300, "baba": {"x": 980, "enter": "r"}}, music="bedf")
     s.say("baba", "Tadaa! Üç tane balon!", act="cheer", sfx="tada",
-          show=[P("balon", 900, 230, 110, "kirmizi", id="r"), P("balon", 1000, 200, 110, "mavi", id="m"),
-                P("balon", 1100, 230, 110, "sari", id="y")])
+          show=[P("balon", 1090, 190, 105, "kirmizi", id="r"), P("balon", 1170, 150, 105, "mavi", id="m"),
+                P("balon", 1240, 195, 105, "sari", id="y")])
     s.say("bulut", "Vay be! Ne kadar güzel!", act="jump", emo={"bulut": "surprised"})
     s.say("baba", "Bu kırmızı balon.", hl=["r"], label=("KIRMIZI", "kirmizi"))
     s.say("baba", "Bu mavi balon.", hl=["m"], label=("MAVİ", "mavi"))
