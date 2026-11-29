@@ -37,99 +37,119 @@ def potty_steps(ep, teacher="anne", learner="bulut", extra_cast=None):
 
 # =====================================================================  1
 def ep1():
-    ep = Episode(1, "Renkli Balonlar", "renkli-balonlar")
+    """Kayıp kırmızı balon: renkler bir macera içinde öğrenilir."""
+    ep = Episode(1, "Kırmızı Balon Nerede?", "kirmizi-balon-nerede")
     intro(ep)
-    s = ep.shot("salon", cast={"anne": 300, "bulut": 640, "baba": 980}, music="bedf")
-    s.say("anne", "Günaydın Bulut! Güneş doğdu, kuşlar ötüyor!", act="wave")
-    s.say("bulut", "Günaydın anneciğim! Günaydın babacığım!", act="wave")
-    s.say("baba", "Günaydın oğlum! Bugün çok özel bir gün!", act="talk")
-    s.say("bulut", "Neden özel, babacığım?", act="think", emo={"bulut": "surprised"})
-    s.say("baba", "Çünkü bahçede renkli balonlar var! Hadi gidip bakalım!", act="point_r")
-    s.say("bulut", "Yaşasın! Balonlar!", act="jump", fx="confetti", sfx="boing")
 
-    s = ep.shot("bahce", cast={"anne": 220, "bulut": {"x": 470, "enter": "l"}, "baba": 1080}, music="bed")
-    bals = [P("balon", 640, 250, 150, "kirmizi", id="b1"), P("balon", 800, 230, 150, "mavi", id="b2"),
-            P("balon", 960, 260, 150, "sari", id="b3")]
-    s.say("bulut", "Vay! Ne kadar çok balon var!", act="cheer", show=bals, emo={"bulut": "surprised"}, sfx="sparkle")
-    s.say("anne", "Bu balonların hepsi başka renk. Renkleri birlikte öğrenelim mi?")
-    s.say("bulut", "Evet! Öğrenelim!", act="jump")
-    s.say("baba", "Bak, arkadaşların da geliyor!", act="point_r")
+    # --- Sabah, salon
+    s = ep.shot("salon", cast={"bulut": 640, "anne": 300}, music="bedf")
+    s.say("bulut", "Anne! Anne! Bugün bahçede oynayabilir miyiz?", act="jump")
+    s.say("anne", "Tabii ki! Ama önce bir sürprizimiz var.", act="talk")
+    s.say("bulut", "Sürpriz mi? Ne sürprizi?", act="think", emo={"bulut": "surprised"})
+    s.say("anne", "Babana sor bakalım!", act="point_r")
+    s = ep.shot("salon", cast={"bulut": 640, "anne": 300, "baba": {"x": 980, "enter": "r"}}, music="bedf")
+    s.say("baba", "Tadaa! Üç tane balon!", act="cheer", sfx="tada",
+          show=[P("balon", 900, 230, 110, "kirmizi", id="r"), P("balon", 1000, 200, 110, "mavi", id="m"),
+                P("balon", 1100, 230, 110, "sari", id="y")])
+    s.say("bulut", "Vay be! Ne kadar güzel!", act="jump", emo={"bulut": "surprised"})
+    s.say("baba", "Bu kırmızı balon.", hl=["r"], label=("KIRMIZI", "kirmizi"))
+    s.say("baba", "Bu mavi balon.", hl=["m"], label=("MAVİ", "mavi"))
+    s.say("baba", "Bu da sarı balon.", hl=["y"], label=("SARI", "sari"))
+    s.say("bulut", "Ben kırmızıyı istiyorum!", act="pump", hl=["r"], label=("KIRMIZI", "kirmizi"))
+    s.say("baba", "Al bakalım, kırmızı balon senin!", act="talk", hide=["r"],
+          show=P("balon", 0, 0, 110, "kirmizi", id="rb", on="bulut", dx=70, dy=-320, silent=True))
+    s.say("bulut", "Teşekkür ederim babacığım!", act="hug", fx="hearts", label=("", None))
+    s.say("anne", "Mavi ve sarı balonu da arkadaşlarına götür.", act="talk")
+    s.say("bulut", "Tamam! Zıpzıp'la Pofuduk çok sevinecek!", act="wave")
 
-    s = ep.shot("bahce", cast={"zipzip": {"x": 380, "enter": "l"}, "bulut": 640, "pofuduk": {"x": 900, "enter": "r"}}, music="bed")
-    s.say("zipzip", "Merhaba Bulut! Ben geldim! Hop hop hop!", act="jump")
-    s.say("pofuduk", "Ben de geldim! Merhaba arkadaşlar!", act="wave")
-    s.say("bulut", "Merhaba Zıpzıp! Merhaba Pofuduk! Bugün renkleri öğreniyoruz!", act="wave2")
-    s.say("hep", "Hadi başlayalım!", act="cheer", fx="confetti", sfx="tada")
+    # --- Bahçe: arkadaşlar
+    s = ep.shot("bahce", cast={"bulut": {"x": 640, "enter": "l"}, "zipzip": 330, "pofuduk": 950}, music="bed")
+    s.wait(0.2, show=P("balon", 0, 0, 110, "kirmizi", id="rb", on="bulut", dx=70, dy=-320, silent=True))
+    s.say("zipzip", "Hop hop! Merhaba Bulut!", act="jump")
+    s.say("pofuduk", "Merhaba Bulut! O elindeki ne?", act="wave")
+    s.say("bulut", "Balon! Size de getirdim!", act="pump")
+    s.say("bulut", "Zıpzıp, sana mavi balon!", act="point_l",
+          show=P("balon", 0, 0, 100, "mavi", id="mb", on="zipzip", dx=60, dy=-330), label=("MAVİ", "mavi"))
+    s.say("zipzip", "Mavi! En sevdiğim renk! Gökyüzü gibi!", act="jump", hl=["mb"])
+    s.say("bulut", "Pofuduk, sana da sarı balon!", act="point_r",
+          show=P("balon", 0, 0, 100, "sari", id="sb", on="pofuduk", dx=60, dy=-320), label=("SARI", "sari"))
+    s.say("pofuduk", "Sarı! Tıpkı güneş gibi! Teşekkür ederim.", act="hug", hl=["sb"])
+    s.say("bulut", "Benimki de kırmızı! Hadi koşalım!", act="cheer", hl=["rb"], label=("KIRMIZI", "kirmizi"))
+    s.say("zipzip", "Hop, hop, hop!", act="jump", label=("", None))
+    s.wait(0.6, sfx="whoosh", acts={"bulut": "cheer", "zipzip": "cheer", "pofuduk": "cheer"})
+    s.say("pofuduk", "Eyvah! Rüzgâr esiyor!", act="idle", emo={"pofuduk": "surprised"})
+    s.say("bulut", "Balonum! Kırmızı balonum uçuyor!", act="point_up", hide=["rb"], emo={"bulut": "surprised"}, sfx="whoosh")
+    s.say("bulut", "Hayır! Gitme balonum!", act="wave2", emo={"bulut": "sad"})
+    s.say("zipzip", "Üzülme Bulut! Hep birlikte buluruz!", act="hug")
+    s.say("pofuduk", "Evet! Kırmızı balonu arayalım!", act="pump")
+    s.say("bulut", "Hadi! Kırmızı balon nerede?", act="cheer", label=("KIRMIZI BALON NEREDE?", "kirmizi"))
 
-    color_lesson(ep, "kirmizi", ["balon", "elma", "araba", "cilek"], helper="zipzip")
-    color_lesson(ep, "mavi", ["balon", "top", "balik", "araba"], helper="pofuduk", music="bedg")
-    color_song(ep, ["kirmizi", "mavi"])
-    color_lesson(ep, "sari", ["balon", "yildiz", "ordek", "muz"], helper="zipzip")
+    # --- Arama 1: elma ağacı
+    s = ep.shot("bahce", cast={"bulut": 420, "zipzip": 640, "pofuduk": 860}, music="playful")
+    s.say("zipzip", "Bakın! Ağaçta kırmızı bir şey var!", act="point_l", label=("", None))
+    s.say("bulut", "Balonum mu?", act="jump", emo={"bulut": "surprised"})
+    s.say("pofuduk", "Hayır, bu bir elma! Kırmızı bir elma.", act="talk",
+          show=P("elma", 250, 330, 140, "kirmizi", id="el"), hl=["el"], label=("KIRMIZI", "kirmizi"))
+    s.say("bulut", "Kırmızı ama balon değil!", act="shrug")
+    s.say("zipzip", "Sen gördün mü kırmızı balonu? Nerede acaba?", act="think")
+    s.wait(1.4, acts={"bulut": "think", "pofuduk": "think"})
+    s.say("zipzip", "Belki çiçeklerin oradadır!", act="point_r", hide=["el"], label=("", None))
 
-    s = ep.shot("bahce", cast={"bulut": 200, "zipzip": 440, "pofuduk": 1080}, music="playful")
-    bals = [P("balon", 560, 260, 140, "kirmizi", id="r"), P("balon", 720, 230, 140, "mavi", id="m"),
-            P("balon", 880, 260, 140, "sari", id="s")]
-    s.say("pofuduk", "Şimdi bütün balonlara bakalım!", show=bals, act="point_l")
-    s.say("hep", "Kırmızı!", hl=["r"], label=("KIRMIZI", "kirmizi"), act="pump")
-    s.say("hep", "Mavi!", hl=["m"], label=("MAVİ", "mavi"), act="pump")
-    s.say("hep", "Sarı!", hl=["s"], label=("SARI", "sari"), act="pump")
-    s.say("zipzip", "Eyvah! Rüzgâr esiyor! Balonlar uçuyor!", emo={"zipzip": "surprised"}, label=("", None),
-          act="cheer", sfx="whoosh")
-    s.say("bulut", "Hoşça kal kırmızı balon!", act="wave", hide=["r"])
-    s.say("bulut", "Hoşça kal mavi balon!", act="wave", hide=["m"])
-    s.say("bulut", "Hoşça kal sarı balon!", act="wave", hide=["s"])
-    s.say("pofuduk", "Balonlar gökyüzüne uçtu. Ne güzel!", act="point_up")
+    # --- Arama 2: çiçekler
+    s = ep.shot("bahce", cast={"bulut": {"x": 300, "enter": "l"}, "zipzip": {"x": 500, "enter": "l"}, "pofuduk": {"x": 700, "enter": "l"}}, music="playful")
+    s.say("pofuduk", "Burada bir sürü çiçek var.", act="point_r",
+          show=[P("cicek", 860, 470, 120, "kirmizi", id="c1"), P("cicek", 990, 450, 120, "mavi", id="c2"),
+                P("cicek", 1120, 470, 120, "sari", id="c3")])
+    s.say("bulut", "Kırmızı çiçek!", act="point_r", hl=["c1"], label=("KIRMIZI", "kirmizi"))
+    s.say("zipzip", "Mavi çiçek!", act="point_r", hl=["c2"], label=("MAVİ", "mavi"))
+    s.say("pofuduk", "Sarı çiçek!", act="point_r", hl=["c3"], label=("SARI", "sari"))
+    s.say("bulut", "Ama kırmızı balon yok.", act="shrug", emo={"bulut": "sad"}, label=("", None))
+    s.say("zipzip", "Bakın bakın! Bir kelebek! Mor bir kelebek!", act="point_up",
+          show=P("kelebek", 640, 200, 110, "mor", id="kb"), label=("MOR", "mor"))
+    s.say("pofuduk", "Kelebek bize yol gösteriyor! Parka doğru uçuyor!", act="point_r", hide=["kb"], label=("", None))
+    s.say("bulut", "Hadi, kelebeğin peşinden!", act="cheer", sfx="boing")
 
-    # Baba resim yapıyor
-    s = ep.shot("oyun", cast={"bulut": 200, "baba": 1080}, music="bedf")
-    s.say("baba", "Bulut, gel birlikte resim yapalım. Tahtaya bak!", act="point_l")
-    s.say("baba", "Önce kocaman bir güneş. Güneş ne renk?", show=P("gunes", 560, 190, 120, None, id="g"))
-    s.wait(2.0, acts={"bulut": "think"})
-    s.say("bulut", "Sarı! Güneş sarı!", act="jump", label=("SARI", "sari"), hl=["g"])
-    s.say("baba", "Şimdi bir çiçek çizelim. Bu çiçek kırmızı!", show=P("cicek", 720, 220, 110, "kirmizi", id="c"), label=("KIRMIZI", "kirmizi"))
-    s.say("bulut", "Kırmızı çiçek!", act="pump", hl=["c"])
-    s.say("baba", "Bir de balık! Bu balık ne renk?", show=P("balik", 640, 270, 100, "mavi", id="b"), label=("", None))
-    s.wait(2.0, acts={"bulut": "think"})
-    s.say("bulut", "Mavi! Mavi balık!", act="jump", label=("MAVİ", "mavi"), hl=["b"])
-    s.say("baba", "Ne güzel bir resim oldu! Sen bir sanatçısın!", act="clap", fx="hearts", sfx="tada")
+    # --- Arama 3: park
+    s = ep.shot("park", cast={"bulut": {"x": 380, "enter": "l"}, "zipzip": {"x": 560, "enter": "l"}, "pofuduk": {"x": 740, "enter": "l"}}, music="bedg")
+    s.say("zipzip", "Burası park! Kaydırak, salıncak...", act="wave2")
+    s.say("bulut", "Orada kırmızı bir şey var! Kaydırağın yanında!", act="point_r",
+          show=P("araba", 1150, 600, 110, "kirmizi", id="ar"), emo={"bulut": "surprised"})
+    s.say("pofuduk", "O kırmızı bir oyuncak araba. Düt düt!", act="talk", hl=["ar"], label=("KIRMIZI", "kirmizi"))
+    s.say("bulut", "Of! Kırmızı balon nerede?", act="shrug", emo={"bulut": "sad"}, label=("", None))
+    s.wait(0.8)
+    s.say("zipzip", "Durun! Yukarı bakın! Ağacın tepesinde!", act="point_up", emo={"zipzip": "surprised"},
+          show=P("balon", 1150, 150, 100, "kirmizi", id="ag", silent=True))
+    s.say("bulut", "Balonum! Kırmızı balonum orada!", act="jump", hl=["ag"], label=("KIRMIZI", "kirmizi"), sfx="sparkle")
+    s.say("pofuduk", "Ama çok yüksekte. Nasıl alacağız?", act="think", label=("", None))
+    s.say("zipzip", "Ben tavşanım! Ben çok yükseğe zıplarım!", act="pump")
+    s.say("bulut", "Hadi birlikte sayalım! Bir...", act="pump", label=("1", "#2f7de1"))
+    s.say("pofuduk", "İki...", act="pump", label=("2", "#2f7de1"))
+    s.say("zipzip", "Üüüç! Hop!", act="jump", label=("3", "#2f7de1"), move={"zipzip": 1080}, sfx="boing")
+    s.say("zipzip", "Yakaladım!", act="cheer", hide=["ag"],
+          show=P("balon", 0, 0, 100, "kirmizi", id="rb2", on="zipzip", dx=60, dy=-330, silent=True), label=("", None), sfx="sparkle")
+    s.say("bulut", "Yaşasın! Zıpzıp, sen bir kahramansın!", act="jump", fx="confetti", sfx="tada")
+    s.say("zipzip", "Al bakalım, kırmızı balonun!", act="talk", move={"zipzip": 560}, hide=["rb2"])
+    s.say("bulut", "Teşekkür ederim! Bu sefer ipini sıkı tutacağım.", act="hug", fx="hearts",
+          show=P("balon", 0, 0, 100, "kirmizi", id="rb3", on="bulut", dx=70, dy=-320, silent=True))
+    s.say("pofuduk", "Arkadaşlar birbirine yardım eder!", act="clap")
 
-    # Evde renk avı
-    s = ep.shot("salon", cast={"anne": 250, "bulut": 640, "zipzip": 1020}, music="playful")
-    s.say("anne", "Hadi evde renk avına çıkalım! Kırmızı bir şey bulun!", act="wave", label=("RENK AVI", "#ff6fb1"))
-    s.say("zipzip", "Buldum! Kırmızı bir küp!", act="jump", show=P("blok", 640, 300, 130, "kirmizi", id="k", label="A"), label=("KIRMIZI", "kirmizi"))
-    s.say("anne", "Şimdi mavi bir şey bulun!", act="point_up", label=("", None))
-    s.say("bulut", "Ben buldum! Mavi bir bardak!", act="jump", show=P("bardak", 830, 310, 110, "mavi", id="bd"), label=("MAVİ", "mavi"))
-    s.say("anne", "Ve şimdi sarı bir şey!", act="point_up", label=("", None))
-    s.say("zipzip", "Sarı bir ördek! Vak vak!", act="jump", show=P("ordek", 450, 320, 120, "sari", id="o"), label=("SARI", "sari"))
-    s.say("anne", "Harikasınız! Hepsini buldunuz!", act="clap", fx="confetti", sfx="tada")
+    color_song(ep, ["kirmizi", "mavi", "sari"])
 
-    color_quiz(ep, ["kirmizi", "mavi", "sari"], "balon", asker="anne")
-    color_quiz(ep, ["sari", "kirmizi", "mavi"], "top", asker="baba", scene="park")
+    # --- Eve dönüş: meyve oyunu
+    s = ep.shot("mutfak", cast={"bulut": 220, "anne": 960, "baba": 1150}, music="bedf")
+    s.say("anne", "Hoş geldiniz! Balon bulundu mu?", act="wave")
+    s.say("bulut", "Bulundu! Zıpzıp zıpladı, hop diye yakaladı!", act="jump")
+    s.say("baba", "Ne güzel! Şimdi size bir oyun: Ben bir meyve göstereceğim, siz rengini söyleyeceksiniz.", act="talk")
+    for k, c, ad, etk in [("cilek", "kirmizi", "Kırmızı", "KIRMIZI"), ("muz", "sari", "Sarı", "SARI"),
+                          ("uzum", "mavi", "Mavi", "MAVİ")]:
+        s.say("baba", "Bu ne renk?", show=P(k, 640, 300, 150, c, id=k), hide="all", label=("", None))
+        s.wait(1.4, acts={"bulut": "think"})
+        s.say("bulut", f"{ad}!", act="jump", hl=[k], label=(etk, c), sfx="ding")
+    s.say("anne", "Hepsini bildin! Sen bir renk ustasısın!", act="cheer", hide="all", label=("", None), fx="confetti", sfx="tada")
+    s.say("bulut", "Kırmızı, mavi, sarı! Renkler çok güzel!", act="cheer")
 
-    # Parkta renkli arabalar
-    s = ep.shot("park", cast={"bulut": 200, "pofuduk": 1080}, music="bedg")
-    s.say("pofuduk", "Bulut, bak! Yoldan arabalar geçiyor! Düt düt!", act="point_l")
-    for i, (c, ad, etk) in enumerate([("kirmizi", "Kırmızı", "KIRMIZI"), ("mavi", "Mavi", "MAVİ"), ("sari", "Sarı", "SARI")]):
-        s.say("pofuduk", "Bu araba ne renk?", show=P("araba", 440 + i * 200, 420, 150, c, id=f"ar{i}"), label=("", None), sfx="boing")
-        s.wait(2.0, acts={"bulut": "think"})
-        s.say("bulut", f"{ad} araba! Düt düt!", act="jump", hl=[f"ar{i}"], label=(etk, c), sfx="ding")
-        s.say("hep", f"{ad}!", act="pump", hl=[f"ar{i}"])
-    s.say("pofuduk", "Üç renkli araba! Hepsini bildin!", act="cheer", fx="confetti", sfx="tada", label=("", None))
-    s.say("bulut", "Hoşça kalın arabalar!", act="wave", hide="all", sfx="whoosh")
-
-    color_quiz(ep, ["mavi", "sari", "kirmizi"], "ordek", asker="zipzip", scene="bahce")
-
-    s = ep.shot("salon", cast={"anne": 300, "bulut": 640, "baba": 980}, music="bedf")
-    s.say("baba", "Bulut, bugün hangi renkleri öğrendin?")
-    s.say("bulut", "Kırmızı!", act="pump", label=("KIRMIZI", "kirmizi"), show=P("elma", 640, 300, 120, "kirmizi", id="e"))
-    s.say("bulut", "Mavi!", act="pump", label=("MAVİ", "mavi"), show=P("top", 460, 300, 120, "mavi", id="t"))
-    s.say("bulut", "Ve sarı!", act="pump", label=("SARI", "sari"), show=P("yildiz", 820, 300, 120, "sari", id="y"))
-    s.say("anne", "Aferin benim akıllı oğluma!", act="hug", fx="hearts", label=("", None))
-    s.say("baba", "Haydi, renk şarkısını bir kere daha söyleyelim!", act="cheer")
-
-    color_song(ep, ["kirmizi", "mavi", "sari"], style="gsong")
-    outro(ep, ["Bugün renkleri öğrendik!", ("zipzip", "Kırmızı, mavi, sarı!"),
-               ("pofuduk", "Bir sonraki bölümde sayıları öğreneceğiz!")])
+    outro(ep, ["Kırmızı balonumu bulduk!", ("zipzip", "Hop hop! Ben yakaladım!"),
+               ("pofuduk", "Gelecek bölümde sayıları öğreneceğiz!")])
     return ep
 
 

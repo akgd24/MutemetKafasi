@@ -12,13 +12,14 @@ import music as M
 import props as PR
 import scenes as SC
 import tts
+import ayarlar
 from characters import CAST, DEFAULT_SCALE
 from gfx import (W, H, FONT, col, text, ease_out_back, ease_in_out, lerp, star, circle,
                  rrect, hexc, heart, fill_stroke, OUTLINE)
 
 FPS = 24
 SR = M.SR
-FADE = 0.35
+FADE = 0.25
 
 
 def P(kind, x, y, s=120, c=None, id=None, **kw):
@@ -42,7 +43,7 @@ def row(kind, n, y=330, s=120, c=None, x0=None, x1=None, ids=None, **kw):
 
 class Event:
     def __init__(self, speaker=None, text=None, dur=None, act=None, acts=None, show=None, hide=None,
-                 label=None, sfx=None, pause=0.4, move=None, hl=None, emo=None, fx=None, sub=None):
+                 label=None, sfx=None, pause=0.28, move=None, hl=None, emo=None, fx=None, sub=None):
         self.speaker, self.text, self.dur = speaker, text, dur
         self.act, self.acts = act, acts or {}
         if isinstance(show, dict):
@@ -60,8 +61,9 @@ class Event:
 
 
 class Shot:
-    def __init__(self, scene, cast=None, music="bed", quant=False, overlay=None, tail=0.4):
+    def __init__(self, scene, cast=None, music="bed", quant=False, overlay=None, tail=0.25, camera="auto"):
         self.scene = scene
+        self.camera = camera
         self.music = music
         self.quant = quant
         self.overlay = overlay
@@ -78,6 +80,13 @@ class Shot:
             self.cast[name] = d
 
     def say(self, speaker, text, **kw):
+        # Koro yok: "hep"/"herkes" replikleri sahnedeki karakterlere sırayla dağıtılır,
+        # böylece aynı anda yalnızca bir karakter konuşur.
+        if speaker in tts.CHORUS:
+            group = [c for c in tts.CHORUS[speaker] if c in self.cast] or \
+                    [c for c in ("bulut", "zipzip", "pofuduk", "anne", "baba") if c in self.cast] or ["bulut"]
+            self._turn = getattr(self, "_turn", -1) + 1
+            speaker = group[self._turn % len(group)]
         self.events.append(Event(speaker, text, **kw))
         return self
 
@@ -116,10 +125,100 @@ def envelope(wav):
     return sm
 
 
+WIDE = (640.0, 360.0, 1.0)
+
+
+def camera_for(shot, e, pos, visible, idx):
+    """Kamera: konuşan karaktere yakın plan; nesne/etiket/şarkı varken geniş plan."""
+    if shot.camera == "wide" or shot.quant or shot.overlay:
+        return WIDE
+    if not e.speaker or e.speaker not in shot.cast or visible or e.show or e.hl or e.fx \
+            or (e.label and e.label[0]) or e.move:
+        return WIDE
+    c = shot.cast[e.speaker]
+    others = [n for n in shot.cast if n != e.speaker]
+    # her üç replikten birinde geniş plan: izleyici sahneyi kaybetmesin
+    if len(others) >= 1 and idx % 3 == 2:
+        return WIDE
+    z = 1.45 if e.speaker in ("bulut", "zipzip", "pofuduk") else 1.3
+    headY = c["y"] + CAST[e.speaker].head[1] * c["s"] * 0.75
+    return clamp_cam(pos[e.speaker], headY + 90, z)
+
+
+def clamp_cam(cx, cy, z):
+    hw, hh = W / 2 / z, H / 2 / z
+    return (min(max(cx, hw), W - hw), min(max(cy, hh), H - hh), z)
+
+
+VOICE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seslendirme")
+
+
+def voice_folder(ep):
+    return os.path.join(VOICE_DIR, f"{ep.no:02d}-{ep.slug}")
+
+
+def external_voice(ep, idx, speaker):
+    """seslendirme/<bölüm>/sesler/0001_bulut.mp3 gibi bir dosya varsa onu kullanır."""
+    d = os.path.join(voice_folder(ep), "sesler")
+    if not os.path.isdir(d):
+        return None
+    for ext in ("mp3", "wav", "m4a", "ogg", "flac"):
+        src = os.path.join(d, f"{idx:04d}_{speaker}.{ext}")
+        if os.path.exists(src):
+            out = os.path.join(tts.CACHE, "dis", f"{ep.no:02d}_{idx:04d}_{speaker}_{int(os.path.getmtime(src))}.wav")
+            if not os.path.exists(out):
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR),
+                                "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                                       "silenceremove=start_periods=1:start_threshold=-45dB,areverse", out], check=True)
+                if ayarlar.DIS_SESLERI_ESITLE:
+                    y, _ = sf.read(out)
+                    act = y[np.abs(y) > 0.02 * (np.abs(y).max() + 1e-9)]
+                    if len(act):
+                        y = np.tanh(y * (0.12 / (np.sqrt((act ** 2).mean()) + 1e-9)) / 0.9) * 0.9
+                        sf.write(out, y.astype(np.float32), SR)
+            return out
+    return None
+
+
+def export_script(ep):
+    """ElevenLabs için replik listesi çıkarır."""
+    names = {"anne": "Anne", "baba": "Baba", "bulut": "Bulut", "zipzip": "Zıpzıp", "pofuduk": "Pofuduk"}
+    d = voice_folder(ep)
+    os.makedirs(os.path.join(d, "sesler"), exist_ok=True)
+    rows = []
+    i = 0
+    for shot in ep.shots:
+        for e in shot.events:
+            if e.speaker:
+                i += 1
+                rows.append((i, e.speaker, e.text))
+    import csv
+    with open(os.path.join(d, "replikler.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["dosya_adi", "karakter", "metin"])
+        for i, sp, tx in rows:
+            w.writerow([f"{i:04d}_{sp}.mp3", names[sp], tx])
+    with open(os.path.join(d, "senaryo.txt"), "w", encoding="utf-8") as f:
+        f.write(f"BÖLÜM {ep.no}: {ep.title}\n\nHer satırı ElevenLabs'te ilgili karakterin sesiyle üretin ve\n"
+                f"köşeli parantezdeki adla kaydedip 'sesler' klasörüne koyun.\n\n")
+        for i, sp, tx in rows:
+            f.write(f"[{i:04d}_{sp}.mp3]  {names[sp].upper()}: {tx}\n")
+    for sp in names:
+        mine = [(i, tx) for i, s2, tx in rows if s2 == sp]
+        if mine:
+            with open(os.path.join(d, f"karakter_{sp}.txt"), "w", encoding="utf-8") as f:
+                f.write(f"{names[sp]} – {len(mine)} replik\n\n")
+                for i, tx in mine:
+                    f.write(f"{i:04d}_{sp}.mp3  |  {tx}\n")
+    return d, len(rows)
+
+
 def schedule(ep):
     """Her olaya mutlak başlangıç/bitiş zamanı ve durum anlık görüntüsü atar."""
     T = 0.0
     plan = []
+    ep._line = 0
     for si, shot in enumerate(ep.shots):
         start = T
         bar = M.bar_len(shot.music) if shot.quant else None
@@ -132,7 +231,8 @@ def schedule(ep):
         evs = []
         for e in shot.events:
             if e.speaker:
-                path = tts.synth(e.speaker, e.text)
+                ep._line = getattr(ep, "_line", 0) + 1
+                path = external_voice(ep, ep._line, e.speaker) or tts.synth(e.speaker, e.text)
                 wav, _ = sf.read(path)
                 alen = len(wav) / SR
                 env = envelope(wav)
@@ -162,7 +262,9 @@ def schedule(ep):
                 label = None if (e.label == "" or not e.label[0]) else (e.label[0], e.label[1], t0)
             pos_before = dict(pos)
             pos.update(e.move)
-            evs.append(dict(t0=t0, t1=t1, speaker=e.speaker, text=e.text, wav=path, env=env, alen=alen,
+            visible = [p for p in props.values() if "t_hide" not in p and p.get("layer") != "back"]
+            cam = camera_for(shot, e, pos, visible, len(evs))
+            evs.append(dict(cam=cam, t0=t0, t1=t1, speaker=e.speaker, text=e.text, wav=path, env=env, alen=alen,
                             act=e.act, acts=e.acts, props={k: dict(v) for k, v in props.items()},
                             label=label, sfx=e.sfx, pos0=pos_before, pos1=dict(pos), hl=e.hl,
                             emo=e.emo, fx=e.fx, sub=e.sub))
@@ -182,7 +284,8 @@ def build_audio(plan, total, out_wav):
         for e in sh["events"]:
             if e["wav"]:
                 w, _ = sf.read(e["wav"])
-                M.add(speech, w, e["t0"])
+                g = 10 ** (ayarlar.KARAKTER_SES_DB.get(e["speaker"], 0.0) / 20)
+                M.add(speech, w * g, e["t0"])
             for s in e["sfx"]:
                 M.add(fxbuf, M.sfx(s) * 0.55, e["t0"])
             for pid, p in e["props"].items():
@@ -215,7 +318,7 @@ def build_audio(plan, total, out_wav):
     act = np.clip(act * 2, 0, 1)
     gain_t = 1 - 0.55 * act
     gain = np.repeat(gain_t, hop)[:n]
-    mix = speech * 1.0 + mus * 0.32 * gain + fxbuf
+    mix = speech * 1.0 + mus * 0.32 * gain * 10 ** (ayarlar.MUZIK_DB / 20) + fxbuf * 10 ** (ayarlar.EFEKT_DB / 20)
     # basit limitleyici
     pk = np.abs(mix).max()
     if pk > 0.98:
@@ -349,7 +452,23 @@ class Renderer:
         ctx = self.ctx
         sh, ev = find(self.plan, t)
         shot = sh["shot"]
+        # kamera: önceki plandan yumuşak geçiş + geniş planda yavaş yakınlaşma
+        cam = ev["cam"] if ev else WIDE
+        prev = WIDE
+        if ev:
+            i = sh["events"].index(ev)
+            prev = sh["events"][i - 1]["cam"] if i > 0 else cam
+        k = ease_in_out((t - ev["t0"]) / 0.55) if ev else 1.0
+        cx, cy, z = (lerp(prev[j], cam[j], k) for j in range(3))
+        drift = 1.0 + 0.035 * ((t - sh["t0"]) / max(1.0, sh["t1"] - sh["t0"]))
+        z *= drift
+        cx, cy, z = clamp_cam(cx, cy, z)
+        ctx.save()
+        ctx.translate(W / 2, H / 2)
+        ctx.scale(z, z)
+        ctx.translate(-cx, -cy)
         ctx.set_source_surface(SC.background(shot.scene), 0, 0)
+        ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.paint()
         SC.draw_dynamic(ctx, shot.scene, t)
         st = t - sh["t0"]
@@ -459,6 +578,13 @@ class Renderer:
             CAST[n].draw(ctx, pos[n], c["y"], c["s"], act, t, m, look, emo, c["flip"])
 
         draw_props("front")
+        ctx.restore()
+        # hafif vinyet: daha sinematik görünüm
+        g = cairo.RadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0)
+        g.add_color_stop_rgba(1, 0.15, 0.05, 0.2, 0.18)
+        ctx.set_source(g)
+        ctx.paint()
 
         # büyük etiket
         if ev and ev["label"] and ev["label"][0]:
@@ -494,10 +620,14 @@ class Renderer:
             draw_title(ctx, shot.overlay, st)
 
         # geçiş: beyaz/kreme kararma
+        # aynı mekânda düz kesme; mekân değişince kısa beyaz geçiş
         a = 0.0
-        if st < FADE:
+        i = self.plan.index(sh)
+        sc_prev = self.plan[i - 1]["shot"].scene if i > 0 else None
+        sc_next = self.plan[i + 1]["shot"].scene if i + 1 < len(self.plan) else None
+        if st < FADE and sc_prev != shot.scene:
             a = 1 - st / FADE
-        elif sh["t1"] - t < FADE:
+        elif sh["t1"] - t < FADE and sc_next != shot.scene:
             a = 1 - (sh["t1"] - t) / FADE
         if a > 0:
             col(ctx, (1, 0.98, 0.94, a))

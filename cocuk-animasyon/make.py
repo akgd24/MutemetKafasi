@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--preview", type=float)
     ap.add_argument("--stills")
     ap.add_argument("--plan", action="store_true")
+    ap.add_argument("--seslendirme", action="store_true", help="ElevenLabs için replik listesi çıkar")
     ap.add_argument("--procs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
@@ -29,6 +30,10 @@ def main():
     for f in eps:
         ep = f()
         t = time.time()
+        if a.seslendirme:
+            d, n = engine.export_script(ep)
+            print(f"Bölüm {ep.no}: {n} replik -> {d}")
+            continue
         if a.plan or a.stills:
             tts.synth_all(ep.lines(), a.procs)
             plan, total = engine.schedule(ep)

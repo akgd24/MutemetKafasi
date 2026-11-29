@@ -1,0 +1,95 @@
+BÖLÜM 1: Kırmızı Balon Nerede?
+
+Her satırı ElevenLabs'te ilgili karakterin sesiyle üretin ve
+köşeli parantezdeki adla kaydedip 'sesler' klasörüne koyun.
+
+[0001_bulut.mp3]  BULUT: Bulut ve arkadaşları!
+[0002_zipzip.mp3]  ZIPZIP: Hep birlikte oynarız!
+[0003_pofuduk.mp3]  POFUDUK: Renkleri, sayıları, neşeyle öğreniriz!
+[0004_zipzip.mp3]  ZIPZIP: Hadi gel, sen de katıl! Yaşasın!
+[0005_bulut.mp3]  BULUT: Anne! Anne! Bugün bahçede oynayabilir miyiz?
+[0006_anne.mp3]  ANNE: Tabii ki! Ama önce bir sürprizimiz var.
+[0007_bulut.mp3]  BULUT: Sürpriz mi? Ne sürprizi?
+[0008_anne.mp3]  ANNE: Babana sor bakalım!
+[0009_baba.mp3]  BABA: Tadaa! Üç tane balon!
+[0010_bulut.mp3]  BULUT: Vay be! Ne kadar güzel!
+[0011_baba.mp3]  BABA: Bu kırmızı balon.
+[0012_baba.mp3]  BABA: Bu mavi balon.
+[0013_baba.mp3]  BABA: Bu da sarı balon.
+[0014_bulut.mp3]  BULUT: Ben kırmızıyı istiyorum!
+[0015_baba.mp3]  BABA: Al bakalım, kırmızı balon senin!
+[0016_bulut.mp3]  BULUT: Teşekkür ederim babacığım!
+[0017_anne.mp3]  ANNE: Mavi ve sarı balonu da arkadaşlarına götür.
+[0018_bulut.mp3]  BULUT: Tamam! Zıpzıp'la Pofuduk çok sevinecek!
+[0019_zipzip.mp3]  ZIPZIP: Hop hop! Merhaba Bulut!
+[0020_pofuduk.mp3]  POFUDUK: Merhaba Bulut! O elindeki ne?
+[0021_bulut.mp3]  BULUT: Balon! Size de getirdim!
+[0022_bulut.mp3]  BULUT: Zıpzıp, sana mavi balon!
+[0023_zipzip.mp3]  ZIPZIP: Mavi! En sevdiğim renk! Gökyüzü gibi!
+[0024_bulut.mp3]  BULUT: Pofuduk, sana da sarı balon!
+[0025_pofuduk.mp3]  POFUDUK: Sarı! Tıpkı güneş gibi! Teşekkür ederim.
+[0026_bulut.mp3]  BULUT: Benimki de kırmızı! Hadi koşalım!
+[0027_zipzip.mp3]  ZIPZIP: Hop, hop, hop!
+[0028_pofuduk.mp3]  POFUDUK: Eyvah! Rüzgâr esiyor!
+[0029_bulut.mp3]  BULUT: Balonum! Kırmızı balonum uçuyor!
+[0030_bulut.mp3]  BULUT: Hayır! Gitme balonum!
+[0031_zipzip.mp3]  ZIPZIP: Üzülme Bulut! Hep birlikte buluruz!
+[0032_pofuduk.mp3]  POFUDUK: Evet! Kırmızı balonu arayalım!
+[0033_bulut.mp3]  BULUT: Hadi! Kırmızı balon nerede?
+[0034_zipzip.mp3]  ZIPZIP: Bakın! Ağaçta kırmızı bir şey var!
+[0035_bulut.mp3]  BULUT: Balonum mu?
+[0036_pofuduk.mp3]  POFUDUK: Hayır, bu bir elma! Kırmızı bir elma.
+[0037_bulut.mp3]  BULUT: Kırmızı ama balon değil!
+[0038_zipzip.mp3]  ZIPZIP: Sen gördün mü kırmızı balonu? Nerede acaba?
+[0039_zipzip.mp3]  ZIPZIP: Belki çiçeklerin oradadır!
+[0040_pofuduk.mp3]  POFUDUK: Burada bir sürü çiçek var.
+[0041_bulut.mp3]  BULUT: Kırmızı çiçek!
+[0042_zipzip.mp3]  ZIPZIP: Mavi çiçek!
+[0043_pofuduk.mp3]  POFUDUK: Sarı çiçek!
+[0044_bulut.mp3]  BULUT: Ama kırmızı balon yok.
+[0045_zipzip.mp3]  ZIPZIP: Bakın bakın! Bir kelebek! Mor bir kelebek!
+[0046_pofuduk.mp3]  POFUDUK: Kelebek bize yol gösteriyor! Parka doğru uçuyor!
+[0047_bulut.mp3]  BULUT: Hadi, kelebeğin peşinden!
+[0048_zipzip.mp3]  ZIPZIP: Burası park! Kaydırak, salıncak...
+[0049_bulut.mp3]  BULUT: Orada kırmızı bir şey var! Kaydırağın yanında!
+[0050_pofuduk.mp3]  POFUDUK: O kırmızı bir oyuncak araba. Düt düt!
+[0051_bulut.mp3]  BULUT: Of! Kırmızı balon nerede?
+[0052_zipzip.mp3]  ZIPZIP: Durun! Yukarı bakın! Ağacın tepesinde!
+[0053_bulut.mp3]  BULUT: Balonum! Kırmızı balonum orada!
+[0054_pofuduk.mp3]  POFUDUK: Ama çok yüksekte. Nasıl alacağız?
+[0055_zipzip.mp3]  ZIPZIP: Ben tavşanım! Ben çok yükseğe zıplarım!
+[0056_bulut.mp3]  BULUT: Hadi birlikte sayalım! Bir...
+[0057_pofuduk.mp3]  POFUDUK: İki...
+[0058_zipzip.mp3]  ZIPZIP: Üüüç! Hop!
+[0059_zipzip.mp3]  ZIPZIP: Yakaladım!
+[0060_bulut.mp3]  BULUT: Yaşasın! Zıpzıp, sen bir kahramansın!
+[0061_zipzip.mp3]  ZIPZIP: Al bakalım, kırmızı balonun!
+[0062_bulut.mp3]  BULUT: Teşekkür ederim! Bu sefer ipini sıkı tutacağım.
+[0063_pofuduk.mp3]  POFUDUK: Arkadaşlar birbirine yardım eder!
+[0064_bulut.mp3]  BULUT: Kırmızı, kırmızı, kırmızı balon!
+[0065_zipzip.mp3]  ZIPZIP: Hadi söyle, kırmızı!
+[0066_pofuduk.mp3]  POFUDUK: Mavi, mavi, mavi balon!
+[0067_bulut.mp3]  BULUT: Hadi söyle, mavi!
+[0068_zipzip.mp3]  ZIPZIP: Sarı, sarı, sarı balon!
+[0069_pofuduk.mp3]  POFUDUK: Hadi söyle, sarı!
+[0070_bulut.mp3]  BULUT: Renkler, renkler, ne güzel renkler!
+[0071_zipzip.mp3]  ZIPZIP: Gökkuşağı gibi, ne güzel renkler!
+[0072_anne.mp3]  ANNE: Hoş geldiniz! Balon bulundu mu?
+[0073_bulut.mp3]  BULUT: Bulundu! Zıpzıp zıpladı, hop diye yakaladı!
+[0074_baba.mp3]  BABA: Ne güzel! Şimdi size bir oyun: Ben bir meyve göstereceğim, siz rengini söyleyeceksiniz.
+[0075_baba.mp3]  BABA: Bu ne renk?
+[0076_bulut.mp3]  BULUT: Kırmızı!
+[0077_baba.mp3]  BABA: Bu ne renk?
+[0078_bulut.mp3]  BULUT: Sarı!
+[0079_baba.mp3]  BABA: Bu ne renk?
+[0080_bulut.mp3]  BULUT: Mavi!
+[0081_anne.mp3]  ANNE: Hepsini bildin! Sen bir renk ustasısın!
+[0082_bulut.mp3]  BULUT: Kırmızı, mavi, sarı! Renkler çok güzel!
+[0083_bulut.mp3]  BULUT: Kırmızı balonumu bulduk!
+[0084_zipzip.mp3]  ZIPZIP: Hop hop! Ben yakaladım!
+[0085_pofuduk.mp3]  POFUDUK: Gelecek bölümde sayıları öğreneceğiz!
+[0086_anne.mp3]  ANNE: Bugün çok güzel oynadık, değil mi?
+[0087_baba.mp3]  BABA: Yine görüşmek üzere, minik arkadaşım!
+[0088_bulut.mp3]  BULUT: Hoşça kal, hoşça kal!
+[0089_zipzip.mp3]  ZIPZIP: Yine görüşürüz!
+[0090_bulut.mp3]  BULUT: El sallayalım, bay bay!
