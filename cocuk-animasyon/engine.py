@@ -42,7 +42,7 @@ def row(kind, n, y=330, s=120, c=None, x0=None, x1=None, ids=None, **kw):
 
 class Event:
     def __init__(self, speaker=None, text=None, dur=None, act=None, acts=None, show=None, hide=None,
-                 label=None, sfx=None, pause=0.6, move=None, hl=None, emo=None, fx=None, sub=None):
+                 label=None, sfx=None, pause=0.4, move=None, hl=None, emo=None, fx=None, sub=None):
         self.speaker, self.text, self.dur = speaker, text, dur
         self.act, self.acts = act, acts or {}
         if isinstance(show, dict):

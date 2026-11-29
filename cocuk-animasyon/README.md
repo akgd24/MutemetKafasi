@@ -34,9 +34,9 @@ Her bölüm: açılış şarkısı → hikâye → öğretici sahneler (çocuğu
 
 ## Üretim
 
-Gerekenler: Python 3, `ffmpeg`, `pycairo`, `numpy`, `soundfile`, `coqui-tts`, `pyworld`,
-Baloo 2 yazı tipi (Türkçe karakterli) ve Coqui'nin Türkçe modelleri (`tts_models/tr/common-voice/glow-tts`
-ve `vocoder_models/tr/common-voice/hifigan`, `TTS_MODEL_DIR` klasörüne açılmış).
+Gerekenler: Python 3, `ffmpeg`, `pycairo`, `numpy`, `soundfile`, `piper-tts`, `pyworld`,
+Baloo 2 yazı tipi (Türkçe karakterli) ve Piper Türkçe ses modelleri (`vits-piper-tr_TR-{dfki,fahrettin,fettah}-medium`, sherpa-onnx `tts-models` sürümünden;
+`TTS_MODEL_DIR` klasörüne açılmış).
 
 ```bash
 python make.py 1                 # 1. bölüm -> build/videolar/01-renkli-balonlar.mp4 (+ .srt altyazı)

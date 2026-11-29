@@ -1,7 +1,8 @@
-"""Türkçe seslendirme: Coqui TTS (glow-tts, Common Voice Türkçe) + WORLD vokoderle karakter sesleri.
+"""Türkçe seslendirme: Piper (VITS) Türkçe ses modelleri + WORLD vokoderle karakter sesleri.
 
-Temel model bir yetişkin erkek sesi üretir. Her karakter için perde (F0) ve
-formant (ses yolu) oranları değiştirilerek anne, çocuk ve hayvan sesleri elde edilir.
+Modeller: tr_TR-dfki-medium, tr_TR-fahrettin-medium, tr_TR-fettah-medium
+(github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models). Her karakter için bir temel
+ses seçilir; perde (F0) ve formant hafifçe değiştirilerek anne, çocuk ve hayvan sesleri elde edilir.
 """
 import hashlib
 import os
@@ -15,12 +16,13 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "tts_c
 SR = 44100
 
 # perde çarpanı, formant çarpanı, konuşma yavaşlığı (length_scale), tonlama abartısı
+# temel ses, perde çarpanı, formant çarpanı, konuşma yavaşlığı (length_scale), tonlama abartısı
 VOICES = {
-    "baba": (1.0, 1.0, 1.08, 1.2),
-    "anne": (1.6, 1.12, 1.12, 1.25),
-    "bulut": (1.9, 1.2, 1.12, 1.3),
-    "zipzip": (2.05, 1.22, 1.02, 1.35),
-    "pofuduk": (1.3, 1.06, 1.22, 1.2),
+    "baba": ("fahrettin", 1.0, 1.0, 0.95, 1.15),
+    "anne": ("dfki", 1.55, 1.1, 0.95, 1.2),
+    "bulut": ("dfki", 1.75, 1.14, 0.9, 1.25),
+    "zipzip": ("fettah", 1.35, 1.12, 0.85, 1.3),
+    "pofuduk": ("fettah", 0.92, 1.0, 1.02, 1.15),
 }
 CHORUS = {"hep": ["bulut", "zipzip", "pofuduk"],
           "herkes": ["anne", "baba", "bulut", "zipzip", "pofuduk"]}
@@ -38,30 +40,18 @@ def tr_lower(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _get_synth():
-    global _synth
-    if _synth is None:
-        import torch
-        torch.set_num_threads(1)
-        from TTS.utils.synthesizer import Synthesizer
-        g = os.path.join(MODEL_DIR, "tts_models--tr--common-voice--glow-tts")
-        v = os.path.join(MODEL_DIR, "vocoder_models--tr--common-voice--hifigan")
-        _synth = Synthesizer(tts_checkpoint=f"{g}/model_file.pth", tts_config_path=f"{g}/config.json",
-                             vocoder_checkpoint=f"{v}/model_file.pth", vocoder_config=f"{v}/config.json")
-    return _synth
+_voices = {}
 
 
-def _base_tts(text, length_scale):
-    s = _get_synth()
-    try:
-        s.tts_model.length_scale = length_scale
-    except Exception:
-        pass
-    import contextlib
-    import io
-    with contextlib.redirect_stdout(io.StringIO()):
-        wav = s.tts(text)
-    return np.asarray(wav, dtype=np.float64), s.output_sample_rate
+def _base_tts(text, base, length_scale):
+    from piper import PiperVoice, SynthesisConfig
+    if base not in _voices:
+        d = os.path.join(MODEL_DIR, f"vits-piper-tr_TR-{base}-medium")
+        _voices[base] = PiperVoice.load(f"{d}/tr_TR-{base}-medium.onnx", config_path=f"{d}/tr_TR-{base}-medium.onnx.json")
+    v = _voices[base]
+    chunks = list(v.synthesize(text, SynthesisConfig(length_scale=length_scale, noise_scale=0.6, noise_w_scale=0.8)))
+    x = np.concatenate([c.audio_float_array for c in chunks]).astype(np.float64)
+    return x, chunks[0].sample_rate
 
 
 def _voice(x, sr, pitch, formant, expr):
@@ -70,7 +60,7 @@ def _voice(x, sr, pitch, formant, expr):
     sp = pw.cheaptrick(x, f0, tt, sr)
     ap = pw.d4c(x, f0, tt, sr)
     voiced = f0 > 0
-    if voiced.any():
+    if voiced.any() and (pitch != 1.0 or expr != 1.0):
         m = np.exp(np.log(f0[voiced]).mean())
         f0n = f0.copy()
         f0n[voiced] = m * pitch * (f0[voiced] / m) ** expr
@@ -104,7 +94,7 @@ def _trim(x, thr=0.02):
 
 
 def key(speaker, text):
-    return hashlib.md5(f"v4|{speaker}|{text}".encode()).hexdigest()[:16]
+    return hashlib.md5(f"v6|{speaker}|{text}".encode()).hexdigest()[:16]
 
 
 def path_for(speaker, text):
@@ -116,17 +106,20 @@ def synth_single(speaker, text):
     if os.path.exists(p):
         return p
     os.makedirs(CACHE, exist_ok=True)
-    pitch, formant, ls, expr = VOICES[speaker]
-    t = tr_lower(text)
+    base, pitch, formant, ls, expr = VOICES[speaker]
+    t = text.strip()
     if not t.endswith(("!", ".", "?")):
         t += "."
-    x, sr = _base_tts(t, ls)
-    y = _voice(x, sr, pitch, formant, expr)
+    x, sr = _base_tts(t, base, ls)
+    y = _voice(x, sr, pitch, formant, expr) if (pitch != 1.0 or formant != 1.0) else x
     y = _resample(y, sr, SR)
     # yumuşak alçak geçiren + normalize
     y = _trim(y)
-    pk = np.abs(y).max() + 1e-9
-    y = y / pk * 0.85
+    # tüm karakterler aynı ses yüksekliğinde: RMS'e göre normalize (+ tepe sınırlama)
+    act = y[np.abs(y) > 0.02 * np.abs(y).max()]
+    rms = np.sqrt((act ** 2).mean()) + 1e-9
+    y = y * (0.12 / rms)
+    y = np.tanh(y / 0.9) * 0.9
     fade = int(0.01 * SR)
     y[:fade] *= np.linspace(0, 1, fade)
     y[-fade:] *= np.linspace(1, 0, fade)
