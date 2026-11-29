@@ -47,7 +47,8 @@ def row(kind, n, y=330, s=120, c=None, x0=None, x1=None, ids=None, **kw):
 
 class Event:
     def __init__(self, speaker=None, text=None, dur=None, act=None, acts=None, show=None, hide=None,
-                 label=None, sfx=None, pause=0.28, move=None, hl=None, emo=None, fx=None, sub=None):
+                 label=None, sfx=None, pause=0.28, move=None, hl=None, emo=None, fx=None, sub=None, to=None):
+        self.to = to
         self.speaker, self.text, self.dur = speaker, text, dur
         self.act, self.acts = act, acts or {}
         if isinstance(show, dict):
@@ -161,15 +162,24 @@ def voice_folder(ep):
     return os.path.join(VOICE_DIR, f"{ep.no:02d}-{ep.slug}")
 
 
-def external_voice(ep, idx, speaker):
-    """seslendirme/<bölüm>/sesler/0001_bulut.mp3 gibi bir dosya varsa onu kullanır."""
+LIB_DIR = os.path.join(VOICE_DIR, "kutuphane")
+
+
+def voice_key(speaker, text):
+    import hashlib
+    return f"{speaker}_{hashlib.md5(text.strip().encode()).hexdigest()[:12]}"
+
+
+def external_voice(ep, idx, speaker, text=None):
+    """Önce ses kütüphanesine (metne göre), sonra seslendirme/<bölüm>/sesler/0001_bulut.mp3 dosyasına bakar."""
+    cands = []
+    if text:
+        cands += [os.path.join(LIB_DIR, f"{voice_key(speaker, text)}.{ext}") for ext in ("mp3", "wav")]
     d = os.path.join(voice_folder(ep), "sesler")
-    if not os.path.isdir(d):
-        return None
-    for ext in ("mp3", "wav", "m4a", "ogg", "flac"):
-        src = os.path.join(d, f"{idx:04d}_{speaker}.{ext}")
+    cands += [os.path.join(d, f"{idx:04d}_{speaker}.{ext}") for ext in ("mp3", "wav", "m4a", "ogg", "flac")]
+    for src in cands:
         if os.path.exists(src):
-            out = os.path.join(tts.CACHE, "dis", f"{ep.no:02d}_{idx:04d}_{speaker}_{int(os.path.getmtime(src))}.wav")
+            out = os.path.join(tts.CACHE, "dis", os.path.basename(src).rsplit(".", 1)[0] + f"_{int(os.path.getmtime(src))}.wav")
             if not os.path.exists(out):
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR),
@@ -233,10 +243,17 @@ def schedule(ep):
         label = None
         pos = {n: v["x"] for n, v in shot.cast.items()}
         evs = []
+        spk = [e for e in shot.events if e.speaker]
+        for i, e in enumerate(spk):
+            if e.to is None:
+                prev = next((x.speaker for x in reversed(spk[:i]) if x.speaker != e.speaker), None)
+                nxt = next((x.speaker for x in spk[i + 1:] if x.speaker != e.speaker), None)
+                e.to = prev or nxt or "izleyici"
+        face_ref = (None, None)
         for e in shot.events:
             if e.speaker:
                 ep._line = getattr(ep, "_line", 0) + 1
-                path = external_voice(ep, ep._line, e.speaker) or tts.synth(e.speaker, e.text)
+                path = external_voice(ep, ep._line, e.speaker, e.text) or tts.synth(e.speaker, e.text)
                 wav, _ = sf.read(path)
                 alen = len(wav) / SR
                 env = envelope(wav)
@@ -268,7 +285,9 @@ def schedule(ep):
             pos.update(e.move)
             visible = [p for p in props.values() if "t_hide" not in p and p.get("layer") != "back"]
             cam = camera_for(shot, e, pos, visible, len(evs))
-            evs.append(dict(cam=cam, t0=t0, t1=t1, speaker=e.speaker, text=e.text, wav=path, env=env, alen=alen,
+            if e.speaker:
+                face_ref = (e.speaker, e.to)
+            evs.append(dict(face=face_ref, cam=cam, t0=t0, t1=t1, speaker=e.speaker, text=e.text, wav=path, env=env, alen=alen,
                             act=e.act, acts=e.acts, props={k: dict(v) for k, v in props.items()},
                             label=label, sfx=e.sfx, pos0=pos_before, pos1=dict(pos), hl=e.hl,
                             emo=e.emo, fx=e.fx, sub=e.sub))
@@ -456,6 +475,25 @@ class Renderer:
         self.surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         self.ctx = cairo.Context(self.surface)
 
+    @staticmethod
+    def facing(n, ev, pos):
+        """-1 sola, +1 sağa, 0 kameraya bakar."""
+        if not ev or not ev.get("face") or not ev["face"][0]:
+            return 0.0
+        sp, to = ev["face"]
+        if n == sp:
+            target = to
+        elif sp in pos:
+            target = sp
+        else:
+            return 0.0
+        if target not in pos or target == n:
+            return 0.0
+        dx = pos[target] - pos[n]
+        if abs(dx) < 30:
+            return 0.0
+        return 1.0 if dx > 0 else -1.0
+
     def frame(self, t):
         ctx = self.ctx
         sh, ev = find(self.plan, t)
@@ -576,12 +614,7 @@ class Renderer:
             if n in moving:
                 act = "walk"
             m = mouth_val if n in speakers else 0.0
-            if n in speakers:
-                look = (640 - pos[n]) / 900
-            elif talker_x is not None:
-                look = max(-1, min(1, (talker_x - pos[n]) / 250))
-            else:
-                look = 0.0
+            look = self.facing(n, ev, pos)
             emo = ev["emo"].get(n, "happy") if ev else "happy"
             CAST[n].draw(ctx, pos[n], c["y"], c["s"], act, t, m, look, emo, c["flip"])
 

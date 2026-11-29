@@ -1,18 +1,29 @@
-Pofuduk – 16 replik
+Pofuduk – 27 replik
 
 0003_pofuduk.mp3  |  Renkleri, sayıları, neşeyle öğreniriz!
-0020_pofuduk.mp3  |  Merhaba Bulut! O elindeki ne?
-0025_pofuduk.mp3  |  Sarı! Tıpkı güneş gibi! Teşekkür ederim.
-0028_pofuduk.mp3  |  Eyvah! Rüzgâr esiyor!
-0032_pofuduk.mp3  |  Evet! Kırmızı balonu arayalım!
-0036_pofuduk.mp3  |  Hayır, bu bir elma! Kırmızı bir elma.
-0040_pofuduk.mp3  |  Burada bir sürü çiçek var.
-0043_pofuduk.mp3  |  Sarı çiçek!
-0046_pofuduk.mp3  |  Kelebek bize yol gösteriyor! Parka doğru uçuyor!
-0050_pofuduk.mp3  |  O kırmızı bir oyuncak araba. Düt düt!
-0054_pofuduk.mp3  |  Ama çok yüksekte. Nasıl alacağız?
-0057_pofuduk.mp3  |  İki...
-0063_pofuduk.mp3  |  Arkadaşlar birbirine yardım eder!
-0066_pofuduk.mp3  |  Mavi, mavi, mavi balon!
-0069_pofuduk.mp3  |  Hadi söyle, sarı!
-0085_pofuduk.mp3  |  Gelecek bölümde sayıları öğreneceğiz!
+0028_pofuduk.mp3  |  Vay canına Zıpzıp, neredeyse buluta değiyordun!
+0030_pofuduk.mp3  |  Bak, Bulut geliyor! Elinde balonlar var!
+0035_pofuduk.mp3  |  Zıpzıp, mavi balona bir bak! Tıpkı gökyüzü gibi!
+0040_pofuduk.mp3  |  Sarı... tıpkı bal gibi! Ya da güneş gibi! Çok teşekkür ederim.
+0044_pofuduk.mp3  |  Durun! Rüzgâr çıktı! Balonlarınızı sıkı tutun!
+0048_pofuduk.mp3  |  Üzülme Bulut. Bazen hepimiz unuturuz.
+0051_pofuduk.mp3  |  Elbette! Arkadaşlar birbirine yardım eder.
+0055_pofuduk.mp3  |  Hmm... Yuvarlak, kırmızı ve parlak...
+0056_pofuduk.mp3  |  Ama bu bir elma! Kırmızı bir elma!
+0058_pofuduk.mp3  |  Mmm, elma çok lezzetli görünüyor. Biraz acıktım da...
+0060_pofuduk.mp3  |  Haklısın, haklısın. Önce balon, sonra elma.
+0063_pofuduk.mp3  |  Burada bir sürü çiçek var.
+0066_pofuduk.mp3  |  Bu çiçek de sarı. Benim balonum gibi.
+0069_pofuduk.mp3  |  Kelebek parka doğru uçuyor. Belki bize yol gösteriyordur!
+0073_pofuduk.mp3  |  O kırmızı bir oyuncak araba. Düt düt!
+0077_pofuduk.mp3  |  Ama çok yüksekte. Nasıl alacağız?
+0078_pofuduk.mp3  |  Ben ağaca tırmanırım! Ayılar tırmanmayı iyi bilir!
+0080_pofuduk.mp3  |  Hıııı... Hıııı... Ay!
+0081_pofuduk.mp3  |  Pat! Popomun üstüne düştüm. Hihihi!
+0083_pofuduk.mp3  |  İyiyim, iyiyim. Ama galiba ben fazla tombulum.
+0086_pofuduk.mp3  |  İki...
+0090_pofuduk.mp3  |  Yaşasın! Yaşasın!
+0094_pofuduk.mp3  |  Biz de balonlarımızı sıkı tutalım.
+0099_pofuduk.mp3  |  Mavi, mavi, mavi balon!
+0102_pofuduk.mp3  |  Hadi söyle, sarı!
+0126_pofuduk.mp3  |  Gelecek bölümde sayıları öğreneceğiz!

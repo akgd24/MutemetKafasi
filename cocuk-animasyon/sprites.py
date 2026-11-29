@@ -68,28 +68,24 @@ def load_rgba(path):
     return im
 
 
-class SpriteCharacter:
-    def __init__(self, name):
-        self.name = name
-        closed = load_rgba(os.path.join(DIR, f"{name}.png"))
+class View:
+    """Bir bakış açısı (önden ya da yandan): ağzı kapalı çizim + ağız yaması."""
+
+    def __init__(self, name, closed, opened=None):
         bbox = closed.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
         target = HEIGHT[name] * 1.6  # çözünürlük payı (yakın çekim için)
         k = target / (bbox[3] - bbox[1])
-        self.k = k
         self.bbox = bbox
-        self.closed_img = closed.crop(bbox).resize((int((bbox[2] - bbox[0]) * k), int(target)), Image.LANCZOS)
-        self.closed = to_surface(self.closed_img)
-        self.w, self.h = self.closed_img.size
+        self.img = closed.crop(bbox).resize((max(1, int((bbox[2] - bbox[0]) * k)), int(target)), Image.LANCZOS)
+        self.surf = to_surface(self.img)
+        self.w, self.h = self.img.size
         self.mouth = None
-        p = os.path.join(DIR, f"{name}_acik.png")
-        if os.path.exists(p):
-            self._build_mouth(load_rgba(p))
-        self.head = (0, -HEIGHT[name] * 0.78)
-        self.seed = (hash(name) % 100) / 17.0
+        if opened is not None:
+            self._build_mouth(opened)
 
     def _build_mouth(self, open_full):
-        o = open_full.crop(self.bbox).resize(self.closed_img.size, Image.LANCZOS)
-        a = np.asarray(self.closed_img).astype(np.int16)
+        o = open_full.crop(self.bbox).resize(self.img.size, Image.LANCZOS)
+        a = np.asarray(self.img).astype(np.int16)
         b = np.asarray(o).astype(np.int16)
         diff = np.abs(a[:, :, :3] - b[:, :, :3]).max(axis=2)
         diff[(a[:, :, 3] < 128) | (b[:, :, 3] < 128)] = 0
@@ -99,27 +95,42 @@ class SpriteCharacter:
         if m.sum() < 30:
             return
         ys, xs = np.where(m)
-        # en yoğun bölgeyi (ağız) seç
         cy, cx = np.median(ys), np.median(xs)
         r = max(int(self.w * 0.09), 14)
         y0, y1 = int(max(0, cy - r)), int(min(h, cy + r))
         x0, x1 = int(max(0, cx - r * 1.3)), int(min(self.w, cx + r * 1.3))
         patch = o.crop((x0, y0, x1, y1))
-        mask = Image.new("L", patch.size, 0)
-        mk = np.zeros((y1 - y0, x1 - x0), np.float32)
         yy, xx = np.mgrid[0:y1 - y0, 0:x1 - x0]
         ry, rx = (y1 - y0) / 2, (x1 - x0) / 2
         d = ((yy - ry) / ry) ** 2 + ((xx - rx) / rx) ** 2
         mk = np.clip((1.0 - d) * 3.0, 0, 1)
         al = np.asarray(patch.getchannel("A")).astype(np.float32) / 255
-        mask = Image.fromarray((mk * al * 255).astype(np.uint8))
-        patch.putalpha(mask)
+        patch.putalpha(Image.fromarray((mk * al * 255).astype(np.uint8)))
         self.mouth = (to_surface(patch), x0, y0)
+
+
+def _load_view(name, suffix):
+    p = os.path.join(DIR, f"{name}{suffix}.png")
+    if not os.path.exists(p):
+        return None
+    po = os.path.join(DIR, f"{name}{suffix}_acik.png")
+    return View(name, load_rgba(p), load_rgba(po) if os.path.exists(po) else None)
+
+
+class SpriteCharacter:
+    def __init__(self, name):
+        self.name = name
+        self.front = _load_view(name, "")
+        self.side = _load_view(name, "_yan")  # sağa bakan ¾ görünüm; sola bakış = aynası
+        self.head = (0, -HEIGHT[name] * 0.78)
+        self.seed = (hash(name) % 100) / 17.0
 
     def draw(self, ctx, x, y, s=1.0, action="idle", t=0.0, mouth=0.0, look=0.0, emotion="happy", flip=False):
         p = pose(action, t, self.seed)
-        scale = s * HEIGHT[self.name] / self.h
-        # yan yana sallanma ve hareket
+        view, mirror = self.front, False
+        if self.side and abs(look) > 0.5:
+            view, mirror = self.side, look < 0
+        scale = s * HEIGHT[self.name] / view.h
         sway = 0.0
         if action in ("dance", "wave", "wave2", "cheer"):
             sway = math.sin(t * 5 + self.seed) * 4
@@ -127,26 +138,29 @@ class SpriteCharacter:
             sway = math.sin(t * 3 + self.seed) * 1.6
         elif action == "walk":
             sway = math.sin(t * 7) * 3
+        elif action == "think":
+            sway = 5
+        if mirror:
+            sway = -sway
         rot = math.radians(p["rot"] * 0.6 + sway)
         dy = p["dy"] + (40 if p["sit"] else 0)
-        squash = p["squash"]
-        # konuşurken nefes/vurgu
-        squash *= 1 + 0.015 * mouth
+        squash = p["squash"] * (1 + 0.015 * mouth)
+        if emotion == "sad":
+            squash *= 0.97
         ctx.save()
-        # gölge
         sh = max(0.4, 1 + dy / 200)
         col(ctx, (0, 0, 0, 0.18))
-        ellipse(ctx, x, y + 2, 0.27 * self.w * scale * sh, 11 * s * sh)
+        ellipse(ctx, x, y + 2, 0.27 * self.front.w * HEIGHT[self.name] / self.front.h * s * sh, 11 * s * sh)
         ctx.fill()
         ctx.translate(x, y + dy * s)
         ctx.rotate(rot)
-        ctx.scale(scale / squash ** 0.5 * (-1 if flip else 1), scale * squash)
-        ctx.translate(-self.w / 2, -self.h)
-        ctx.set_source_surface(self.closed, 0, 0)
+        ctx.scale(scale / squash ** 0.5 * (-1 if (mirror ^ flip) else 1), scale * squash)
+        ctx.translate(-view.w / 2, -view.h)
+        ctx.set_source_surface(view.surf, 0, 0)
         ctx.get_source().set_filter(cairo.FILTER_GOOD)
         ctx.paint()
-        if self.mouth and mouth > 0.18:
-            surf, mx, my = self.mouth
+        if view.mouth and mouth > 0.18:
+            surf, mx, my = view.mouth
             ctx.set_source_surface(surf, mx, my)
             ctx.get_source().set_filter(cairo.FILTER_GOOD)
             ctx.paint_with_alpha(min(1.0, (mouth - 0.18) * 4))

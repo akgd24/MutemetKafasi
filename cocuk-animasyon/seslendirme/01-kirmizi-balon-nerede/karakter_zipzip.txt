@@ -1,24 +1,30 @@
-Zıpzıp – 22 replik
+Zıpzıp – 28 replik
 
 0002_zipzip.mp3  |  Hep birlikte oynarız!
 0004_zipzip.mp3  |  Hadi gel, sen de katıl! Yaşasın!
-0019_zipzip.mp3  |  Hop hop! Merhaba Bulut!
-0023_zipzip.mp3  |  Mavi! En sevdiğim renk! Gökyüzü gibi!
-0027_zipzip.mp3  |  Hop, hop, hop!
-0031_zipzip.mp3  |  Üzülme Bulut! Hep birlikte buluruz!
-0034_zipzip.mp3  |  Bakın! Ağaçta kırmızı bir şey var!
-0038_zipzip.mp3  |  Sen gördün mü kırmızı balonu? Nerede acaba?
-0039_zipzip.mp3  |  Belki çiçeklerin oradadır!
-0042_zipzip.mp3  |  Mavi çiçek!
-0045_zipzip.mp3  |  Bakın bakın! Bir kelebek! Mor bir kelebek!
-0048_zipzip.mp3  |  Burası park! Kaydırak, salıncak...
-0052_zipzip.mp3  |  Durun! Yukarı bakın! Ağacın tepesinde!
-0055_zipzip.mp3  |  Ben tavşanım! Ben çok yükseğe zıplarım!
-0058_zipzip.mp3  |  Üüüç! Hop!
-0059_zipzip.mp3  |  Yakaladım!
-0061_zipzip.mp3  |  Al bakalım, kırmızı balonun!
-0065_zipzip.mp3  |  Hadi söyle, kırmızı!
-0068_zipzip.mp3  |  Sarı, sarı, sarı balon!
-0071_zipzip.mp3  |  Gökkuşağı gibi, ne güzel renkler!
-0084_zipzip.mp3  |  Hop hop! Ben yakaladım!
-0089_zipzip.mp3  |  Yine görüşürüz!
+0027_zipzip.mp3  |  Hop! Hop! Bak Pofuduk, ne kadar yükseğe zıplıyorum!
+0029_zipzip.mp3  |  Hı hı! Ben en iyi zıplayan tavşanım!
+0032_zipzip.mp3  |  Balon mu? Yaşasın! Ben kırmızıyı istiyorum!
+0034_zipzip.mp3  |  Peki... Kırmızı çok güzel ama...
+0037_zipzip.mp3  |  Gerçekten de! Mavi balonla zıplarsam gökyüzüne uçarım!
+0038_zipzip.mp3  |  Teşekkür ederim Bulut! Mavi artık benim en sevdiğim renk!
+0042_zipzip.mp3  |  Hop hop hop! Yakala beni!
+0049_zipzip.mp3  |  Hem biz senin arkadaşınız! Balonunu birlikte buluruz!
+0052_zipzip.mp3  |  Kırmızı balonu arama takımı, göreve!
+0053_zipzip.mp3  |  Bakın! Ağacın üstünde kırmızı bir şey var!
+0059_zipzip.mp3  |  Pofuduk! Şimdi sırası değil! Balonu arıyoruz!
+0062_zipzip.mp3  |  Belki çiçeklerin arasına düşmüştür! Hadi bakalım!
+0065_zipzip.mp3  |  Bu çiçek mavi! Benim balonum gibi!
+0068_zipzip.mp3  |  Şşş! Bakın, bir kelebek! Mor bir kelebek!
+0071_zipzip.mp3  |  Parka geldik! Kaydırak, salıncak...
+0075_zipzip.mp3  |  Durun! Yukarı bakın! Ağacın tepesinde!
+0084_zipzip.mp3  |  Şimdi sıra bende! Ben tavşanım, ben çok yükseğe zıplarım!
+0087_zipzip.mp3  |  Üüüç! Hooop!
+0088_zipzip.mp3  |  Yakaladım!
+0091_zipzip.mp3  |  Al bakalım Bulut, kırmızı balonun.
+0095_zipzip.mp3  |  Kırmızı, mavi, sarı! Üç balon, üç arkadaş!
+0098_zipzip.mp3  |  Hadi söyle, kırmızı!
+0101_zipzip.mp3  |  Sarı, sarı, sarı balon!
+0104_zipzip.mp3  |  Gökkuşağı gibi, ne güzel renkler!
+0125_zipzip.mp3  |  Hop hop! Ben yakaladım!
+0130_zipzip.mp3  |  Yine görüşürüz!

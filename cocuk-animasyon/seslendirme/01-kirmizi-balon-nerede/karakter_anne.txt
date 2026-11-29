@@ -1,8 +1,16 @@
-Anne – 6 replik
+Anne – 14 replik
 
-0006_anne.mp3  |  Tabii ki! Ama önce bir sürprizimiz var.
-0008_anne.mp3  |  Babana sor bakalım!
-0017_anne.mp3  |  Mavi ve sarı balonu da arkadaşlarına götür.
-0072_anne.mp3  |  Hoş geldiniz! Balon bulundu mu?
-0081_anne.mp3  |  Hepsini bildin! Sen bir renk ustasısın!
-0086_anne.mp3  |  Bugün çok güzel oynadık, değil mi?
+0006_anne.mp3  |  Ne kocaman bir kule yapmışsın Bulut!
+0008_anne.mp3  |  Ortadaki küp ne renk peki?
+0010_anne.mp3  |  En üstteki de...
+0014_anne.mp3  |  Üzülme bir tanem. Kuleler yıkılır, biz yine yaparız.
+0015_anne.mp3  |  Hem bak, kim geldi?
+0024_anne.mp3  |  Mavi ve sarı balonu da arkadaşlarına götürmeye ne dersin?
+0105_anne.mp3  |  Hoş geldin Bulut! Bahçede neler yaptınız?
+0107_anne.mp3  |  Eyvah! Peki sonra ne oldu?
+0115_anne.mp3  |  Şimdi bir oyun oynayalım mı? Ben bir meyve göstereceğim, siz rengini söyleyeceksiniz.
+0116_anne.mp3  |  Bu ne renk?
+0118_anne.mp3  |  Bu ne renk?
+0120_anne.mp3  |  Bu ne renk?
+0122_anne.mp3  |  Hepsini bildin! Sen bir renk ustasısın!
+0127_anne.mp3  |  Bugün çok güzel oynadık, değil mi?

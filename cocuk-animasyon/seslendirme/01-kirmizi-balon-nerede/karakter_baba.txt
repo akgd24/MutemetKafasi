@@ -1,12 +1,11 @@
-Baba – 10 replik
+Baba – 9 replik
 
-0009_baba.mp3  |  Tadaa! Üç tane balon!
-0011_baba.mp3  |  Bu kırmızı balon.
-0012_baba.mp3  |  Bu mavi balon.
-0013_baba.mp3  |  Bu da sarı balon.
-0015_baba.mp3  |  Al bakalım, kırmızı balon senin!
-0074_baba.mp3  |  Ne güzel! Şimdi size bir oyun: Ben bir meyve göstereceğim, siz rengini söyleyeceksiniz.
-0075_baba.mp3  |  Bu ne renk?
-0077_baba.mp3  |  Bu ne renk?
-0079_baba.mp3  |  Bu ne renk?
-0087_baba.mp3  |  Yine görüşmek üzere, minik arkadaşım!
+0016_baba.mp3  |  Günaydın benim neşeli ailem!
+0018_baba.mp3  |  Tadaa! Rengârenk balonlar!
+0020_baba.mp3  |  Hangisini istersin oğlum?
+0022_baba.mp3  |  Al bakalım. Ama ipini sıkı tutman lazım, tamam mı?
+0026_baba.mp3  |  Hadi bakalım, bahçede bekliyorlardır.
+0110_baba.mp3  |  Ne güzel! Gerçek arkadaşlar böyledir işte, birbirine yardım eder.
+0112_baba.mp3  |  Önemli değil oğlum. Hata yapmak öğrenmenin bir parçası.
+0113_baba.mp3  |  Gel, ipini bileğine bağlayalım. Artık hiç kaçmaz.
+0128_baba.mp3  |  Yine görüşmek üzere, minik arkadaşım!

@@ -1,38 +1,55 @@
-Bulut – 36 replik
+Bulut – 53 replik
 
 0001_bulut.mp3  |  Bulut ve arkadaşları!
-0005_bulut.mp3  |  Anne! Anne! Bugün bahçede oynayabilir miyiz?
-0007_bulut.mp3  |  Sürpriz mi? Ne sürprizi?
-0010_bulut.mp3  |  Vay be! Ne kadar güzel!
-0014_bulut.mp3  |  Ben kırmızıyı istiyorum!
-0016_bulut.mp3  |  Teşekkür ederim babacığım!
-0018_bulut.mp3  |  Tamam! Zıpzıp'la Pofuduk çok sevinecek!
-0021_bulut.mp3  |  Balon! Size de getirdim!
-0022_bulut.mp3  |  Zıpzıp, sana mavi balon!
-0024_bulut.mp3  |  Pofuduk, sana da sarı balon!
-0026_bulut.mp3  |  Benimki de kırmızı! Hadi koşalım!
-0029_bulut.mp3  |  Balonum! Kırmızı balonum uçuyor!
-0030_bulut.mp3  |  Hayır! Gitme balonum!
-0033_bulut.mp3  |  Hadi! Kırmızı balon nerede?
-0035_bulut.mp3  |  Balonum mu?
-0037_bulut.mp3  |  Kırmızı ama balon değil!
-0041_bulut.mp3  |  Kırmızı çiçek!
-0044_bulut.mp3  |  Ama kırmızı balon yok.
-0047_bulut.mp3  |  Hadi, kelebeğin peşinden!
-0049_bulut.mp3  |  Orada kırmızı bir şey var! Kaydırağın yanında!
-0051_bulut.mp3  |  Of! Kırmızı balon nerede?
-0053_bulut.mp3  |  Balonum! Kırmızı balonum orada!
-0056_bulut.mp3  |  Hadi birlikte sayalım! Bir...
-0060_bulut.mp3  |  Yaşasın! Zıpzıp, sen bir kahramansın!
-0062_bulut.mp3  |  Teşekkür ederim! Bu sefer ipini sıkı tutacağım.
-0064_bulut.mp3  |  Kırmızı, kırmızı, kırmızı balon!
-0067_bulut.mp3  |  Hadi söyle, mavi!
-0070_bulut.mp3  |  Renkler, renkler, ne güzel renkler!
-0073_bulut.mp3  |  Bulundu! Zıpzıp zıpladı, hop diye yakaladı!
-0076_bulut.mp3  |  Kırmızı!
-0078_bulut.mp3  |  Sarı!
-0080_bulut.mp3  |  Mavi!
-0082_bulut.mp3  |  Kırmızı, mavi, sarı! Renkler çok güzel!
-0083_bulut.mp3  |  Kırmızı balonumu bulduk!
-0088_bulut.mp3  |  Hoşça kal, hoşça kal!
-0090_bulut.mp3  |  El sallayalım, bay bay!
+0005_bulut.mp3  |  Bir küp... iki küp... üç küp!
+0007_bulut.mp3  |  Bak anne! Kırmızı küp en altta.
+0009_bulut.mp3  |  Mavi! Mavi küp!
+0011_bulut.mp3  |  Sarı!
+0012_bulut.mp3  |  Bir küp daha koyayım... Eyvah!
+0013_bulut.mp3  |  Kulem yıkıldı...
+0017_bulut.mp3  |  Babaa! Elinde ne var?
+0019_bulut.mp3  |  Vay! Bir, iki, üç balon!
+0021_bulut.mp3  |  Kırmızıyı! Kırmızı en sevdiğim renk!
+0023_bulut.mp3  |  Tamam babacığım, sımsıkı tutacağım!
+0025_bulut.mp3  |  Çok iyi fikir! Zıpzıp maviyi, Pofuduk sarıyı sever!
+0031_bulut.mp3  |  Günaydın arkadaşlar! Size balon getirdim!
+0033_bulut.mp3  |  Ama kırmızı benim balonum...
+0036_bulut.mp3  |  Evet! Gökyüzü mavi, balonun da mavi!
+0039_bulut.mp3  |  Pofuduk, sarı balon da senin!
+0041_bulut.mp3  |  Kırmızı, mavi, sarı! Hadi balonlarla koşalım!
+0043_bulut.mp3  |  Geliyorum! Hihihi!
+0045_bulut.mp3  |  Ay! Balonum elimden kaçtı!
+0046_bulut.mp3  |  Kırmızı balonum uçuyor! Gitme balonum!
+0047_bulut.mp3  |  Babam ipini sıkı tut demişti... Ben unuttum.
+0050_bulut.mp3  |  Gerçekten mi? Bana yardım eder misiniz?
+0054_bulut.mp3  |  Balonum mu o?
+0057_bulut.mp3  |  Kırmızı ama balon değil.
+0061_bulut.mp3  |  Peki sen gördün mü kırmızı balonu? Nereye uçtu acaba?
+0064_bulut.mp3  |  Bu çiçek kırmızı!
+0067_bulut.mp3  |  Ama kırmızı balon yine yok...
+0070_bulut.mp3  |  Hadi, kelebeğin peşinden gidelim!
+0072_bulut.mp3  |  Orada, kaydırağın yanında kırmızı bir şey var!
+0074_bulut.mp3  |  Of! Bugün her şey kırmızı ama balonum hiçbir yerde yok.
+0076_bulut.mp3  |  Balonum! Kırmızı balonum orada!
+0079_bulut.mp3  |  Dikkat et Pofuduk!
+0082_bulut.mp3  |  İyi misin Pofuduk?
+0085_bulut.mp3  |  Hadi birlikte sayalım! Bir...
+0089_bulut.mp3  |  Yaşasın! Zıpzıp, sen bir kahramansın!
+0092_bulut.mp3  |  Teşekkür ederim Zıpzıp! Teşekkür ederim Pofuduk!
+0093_bulut.mp3  |  Bu sefer ipini sımsıkı tutacağım.
+0096_bulut.mp3  |  Hadi renk şarkısını söyleyelim!
+0097_bulut.mp3  |  Kırmızı, kırmızı, kırmızı balon!
+0100_bulut.mp3  |  Hadi söyle, mavi!
+0103_bulut.mp3  |  Renkler, renkler, ne güzel renkler!
+0106_bulut.mp3  |  Anne, rüzgâr çıktı, balonum uçtu gitti!
+0108_bulut.mp3  |  Arkadaşlarımla her yerde aradık. Kırmızı elma bulduk, kırmızı çiçek bulduk...
+0109_bulut.mp3  |  Sonra balonum ağacın tepesindeydi! Zıpzıp zıpladı, hop diye yakaladı!
+0111_bulut.mp3  |  Babacığım, özür dilerim. İpini sıkı tutmayı unuttum.
+0114_bulut.mp3  |  Yaşasın! Teşekkür ederim babacığım!
+0117_bulut.mp3  |  Kırmızı!
+0119_bulut.mp3  |  Sarı!
+0121_bulut.mp3  |  Mavi!
+0123_bulut.mp3  |  Kırmızı, mavi, sarı! Renkler çok güzel!
+0124_bulut.mp3  |  Kırmızı balonumu bulduk!
+0129_bulut.mp3  |  Hoşça kal, hoşça kal!
+0131_bulut.mp3  |  El sallayalım, bay bay!
