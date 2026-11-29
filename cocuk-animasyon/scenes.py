@@ -465,11 +465,37 @@ BACKGROUNDS = {
 _cache = {}
 
 
+def depth_of_field(surf, radius=1.8, sat=0.88, haze=0.06):
+    """Arka planı hafif flu ve soluk yapar: karakterler öne çıkar, derinlik hissi oluşur."""
+    import numpy as np
+    from PIL import Image, ImageFilter, ImageEnhance
+    surf.flush()
+    buf = np.ndarray((H, W, 4), dtype=np.uint8, buffer=surf.get_data()).copy()
+    img = Image.fromarray(buf[:, :, [2, 1, 0]])
+    img = img.filter(ImageFilter.GaussianBlur(radius))
+    img = ImageEnhance.Color(img).enhance(sat)
+    arr = np.asarray(img).astype(np.float32)
+    # üstte hafif açık pus (hava perspektifi)
+    ramp = np.linspace(haze, 0, H, dtype=np.float32)[:, None, None]
+    arr = arr * (1 - ramp) + 255 * ramp
+    out = np.zeros((H, W, 4), dtype=np.uint8)
+    out[:, :, :3] = arr[:, :, [2, 1, 0]].clip(0, 255).astype(np.uint8)
+    out[:, :, 3] = 255
+    s2 = cairo.ImageSurface.create_for_data(bytearray(out.tobytes()), cairo.FORMAT_ARGB32, W, H, W * 4)
+    res = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(res)
+    c.set_source_surface(s2, 0, 0)
+    c.paint()
+    return res
+
+
 def background(name):
     if name not in _cache:
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
         c = cairo.Context(s)
         BACKGROUNDS[name](c)
+        if name not in ("title",):
+            s = depth_of_field(s)
         _cache[name] = s
     return _cache[name]
 

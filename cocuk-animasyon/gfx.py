@@ -32,12 +32,38 @@ def col(ctx, c):
 OUTLINE = "#3a2a3a"
 
 
+SHADE = True  # yumuşak gölge/ışık degradesi
+
+
+def _rgba(c):
+    if isinstance(c, str):
+        return hexc(c)
+    return c if len(c) == 4 else (*c, 1)
+
+
 def fill_stroke(ctx, fill, stroke=OUTLINE, lw=4):
-    col(ctx, fill)
+    """Dolgu + kontur. Varsayılan kontur siyah değil, dolgu renginin koyu tonudur (profesyonel çizgi film görünümü).
+    Dolguya üstten ışık, alttan gölge veren yumuşak bir degrade uygulanır."""
+    r, g, b, a = _rgba(fill)
+    if SHADE and a > 0.99:
+        x0, y0, x1, y1 = ctx.path_extents()
+        hgt = max(y1 - y0, 1)
+        gr = cairo.LinearGradient(x0, y0, x0 + (x1 - x0) * 0.25, y1)
+        gr.add_color_stop_rgba(0.0, r + (1 - r) * 0.22, g + (1 - g) * 0.22, b + (1 - b) * 0.22, 1)
+        gr.add_color_stop_rgba(0.45, r, g, b, 1)
+        gr.add_color_stop_rgba(1.0, r * 0.8, g * 0.8, b * 0.84, 1)
+        ctx.set_source(gr)
+    else:
+        ctx.set_source_rgba(r, g, b, a)
     if stroke:
         ctx.fill_preserve()
-        col(ctx, stroke)
+        if stroke == OUTLINE:
+            ctx.set_source_rgba(r * 0.45, g * 0.38, b * 0.45 + 0.05, 1)
+            lw = lw * 0.8
+        else:
+            col(ctx, stroke)
         ctx.set_line_width(lw)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         ctx.stroke()
     else:
         ctx.fill()
@@ -99,8 +125,12 @@ def polygon(ctx, pts):
 def limb(ctx, x1, y1, x2, y2, w, color, outline=OUTLINE):
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     if outline:
-        col(ctx, outline)
-        ctx.set_line_width(w + 8)
+        if outline == OUTLINE:
+            r, g, b, _ = _rgba(color)
+            ctx.set_source_rgba(r * 0.45, g * 0.38, b * 0.45 + 0.05, 1)
+        else:
+            col(ctx, outline)
+        ctx.set_line_width(w + 6)
         ctx.move_to(x1, y1)
         ctx.line_to(x2, y2)
         ctx.stroke()

@@ -134,7 +134,10 @@ class Character:
         ctx.save()
         hx, hy = self.head
         ctx.translate(hx, hy)
-        ctx.rotate(math.radians(p["rot"]) * 0.6)
+        # konuşurken başı hafifçe sallama ve eğme (daha canlı oyunculuk)
+        nod = mouth * 0.05 * math.sin(t * 7.0 + self.seed) + 0.03 * math.sin(t * 1.3 + self.seed)
+        ctx.translate(0, -mouth * 3)
+        ctx.rotate(math.radians(p["rot"]) * 0.6 + nod)
         ctx.scale(self.head_scale, self.head_scale)
         ctx.translate(-hx, -hy)
         self.draw_head(ctx, p, t, mouth, look, emotion)
@@ -221,6 +224,15 @@ class Character:
             ctx.fill()
 
 
+def hair_shine(ctx, x, y, r, a0=1.15, a1=1.45):
+    ctx.new_path()
+    ctx.set_line_cap(1)
+    ctx.set_line_width(max(3, r * 0.09))
+    col(ctx, (1, 1, 1, 0.35))
+    ctx.arc(x, y, r, math.pi * a0, math.pi * a1)
+    ctx.stroke()
+
+
 class Bulut(Character):
     """2 yaşında minik kahramanımız."""
     name = "bulut"
@@ -291,6 +303,7 @@ class Bulut(Character):
         for i, (cx, cy, r) in enumerate(((-40, -56, 18), (-12, -66, 20), (18, -64, 19), (44, -50, 16))):
             circle(ctx, hx + cx, hy + cy, r)
             fill_stroke(ctx, hair, lw=3)
+        hair_shine(ctx, hx - 4, hy - 30, 52)
         # perçem kıvrımı
         ctx.new_path()
         ctx.set_line_width(7)
@@ -399,6 +412,7 @@ class Anne(Character):
         ctx.curve_to(hx - 25, hy - 40, hx - 50, hy - 20, hx - 63, hy)
         ctx.close_path()
         fill_stroke(ctx, hair)
+        hair_shine(ctx, hx - 6, hy - 6, 58, 1.12, 1.4)
         # çiçek toka
         for i in range(5):
             a = i * 2 * math.pi / 5 + t * 0.5
@@ -500,6 +514,7 @@ class Baba(Character):
         for cx, cy, r in ((-36, -50, 17), (-10, -62, 19), (18, -60, 18), (42, -44, 15)):
             circle(ctx, hx + cx, hy + cy, r)
             fill_stroke(ctx, hair, lw=3)
+        hair_shine(ctx, hx - 4, hy - 30, 50)
         # perçem dalgası
         sw = math.sin(t * 2.5) * 2
         ctx.new_path()
