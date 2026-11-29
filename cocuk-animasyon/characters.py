@@ -111,6 +111,7 @@ class Character:
     head = (0, -215)
     head_r = 70
     seed = 0.0
+    head_scale = 1.0
 
     def draw(self, ctx, x, y, s=1.0, action="idle", t=0.0, mouth=0.0, look=0.0,
              emotion="happy", flip=False):
@@ -134,6 +135,7 @@ class Character:
         hx, hy = self.head
         ctx.translate(hx, hy)
         ctx.rotate(math.radians(p["rot"]) * 0.6)
+        ctx.scale(self.head_scale, self.head_scale)
         ctx.translate(-hx, -hy)
         self.draw_head(ctx, p, t, mouth, look, emotion)
         ctx.restore()
@@ -166,15 +168,22 @@ class Character:
                 ctx.arc(cx, ey, erx * 0.8, 0.2, math.pi - 0.2)
                 ctx.stroke()
                 continue
-            sc = 1.25 if emotion == "surprised" else 1.0
-            ellipse(ctx, cx, ey, erx * sc, ery * (1 - b) * sc)
+            sc = (1.2 if emotion == "surprised" else 1.0) * 1.12
+            erx2, ery2 = erx * sc, ery * (1 - b) * sc
+            ellipse(ctx, cx, ey, erx2, ery2)
             fill_stroke(ctx, "#ffffff", lw=3)
-            px = cx + look * erx * 0.35
-            ellipse(ctx, px, ey + 2, erx * 0.62, ery * 0.68 * (1 - b))
+            px = cx + look * erx * 0.3
+            ellipse(ctx, px, ey + ery2 * 0.06, erx2 * 0.74, ery2 * 0.8)
             col(ctx, pupil)
             ctx.fill()
-            circle(ctx, px + erx * 0.22, ey - ery * 0.25, erx * 0.22)
+            # iris parıltısı
+            ellipse(ctx, px, ey + ery2 * 0.35, erx2 * 0.5, ery2 * 0.3)
+            col(ctx, (1, 1, 1, 0.18))
+            ctx.fill()
+            circle(ctx, px + erx2 * 0.25, ey - ery2 * 0.28, erx2 * 0.28)
             col(ctx, "#ffffff")
+            ctx.fill()
+            circle(ctx, px - erx2 * 0.22, ey + ery2 * 0.3, erx2 * 0.12)
             ctx.fill()
 
     def draw_mouth(self, ctx, mx, my, w, mouth, emotion):
@@ -208,7 +217,7 @@ class Character:
     def cheeks(self, ctx, x, y, r):
         for sx in (-1, 1):
             circle(ctx, x * sx, y, r)
-            col(ctx, (1, 0.45, 0.5, 0.35))
+            col(ctx, (1, 0.42, 0.5, 0.5))
             ctx.fill()
 
 
@@ -315,16 +324,17 @@ class Anne(Character):
     head = (0, -372)
     head_r = 60
     seed = 1.1
+    head_scale = 1.2
 
     def draw_body(self, ctx, p, t):
         hair = "#5b3420"
         # arka saç
         ctx.new_path()
         hx, hy = self.head
-        ctx.move_to(hx - 62, hy - 10)
-        ctx.curve_to(hx - 90, hy + 60, hx - 80, hy + 110, hx - 60, hy + 120)
-        ctx.line_to(hx + 60, hy + 120)
-        ctx.curve_to(hx + 80, hy + 110, hx + 90, hy + 60, hx + 62, hy - 10)
+        ctx.move_to(hx - 74, hy - 12)
+        ctx.curve_to(hx - 108, hy + 60, hx - 96, hy + 120, hx - 70, hy + 132)
+        ctx.line_to(hx + 70, hy + 132)
+        ctx.curve_to(hx + 96, hy + 120, hx + 108, hy + 60, hx + 74, hy - 12)
         ctx.close_path()
         fill_stroke(ctx, hair)
         # bacaklar
@@ -429,6 +439,7 @@ class Baba(Character):
     head = (0, -398)
     head_r = 62
     seed = 2.4
+    head_scale = 1.2
 
     def draw_body(self, ctx, p, t):
         if p["sit"]:
@@ -479,48 +490,48 @@ class Baba(Character):
             fill_stroke(ctx, SKIN)
         circle(ctx, hx, hy, self.head_r)
         fill_stroke(ctx, SKIN)
-        hair = "#2e2230"
-        # sakal
-        ctx.new_path()
-        ctx.arc(hx, hy + 4, self.head_r - 2, 0.15, math.pi - 0.15)
-        ctx.curve_to(hx - 40, hy + 40, hx + 40, hy + 40, hx + 60, hy + 13)
-        ctx.close_path()
-        col(ctx, (0.18, 0.13, 0.19, 0.45))
-        ctx.fill()
-        # saç
+        hair = "#4a3028"
+        # kabarık, yumuşak saç
         ctx.new_path()
         ctx.arc(hx, hy, self.head_r + 3, math.pi * 1.02, math.pi * 1.98)
-        ctx.curve_to(hx + 40, hy - 36, hx - 20, hy - 50, hx - 62, hy - 8)
+        ctx.curve_to(hx + 40, hy - 30, hx - 20, hy - 46, hx - 62, hy - 8)
         ctx.close_path()
         fill_stroke(ctx, hair)
+        for cx, cy, r in ((-36, -50, 17), (-10, -62, 19), (18, -60, 18), (42, -44, 15)):
+            circle(ctx, hx + cx, hy + cy, r)
+            fill_stroke(ctx, hair, lw=3)
+        # perçem dalgası
+        sw = math.sin(t * 2.5) * 2
+        ctx.new_path()
         col(ctx, hair)
-        ctx.set_line_width(5)
+        ctx.set_line_width(6)
+        ctx.move_to(hx - 6, hy - 76)
+        ctx.curve_to(hx - 2 + sw, hy - 100, hx + 22 + sw, hy - 94, hx + 14 + sw, hy - 82)
+        ctx.stroke()
+        col(ctx, hair)
+        ctx.set_line_width(4.5)
         lift = -6 if emotion == "surprised" else 0
         for sx in (-1, 1):
             ctx.new_path()
-            ctx.arc(hx + 23 * sx, hy - 14 + lift, 14, math.pi * 1.2, math.pi * 1.8)
+            ctx.arc(hx + 23 * sx, hy - 22 + lift, 12, math.pi * 1.25, math.pi * 1.75)
             ctx.stroke()
-        self.draw_eyes(ctx, 23, hy + 2, 11, 13, look, p, t, emotion)
-        # gözlük
-        col(ctx, "#2e2230")
-        ctx.set_line_width(4)
+        self.draw_eyes(ctx, 23, hy + 2, 12, 14, look, p, t, emotion)
+        # yuvarlak, ince gözlük
+        col(ctx, "#6b4a3a")
+        ctx.set_line_width(3)
         for sx in (-1, 1):
             ctx.new_path()
-            circle(ctx, hx + 23 * sx, hy + 2, 19)
+            circle(ctx, hx + 23 * sx, hy + 2, 20)
             ctx.stroke()
         ctx.new_path()
-        ctx.move_to(hx - 4, hy)
-        ctx.line_to(hx + 4, hy)
+        ctx.move_to(hx - 4, hy - 1)
+        ctx.curve_to(hx - 2, hy - 5, hx + 2, hy - 5, hx + 4, hy - 1)
         ctx.stroke()
-        ellipse(ctx, hx, hy + 22, 7, 5)
+        self.cheeks(ctx, 40, hy + 26, 10)
+        ellipse(ctx, hx, hy + 20, 6, 4.5)
         col(ctx, SKIN2)
         ctx.fill()
-        # bıyık
-        ellipse(ctx, hx - 12, hy + 33, 14, 6)
-        ellipse(ctx, hx + 12, hy + 33, 14, 6)
-        col(ctx, hair)
-        ctx.fill()
-        self.draw_mouth(ctx, hx, hy + 44, 26, mouth, emotion)
+        self.draw_mouth(ctx, hx, hy + 36, 26, mouth, emotion)
 
 
 class Zipzip(Character):
