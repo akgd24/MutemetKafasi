@@ -16,11 +16,11 @@ SR = 44100
 
 # perde çarpanı, formant çarpanı, konuşma yavaşlığı (length_scale), tonlama abartısı
 VOICES = {
-    "baba": (1.05, 1.0, 1.08, 1.25),
-    "anne": (1.95, 1.18, 1.12, 1.35),
-    "bulut": (2.6, 1.32, 1.12, 1.45),
-    "zipzip": (2.95, 1.38, 1.0, 1.55),
-    "pofuduk": (1.65, 1.12, 1.25, 1.3),
+    "baba": (1.0, 1.0, 1.08, 1.2),
+    "anne": (1.6, 1.12, 1.12, 1.25),
+    "bulut": (1.9, 1.2, 1.12, 1.3),
+    "zipzip": (2.05, 1.22, 1.02, 1.35),
+    "pofuduk": (1.3, 1.06, 1.22, 1.2),
 }
 CHORUS = {"hep": ["bulut", "zipzip", "pofuduk"],
           "herkes": ["anne", "baba", "bulut", "zipzip", "pofuduk"]}
@@ -104,7 +104,7 @@ def _trim(x, thr=0.02):
 
 
 def key(speaker, text):
-    return hashlib.md5(f"v3|{speaker}|{text}".encode()).hexdigest()[:16]
+    return hashlib.md5(f"v4|{speaker}|{text}".encode()).hexdigest()[:16]
 
 
 def path_for(speaker, text):
