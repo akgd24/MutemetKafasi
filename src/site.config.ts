@@ -34,6 +34,7 @@ export const NAV = [
   { href: '/', label: 'Ana Sayfa' },
   { href: '/blog', label: 'Blog' },
   { href: '/haberler', label: 'Haberler' },
+  { href: '/python', label: 'Python' },
   { href: '/etiketler', label: 'Etiketler' },
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/iletisim', label: 'İletişim' },

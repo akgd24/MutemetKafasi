@@ -1,0 +1,26 @@
+{
+  "no": 4,
+  "baslik": "enumerate ve zip: döngülerin ikili silahı",
+  "kanca": "range(len(liste)) yazmayı bırakmanın zamanı geldi.",
+  "ozet": "enumerate ile sıra numarası, zip ile iki listeyi yan yana gezme ve tek satırda sözlük kurma.",
+  "etiketler": ["döngü", "liste", "sözlük"],
+  "aciklama": [
+    "enumerate(liste, start=1) her adımda (sıra, eleman) çifti verir. Sayaç değişkenini elle artırmana gerek kalmaz.",
+    "zip(a, b) iki listeyi fermuar gibi birleştirir ve aynı sıradaki elemanları birlikte verir. Listelerden biri kısaysa zip, kısa olanın sonunda durur.",
+    "dict(zip(anahtarlar, değerler)) iki listeden tek satırda sözlük kurar. Bordro gibi isim–tutar eşleşmeleri için birebir."
+  ],
+  "adimlar": [
+    { "satir": [1, 2], "not": "İsimler ve maaşlar iki ayrı listede." },
+    { "satir": [4, 5], "not": "enumerate → sıra numarası hazır gelir." },
+    { "satir": [7, 8], "not": "zip → iki listeyi yan yana gez." },
+    { "satir": [10, 11], "not": "dict(zip(...)) → tek satırda sözlük!" }
+  ],
+  "ipucu": "Listelerin boyu farklıysa hata almak için (Python 3.10+): zip(a, b, strict=True)",
+  "soru": {
+    "metin": "Bu kod ne yazdırır?",
+    "kod": "print(list(zip(\"ab\", [1, 2, 3])))",
+    "secenekler": ["[('a', 1), ('b', 2)]", "[('a', 1), ('b', 2), (None, 3)]", "Hata verir", "['a1', 'b2']"],
+    "dogru": 0,
+    "aciklama": "zip en kısa girdinin sonunda durur. Fazladan gelen 3 yok sayılır."
+  }
+}

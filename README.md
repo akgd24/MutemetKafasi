@@ -16,6 +16,7 @@ npm run build    # yayın dosyaları dist/ klasörüne
 |---------------|-------------------------------|
 | Blog yazısı   | `src/content/blog/yazi-adi.md` |
 | Haber         | `src/content/haberler/haber-adi.md` |
+| Python dersi (video + sayfa) | `python-dersleri/` (bkz. [python-dersleri/README.md](python-dersleri/README.md)) |
 | Hakkımda      | `src/pages/hakkimda.astro`    |
 | Site adı, sosyal linkler, yorum / istatistik ayarları | `src/site.config.ts` |
 | Görseller     | `public/images/`              |
@@ -53,6 +54,7 @@ Kısa yorumun...
 ## Özellikler
 - Blog (sayfalama, okuma süresi, önceki/sonraki yazı, paylaşım butonları)
 - Haberler (kategori filtresi, kaynak bağlantısı)
+- **Bir Dakikada Python** serisi: test edilmiş örnekler, dikey videolar, tarayıcıda çalışan kod ve mini sorular (`/python`)
 - Etiketler, site içi arama, RSS, sitemap, SEO/Open Graph etiketleri
 - Açık/koyu tema, mobil uyumlu menü
 - Taslak (draft) desteği, iletişim formu

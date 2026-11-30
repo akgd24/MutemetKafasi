@@ -1,0 +1,4 @@
+Merhaba Ayşe!
+Maaş: 48,750.50 TL
+Yıllık: 585,006 TL
+ad='Ayşe', maas=48750.5

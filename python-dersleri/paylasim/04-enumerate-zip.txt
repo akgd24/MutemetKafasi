@@ -1,0 +1,16 @@
+Bir Dakikada Python #04: enumerate ve zip: döngülerin ikili silahı
+
+range(len(liste)) yazmayı bırakmanın zamanı geldi.
+enumerate ile sıra numarası, zip ile iki listeyi yan yana gezme ve tek satırda sözlük kurma.
+
+Soru: Bu kod ne yazdırır?
+print(list(zip("ab", [1, 2, 3])))
+A) [('a', 1), ('b', 2)]
+B) [('a', 1), ('b', 2), (None, 3)]
+C) Hata verir
+D) ['a1', 'b2']
+Cevabını yorumlara yaz!
+
+Kodu tarayıcında çalıştır: https://mutemetkafasi.netlify.app/python/04-enumerate-zip
+
+#python #yazılım #kodlama #birdakikadapython #döngü #liste #sözlük

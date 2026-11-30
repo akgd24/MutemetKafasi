@@ -1,0 +1,27 @@
+{
+  "no": 5,
+  "baslik": "Counter ile saniyede sayım",
+  "kanca": "Hangi birimden kaç kişi var? Sözlükle saymayı unut.",
+  "ozet": "collections.Counter bir listedeki her elemanın kaç kez geçtiğini sayar ve en çok tekrar edenleri verir.",
+  "etiketler": ["sözlük", "collections", "sayım"],
+  "aciklama": [
+    "Counter, Python'un standart kütüphanesindeki collections modülünden gelir. Kurulum gerekmez.",
+    "Counter(liste) her elemanı anahtar, kaç kez geçtiğini de değer yapan özel bir sözlük döndürür. sayim[\"Muhasebe\"] ile tek bir değeri okursun.",
+    "most_common(n) en çok tekrar eden n elemanı verir. Listede olmayan bir anahtar sorulduğunda hata vermez, 0 döner."
+  ],
+  "adimlar": [
+    { "satir": [1, 1], "not": "Standart kütüphaneden, kurulum yok." },
+    { "satir": [3, 4], "not": "Personelin birimleri karışık bir liste." },
+    { "satir": [6, 7], "not": "Counter(liste) → her eleman kaç kez geçti?" },
+    { "satir": [8, 9], "not": "Tek değer oku ya da en çok geçeni bul." },
+    { "satir": [10, 10], "not": "Olmayan anahtar? Hata yok, 0 döner." }
+  ],
+  "ipucu": "İki sayımı toplayabilirsin: Counter(ocak) + Counter(subat)",
+  "soru": {
+    "metin": "Bu kod ne yazdırır?",
+    "kod": "from collections import Counter\nprint(Counter(\"kalem\")[\"a\"])",
+    "secenekler": ["0", "1", "2", "Hata verir"],
+    "dogru": 1,
+    "aciklama": "\"kalem\" kelimesinde a harfi bir kez geçer."
+  }
+}

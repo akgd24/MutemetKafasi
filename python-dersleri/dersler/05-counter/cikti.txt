@@ -1,0 +1,4 @@
+Counter({'Muhasebe': 3, 'İK': 2, 'Bilgi İşlem': 1})
+3
+[('Muhasebe', 3)]
+0

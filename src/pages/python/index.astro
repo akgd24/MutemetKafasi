@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getLessons } from '../../utils';
+const lessons = await getLessons();
+---
+<Base title="Bir Dakikada Python" description="Her biri yaklaşık bir dakikalık, test edilmiş, tarayıcıda çalıştırılabilen Python dersleri.">
+  <div class="container section">
+    <p class="eyebrow">Seri</p>
+    <h1>Bir Dakikada Python</h1>
+    <p class="muted lead">Her derste tek bir püf noktası: bir dakikalık video, adım adım açıklama, tarayıcında çalıştırabileceğin kod ve bir mini soru. Bütün örnekler otomatik testlerden geçiyor.</p>
+    <div class="lessons">
+      {lessons.map((l) => (
+        <a class="lesson" href={`/python/${l.id}`}>
+          <img src={`/python/videolar/${l.id}.jpg`} alt="" loading="lazy" width="1080" height="1920" />
+          <div class="body">
+            <span class="no">#{String(l.data.no).padStart(2, '0')}</span>
+            <h2>{l.data.baslik}</h2>
+            <p>{l.data.ozet}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: .8rem; color: var(--accent); margin: 0 0 4px; }
+  .lead { max-width: 640px; }
+  .lessons { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 28px; }
+  .lesson { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: var(--text); text-decoration: none; transition: transform .15s, border-color .15s; }
+  .lesson:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .lesson img { aspect-ratio: 9 / 10; object-fit: cover; object-position: center 35%; border-radius: 0; background: #14161a; }
+  .body { padding: 14px 16px 18px; }
+  .no { font-weight: 700; color: var(--accent); font-size: .85rem; }
+  .lesson h2 { font-size: 1.05rem; margin: 2px 0 6px; }
+  .lesson p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+</style>

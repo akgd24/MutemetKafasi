@@ -1,0 +1,17 @@
+Bir Dakikada Python #03: Çoklu atama ve yıldızlı açma
+
+İki değişkenin yerini geçici değişken olmadan değiştirebilir misin?
+a, b = b, a ile takas, ilk, *orta, son ile listeyi parçalara ayırma.
+
+Soru: Bu kod ne yazdırır?
+*bas, son = [1, 2, 3]
+print(bas)
+A) 1
+B) [1, 2]
+C) (1, 2)
+D) Hata verir
+Cevabını yorumlara yaz!
+
+Kodu tarayıcında çalıştır: https://mutemetkafasi.netlify.app/python/03-coklu-atama
+
+#python #yazılım #kodlama #birdakikadapython #değişken #demet #temel

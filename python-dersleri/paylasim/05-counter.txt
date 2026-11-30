@@ -1,0 +1,17 @@
+Bir Dakikada Python #05: Counter ile saniyede sayım
+
+Hangi birimden kaç kişi var? Sözlükle saymayı unut.
+collections.Counter bir listedeki her elemanın kaç kez geçtiğini sayar ve en çok tekrar edenleri verir.
+
+Soru: Bu kod ne yazdırır?
+from collections import Counter
+print(Counter("kalem")["a"])
+A) 0
+B) 1
+C) 2
+D) Hata verir
+Cevabını yorumlara yaz!
+
+Kodu tarayıcında çalıştır: https://mutemetkafasi.netlify.app/python/05-counter
+
+#python #yazılım #kodlama #birdakikadapython #sözlük #collections #sayım

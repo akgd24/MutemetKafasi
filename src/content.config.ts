@@ -29,4 +29,30 @@ const haberler = defineCollection({
   }),
 });
 
-export const collections = { blog, haberler };
+// "Bir Dakikada Python" dersleri: python-dersleri/dersler/<no-konu>/ders.json
+const python = defineCollection({
+  loader: glob({
+    pattern: '*/ders.json',
+    base: './python-dersleri/dersler',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: z.object({
+    no: z.number(),
+    baslik: z.string(),
+    kanca: z.string(),
+    ozet: z.string(),
+    etiketler: z.array(z.string()).default([]),
+    aciklama: z.array(z.string()),
+    adimlar: z.array(z.object({ satir: z.tuple([z.number(), z.number()]), not: z.string() })),
+    ipucu: z.string(),
+    soru: z.object({
+      metin: z.string(),
+      kod: z.string(),
+      secenekler: z.array(z.string()),
+      dogru: z.number(),
+      aciklama: z.string(),
+    }),
+  }),
+});
+
+export const collections = { blog, haberler, python };

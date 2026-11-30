@@ -1,0 +1,16 @@
+Bir Dakikada Python #01: f-string ile metin biçimlendirme
+
+Metne sayı eklemek için hâlâ + ve str() mi kullanıyorsun?
+Değişkenleri metnin içine doğrudan yaz, binlik ayırıcı ve ondalık hane ayarını tek satırda yap.
+
+Soru: Bu kod ne yazdırır?
+print(f"{7 / 3:.2f}")
+A) 2.3
+B) 2.33
+C) 2.333
+D) 2
+Cevabını yorumlara yaz!
+
+Kodu tarayıcında çalıştır: https://mutemetkafasi.netlify.app/python/01-f-string
+
+#python #yazılım #kodlama #birdakikadapython #metin #biçimlendirme #temel

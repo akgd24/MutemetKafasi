@@ -1,0 +1,7 @@
+1 Ali
+2 Ayşe
+3 Can
+Ali: 42000 TL
+Ayşe: 51000 TL
+Can: 47000 TL
+{'Ali': 42000, 'Ayşe': 51000, 'Can': 47000}

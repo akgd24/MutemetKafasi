@@ -35,3 +35,8 @@ export async function getAllTags() {
   return [...map.entries()].map(([slug, v]) => ({ slug, ...v }))
     .sort((a, b) => b.count - a.count);
 }
+
+// "Bir Dakikada Python" dersleri (ders numarasına göre sıralı)
+export async function getLessons() {
+  return (await getCollection('python')).sort((a, b) => a.data.no - b.data.no);
+}

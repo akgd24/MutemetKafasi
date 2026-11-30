@@ -1,0 +1,16 @@
+Bir Dakikada Python #02: Liste üreteci: döngüyü tek satıra indir
+
+4 satırlık for döngüsünü tek satırda yazmak ister misin?
+Bir listeden yeni bir liste üretmenin ve süzmenin en kısa yolu: [ifade for eleman in liste if koşul].
+
+Soru: Bu kod ne yazdırır?
+print([x * x for x in range(5) if x % 2 == 0])
+A) [0, 4, 16]
+B) [1, 9]
+C) [0, 1, 4, 9, 16]
+D) [4, 16]
+Cevabını yorumlara yaz!
+
+Kodu tarayıcında çalıştır: https://mutemetkafasi.netlify.app/python/02-liste-ureteci
+
+#python #yazılım #kodlama #birdakikadapython #liste #döngü #temel

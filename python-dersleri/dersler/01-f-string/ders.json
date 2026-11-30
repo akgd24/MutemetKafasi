@@ -1,0 +1,27 @@
+{
+  "no": 1,
+  "baslik": "f-string ile metin biçimlendirme",
+  "kanca": "Metne sayı eklemek için hâlâ + ve str() mi kullanıyorsun?",
+  "ozet": "Değişkenleri metnin içine doğrudan yaz, binlik ayırıcı ve ondalık hane ayarını tek satırda yap.",
+  "etiketler": ["metin", "biçimlendirme", "temel"],
+  "aciklama": [
+    "Tırnağın önüne bir f harfi koyduğunda Python, süslü parantez { } içindeki her şeyi çalıştırıp sonucunu metne yerleştirir. Artık \"Maaş: \" + str(maas) + \" TL\" gibi uzun birleştirmelere gerek yok.",
+    "İki noktadan sonra bir biçim belirtebilirsin. :,.2f binlik ayırıcı koyar ve iki ondalık hane gösterir. :,.0f ise sayıyı tam sayıya yuvarlar.",
+    "Python 3.8 ile gelen {degisken=} yazımı hem değişkenin adını hem değerini yazdırır. Hata ayıklarken çok işe yarar."
+  ],
+  "adimlar": [
+    { "satir": [1, 2], "not": "Elimizde bir isim ve bir maaş var." },
+    { "satir": [4, 4], "not": "Tırnaktan önce f yaz, değişkeni { } içine koy." },
+    { "satir": [5, 5], "not": ":,.2f → binlik ayırıcı ve 2 ondalık hane." },
+    { "satir": [6, 6], "not": "Süslü parantezin içinde hesap bile yapabilirsin." },
+    { "satir": [7, 7], "not": "{ad=} hem adı hem değeri yazar. Hata ayıklamanın kısayolu!" }
+  ],
+  "ipucu": "Türk usulü yazım (48.750,50) için: f\"{maas:,.2f}\".replace(\",\", \"_\").replace(\".\", \",\").replace(\"_\", \".\")",
+  "soru": {
+    "metin": "Bu kod ne yazdırır?",
+    "kod": "print(f\"{7 / 3:.2f}\")",
+    "secenekler": ["2.3", "2.33", "2.333", "2"],
+    "dogru": 1,
+    "aciklama": ".2f sayıyı virgülden sonra 2 haneye yuvarlar: 2.33"
+  }
+}

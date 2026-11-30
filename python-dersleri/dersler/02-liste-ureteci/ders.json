@@ -1,0 +1,26 @@
+{
+  "no": 2,
+  "baslik": "Liste üreteci: döngüyü tek satıra indir",
+  "kanca": "4 satırlık for döngüsünü tek satırda yazmak ister misin?",
+  "ozet": "Bir listeden yeni bir liste üretmenin ve süzmenin en kısa yolu: [ifade for eleman in liste if koşul].",
+  "etiketler": ["liste", "döngü", "temel"],
+  "aciklama": [
+    "Liste üreteci (list comprehension), köşeli parantez içine yazılan küçük bir döngüdür. [b * 85 // 100 for b in brutler] ifadesi, her brüt maaşın %85'ini alıp yeni bir liste kurar.",
+    "Sonuna if eklersen süzgeç olur. Yalnızca koşulu sağlayan elemanlar listeye girer.",
+    "Aynı işi klasik for döngüsü ve append ile de yapabilirsin. Sonuç birebir aynıdır, ama üreteç hem daha kısa hem genellikle daha hızlıdır."
+  ],
+  "adimlar": [
+    { "satir": [1, 1], "not": "Dört brüt maaşımız var." },
+    { "satir": [3, 4], "not": "Her birinin %85'i: [ifade for b in liste]" },
+    { "satir": [6, 7], "not": "Sona if ekle → sadece 55.000 üstü kalsın." },
+    { "satir": [9, 12], "not": "Eski usul aynı iş 4 satır. Sonuç birebir aynı: True" }
+  ],
+  "ipucu": "Köşeli yerine süslü parantez kullanırsan sözlük üretirsin: {b: b * 85 // 100 for b in brutler}",
+  "soru": {
+    "metin": "Bu kod ne yazdırır?",
+    "kod": "print([x * x for x in range(5) if x % 2 == 0])",
+    "secenekler": ["[0, 4, 16]", "[1, 9]", "[0, 1, 4, 9, 16]", "[4, 16]"],
+    "dogru": 0,
+    "aciklama": "range(5) içindeki çift sayılar 0, 2, 4. Kareleri: 0, 4, 16."
+  }
+}

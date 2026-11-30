@@ -1,0 +1,26 @@
+{
+  "no": 3,
+  "baslik": "Çoklu atama ve yıldızlı açma",
+  "kanca": "İki değişkenin yerini geçici değişken olmadan değiştirebilir misin?",
+  "ozet": "a, b = b, a ile takas, ilk, *orta, son ile listeyi parçalara ayırma.",
+  "etiketler": ["değişken", "demet", "temel"],
+  "aciklama": [
+    "Python'da virgülle ayrılmış değerler bir demet (tuple) oluşturur. a, b = 5, 9 tek satırda iki atama yapar.",
+    "a, b = b, a satırında sağ taraf önce hesaplanır, sonra sola dağıtılır. Bu yüzden geçici değişkene gerek kalmaz.",
+    "Yıldızlı değişken (*orta) ‘geri kalan her şeyi’ toplar ve her zaman bir liste olur. split() gibi liste döndüren fonksiyonların sonucunu da doğrudan değişkenlere açabilirsin."
+  ],
+  "adimlar": [
+    { "satir": [1, 1], "not": "Tek satırda iki atama." },
+    { "satir": [2, 3], "not": "Takas! Geçici değişkene gerek yok." },
+    { "satir": [5, 6], "not": "*orta ‘geri kalan her şeyi’ bir listeye toplar." },
+    { "satir": [8, 9], "not": "split() sonucunu doğrudan iki değişkene aç." }
+  ],
+  "ipucu": "Kullanmayacağın değerler için _ kullan: ad, _ = \"Ali Yılmaz\".split()",
+  "soru": {
+    "metin": "Bu kod ne yazdırır?",
+    "kod": "*bas, son = [1, 2, 3]\nprint(bas)",
+    "secenekler": ["1", "[1, 2]", "(1, 2)", "Hata verir"],
+    "dogru": 1,
+    "aciklama": "Yıldızlı değişken her zaman liste olur. son = 3 alır, bas = [1, 2] kalır."
+  }
+}
