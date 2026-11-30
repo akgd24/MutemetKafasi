@@ -118,6 +118,7 @@ fun KokpitRoot() {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { Header() }
+            item { CarMediaCard() }
             item { ClockCard(weather) }
             if (!hasLocation) item { LocationCard(onAllow = askLocation) }
             item {

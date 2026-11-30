@@ -307,6 +307,7 @@ fun DriveCard(
     val accent = LocalAccent.current
     val now = rememberNow()
     val (speedMs, source) = Vehicle.bestSpeed(vehicle, trip.speedMs)
+    val sweep = rememberIgnitionSweep()
     KCard {
         SectionLabel(stringResource(R.string.label_drive)) {
             if (trip.active || source != SpeedSource.GPS) SourceChip(source)
@@ -319,8 +320,9 @@ fun DriveCard(
             unit = Fmt.speedUnit(imperial),
             heading = if (trip.active) Fmt.compass(trip.bearing) else null,
             modifier = Modifier.fillMaxWidth().aspectRatio(1.3f),
+            sweep = sweep,
         )
-        ObdRow(vehicle, obdName, onObd)
+        ObdRow(vehicle, obdName, onObd, sweep)
         Spacer(Modifier.height(16.dp))
         if (trip.active) {
             val elapsedMs = remember(now, trip) { trip.elapsedMillis() }
@@ -379,10 +381,10 @@ private fun SourceChip(source: SpeedSource) {
 
 /** Devir satırı: adaptör bağlıysa devir çubuğu, değilse bağlantı düğmesi. */
 @Composable
-private fun ObdRow(vehicle: VehicleState, obdName: String?, onObd: () -> Unit) {
+private fun ObdRow(vehicle: VehicleState, obdName: String?, onObd: () -> Unit, sweep: Float) {
     val rpm = vehicle.rpm
     if (vehicle.obd == ObdStatus.CONNECTED && rpm != null) {
-        RevBar(rpm, Modifier.fillMaxWidth().clickable(onClick = onObd))
+        RevBar(rpm, Modifier.fillMaxWidth().clickable(onClick = onObd), sweep = sweep)
         return
     }
     val status = when {
@@ -409,11 +411,12 @@ private fun ObdRow(vehicle: VehicleState, obdName: String?, onObd: () -> Unit) {
  * Kırmızı bölge 6.500 d/dk'nın üstü; çubuk yanıp sönmez (sürüşte dikkat dağıtmasın diye).
  */
 @Composable
-fun RevBar(rpm: Int, modifier: Modifier = Modifier, max: Int = 8000, redline: Int = 6500) {
+fun RevBar(rpm: Int, modifier: Modifier = Modifier, max: Int = 8000, redline: Int = 6500, sweep: Float = 0f) {
     val accent = LocalAccent.current
     val red = Color(0xFFFF5A5F)
     val segments = 24
-    val lit by animateFloatAsState((rpm.toFloat() / max).coerceIn(0f, 1f) * segments, tween(250), label = "rpm")
+    val actualLit by animateFloatAsState((rpm.toFloat() / max).coerceIn(0f, 1f) * segments, tween(250), label = "rpm")
+    val lit = maxOf(actualLit, sweep * segments)
     Column(modifier) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(stringResource(R.string.rpm_label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = K.muted, letterSpacing = 1.sp)
@@ -454,9 +457,10 @@ fun RevBar(rpm: Int, modifier: Modifier = Modifier, max: Int = 8000, redline: In
 
 /** 240°'lik gösterge kadranı; ibre yerine dolan bir yay ve ortada büyük rakam. */
 @Composable
-fun Speedometer(value: Int, max: Float, unit: String, heading: String?, modifier: Modifier = Modifier) {
+fun Speedometer(value: Int, max: Float, unit: String, heading: String?, modifier: Modifier = Modifier, sweep: Float = 0f) {
     val accent = LocalAccent.current
-    val progress by animateFloatAsState((value / max).coerceIn(0f, 1f), tween(600), label = "speed")
+    val actual by animateFloatAsState((value / max).coerceIn(0f, 1f), tween(600), label = "speed")
+    val progress = maxOf(actual, sweep)
     BoxWithConstraints(modifier) {
         // 240°'lik yayın yüksekliği çapın 0,75'i kadardır; çapı kutuya sığacak şekilde seçiyoruz.
         val strokeDp = 14.dp

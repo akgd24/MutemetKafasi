@@ -7,6 +7,7 @@ struct DashboardView: View {
         ScrollView {
             VStack(spacing: 12) {
                 HeaderView()
+                CarMediaCard()
                 ClockCard(weather: model.weather)
                 if !model.hasLocation { LocationCard() }
                 WeatherCard()
@@ -272,14 +273,18 @@ struct DriveCard: View {
 /// 240°'lik kadran: ibre yerine dolan yay, ortada büyük rakam.
 struct Speedometer: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let value: Int
     let max: Double
     let unit: String
     let heading: String?
+    /// Kontak animasyonu: göstergeler açılışta bir kez sonuna kadar gidip döner.
+    @State private var sweep: Double = 0
+    private static var swept = false
 
     var body: some View {
         let accent = model.accent.color
-        let progress = min(Double(value) / max, 1)
+        let progress = Swift.max(min(Double(value) / max, 1), sweep)
         GeometryReader { geo in
             let stroke: CGFloat = 14
             let d = min(geo.size.width * 0.86, (geo.size.height - stroke) / 0.75)
@@ -314,6 +319,14 @@ struct Speedometer: View {
                 }
             }
             .position(x: center.x, y: center.y + 10)
+        }
+        .task {
+            guard !reduceMotion, !Self.swept else { return }
+            Self.swept = true
+            try? await Task.sleep(for: .milliseconds(250))
+            withAnimation(.easeInOut(duration: 0.7)) { sweep = 1 }
+            try? await Task.sleep(for: .milliseconds(750))
+            withAnimation(.easeInOut(duration: 0.8)) { sweep = 0 }
         }
     }
 }

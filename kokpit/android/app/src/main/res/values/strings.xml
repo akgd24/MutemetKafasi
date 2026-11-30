@@ -91,4 +91,10 @@
     <string name="obd_no_devices">Eşleştirilmiş Bluetooth cihazı yok. Önce adaptörü telefonun Bluetooth ayarlarından eşleştir.</string>
     <string name="obd_forget">Adaptörü unut</string>
     <string name="close">Kapat</string>
+    <string name="media_title">Aracım</string>
+    <string name="media_empty_title">Aracını ekle</string>
+    <string name="media_empty_body">Fotoğraf, GIF ya da kısa video seç; burada döngüde oynar.</string>
+    <string name="media_change">Değiştir</string>
+    <string name="media_remove">Kaldır</string>
+    <string name="media_too_big">Dosya eklenemedi. 60 MB\'tan küçük bir fotoğraf, GIF ya da video seç.</string>
 </resources>

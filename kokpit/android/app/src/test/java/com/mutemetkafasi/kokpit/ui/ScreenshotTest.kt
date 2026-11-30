@@ -94,6 +94,63 @@ class ScreenshotTest {
     }
 
     @Test
+    fun carMediaEmpty() {
+        com.mutemetkafasi.kokpit.data.CarMedia.clear(ApplicationProvider.getApplicationContext())
+        compose.setContent {
+            KokpitTheme(Color(Accent.AMBER.colorInt)) {
+                Column(Modifier.width(411.dp).background(K.bg).padding(16.dp)) { CarMediaCard() }
+            }
+        }
+        save("phone_media_empty", compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    @Test
+    fun carMediaWithPhoto() {
+        // Örnek "fotoğraf": gün batımı degradesi ve yol çizgisi
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val bmp = Bitmap.createBitmap(1280, 800, Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(bmp)
+        val p = android.graphics.Paint()
+        p.shader = android.graphics.LinearGradient(0f, 0f, 0f, 800f, 0xFFFF8A3D.toInt(), 0xFF1A1030.toInt(), android.graphics.Shader.TileMode.CLAMP)
+        c.drawRect(0f, 0f, 1280f, 800f, p)
+        p.shader = null; p.color = 0xFF0B0B10.toInt()
+        val road = android.graphics.Path().apply { moveTo(560f, 420f); lineTo(720f, 420f); lineTo(1180f, 800f); lineTo(100f, 800f); close() }
+        c.drawPath(road, p)
+        p.color = 0xFFFFD27A.toInt()
+        for (i in 0..4) c.drawRect(632f, 440f + i * 75f, 648f, 470f + i * 80f, p)
+        val dir = java.io.File(ctx.filesDir, "car_media").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+        val f = java.io.File(dir, "image-1")
+        f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        org.junit.Assert.assertNotNull("görsel çözülemedi", decode(f))
+        compose.setContent {
+            KokpitTheme(Color(Accent.AMBER.colorInt)) {
+                Column(Modifier.width(411.dp).background(K.bg).padding(16.dp)) { CarMediaCard() }
+            }
+        }
+        // Görsel arka planda çözülür; bitene kadar bekle.
+        repeat(20) { Thread.sleep(100); compose.waitForIdle() }
+        save("phone_media_photo", compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    @Test
+    fun ignitionSweepMidway() {
+        IgnitionState.done = false
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            KokpitTheme(Color(Accent.AMBER.colorInt)) {
+                Column(Modifier.width(411.dp).background(K.bg).padding(16.dp)) {
+                    DriveCard(
+                        TripState(), null, false, true, onToggle = {},
+                        vehicle = VehicleState(rpm = 900, obd = ObdStatus.CONNECTED), obdName = "OBDII",
+                    )
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(950) // 250 ms gecikme + 700 ms yükseliş: tepe noktası
+        save("phone_ignition_peak", compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    @Test
     fun carCards() {
         val r = CardRenderer(ApplicationProvider.getApplicationContext())
         val a = Accent.AMBER.colorInt

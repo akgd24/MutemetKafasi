@@ -89,4 +89,10 @@
     <string name="obd_no_devices">No paired Bluetooth devices. Pair the adapter in your phone\'s Bluetooth settings first.</string>
     <string name="obd_forget">Forget adapter</string>
     <string name="close">Close</string>
+    <string name="media_title">My car</string>
+    <string name="media_empty_title">Add your car</string>
+    <string name="media_empty_body">Pick a photo, GIF or short video; it plays here on a loop.</string>
+    <string name="media_change">Change</string>
+    <string name="media_remove">Remove</string>
+    <string name="media_too_big">Couldn\'t add that file. Pick a photo, GIF or video under 60 MB.</string>
 </resources>
