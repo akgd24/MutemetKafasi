@@ -1,0 +1,326 @@
+<title>Evrak Yağmuru</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: tek ekranlı oyun; üstte mesai çizelgesi, ortada defter kâğıdı tuval, altta dokunmatik tuşlar.
+   Tek görsel dünya (devlet dairesi masası), iki temada da aynı kalır. */
+:root{
+  --desk:#2f3b35;        /* koyu masa yeşili */
+  --desk-2:#26302b;
+  --paper:#eef1e6;       /* defter kâğıdı */
+  --rule:#b9cdb3;        /* defter çizgisi */
+  --ink:#1d2b52;         /* dolma kalem mavisi */
+  --stamp:#c2362b;       /* ıslak imza kırmızısı */
+  --brass:#d9b45a;       /* zımba pirinci */
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --mono:"Courier Prime", "Courier New", ui-monospace, monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{
+  background:var(--desk);
+  background-image:radial-gradient(circle at 30% 0%, #3a4840 0, var(--desk) 55%, var(--desk-2) 100%);
+  color:var(--paper);
+  font-family:var(--mono);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:16px;
+  box-sizing:border-box;
+}
+.wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--brass)}
+.tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#a9b8ad}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hud div{background:var(--desk-2);border:1px solid #415048;border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
+.hud b{font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--paper)}
+.hud small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#a9b8ad}
+.stage{position:relative;width:100%;max-width:100%;aspect-ratio:3/4;border-radius:4px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(238,241,230,.93);color:var(--ink)}
+.overlay h2{font-family:var(--display);font-weight:800;font-size:1.7rem;margin:0;text-wrap:balance}
+.overlay p{margin:0;max-width:30ch;line-height:1.45;font-size:.95rem}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;text-align:left;font-size:.85rem}
+.legend span:nth-child(odd){font-weight:700}
+.stampbig{font-family:var(--display);font-weight:800;color:var(--stamp);border:3px solid var(--stamp);padding:4px 12px;transform:rotate(-6deg);letter-spacing:.06em}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:12px 22px;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.primary:focus-visible,.pad button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad button{background:var(--desk-2);color:var(--paper);border:1px solid #4a5a51;border-radius:8px;padding:14px;font-size:1.3rem;font-weight:700}
+.pad button:active{background:#3d4b44}
+.hint{font-size:.75rem;color:#a9b8ad;text-align:center;margin:0}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Evrak <span>Yağmuru</span></h1>
+    <span class="tag">Oyun günlüğü · Gün 1</span>
+  </header>
+
+  <div class="hud" aria-live="polite">
+    <div><small>Saat</small><b id="clock">09:00</b></div>
+    <div><small>Puan</small><b id="score">0</b></div>
+    <div><small>Sabır</small><b id="lives">♥♥♥</b></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" aria-label="Oyun alanı"></canvas>
+    <div class="overlay" id="startOv">
+      <h2>Mesai başlıyor</h2>
+      <p>Masana evrak yağıyor. Klasörü kaydırıp doğru evrakları yakala, sahtelerden uzak dur. Mesai 17:00'de biter.</p>
+      <div class="legend">
+        <span>BORDRO</span><span>+10 puan</span>
+        <span>FATURA</span><span>+5 puan</span>
+        <span>KAHVE</span><span>+1 sabır</span>
+        <span style="color:var(--stamp)">SAHTE</span><span>−1 sabır</span>
+      </div>
+      <button class="primary" id="startBtn">Mesaiye başla</button>
+    </div>
+    <div class="overlay" id="endOv" hidden>
+      <div class="stampbig" id="endStamp">MESAİ BİTTİ</div>
+      <h2 id="endTitle">Günün özeti</h2>
+      <p id="endText"></p>
+      <button class="primary" id="againBtn">Yeni gün</button>
+    </div>
+  </div>
+
+  <div class="pad">
+    <button id="leftBtn" aria-label="Sola">◀</button>
+    <button id="rightBtn" aria-label="Sağa">▶</button>
+  </div>
+  <p class="hint">Klavye: ← → veya A D · Dokunmatik: ekranın soluna/sağına dokun</p>
+</div>
+
+<script>
+(() => {
+  const W = 360, H = 480, LANES = 3, LANE_W = W / LANES;
+  const DAY_SECONDS = 90;           // 09:00 → 17:00 arası gerçek süre
+  const START_MIN = 9 * 60, END_MIN = 17 * 60;
+  const PLAYER_Y = H - 58;
+
+  const TYPES = {
+    bordro: { label: 'BORDRO', pts: 10, weight: 45 },
+    fatura: { label: 'FATURA', pts: 5,  weight: 30 },
+    sahte:  { label: 'SAHTE',  pts: 0,  weight: 20 },
+    kahve:  { label: 'KAHVE',  pts: 0,  weight: 5 },
+  };
+
+  const css = getComputedStyle(document.documentElement);
+  const C = k => css.getPropertyValue(k).trim();
+  const COL = { paper: C('--paper'), rule: C('--rule'), ink: C('--ink'), stamp: C('--stamp'), brass: C('--brass'), desk: C('--desk') };
+
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+
+  function resize() {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+
+  let best = 0;
+  try { best = +localStorage.getItem('evrak-best') || 0; } catch (e) {}
+
+  let s; // oyun durumu
+  function newState() {
+    return { running: false, t: 0, score: 0, lives: 3, lane: 1, px: LANE_W * 1.5,
+      docs: [], spawnIn: 0.6, combo: 0, popups: [], caught: { bordro: 0, fatura: 0, sahte: 0, kahve: 0 }, flash: 0 };
+  }
+  s = newState();
+
+  function pickType() {
+    let total = 0; for (const k in TYPES) total += TYPES[k].weight;
+    let r = Math.random() * total;
+    for (const k in TYPES) { r -= TYPES[k].weight; if (r <= 0) return k; }
+    return 'bordro';
+  }
+
+  function progress() { return Math.min(s.t / DAY_SECONDS, 1); }
+
+  function spawn() {
+    const type = pickType();
+    const lane = Math.floor(Math.random() * LANES);
+    const speed = 110 + progress() * 170 + Math.random() * 30;
+    s.docs.push({ type, lane, y: -50, speed, rot: (Math.random() - .5) * .25 });
+  }
+
+  function move(dir) {
+    if (!s.running) return;
+    s.lane = Math.max(0, Math.min(LANES - 1, s.lane + dir));
+  }
+
+  function clockText() {
+    const m = Math.floor(START_MIN + (END_MIN - START_MIN) * progress());
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  function updateHud() {
+    $('clock').textContent = clockText();
+    $('score').textContent = s.score;
+    $('lives').textContent = '♥'.repeat(s.lives) + '♡'.repeat(Math.max(0, 3 - s.lives));
+  }
+
+  function popup(text, x, color) { s.popups.push({ text, x, y: PLAYER_Y - 20, life: 0.9, color }); }
+
+  function catchDoc(d) {
+    const x = LANE_W * (d.lane + .5);
+    s.caught[d.type]++;
+    if (d.type === 'sahte') {
+      s.lives--; s.combo = 0; s.flash = 0.35;
+      popup('SAHTE!', x, COL.stamp);
+    } else if (d.type === 'kahve') {
+      s.lives = Math.min(3, s.lives + 1);
+      popup('+1 sabır', x, COL.ink);
+    } else {
+      s.combo++;
+      const bonus = s.combo >= 5 ? 2 : 1;
+      const pts = TYPES[d.type].pts * bonus;
+      s.score += pts;
+      popup('+' + pts + (bonus > 1 ? ' ×2' : ''), x, COL.ink);
+    }
+  }
+
+  function update(dt) {
+    s.t += dt;
+    s.spawnIn -= dt;
+    if (s.spawnIn <= 0) {
+      spawn();
+      s.spawnIn = Math.max(0.32, 0.95 - progress() * 0.6) * (0.75 + Math.random() * 0.5);
+    }
+    const targetX = LANE_W * (s.lane + .5);
+    s.px += (targetX - s.px) * Math.min(1, dt * 18);
+
+    for (const d of s.docs) d.y += d.speed * dt;
+    s.docs = s.docs.filter(d => {
+      if (d.y + 22 >= PLAYER_Y - 6 && d.y - 22 <= PLAYER_Y + 10 && d.lane === s.lane) { catchDoc(d); return false; }
+      if (d.y > H + 40) { if (d.type === 'bordro') s.combo = 0; return false; }
+      return true;
+    });
+    for (const p of s.popups) { p.y -= 40 * dt; p.life -= dt; }
+    s.popups = s.popups.filter(p => p.life > 0);
+    s.flash = Math.max(0, s.flash - dt);
+
+    if (s.lives <= 0 || s.t >= DAY_SECONDS) end();
+    updateHud();
+  }
+
+  // ---- çizim ----
+  function drawPaperBg() {
+    ctx.fillStyle = COL.paper; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = COL.rule; ctx.lineWidth = 1;
+    for (let y = 28; y < H; y += 24) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(194,54,43,.45)';
+    ctx.beginPath(); ctx.moveTo(34.5, 0); ctx.lineTo(34.5, H); ctx.stroke();
+    ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(29,43,82,.18)';
+    for (let i = 1; i < LANES; i++) { ctx.beginPath(); ctx.moveTo(i * LANE_W + .5, 0); ctx.lineTo(i * LANE_W + .5, H); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+
+  function drawDoc(d) {
+    const x = LANE_W * (d.lane + .5);
+    ctx.save(); ctx.translate(x, d.y); ctx.rotate(d.rot);
+    if (d.type === 'kahve') {
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = COL.ink; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-16, -16, 32, 34, 4); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(19, 0, 7, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      ctx.fillStyle = '#6b4226'; ctx.fillRect(-13, -13, 26, 6);
+      ctx.fillStyle = COL.ink; ctx.font = '700 10px "Courier Prime", monospace'; ctx.textAlign = 'center';
+      ctx.fillText('ÇAY?', 0, 10);
+    } else {
+      ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.fillRect(-30, -22, 60, 44); ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = COL.rule; ctx.lineWidth = 1;
+      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-22, 4 + i * 6); ctx.lineTo(22 - i * 6, 4 + i * 6); ctx.stroke(); }
+      ctx.fillStyle = d.type === 'sahte' ? COL.stamp : COL.ink;
+      ctx.font = '700 12px "Courier Prime", monospace'; ctx.textAlign = 'center';
+      ctx.fillText(TYPES[d.type].label, 0, -6);
+      if (d.type === 'sahte') {
+        ctx.strokeStyle = COL.stamp; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-26, 18); ctx.lineTo(26, -18); ctx.stroke();
+      } else if (d.type === 'bordro') {
+        ctx.fillStyle = COL.brass; ctx.beginPath(); ctx.arc(22, -15, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    const x = s.px, y = PLAYER_Y;
+    ctx.fillStyle = COL.ink;
+    ctx.beginPath(); ctx.roundRect(x - 44, y - 4, 88, 30, 4); ctx.fill();
+    ctx.fillStyle = COL.brass; ctx.fillRect(x - 12, y + 6, 24, 10);
+    ctx.fillStyle = COL.paper; ctx.font = '700 9px "Courier Prime", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('KLASÖR', x, y + 37);
+  }
+
+  function draw() {
+    drawPaperBg();
+    for (const d of s.docs) drawDoc(d);
+    drawPlayer();
+    for (const p of s.popups) {
+      ctx.globalAlpha = Math.max(0, p.life / .9);
+      ctx.fillStyle = p.color; ctx.font = '800 16px "Bricolage Grotesque", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(p.text, p.x, p.y);
+      ctx.globalAlpha = 1;
+    }
+    if (s.combo >= 5) {
+      ctx.fillStyle = COL.stamp; ctx.font = '800 14px "Bricolage Grotesque", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('SERİ ×' + s.combo, 44, 22);
+    }
+    if (s.flash > 0) { ctx.fillStyle = 'rgba(194,54,43,' + (s.flash * .8) + ')'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  let last = 0;
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+    if (s.running) update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    s = newState(); s.running = true;
+    $('startOv').hidden = true; $('endOv').hidden = true;
+    updateHud(); cv.focus?.();
+  }
+
+  function end() {
+    s.running = false;
+    const fired = s.lives <= 0;
+    if (s.score > best) { best = s.score; try { localStorage.setItem('evrak-best', best); } catch (e) {} }
+    $('endStamp').textContent = fired ? 'SABIR TÜKENDİ' : 'MESAİ BİTTİ';
+    $('endTitle').textContent = fired ? 'Saat ' + clockText() + "'de masadan kalktın" : 'Günün özeti';
+    $('endText').textContent =
+      s.caught.bordro + ' bordro, ' + s.caught.fatura + ' fatura işledin; ' +
+      s.caught.sahte + ' sahte evrak masana düştü. Puan: ' + s.score + ' · En iyi: ' + best + '.';
+    $('endOv').hidden = false;
+    $('againBtn').focus();
+  }
+
+  $('startBtn').addEventListener('click', start);
+  $('againBtn').addEventListener('click', start);
+  $('leftBtn').addEventListener('click', () => move(-1));
+  $('rightBtn').addEventListener('click', () => move(1));
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { move(-1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { move(1); e.preventDefault(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && !s.running) { start(); e.preventDefault(); }
+  });
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect();
+    move(e.clientX - r.left < r.width / 2 ? -1 : 1);
+  });
+
+  resize();
+  updateHud();
+  requestAnimationFrame(loop);
+})();
+</script>
