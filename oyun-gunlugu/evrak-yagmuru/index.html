@@ -65,6 +65,23 @@ button{font:inherit;cursor:pointer}
 .pad button{background:var(--desk-2);color:var(--paper);border:1px solid #4a5a51;border-radius:8px;padding:14px;font-size:1.3rem;font-weight:700}
 .pad button:active{background:#3d4b44}
 .hint{font-size:.75rem;color:var(--dim);text-align:center;margin:0}
+.overlay{justify-content:safe center}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:320px}
+.modes button{background:#fff;color:var(--ink);border:2px solid var(--rule);border-radius:6px;padding:7px 4px;font-family:var(--display);font-weight:600;font-size:.82rem;line-height:1.15;position:relative}
+.modes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.modes button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.modes .badge{position:absolute;top:-9px;right:-4px;background:var(--stamp);color:#fff;font-size:.58rem;padding:1px 5px;border-radius:999px;letter-spacing:.04em}
+.modedesc{font-size:.8rem;min-height:2.4em}
+.board{width:100%;max-width:300px;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+.board caption{font-family:var(--display);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stamp);padding-bottom:4px}
+.board td{padding:2px 4px;border-bottom:1px dotted var(--rule);text-align:left}
+.board td:last-child{text-align:right;font-weight:700}
+.board tr.me td{background:#f7e9bf}
+.board .m{color:#5d6b62;font-size:.72rem}
+.nameform{display:flex;gap:6px;width:100%;max-width:300px}
+.nameform input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:8px 10px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink)}
+.nameform button{background:var(--stamp);color:#fff;border:0;border-radius:6px;padding:8px 12px;font-family:var(--display);font-weight:600}
+.stack{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
 </style>
 
 <div class="wrap">
@@ -102,17 +119,30 @@ button{font:inherit;cursor:pointer}
 
 <script>
 (() => {
-  const W = 360, H = 480, LANES = 3, LANE_W = W / LANES;
+  const W = 360, H = 480;
+  let LANES = 3, LANE_W = W / LANES;
   const START_MIN = 9 * 60;
   const PLAYER_Y = H - 58;
   const BOSS_WARN = 1.6, BOSS_LEN = 6;
 
   const BASE = {
-    bordro: { label: 'BORDRO', pts: 10 },
-    fatura: { label: 'FATURA', pts: 5 },
-    sahte:  { label: 'SAHTE',  pts: 0 },
-    kahve:  { label: 'KAHVE',  pts: 0 },
+    bordro:   { label: 'BORDRO',   pts: 10 },
+    fatura:   { label: 'FATURA',   pts: 5 },
+    sahte:    { label: 'SAHTE',    pts: 0 },
+    kahve:    { label: 'KAHVE',    pts: 0 },
+    ikramiye: { label: 'İKRAMİYE', pts: 25 },
   };
+
+  // Oyun modları: hafta başında seçilir.
+  const MODES = {
+    normal:   { name: 'Normal', lanes: 3, speed: 1, mult: 1,
+                desc: '3 şerit, standart hız.' },
+    zor:      { name: 'Zor', lanes: 4, speed: 1.2, mult: 1.5,
+                desc: '4 şerit, evraklar %20 daha hızlı, puanlar ×1,5.' },
+    ikramiye: { name: 'İkramiye haftası', lanes: 3, speed: 1, mult: 1, bonus: true,
+                desc: 'Yılbaşı öncesi: kar yağıyor, altın ikramiye zarfları +25 puan.' },
+  };
+  const IS_DECEMBER = new Date().getMonth() === 11;
 
   // Haftanın her günü kendi kuralıyla gelir.
   const DAYS = [
@@ -148,7 +178,7 @@ button{font:inherit;cursor:pointer}
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
   };
 
   function resize() {
@@ -207,16 +237,56 @@ button{font:inherit;cursor:pointer}
 
   // ---------- Oyun durumu ----------
   let bestWeek = +store.get('evrak-best-week', 0) || 0;
-  const week = { day: 0, total: 0, results: [] };
+  let mode = store.get('evrak-mode', IS_DECEMBER ? 'ikramiye' : 'normal');
+  if (!MODES[mode]) mode = 'normal';
+  const M = () => MODES[mode];
+  const week = { day: 0, total: 0, results: [], mode };
   let s = null;
+
+  // ---------- Skor tablosu (bu tarayıcıda saklanır) ----------
+  const BOARD_KEY = 'evrak-scores', BOARD_MAX = 10;
+  function loadBoard() {
+    try { const a = JSON.parse(store.get(BOARD_KEY, '[]')); return Array.isArray(a) ? a.slice(0, BOARD_MAX) : []; }
+    catch (e) { return []; }
+  }
+  function saveBoard(list) { return store.set(BOARD_KEY, JSON.stringify(list.slice(0, BOARD_MAX))); }
+  function qualifies(score) {
+    const b = loadBoard();
+    return score > 0 && (b.length < BOARD_MAX || score > b[b.length - 1].score);
+  }
+  function addScore(entry) {
+    const b = loadBoard(); b.push(entry);
+    b.sort((x, y) => y.score - x.score);
+    return saveBoard(b) ? b.indexOf(entry) : -1;
+  }
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function boardHtml(limit, highlight = -1) {
+    const b = loadBoard().slice(0, limit);
+    if (!b.length) return '<p class="modedesc">Henüz kayıtlı hafta yok. İlk rekoru sen kır.</p>';
+    return `<table class="board"><caption>Rekorlar</caption><tbody>` + b.map((r, i) =>
+      `<tr class="${i === highlight ? 'me' : ''}"><td>${i + 1}.</td><td>${esc(r.name)} <span class="m">${esc(MODES[r.mode] ? MODES[r.mode].name : '')}</span></td><td>${r.score}</td></tr>`
+    ).join('') + `</tbody></table>`;
+  }
+
+  // ---------- Kar (İkramiye haftası) ----------
+  const snow = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: 18 + Math.random() * 30, w: Math.random() * 6 }));
+  function updateSnow(dt) {
+    for (const f of snow) {
+      f.y += f.v * dt; f.w += dt;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+    }
+  }
+
+  function setLanes(n) { LANES = n; LANE_W = W / LANES; }
 
   function newDay(i) {
     const D = DAYS[i];
     const boss = [];
     for (let k = 0; k < D.boss; k++) boss.push(D.secs * (k === 0 ? (D.boss > 1 ? 0.3 : 0.45) : 0.7) + Math.random() * D.secs * 0.08);
-    return { D, running: false, t: 0, score: 0, lives: 3, lane: 1, px: LANE_W * 1.5,
+    const lane = Math.floor((LANES - 1) / 2);
+    return { D, running: false, t: 0, score: 0, lives: 3, lane, px: LANE_W * (lane + .5),
       docs: [], spawnIn: 0.8, combo: 0, popups: [], flash: 0,
-      caught: { bordro: 0, fatura: 0, sahte: 0, kahve: 0 },
+      caught: { bordro: 0, fatura: 0, sahte: 0, kahve: 0, ikramiye: 0 },
       boss, bossPhase: null, bossT: 0, bossCount: 0 };
   }
 
@@ -225,7 +295,9 @@ button{font:inherit;cursor:pointer}
 
   function pickType() {
     if (s.bossPhase === 'active') return 'bordro';
-    const w = s.D.weights; let total = 0;
+    const w = Object.assign({}, s.D.weights);
+    if (M().bonus) w.ikramiye = 7;
+    let total = 0;
     for (const k in w) total += w[k];
     let r = Math.random() * total;
     for (const k in w) { r -= w[k]; if (r <= 0) return k; }
@@ -235,8 +307,9 @@ button{font:inherit;cursor:pointer}
   function spawn() {
     const type = pickType();
     const lane = Math.floor(Math.random() * LANES);
-    let speed = (110 + progress() * 170) * s.D.speed + Math.random() * 30;
+    let speed = (110 + progress() * 170) * s.D.speed * M().speed + Math.random() * 30;
     if (s.bossPhase === 'active') speed *= 1.15;
+    if (type === 'ikramiye') speed *= 1.2; // ikramiye zarfı hızlı düşer
     s.docs.push({ type, lane, y: -50, speed, rot: (Math.random() - .5) * .25 });
     if (Math.random() < 0.35) SFX.rustle();
   }
@@ -254,7 +327,7 @@ button{font:inherit;cursor:pointer}
 
   function updateHud() {
     $('clock').textContent = clockText();
-    $('score').textContent = s ? week.total + s.score : week.total;
+    $('score').textContent = s && s.running ? week.total + s.score : week.total;
     const l = s ? s.lives : 3;
     $('lives').textContent = '♥'.repeat(l) + '♡'.repeat(Math.max(0, 3 - l));
   }
@@ -280,10 +353,12 @@ button{font:inherit;cursor:pointer}
       let p = pts(d.type);
       if (s.bossPhase === 'active') p = 15;
       const bonus = s.combo >= 5 ? 2 : 1;
-      p *= bonus;
+      p = Math.round(p * bonus * M().mult);
       s.score += p;
-      popup('+' + p + (bonus > 1 ? ' ×2' : ''), x, s.bossPhase === 'active' ? COL.brass : COL.ink);
-      d.type === 'bordro' ? SFX.stapler() : SFX.stamp();
+      const gold = s.bossPhase === 'active' || d.type === 'ikramiye';
+      popup('+' + p + (bonus > 1 ? ' ×2' : ''), x, gold ? COL.brass : COL.ink);
+      if (d.type === 'ikramiye') { SFX.coffee(); SFX.stapler(); }
+      else d.type === 'bordro' ? SFX.stapler() : SFX.stamp();
     }
   }
 
@@ -305,7 +380,7 @@ button{font:inherit;cursor:pointer}
     s.spawnIn -= dt;
     if (s.spawnIn <= 0) {
       spawn();
-      let gap = Math.max(0.32, 0.95 - progress() * 0.6) / s.D.speed;
+      let gap = Math.max(0.32, 0.95 - progress() * 0.6) / (s.D.speed * M().speed);
       if (s.bossPhase === 'active') gap *= 0.6;
       s.spawnIn = gap * (0.75 + Math.random() * 0.5);
     }
@@ -338,6 +413,13 @@ button{font:inherit;cursor:pointer}
     ctx.setLineDash([]);
   }
 
+  function drawSnow() {
+    ctx.fillStyle = 'rgba(120,150,190,.55)';
+    for (const f of snow) {
+      ctx.beginPath(); ctx.arc(f.x + Math.sin(f.w) * 4, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
   function drawDoc(d) {
     const x = LANE_W * (d.lane + .5);
     ctx.save(); ctx.translate(x, d.y); ctx.rotate(d.rot);
@@ -348,6 +430,15 @@ button{font:inherit;cursor:pointer}
       ctx.fillStyle = '#6b4226'; ctx.fillRect(-13, -13, 26, 6);
       ctx.fillStyle = COL.ink; ctx.font = '700 10px "Courier Prime", monospace'; ctx.textAlign = 'center';
       ctx.fillText('KAHVE', 0, 10);
+    } else if (d.type === 'ikramiye') {
+      // altın zarf
+      ctx.fillStyle = COL.brass; ctx.shadowColor = 'rgba(217,180,90,.7)'; ctx.shadowBlur = 12;
+      ctx.fillRect(-30, -20, 60, 40); ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#8a6a1f'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-30, -20); ctx.lineTo(0, 4); ctx.lineTo(30, -20); ctx.stroke();
+      ctx.fillStyle = COL.stamp; ctx.beginPath(); ctx.arc(0, 4, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = COL.ink; ctx.font = '700 10px "Courier Prime", monospace'; ctx.textAlign = 'center';
+      ctx.fillText('İKRAMİYE', 0, 17);
     } else {
       ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
       ctx.fillRect(-30, -22, 60, 44); ctx.shadowColor = 'transparent';
@@ -367,9 +458,9 @@ button{font:inherit;cursor:pointer}
   }
 
   function drawPlayer() {
-    const x = s.px, y = PLAYER_Y;
+    const x = s.px, y = PLAYER_Y, hw = Math.min(44, LANE_W / 2 - 4);
     ctx.fillStyle = COL.ink;
-    ctx.beginPath(); ctx.roundRect(x - 44, y - 4, 88, 30, 4); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x - hw, y - 4, hw * 2, 30, 4); ctx.fill();
     ctx.fillStyle = COL.brass; ctx.fillRect(x - 12, y + 6, 24, 10);
     ctx.fillStyle = COL.ink; ctx.font = '700 9px "Courier Prime", monospace'; ctx.textAlign = 'center';
     ctx.fillText('KLASÖR', x, y + 37);
@@ -399,6 +490,7 @@ button{font:inherit;cursor:pointer}
 
   function draw() {
     drawPaperBg();
+    if (M().bonus) drawSnow();
     if (!s) return;
     const active = s.bossPhase === 'active';
     if (active) drawBoss();
@@ -415,6 +507,11 @@ button{font:inherit;cursor:pointer}
       ctx.fillStyle = COL.stamp; ctx.font = '800 14px "Bricolage Grotesque", sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('SERİ ×' + s.combo, 44, 22);
     }
+    if (mode !== 'normal') {
+      ctx.fillStyle = mode === 'zor' ? COL.stamp : '#8a6a1f'; ctx.textAlign = 'left';
+      ctx.font = '700 10px "Courier Prime", monospace';
+      ctx.fillText(M().name.toLocaleUpperCase('tr'), 44, H - 6);
+    }
     if (s.flash > 0) { ctx.fillStyle = 'rgba(194,54,43,' + (s.flash * .8) + ')'; ctx.fillRect(0, 0, W, H); }
   }
 
@@ -422,13 +519,14 @@ button{font:inherit;cursor:pointer}
   function loop(ts) {
     const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
     if (s && s.running) update(dt);
+    if (M().bonus) updateSnow(dt);
     draw();
     requestAnimationFrame(loop);
   }
 
   // ---------- Ekranlar ----------
   let onOv = null;
-  function showOv({ stamp = '', rule = '', title, text = '', extra = '', btn, action }) {
+  function showOv({ stamp = '', rule = '', title, text = '', extra = '', btn, action, focus = true }) {
     $('ovStamp').hidden = !stamp; $('ovStamp').textContent = stamp;
     $('ovRule').textContent = rule; $('ovRule').hidden = !rule;
     $('ovTitle').textContent = title;
@@ -437,32 +535,53 @@ button{font:inherit;cursor:pointer}
     $('ovBtn').textContent = btn;
     onOv = action;
     $('ov').hidden = false;
-    $('ovBtn').focus({ preventScroll: true });
+    $('ov').scrollTop = 0;
+    if (focus) $('ovBtn').focus({ preventScroll: true });
   }
   function ovAction() { const f = onOv; onOv = null; if (f) f(); }
 
-  const LEGEND = `<div class="legend">
+  function legendHtml() {
+    return `<div class="legend">
       <span>BORDRO</span><span>+10 puan</span>
       <span>FATURA</span><span>+5 puan</span>
+      ${M().bonus ? '<span>İKRAMİYE</span><span>+25 puan, hızlı düşer</span>' : ''}
       <span>KAHVE</span><span>+1 sabır</span>
       <span class="bad">SAHTE</span><span>−1 sabır</span>
       <span>MÜDÜR</span><span>Sadece bordro, tanesi 15</span>
     </div>`;
+  }
+
+  function modesHtml() {
+    return `<div class="stack"><div class="modes" role="group" aria-label="Oyun modu">` +
+      Object.keys(MODES).map(k =>
+        `<button type="button" data-mode="${k}" aria-pressed="${k === mode}">${MODES[k].name}${k === 'ikramiye' && IS_DECEMBER ? '<span class="badge">ARALIK</span>' : ''}</button>`
+      ).join('') + `</div><p class="modedesc">${M().desc}</p></div>`;
+  }
 
   function introWeek() {
-    week.day = 0; week.total = 0; week.results = [];
+    setLanes(M().lanes);
+    week.day = 0; week.total = 0; week.results = []; week.mode = mode;
     s = null; renderWeek(); updateHud();
     showOv({ title: 'Mesai haftası başlıyor',
-      text: 'Beş gün, beş ayrı kural. Klasörü kaydırıp doğru evrakları yakala, sahtelerden uzak dur. Sabrın biterse hafta biter.',
-      extra: LEGEND + (bestWeek ? `<p style="margin-top:8px">En iyi hafta: <b>${bestWeek}</b></p>` : ''),
+      text: 'Beş gün, beş ayrı kural. Doğru evrakları yakala, sahtelerden uzak dur. Sabrın biterse hafta biter.',
+      extra: `<div class="stack">${modesHtml()}${legendHtml()}${boardHtml(5)}</div>`,
       btn: 'Pazartesiye başla', action: () => introDay(0) });
+  }
+
+  function chooseMode(k) {
+    if (!MODES[k] || (s && s.running)) return;
+    mode = k; store.set('evrak-mode', k);
+    introWeek();
+    const b = document.querySelector(`[data-mode="${k}"]`);
+    if (b) b.focus({ preventScroll: true });
   }
 
   function introDay(i) {
     week.day = i; s = newDay(i); renderWeek(); updateHud();
     const D = DAYS[i];
     const end = String(D.endMin / 60).padStart(2, '0') + ':00';
-    showOv({ rule: D.name + ' · ' + D.rule, title: D.rule, text: D.desc + ' Mesai 09:00 – ' + end + '.',
+    showOv({ rule: D.name + ' · ' + D.rule + (mode !== 'normal' ? ' · ' + M().name : ''), title: D.rule,
+      text: D.desc + ' Mesai 09:00 – ' + end + '.',
       btn: 'Mesaiye başla', action: startDay });
   }
 
@@ -484,6 +603,7 @@ button{font:inherit;cursor:pointer}
     const tally = `<div class="tally">
       <span>Bordro</span><span>${s.caught.bordro}</span>
       <span>Fatura</span><span>${s.caught.fatura}</span>
+      ${M().bonus ? `<span>İkramiye zarfı</span><span>${s.caught.ikramiye}</span>` : ''}
       <span>Sahte evrak</span><span>${s.caught.sahte}</span>
       <span>Müdür ziyareti</span><span>${s.bossCount}</span>
       <span class="sum">Günün puanı</span><span class="sum">${s.score}</span>
@@ -498,13 +618,41 @@ button{font:inherit;cursor:pointer}
     const newBest = week.total > bestWeek;
     if (newBest) { bestWeek = week.total; store.set('evrak-best-week', bestWeek); }
     const rows = week.results.map(r => `<span>${r.day}</span><span>${r.score}</span>`).join('');
+    const canSave = qualifies(week.total);
+    const lastName = esc(store.get('evrak-name', ''));
+    const form = canSave ? `<form class="nameform" id="nameForm">
+        <label for="nameInput" style="position:absolute;left:-9999px">Adın</label>
+        <input id="nameInput" maxlength="14" placeholder="Adın" value="${lastName}" autocomplete="nickname">
+        <button type="submit">Kaydet</button></form>` : '';
     showOv({
       stamp: fired ? 'SABIR TÜKENDİ' : 'HAFTA TAMAM',
       title: fired ? s.D.name + ' günü, saat ' + clockText() + ' itibarıyla masadan kalktın' : 'Haftayı kapattın',
-      text: newBest ? 'Yeni rekor!' : 'En iyi hafta: ' + bestWeek,
-      extra: (fired ? tally : '') + `<div class="tally" style="margin-top:8px">${rows}<span class="sum">Hafta toplamı</span><span class="sum">${week.total}</span></div>`,
-      btn: 'Yeni hafta', action: introWeek });
+      text: (newBest ? 'Yeni rekor! ' : 'En iyi hafta: ' + bestWeek + '. ') + (canSave ? 'Bu puan tabloya girer, adını yaz.' : ''),
+      extra: `<div class="stack">${fired ? tally : ''}<div class="tally">${rows}<span class="sum">Hafta toplamı</span><span class="sum">${week.total}</span></div>${form}<div id="boardSlot">${boardHtml(BOARD_MAX)}</div></div>`,
+      btn: 'Yeni hafta', action: introWeek, focus: !canSave });
+    if (canSave) $('nameInput').focus({ preventScroll: true });
   }
+
+  function submitName(e) {
+    e.preventDefault();
+    const name = ($('nameInput').value || '').trim().slice(0, 14) || 'İsimsiz mutemet';
+    store.set('evrak-name', name);
+    const idx = addScore({ name, score: week.total, mode: week.mode, date: new Date().toISOString().slice(0, 10) });
+    if (idx < 0) {
+      $('ovText').textContent = 'Kaydedilemedi: bu tarayıcı oyunun veri saklamasına izin vermiyor (gizli pencere olabilir).';
+      return;
+    }
+    $('nameForm').remove();
+    $('boardSlot').innerHTML = boardHtml(BOARD_MAX, idx);
+    $('ovText').textContent = 'Kaydedildi. Tabloda ' + (idx + 1) + '. sıradasın.';
+    $('ovBtn').focus({ preventScroll: true });
+  }
+
+  $('ovExtra').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]');
+    if (b) chooseMode(b.dataset.mode);
+  });
+  $('ovExtra').addEventListener('submit', e => { if (e.target.id === 'nameForm') submitName(e); });
 
   // ---------- Girdi ----------
   $('ovBtn').addEventListener('click', ovAction);
@@ -512,6 +660,7 @@ button{font:inherit;cursor:pointer}
   $('leftBtn').addEventListener('click', () => move(-1));
   $('rightBtn').addEventListener('click', () => move(1));
   window.addEventListener('keydown', e => {
+    if (e.target && e.target.tagName === 'INPUT') return; // ad yazarken oyun tuşları çalışmasın
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { move(-1); e.preventDefault(); }
     else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { move(1); e.preventDefault(); }
     else if (e.key === 'm' || e.key === 'M') toggleSound();

@@ -46,6 +46,16 @@ Sabrın tükenirse hafta orada bitiyor. Hafta toplamın tarayıcında rekor olar
 
 **Sitede kendi sayfası.** Oyun artık menüdeki **Oyun** bağlantısından oynanabiliyor.
 
+## Gün 3: Zor mod, ikramiye haftası ve rekor tablosu
+
+Artık haftaya başlamadan önce bir mod seçiyorsun.
+
+- **Normal:** Bildiğin oyun, 3 şerit.
+- **Zor:** Masa 4 şeride çıkıyor ve evraklar %20 daha hızlı düşüyor. Buna karşılık her puan 1,5 katı sayılıyor.
+- **İkramiye haftası:** Yılbaşı öncesine özel bir mod. Kâğıdın üstüne kar yağıyor ve arada altın renkli **ikramiye zarfları** düşüyor. Zarflar hızlı ama tanesi 25 puan. Aralık ayında giriş ekranında bu mod öne çıkıyor.
+
+**Rekor tablosu.** Hafta sonunda puanın ilk 10'a giriyorsa adını yazıp kaydedebiliyorsun. Tablo, hangi modda oynandığını da gösteriyor. Şimdilik tablo senin tarayıcında tutuluyor. Ziyaretçilerin birbirinin puanını görebileceği ortak bir tablo bir sonraki adım olabilir.
+
 ## Sırada ne var?
 
-Aklımdaki fikirler şunlar: bir "zor mod", en yüksek puanları gösteren bir tablo ve yılbaşına özel bir "ikramiye haftası". Önerin varsa [iletişim sayfasından](/iletisim) yazabilirsin.
+Ziyaretçiler arası ortak skor tablosu, telefonda kaydırma (swipe) ile oynama ve belki yeni bir evrak türü: "Yolluk bildirimi". Önerin varsa [iletişim sayfasından](/iletisim) yazabilirsin.

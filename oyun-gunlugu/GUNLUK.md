@@ -35,7 +35,20 @@ Küçük, özgün bir tarayıcı oyununu adım adım geliştirip her aşamayı p
   - Gün sonu özetinin ardından sonraki güne geçiliyor. Sabır biterse hafta bitiyor. En iyi hafta puanı saklanıyor.
 - **Site:** `/oyun` sayfası eklendi, menüye "Oyun" bağlantısı kondu ve günlük blog yazısı yayımlandı.
 
-## Gün 3 adayları
-- Zor mod (4 şerit)
-- Ziyaretçiler arası skor tablosu
-- Yılbaşı "ikramiye haftası"
+## Gün 3: Modlar ve rekor tablosu
+- **Mod seçimi** hafta başında yapılıyor ve hatırlanıyor.
+  - Normal: 3 şerit.
+  - Zor: 4 şerit, %20 daha hızlı, puanlar ×1,5. Şerit genişliği ve klasör boyu moda göre ayarlanıyor.
+  - İkramiye haftası: kar yağışı, altın ikramiye zarfı (+25, hızlı düşer). Aralık ayında varsayılan mod oluyor ve "ARALIK" rozetiyle öne çıkıyor.
+- **Rekor tablosu:** İlk 10 hafta; ad, puan ve mod tarayıcıda saklanıyor.
+  - Hafta sonunda puan tabloya giriyorsa ad soruluyor ve kayıt tabloda vurgulanıyor.
+  - Giriş ekranında ilk 5 gösteriliyor.
+  - Tarayıcı veri saklamaya izin vermezse "Kaydedilemedi" deniyor.
+- **Düzeltmeler:**
+  - Gün bitince üstteki puan göstergesi son günü iki kez sayıyordu.
+  - Ad yazarken A, D ve M tuşları oyunu yönetiyordu.
+
+## Gün 4 adayları
+- Ziyaretçiler arası ortak skor tablosu (Netlify Functions + Blobs gibi bir sunucu tarafı gerekir)
+- Telefonda kaydırma (swipe) ile kontrol
+- Yeni evrak türü: "Yolluk bildirimi"
