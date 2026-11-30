@@ -30,9 +30,13 @@ import java.io.File
 
 /** Tasarımı emülatörsüz görmek için ekranları PNG olarak build/screenshots altına çizer. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], qualifiers = "w411dp-h1600dp-xhdpi", application = android.app.Application::class)
+@Config(sdk = [36], qualifiers = "tr-rTR-w411dp-h1600dp-xhdpi", application = android.app.Application::class)
 class ScreenshotTest {
     @get:Rule val compose = createComposeRule()
+
+    init {
+        java.util.Locale.setDefault(java.util.Locale.forLanguageTag("tr-TR"))
+    }
 
     private val outDir = File(System.getProperty("kokpit.screenshotDir") ?: "build/screenshots").apply { mkdirs() }
 
