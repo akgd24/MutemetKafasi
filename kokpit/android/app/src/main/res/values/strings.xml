@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Kokpit</string>
+
+    <string name="greeting_morning">Günaydın</string>
+    <string name="greeting_afternoon">İyi günler</string>
+    <string name="greeting_evening">İyi akşamlar</string>
+    <string name="greeting_night">İyi geceler</string>
+
+    <string name="label_weather">Hava</string>
+    <string name="label_weather_title">Hava durumu</string>
+    <string name="label_drive">Sürüş</string>
+    <string name="label_drive_title">Sürüş</string>
+    <string name="label_car">Arabada</string>
+    <string name="label_settings">Ayarlar</string>
+
+    <string name="weather_feels">Hissedilen</string>
+    <string name="weather_humidity">Nem</string>
+    <string name="weather_wind">Rüzgâr</string>
+    <string name="weather_humidity_value">%%%1$d</string>
+    <string name="weather_loading">Hava durumu alınıyor…</string>
+    <string name="weather_loading_short">Yükleniyor…</string>
+    <string name="weather_error">Hava durumu alınamadı. Yenilemek için karta dokun.</string>
+
+    <string name="location_title">Konum izni</string>
+    <string name="location_body">Bulunduğun yerin hava durumunu ve sürüş hızını gösterebilmek için konumuna ihtiyaç var. Konumun cihazında kalır; yalnızca hava durumu için yaklaşık koordinat Open-Meteo\'ya gönderilir.</string>
+    <string name="location_allow">İzin ver</string>
+
+    <string name="drive_start">Sürüşü başlat</string>
+    <string name="drive_stop">Sürüşü bitir</string>
+    <string name="drive_distance">Mesafe</string>
+    <string name="drive_time">Süre</string>
+    <string name="drive_max">En yüksek</string>
+    <string name="drive_avg">Ortalama</string>
+    <string name="drive_last">Son yolculuk</string>
+    <string name="drive_none">Henüz kayıtlı yolculuk yok. Android Auto\'ya bağlandığında yolculuk kendiliğinden kaydedilir.</string>
+
+    <string name="car_title">Android Auto\'da Kokpit</string>
+    <string name="car_body">Telefonunu arabana bağla; Kokpit, Android Auto uygulama listesinde belirir. Hava durumu, anlık hız ve gün ışığı büyük, tek bakışta okunan kartlarla gösterilir.</string>
+    <string name="car_widgets">Ana ekrana widget ekle</string>
+    <string name="car_pin_unsupported">Başlatıcın bu kısayolu desteklemiyor. Ana ekrana uzun basıp Widget\'lar menüsünden Kokpit\'i seçebilirsin.</string>
+    <string name="car_refresh">Yenile</string>
+    <string name="car_daylight">Gün ışığı</string>
+    <string name="car_need_permission">Hava durumu ve hız için konum izni gerekiyor. İzni telefonundan verebilirsin.</string>
+
+    <string name="widget_clock_name">Kokpit · Saat</string>
+    <string name="widget_weather_name">Kokpit · Hava</string>
+    <string name="widget_trip_name">Kokpit · Son yolculuk</string>
+    <string name="widget_clock_short">Saat</string>
+    <string name="widget_weather_short">Hava</string>
+    <string name="widget_trip_short">Sürüş</string>
+    <string name="widget_clock_desc">Büyük saat ve tarih</string>
+    <string name="widget_weather_desc">Sıcaklık, durum ve saatlik tahmin</string>
+    <string name="widget_trip_desc">Son yolculuğun mesafesi, süresi ve ortalama hızı</string>
+    <string name="widget_no_data">Hava durumu için Kokpit\'i bir kez aç.</string>
+    <string name="widget_trip_empty">Yolculuk kaydı yok. Android Auto\'da Kokpit\'i açınca başlar.</string>
+
+    <string name="settings_accent">Vurgu rengi</string>
+    <string name="settings_units">Birimler</string>
+    <string name="units_metric">Metrik (km, °C)</string>
+    <string name="units_imperial">İmperyal (mi, °F)</string>
+
+    <string name="accent_amber">Kehribar</string>
+    <string name="accent_mint">Nane</string>
+    <string name="accent_ice">Buz</string>
+    <string name="accent_rose">Gül</string>
+
+    <string name="sky_clear">Açık</string>
+    <string name="sky_partly">Parçalı bulutlu</string>
+    <string name="sky_cloudy">Bulutlu</string>
+    <string name="sky_fog">Sisli</string>
+    <string name="sky_drizzle">Çiseleme</string>
+    <string name="sky_rain">Yağmurlu</string>
+    <string name="sky_snow">Karlı</string>
+    <string name="sky_storm">Fırtına</string>
+
+    <string name="footer_attribution">Hava durumu verisi: Open-Meteo.com (CC BY 4.0)</string>
+</resources>

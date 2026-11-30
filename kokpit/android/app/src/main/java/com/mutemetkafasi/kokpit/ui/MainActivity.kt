@@ -1,0 +1,130 @@
+package com.mutemetkafasi.kokpit.ui
+
+import android.Manifest
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mutemetkafasi.kokpit.data.Locator
+import com.mutemetkafasi.kokpit.data.SettingsStore
+import com.mutemetkafasi.kokpit.data.TripTracker
+import com.mutemetkafasi.kokpit.data.UserSettings
+import com.mutemetkafasi.kokpit.data.WeatherRepository
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(K.bg.toArgb()),
+            navigationBarStyle = SystemBarStyle.dark(K.bg.toArgb()),
+        )
+        super.onCreate(savedInstanceState)
+        setContent { KokpitRoot() }
+    }
+}
+
+@Composable
+fun KokpitRoot() {
+    val ctx = LocalContext.current
+    val app = ctx.applicationContext
+    val store = remember { SettingsStore(app) }
+    val settings by store.settings.collectAsStateWithLifecycle(UserSettings())
+    val weather by store.weather.collectAsStateWithLifecycle(null)
+    val lastTrip by store.lastTrip.collectAsStateWithLifecycle(null)
+    val trip by TripTracker.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+
+    var hasLocation by remember { mutableStateOf(Locator.hasPermission(app)) }
+    var loading by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+
+    fun refresh(force: Boolean) = scope.launch {
+        loading = true
+        failed = if (force) WeatherRepository.refresh(app).isFailure
+        else WeatherRepository.ensureFresh(app) == null
+        loading = false
+    }
+
+    val permission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        hasLocation = Locator.hasPermission(app)
+        if (hasLocation) refresh(force = true)
+    }
+    val askLocation = {
+        permission.launch(
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        )
+    }
+
+    LaunchedEffect(hasLocation, settings.imperial) {
+        if (hasLocation) refresh(force = false) else askLocation()
+    }
+
+    KokpitTheme(accent = Color(settings.accent.colorInt)) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().background(K.bg),
+            contentPadding = PaddingValues(
+                start = 16.dp, end = 16.dp,
+                top = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() + 8.dp,
+                bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 24.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item { Header() }
+            item { ClockCard(weather) }
+            if (!hasLocation) item { LocationCard(onAllow = askLocation) }
+            item {
+                WeatherCard(
+                    weather = weather,
+                    imperial = settings.imperial,
+                    loading = loading,
+                    failed = failed,
+                    onRefresh = { refresh(force = true) },
+                )
+            }
+            item {
+                DriveCard(
+                    trip = trip,
+                    lastTrip = lastTrip,
+                    imperial = settings.imperial,
+                    canTrack = hasLocation,
+                    onToggle = { if (hasLocation) TripTracker.togglePhone(app) else askLocation() },
+                )
+            }
+            item { CarCard() }
+            item {
+                SettingsCard(
+                    settings = settings,
+                    onAccent = { scope.launch { store.setAccent(it); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) } },
+                    onImperial = { scope.launch { store.setImperial(it) } },
+                )
+            }
+            item { Footer() }
+        }
+    }
+}

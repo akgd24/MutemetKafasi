@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Good night</string>
+
+    <string name="label_weather">Weather</string>
+    <string name="label_weather_title">Weather</string>
+    <string name="label_drive">Drive</string>
+    <string name="label_drive_title">Drive</string>
+    <string name="label_car">In the car</string>
+    <string name="label_settings">Settings</string>
+
+    <string name="weather_feels">Feels like</string>
+    <string name="weather_humidity">Humidity</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_humidity_value">%1$d%%</string>
+    <string name="weather_loading">Getting the weather…</string>
+    <string name="weather_loading_short">Loading…</string>
+    <string name="weather_error">Couldn\'t get the weather. Tap the card to retry.</string>
+
+    <string name="location_title">Location access</string>
+    <string name="location_body">Kokpit needs your location to show local weather and your driving speed. Your location stays on your device; only an approximate coordinate is sent to Open-Meteo for the forecast.</string>
+    <string name="location_allow">Allow</string>
+
+    <string name="drive_start">Start drive</string>
+    <string name="drive_stop">End drive</string>
+    <string name="drive_distance">Distance</string>
+    <string name="drive_time">Time</string>
+    <string name="drive_max">Top speed</string>
+    <string name="drive_avg">Average</string>
+    <string name="drive_last">Last trip</string>
+    <string name="drive_none">No trips yet. Trips are recorded automatically when you connect to Android Auto.</string>
+
+    <string name="car_title">Kokpit on Android Auto</string>
+    <string name="car_body">Connect your phone to your car and Kokpit appears in the Android Auto launcher, showing weather, live speed and daylight on large, glanceable cards.</string>
+    <string name="car_widgets">Add a home screen widget</string>
+    <string name="car_pin_unsupported">Your launcher doesn\'t support this shortcut. Long-press your home screen and pick Kokpit from the Widgets menu.</string>
+    <string name="car_refresh">Refresh</string>
+    <string name="car_daylight">Daylight</string>
+    <string name="car_need_permission">Weather and speed need location access. You can grant it on your phone.</string>
+
+    <string name="widget_clock_name">Kokpit · Clock</string>
+    <string name="widget_weather_name">Kokpit · Weather</string>
+    <string name="widget_trip_name">Kokpit · Last trip</string>
+    <string name="widget_clock_short">Clock</string>
+    <string name="widget_weather_short">Weather</string>
+    <string name="widget_trip_short">Drive</string>
+    <string name="widget_clock_desc">Large clock and date</string>
+    <string name="widget_weather_desc">Temperature, conditions and hourly forecast</string>
+    <string name="widget_trip_desc">Distance, time and average speed of your last trip</string>
+    <string name="widget_no_data">Open Kokpit once to load the weather.</string>
+    <string name="widget_trip_empty">No trips yet. Recording starts when you open Kokpit on Android Auto.</string>
+
+    <string name="settings_accent">Accent colour</string>
+    <string name="settings_units">Units</string>
+    <string name="units_metric">Metric (km, °C)</string>
+    <string name="units_imperial">Imperial (mi, °F)</string>
+
+    <string name="accent_amber">Amber</string>
+    <string name="accent_mint">Mint</string>
+    <string name="accent_ice">Ice</string>
+    <string name="accent_rose">Rose</string>
+
+    <string name="sky_clear">Clear</string>
+    <string name="sky_partly">Partly cloudy</string>
+    <string name="sky_cloudy">Cloudy</string>
+    <string name="sky_fog">Fog</string>
+    <string name="sky_drizzle">Drizzle</string>
+    <string name="sky_rain">Rain</string>
+    <string name="sky_snow">Snow</string>
+    <string name="sky_storm">Thunderstorm</string>
+
+    <string name="footer_attribution">Weather data: Open-Meteo.com (CC BY 4.0)</string>
+</resources>
