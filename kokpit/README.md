@@ -36,6 +36,31 @@ Ekranda hızın kaynağı küçük bir etiketle gösterilir (GPS / ARAÇ / OBD).
 > iOS'ta devir şimdilik yok: iPhone, Bluetooth Classic adaptörlere bağlanamaz; BLE (Bluetooth 4.0) adaptör
 > desteği ayrı bir adım olarak eklenebilir.
 
+## Kişiselleştirme
+
+Başlıktaki ayar düğmesi veya ana ekrandaki *Kişiselleştir* kartı:
+
+- **Görünüm:** Otomatik (gün doğumu–batımına göre, hava verisi yoksa telefonun ayarı), Gündüz, Gece
+- **Vurgu rengi:** Kehribar, Nane, Buz, Gül, Lavanta, Limon, Mercan, Kar (gündüz modunda okunurluk için otomatik koyulaşır)
+- **Canlı sahne:** gerçek video görüntüleri, kesintisiz döngü; üst kartta ya da tüm ekranın arka planında (karartma ayarlı)
+- **Aracım:** kendi fotoğrafın, GIF'in veya videon
+- **Birimler:** metrik / imperyal
+
+### Sahne kaynakları
+
+Tüm sahneler Wikimedia Commons'tan; lisansları atıf gerektirmese de uygulama içinde gösterilir.
+
+| Sahne | Kaynak | Lisans |
+|---|---|---|
+| Kamp ateşi | Mostafameraji — *Fire آتش 10* | CC0 |
+| Gökyüzü | Extemporalist — *Timelapse of Clouds over Bellevue Canyon* | CC0 |
+| Gün batımı | National Park Service — *Timelapse Joshua Tree Clouds and Sunset* | Kamu malı |
+| Kuş sürüsü | U.S. Fish and Wildlife Service — *Sooty Tern … Midway Atoll* | Kamu malı |
+| Akvaryum | Chandroshni — *The artificial aquatic ecosystem* | CC0 |
+| Kuzey ışıkları | Christer Olsen — *Time-lapse of Aurora Borealis in Norway* | CC0 |
+
+Videolar 720p H.264, 10–19 sn; uçları 1 sn'lik geçişle birleştirildiği için döngüde atlama yoktur.
+
 ## Hareketli görseller hakkında
 
 Widget'lara GIF/video koymak platformlarca engellenir: Android ana ekran widget'ları ve iOS widget'ları
