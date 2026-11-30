@@ -9,6 +9,8 @@ import com.mutemetkafasi.kokpit.data.SettingsStore
 import com.mutemetkafasi.kokpit.data.TripState
 import com.mutemetkafasi.kokpit.data.TripTracker
 import com.mutemetkafasi.kokpit.data.UserSettings
+import com.mutemetkafasi.kokpit.data.Vehicle
+import com.mutemetkafasi.kokpit.data.VehicleState
 import com.mutemetkafasi.kokpit.data.WeatherSnapshot
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
@@ -24,6 +26,10 @@ abstract class CarScreenBase(carContext: CarContext) : Screen(carContext) {
     protected var settings = UserSettings()
     protected var weather: WeatherSnapshot? = null
     protected var trip = TripState()
+    protected var vehicle = VehicleState()
+
+    /** Gösterilecek hız: OBD > araç sensörü > GPS. */
+    protected val speedMs: Float get() = Vehicle.bestSpeed(vehicle, trip.speedMs).first
     protected var loaded = false
 
     /** Ekranın hızla ilgilenip ilgilenmediği; ilgilenmiyorsa hız değişimi yenileme tetiklemez. */
@@ -43,9 +49,10 @@ abstract class CarScreenBase(carContext: CarContext) : Screen(carContext) {
                 }
                 if (followsSpeed) launch {
                     var lastKey: Any? = null
-                    TripTracker.state.collect {
-                        trip = it
-                        val key = tripKey(it)
+                    combine(TripTracker.state, Vehicle.state) { t, v -> t to v }.collect { (t, v) ->
+                        trip = t
+                        vehicle = v
+                        val key = listOf(tripKey(t), (speedMs * 3.6f).toInt(), (v.rpm ?: -1) / 100, v.obd)
                         if (key != lastKey) { lastKey = key; invalidate() }
                         delay(1500)
                     }

@@ -27,6 +27,9 @@ enum class Accent(val argb: Long, val labelRes: Int) {
 data class UserSettings(
     val accent: Accent = Accent.AMBER,
     val imperial: Boolean = false,
+    /** Eşleştirilmiş OBD-II adaptörünün Bluetooth adresi ve adı. */
+    val obdAddress: String? = null,
+    val obdName: String? = null,
 )
 
 data class TripSummary(
@@ -49,12 +52,16 @@ class SettingsStore(private val context: Context) {
         val tripMax = doublePreferencesKey("trip_max")
         val tripEnded = longPreferencesKey("trip_ended")
         val tripCount = intPreferencesKey("trip_count")
+        val obdAddress = stringPreferencesKey("obd_address")
+        val obdName = stringPreferencesKey("obd_name")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
         UserSettings(
             accent = p[Keys.accent]?.let { runCatching { Accent.valueOf(it) }.getOrNull() } ?: Accent.AMBER,
             imperial = p[Keys.imperial] ?: false,
+            obdAddress = p[Keys.obdAddress],
+            obdName = p[Keys.obdName],
         )
     }
 
@@ -78,6 +85,10 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setAccent(accent: Accent) = context.dataStore.edit { it[Keys.accent] = accent.name }
     suspend fun setImperial(imperial: Boolean) = context.dataStore.edit { it[Keys.imperial] = imperial }
+    suspend fun setObd(address: String?, name: String?) = context.dataStore.edit {
+        if (address == null) { it.remove(Keys.obdAddress); it.remove(Keys.obdName) }
+        else { it[Keys.obdAddress] = address; it[Keys.obdName] = name ?: address }
+    }
     suspend fun saveWeather(w: WeatherSnapshot) = context.dataStore.edit { it[Keys.weatherJson] = w.toJson() }
 
     suspend fun saveTrip(t: TripSummary) = context.dataStore.edit {

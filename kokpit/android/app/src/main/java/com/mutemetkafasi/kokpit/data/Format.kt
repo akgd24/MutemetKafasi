@@ -26,6 +26,9 @@ object Fmt {
         return if (h > 0) String.format(Locale.getDefault(), "%d:%02d", h, m) else if (tr) "$m dk" else "$m min"
     }
 
+    /** 2350 → "2.350" (tr) / "2,350" (en) */
+    fun rpm(v: Int): String = String.format(Locale.getDefault(), "%,d", v)
+
     fun temp(t: Double): String = "${t.roundToInt()}°"
 
     fun windUnit(imperial: Boolean) = speedUnit(imperial)

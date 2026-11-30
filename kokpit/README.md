@@ -20,6 +20,29 @@ Android ana ekranı ve iPhone ana/kilit ekranında çalışan widget uygulaması
   için kartlar bitmap olarak çizilip şablonlara verilir.
 - Örnek görüntüler: [`store/`](store/) klasöründe.
 
+## Hız ve devir
+
+| Veri | Kaynak | Gerekli |
+|---|---|---|
+| Hız | 1) OBD-II adaptörü → 2) aracın hız sensörü (Android Auto) → 3) telefonun GPS'i | Hiçbiri (GPS her zaman var) |
+| Motor devri | OBD-II adaptörü (PID `010C`) | ELM327 uyumlu Bluetooth OBD-II adaptörü (~200–500 TL) |
+
+Android Auto ve CarPlay, üçüncü taraf uygulamalara motor devrini **vermez**; Android Auto yalnızca hızı,
+yakıt seviyesini ve kilometreyi açar. Bu yüzden devir göstergesi için adaptör gerekir: direksiyonun altındaki
+OBD soketine takılır, telefonla bir kez eşleştirilir, sonra Kokpit'te *Sürüş → Devir* satırından seçilir.
+Android Auto açılınca veya telefonda sürüş başlayınca adaptöre kendiliğinden bağlanılır.
+Ekranda hızın kaynağı küçük bir etiketle gösterilir (GPS / ARAÇ / OBD).
+
+> iOS'ta devir şimdilik yok: iPhone, Bluetooth Classic adaptörlere bağlanamaz; BLE (Bluetooth 4.0) adaptör
+> desteği ayrı bir adım olarak eklenebilir.
+
+## Hareketli görseller hakkında
+
+Widget'lara GIF/video koymak platformlarca engellenir: Android ana ekran widget'ları ve iOS widget'ları
+yalnızca durağan görsel çizer; Android Auto ve CarPlay ise sürüş güvenliği nedeniyle hareketli içeriğe izin vermez
+(Google'ın araç uygulaması kalitesi kuralları animasyonlu görselleri açıkça yasaklar). Telefon uygulamasının
+kendi içinde animasyon serbesttir (göstergeler zaten animasyonlu dolar).
+
 ## Android
 
 ```bash

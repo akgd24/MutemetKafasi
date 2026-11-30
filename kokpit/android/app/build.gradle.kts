@@ -80,6 +80,8 @@ dependencies {
 
     // Android Auto (Car App Library)
     implementation("androidx.car.app:app:1.7.0")
+    // Android Auto'da araç verisi (hız) için
+    implementation("androidx.car.app:app-projected:1.7.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20250517")

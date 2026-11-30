@@ -75,4 +75,20 @@
     <string name="sky_storm">Fırtına</string>
 
     <string name="footer_attribution">Hava durumu verisi: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="rpm_label">DEVİR</string>
+    <string name="rpm_unit">d/dk</string>
+    <string name="rpm_title">Motor devri</string>
+    <string name="source_gps">GPS</string>
+    <string name="source_car">ARAÇ</string>
+    <string name="source_obd">OBD</string>
+    <string name="obd_connect">Devir göstergesi için OBD-II adaptörü bağla</string>
+    <string name="obd_connecting">%1$s bağlanıyor…</string>
+    <string name="obd_error">%1$s bağlanamadı, yeniden deneniyor</string>
+    <string name="obd_waiting">%1$s bağlı · motor verisi bekleniyor</string>
+    <string name="obd_saved">%1$s · sürüş başlayınca bağlanır</string>
+    <string name="obd_title">OBD-II adaptörü</string>
+    <string name="obd_help">Aracın motor devrini görmek için ELM327 uyumlu bir Bluetooth OBD-II adaptörü gerekir. Adaptörü direksiyonun altındaki OBD soketine tak, telefonun Bluetooth ayarlarından eşleştir (PIN genelde 1234 veya 0000), sonra aşağıdan seç.</string>
+    <string name="obd_no_devices">Eşleştirilmiş Bluetooth cihazı yok. Önce adaptörü telefonun Bluetooth ayarlarından eşleştir.</string>
+    <string name="obd_forget">Adaptörü unut</string>
+    <string name="close">Kapat</string>
 </resources>

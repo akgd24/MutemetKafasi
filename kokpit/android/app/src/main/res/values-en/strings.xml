@@ -73,4 +73,20 @@
     <string name="sky_storm">Thunderstorm</string>
 
     <string name="footer_attribution">Weather data: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="rpm_label">RPM</string>
+    <string name="rpm_unit">rpm</string>
+    <string name="rpm_title">Engine speed</string>
+    <string name="source_gps">GPS</string>
+    <string name="source_car">CAR</string>
+    <string name="source_obd">OBD</string>
+    <string name="obd_connect">Connect an OBD-II adapter for the rev counter</string>
+    <string name="obd_connecting">Connecting to %1$s…</string>
+    <string name="obd_error">Couldn\'t reach %1$s, retrying</string>
+    <string name="obd_waiting">%1$s connected · waiting for engine data</string>
+    <string name="obd_saved">%1$s · connects when a drive starts</string>
+    <string name="obd_title">OBD-II adapter</string>
+    <string name="obd_help">To see engine RPM you need an ELM327-compatible Bluetooth OBD-II adapter. Plug it into the OBD port under the steering wheel, pair it in your phone\'s Bluetooth settings (PIN is usually 1234 or 0000), then pick it below.</string>
+    <string name="obd_no_devices">No paired Bluetooth devices. Pair the adapter in your phone\'s Bluetooth settings first.</string>
+    <string name="obd_forget">Forget adapter</string>
+    <string name="close">Close</string>
 </resources>

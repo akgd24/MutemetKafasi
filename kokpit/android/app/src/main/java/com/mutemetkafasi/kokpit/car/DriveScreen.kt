@@ -20,10 +20,10 @@ class DriveScreen(carContext: CarContext) : CarScreenBase(carContext) {
         val imperial = settings.imperial
         val accent = settings.accent.colorInt
         val unit = Fmt.speedUnit(imperial)
-        val speed = Fmt.speed(trip.speedMs, imperial)
+        val speed = Fmt.speed(speedMs, imperial)
         val pane = Pane.Builder()
             .setImage(
-                renderer.speedPanel(speed, if (imperial) 120f else 200f, unit, Fmt.compass(trip.bearing), accent).carIcon()
+                renderer.speedPanel(speed, if (imperial) 120f else 200f, unit, Fmt.compass(trip.bearing), accent, vehicle.rpm).carIcon()
             )
             .addRow(
                 Row.Builder().setTitle(c.getString(R.string.drive_distance))
@@ -35,6 +35,14 @@ class DriveScreen(carContext: CarContext) : CarScreenBase(carContext) {
                     .addText(Fmt.duration(trip.elapsedMillis()))
                     .setImage(c.tintedIcon(R.drawable.ic_clock, accent)).build()
             )
+        vehicle.rpm?.let { rpm ->
+            pane.addRow(
+                Row.Builder().setTitle(c.getString(R.string.rpm_title))
+                    .addText("${Fmt.rpm(rpm)} ${c.getString(R.string.rpm_unit)}")
+                    .setImage(c.tintedIcon(R.drawable.ic_gauge, accent)).build()
+            )
+        }
+        pane
             .addRow(
                 Row.Builder().setTitle(c.getString(R.string.drive_max))
                     .addText("${Fmt.speed(trip.maxSpeedMs, imperial)} $unit")

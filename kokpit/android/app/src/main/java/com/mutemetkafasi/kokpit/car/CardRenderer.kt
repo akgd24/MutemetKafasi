@@ -165,7 +165,10 @@ class CardRenderer(private val context: Context) {
     }
 
     /** Sürüş detay ekranındaki büyük gösterge. */
-    fun speedPanel(speed: Int, max: Float, unit: String, heading: String, accent: Int, width: Int = 960, height: Int = 600): Bitmap {
+    fun speedPanel(
+        speed: Int, max: Float, unit: String, heading: String, accent: Int, rpm: Int? = null,
+        width: Int = 960, height: Int = 600,
+    ): Bitmap {
         val b = createBitmap(width, height)
         val c = Canvas(b)
         val W = width.toFloat(); val H = height.toFloat()
@@ -180,7 +183,38 @@ class CardRenderer(private val context: Context) {
             Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ColorUtils.setAlphaComponent(accent, 36) },
         )
         c.drawText(heading, W / 2, H * 0.78f + 41f, chip)
+        if (rpm != null) c.revBar(rpm, RectF(W - 300f, 56f, W - 48f, 82f), accent)
         return b
+    }
+
+    /** Parçalı devir çubuğu (sağ üst köşe); üstünde değer. */
+    private fun Canvas.revBar(rpm: Int, r: RectF, accent: Int, max: Int = 8000, redline: Int = 6500) {
+        val red = 0xFFFF5A5F.toInt()
+        val n = 16
+        val gap = 5f
+        val w = (r.width() - gap * (n - 1)) / n
+        val lit = (rpm.toFloat() / max * n).coerceIn(0f, n.toFloat())
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        for (i in 0 until n) {
+            val inRed = (i + 1f) / n * max > redline
+            val on = i < lit
+            p.color = when {
+                on && inRed -> red
+                on -> accent
+                inRed -> ColorUtils.setAlphaComponent(red, 46)
+                else -> outline
+            }
+            val x = r.left + i * (w + gap)
+            drawRoundRect(RectF(x, r.top, x + w, r.bottom), 5f, 5f, p)
+        }
+        val unitPaint = paint(muted, 26f, regular, Paint.Align.RIGHT)
+        val unitText = context.getString(com.mutemetkafasi.kokpit.R.string.rpm_unit)
+        val baseline = r.bottom + 48f
+        drawText(unitText, r.right, baseline, unitPaint)
+        drawText(
+            com.mutemetkafasi.kokpit.data.Fmt.rpm(rpm), r.right - unitPaint.measureText(unitText) - 10f, baseline,
+            paint(if (rpm >= redline) red else text, 40f, medium, Paint.Align.RIGHT),
+        )
     }
 
     private fun String.toMinutes(): Int? =

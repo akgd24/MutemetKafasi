@@ -57,4 +57,15 @@ class WeatherParseTest {
         assertEquals("km/h", Fmt.speedUnit(false))
         assertEquals("SW", Fmt.compass(225f))
     }
+
+    @Test
+    fun parsesElm327Responses() {
+        assertEquals(1726, Elm.parseRpm("41 0C 1A F8 \r\r"))
+        assertEquals(1726, Elm.parseRpm("410C1AF8"))
+        assertEquals(85, Elm.parseSpeed("41 0D 55"))
+        assertEquals(null, Elm.parseRpm("NO DATA"))
+        assertEquals(null, Elm.parseSpeed("SEARCHING...\rUNABLE TO CONNECT"))
+        // Bazı adaptörler önce "SEARCHING..." yazar, sonra yanıtı verir.
+        assertEquals(3000, Elm.parseRpm("SEARCHING...\r41 0C 2E E0"))
+    }
 }

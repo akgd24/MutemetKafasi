@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -59,7 +60,11 @@ import androidx.compose.ui.unit.sp
 import com.mutemetkafasi.kokpit.R
 import com.mutemetkafasi.kokpit.data.Accent
 import com.mutemetkafasi.kokpit.data.Fmt
+import com.mutemetkafasi.kokpit.data.ObdStatus
 import com.mutemetkafasi.kokpit.data.Sky
+import com.mutemetkafasi.kokpit.data.SpeedSource
+import com.mutemetkafasi.kokpit.data.Vehicle
+import com.mutemetkafasi.kokpit.data.VehicleState
 import com.mutemetkafasi.kokpit.data.TripState
 import com.mutemetkafasi.kokpit.data.TripSummary
 import com.mutemetkafasi.kokpit.data.UserSettings
@@ -295,20 +300,28 @@ fun DriveCard(
     imperial: Boolean,
     canTrack: Boolean,
     onToggle: () -> Unit,
+    vehicle: VehicleState = VehicleState(),
+    obdName: String? = null,
+    onObd: () -> Unit = {},
 ) {
     val accent = LocalAccent.current
     val now = rememberNow()
+    val (speedMs, source) = Vehicle.bestSpeed(vehicle, trip.speedMs)
     KCard {
-        SectionLabel(stringResource(R.string.label_drive))
+        SectionLabel(stringResource(R.string.label_drive)) {
+            if (trip.active || source != SpeedSource.GPS) SourceChip(source)
+        }
         Spacer(Modifier.height(8.dp))
         val maxScale = if (imperial) 120f else 200f
         Speedometer(
-            value = Fmt.speed(trip.speedMs, imperial),
+            value = Fmt.speed(speedMs, imperial),
             max = maxScale,
             unit = Fmt.speedUnit(imperial),
             heading = if (trip.active) Fmt.compass(trip.bearing) else null,
             modifier = Modifier.fillMaxWidth().aspectRatio(1.3f),
         )
+        ObdRow(vehicle, obdName, onObd)
+        Spacer(Modifier.height(16.dp))
         if (trip.active) {
             val elapsedMs = remember(now, trip) { trip.elapsedMillis() }
             Row {
@@ -344,6 +357,96 @@ fun DriveCard(
                     stringResource(if (canTrack) R.string.drive_start else R.string.location_allow),
                     fontWeight = FontWeight.SemiBold,
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SourceChip(source: SpeedSource) {
+    val label = when (source) {
+        SpeedSource.GPS -> R.string.source_gps
+        SpeedSource.CAR -> R.string.source_car
+        SpeedSource.OBD -> R.string.source_obd
+    }
+    Text(
+        stringResource(label), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp,
+        color = K.muted,
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(K.surfaceHi)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+    )
+}
+
+/** Devir satırı: adaptör bağlıysa devir çubuğu, değilse bağlantı düğmesi. */
+@Composable
+private fun ObdRow(vehicle: VehicleState, obdName: String?, onObd: () -> Unit) {
+    val rpm = vehicle.rpm
+    if (vehicle.obd == ObdStatus.CONNECTED && rpm != null) {
+        RevBar(rpm, Modifier.fillMaxWidth().clickable(onClick = onObd))
+        return
+    }
+    val status = when {
+        obdName == null -> stringResource(R.string.obd_connect)
+        vehicle.obd == ObdStatus.CONNECTING -> stringResource(R.string.obd_connecting, obdName)
+        vehicle.obd == ObdStatus.ERROR -> stringResource(R.string.obd_error, obdName)
+        vehicle.obd == ObdStatus.CONNECTED -> stringResource(R.string.obd_waiting, obdName)
+        else -> stringResource(R.string.obd_saved, obdName)
+    }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(K.surfaceHi)
+            .clickable(onClick = onObd).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.rpm_label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = K.faint, letterSpacing = 1.sp)
+        Spacer(Modifier.width(12.dp))
+        Text(status, fontSize = 13.sp, color = K.muted, modifier = Modifier.weight(1f))
+        Icon(painterResource(R.drawable.ic_bluetooth), null, tint = LocalAccent.current, modifier = Modifier.size(18.dp))
+    }
+}
+
+/**
+ * Yarış arabalarındaki vites ışığı gibi parçalı devir çubuğu.
+ * Kırmızı bölge 6.500 d/dk'nın üstü; çubuk yanıp sönmez (sürüşte dikkat dağıtmasın diye).
+ */
+@Composable
+fun RevBar(rpm: Int, modifier: Modifier = Modifier, max: Int = 8000, redline: Int = 6500) {
+    val accent = LocalAccent.current
+    val red = Color(0xFFFF5A5F)
+    val segments = 24
+    val lit by animateFloatAsState((rpm.toFloat() / max).coerceIn(0f, 1f) * segments, tween(250), label = "rpm")
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(stringResource(R.string.rpm_label), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = K.muted, letterSpacing = 1.sp)
+            Spacer(Modifier.weight(1f))
+            Text(
+                "%,d".format(rpm).replace(',', '.'), style = K.numeral, fontSize = 22.sp, letterSpacing = 0.sp,
+                color = if (rpm >= redline) red else K.text,
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(stringResource(R.string.rpm_unit), fontSize = 12.sp, color = K.muted, modifier = Modifier.padding(bottom = 3.dp))
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(Modifier.fillMaxWidth().height(14.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            for (i in 0 until segments) {
+                val inRed = (i + 1f) / segments * max > redline
+                val on = i < lit
+                Box(
+                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(3.dp))
+                        .background(
+                            when {
+                                on && inRed -> red
+                                on -> accent
+                                inRed -> red.copy(alpha = 0.18f)
+                                else -> K.outline
+                            }
+                        )
+                )
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Row(Modifier.fillMaxWidth()) {
+            listOf("0", "2", "4", "6", "8").forEachIndexed { i, t ->
+                Text(t, fontSize = 10.sp, color = K.faint, modifier = Modifier.weight(if (i == 4) 0.01f else 1f))
             }
         }
     }

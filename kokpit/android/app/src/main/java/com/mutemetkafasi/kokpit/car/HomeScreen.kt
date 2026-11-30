@@ -56,11 +56,11 @@ class HomeScreen(carContext: CarContext) : CarScreenBase(carContext) {
         )
 
         // Sürüş
-        val speed = Fmt.speed(trip.speedMs, imperial)
+        val speed = Fmt.speed(speedMs, imperial)
         val unit = Fmt.speedUnit(imperial)
         items.addItem(
             GridItem.Builder()
-                .setTitle("$speed $unit")
+                .setTitle("$speed $unit" + (vehicle.rpm?.let { " · ${Fmt.rpm(it)} ${c.getString(R.string.rpm_unit)}" } ?: ""))
                 .setText(
                     if (trip.active) "${Fmt.distance(trip.distanceMeters, imperial)} ${Fmt.distanceUnit(imperial)} · ${Fmt.duration(trip.elapsedMillis())}"
                     else c.getString(R.string.label_drive_title)

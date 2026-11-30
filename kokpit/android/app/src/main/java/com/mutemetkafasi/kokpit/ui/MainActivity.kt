@@ -1,7 +1,12 @@
 package com.mutemetkafasi.kokpit.ui
 
 import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.core.content.ContextCompat
+import com.mutemetkafasi.kokpit.data.ObdClient
+import com.mutemetkafasi.kokpit.data.Vehicle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -56,6 +61,8 @@ fun KokpitRoot() {
     val weather by store.weather.collectAsStateWithLifecycle(null)
     val lastTrip by store.lastTrip.collectAsStateWithLifecycle(null)
     val trip by TripTracker.state.collectAsStateWithLifecycle()
+    val vehicle by Vehicle.state.collectAsStateWithLifecycle()
+    var showObd by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     var hasLocation by remember { mutableStateOf(Locator.hasPermission(app)) }
@@ -79,6 +86,21 @@ fun KokpitRoot() {
         permission.launch(
             arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         )
+    }
+
+    val btPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> if (granted) showObd = true }
+    val openObd = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            ContextCompat.checkSelfPermission(app, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
+        ) btPermission.launch(Manifest.permission.BLUETOOTH_CONNECT) else showObd = true
+    }
+
+    // Telefonda sürüş başlarken kayıtlı adaptör varsa devir için bağlan.
+    LaunchedEffect(trip.active, settings.obdAddress) {
+        val addr = settings.obdAddress
+        if (trip.active && addr != null) ObdClient.start(app, addr, settings.obdName)
     }
 
     LaunchedEffect(hasLocation, settings.imperial) {
@@ -114,6 +136,9 @@ fun KokpitRoot() {
                     imperial = settings.imperial,
                     canTrack = hasLocation,
                     onToggle = { if (hasLocation) TripTracker.togglePhone(app) else askLocation() },
+                    vehicle = vehicle,
+                    obdName = settings.obdName,
+                    onObd = openObd,
                 )
             }
             item { CarCard() }
@@ -125,6 +150,25 @@ fun KokpitRoot() {
                 )
             }
             item { Footer() }
+        }
+        if (showObd) {
+            ObdPickerDialog(
+                connectedName = settings.obdName,
+                onPick = { d ->
+                    showObd = false
+                    scope.launch {
+                        store.setObd(d.address, d.name)
+                        ObdClient.stop()
+                        ObdClient.start(app, d.address, d.name)
+                    }
+                },
+                onForget = {
+                    showObd = false
+                    ObdClient.stop()
+                    scope.launch { store.setObd(null, null) }
+                },
+                onDismiss = { showObd = false },
+            )
         }
     }
 }

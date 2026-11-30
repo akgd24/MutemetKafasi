@@ -17,6 +17,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.mutemetkafasi.kokpit.car.CardRenderer
 import com.mutemetkafasi.kokpit.data.Accent
 import com.mutemetkafasi.kokpit.data.HourPoint
+import com.mutemetkafasi.kokpit.data.ObdStatus
+import com.mutemetkafasi.kokpit.data.VehicleState
 import com.mutemetkafasi.kokpit.data.TripState
 import com.mutemetkafasi.kokpit.data.TripSummary
 import com.mutemetkafasi.kokpit.data.UserSettings
@@ -64,6 +66,8 @@ class ScreenshotTest {
                     DriveCard(
                         trip = TripState(active = true, speedMs = 23.6f, distanceMeters = 18_400.0, maxSpeedMs = 31f, bearing = 40f),
                         lastTrip = null, imperial = false, canTrack = true, onToggle = {},
+                        vehicle = VehicleState(carSpeedMs = 23.6f, obdSpeedMs = 23.6f, rpm = 2350, obd = ObdStatus.CONNECTED, obdDevice = "OBDII"),
+                        obdName = "OBDII",
                     )
                     CarCard()
                     SettingsCard(UserSettings(accent = accent), {}, {})
@@ -82,7 +86,7 @@ class ScreenshotTest {
         compose.setContent {
             KokpitTheme(Color(Accent.ICE.colorInt)) {
                 Column(Modifier.width(411.dp).background(K.bg).padding(16.dp)) {
-                    DriveCard(TripState(), TripSummary(42_300.0, 47 * 60_000L, 33f, 0L), false, true) {}
+                    DriveCard(TripState(), TripSummary(42_300.0, 47 * 60_000L, 33f, 0L), false, true, onToggle = {})
                 }
             }
         }
@@ -97,6 +101,6 @@ class ScreenshotTest {
         save("car_tile_speed", r.speedTile(85, 200f, "km/sa", a))
         save("car_tile_sun", r.sunTile(weather, a, 14 * 60))
         save("car_panel_weather", r.weatherPanel(weather, a))
-        save("car_panel_speed", r.speedPanel(85, 200f, "km/sa", "KD", a))
+        save("car_panel_speed", r.speedPanel(85, 200f, "km/sa", "KD", a, rpm = 2350))
     }
 }

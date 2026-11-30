@@ -5,10 +5,20 @@ import android.content.pm.ApplicationInfo
 import androidx.car.app.CarAppService
 import androidx.car.app.Screen
 import androidx.car.app.Session
+import androidx.car.app.hardware.CarHardwareManager
+import androidx.car.app.hardware.common.CarValue
+import androidx.car.app.hardware.common.OnCarDataAvailableListener
+import androidx.car.app.hardware.info.Speed
 import androidx.car.app.validation.HostValidator
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import com.mutemetkafasi.kokpit.data.ObdClient
+import com.mutemetkafasi.kokpit.data.SettingsStore
 import com.mutemetkafasi.kokpit.data.TripTracker
+import com.mutemetkafasi.kokpit.data.Vehicle
+import kotlinx.coroutines.launch
 
 class KokpitCarAppService : CarAppService() {
     override fun createHostValidator(): HostValidator =
@@ -24,11 +34,43 @@ class KokpitCarAppService : CarAppService() {
 }
 
 class KokpitSession : Session() {
+    private var startedObd = false
+
+    /** Aracın kendi hız sensörü. Desteklemeyen araçlarda değer gelmez, GPS kullanılır. */
+    private val speedListener = OnCarDataAvailableListener<Speed> { s ->
+        val v = s.displaySpeedMetersPerSecond.takeIf { it.status == CarValue.STATUS_SUCCESS }?.value
+            ?: s.rawSpeedMetersPerSecond.takeIf { it.status == CarValue.STATUS_SUCCESS }?.value
+        Vehicle.setCarSpeed(v?.let { kotlin.math.abs(it) })
+    }
+
     init {
-        // Araç ekranı açık olduğu sürece yolculuk kaydı tutulur.
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) = TripTracker.acquire(carContext)
-            override fun onStop(owner: LifecycleOwner) = TripTracker.release()
+            override fun onStart(owner: LifecycleOwner) {
+                // Araç ekranı açık olduğu sürece yolculuk kaydı tutulur.
+                TripTracker.acquire(carContext)
+                runCatching {
+                    carContext.getCarService(CarHardwareManager::class.java).carInfo
+                        .addSpeedListener(ContextCompat.getMainExecutor(carContext), speedListener)
+                }
+                // Kayıtlı OBD-II adaptörü varsa devir için otomatik bağlan.
+                lifecycleScope.launch {
+                    val s = SettingsStore(carContext).current()
+                    if (s.obdAddress != null && !ObdClient.isRunning) {
+                        ObdClient.start(carContext, s.obdAddress, s.obdName)
+                        startedObd = true
+                    }
+                }
+            }
+
+            override fun onStop(owner: LifecycleOwner) {
+                TripTracker.release()
+                runCatching {
+                    carContext.getCarService(CarHardwareManager::class.java).carInfo
+                        .removeSpeedListener(speedListener)
+                }
+                Vehicle.setCarSpeed(null)
+                if (startedObd) { ObdClient.stop(); startedObd = false }
+            }
         })
     }
 
