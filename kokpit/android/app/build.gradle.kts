@@ -75,6 +75,9 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.3.0")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
 
+    // Canlı sahneler ve kullanıcı videoları için kesintisiz döngü oynatıcı
+    implementation("androidx.media3:media3-exoplayer:1.11.1")
+
     // Ana ekran widget'ları
     implementation("androidx.glance:glance-appwidget:1.2.0")
 

@@ -19,12 +19,26 @@ enum class Accent(val argb: Long, val labelRes: Int) {
     AMBER(0xFFFFB547, com.mutemetkafasi.kokpit.R.string.accent_amber),
     MINT(0xFF3EE0A1, com.mutemetkafasi.kokpit.R.string.accent_mint),
     ICE(0xFF6CC6FF, com.mutemetkafasi.kokpit.R.string.accent_ice),
-    ROSE(0xFFFF6B8B, com.mutemetkafasi.kokpit.R.string.accent_rose);
+    ROSE(0xFFFF6B8B, com.mutemetkafasi.kokpit.R.string.accent_rose),
+    LAVENDER(0xFFB79CFF, com.mutemetkafasi.kokpit.R.string.accent_lavender),
+    LIME(0xFFC6F432, com.mutemetkafasi.kokpit.R.string.accent_lime),
+    CORAL(0xFFFF8A5B, com.mutemetkafasi.kokpit.R.string.accent_coral),
+    SNOW(0xFFE6EBF2, com.mutemetkafasi.kokpit.R.string.accent_snow);
 
     val colorInt: Int get() = argb.toInt()
 }
 
+/** Gündüz / gece görünümü. Otomatik: gün doğumu–batımına göre (hava verisi yoksa sistem ayarı). */
+enum class ThemeMode { AUTO, DAY, NIGHT }
+
 data class UserSettings(
+    val theme: ThemeMode = ThemeMode.AUTO,
+    /** Seçili canlı sahne (Scene.name) veya null. */
+    val scene: String? = null,
+    /** Sahne tüm ekranın arka planında oynasın mı. */
+    val sceneBackground: Boolean = false,
+    /** Arka plan sahnesinin karartma oranı (0 = hiç, 1 = tamamen). */
+    val sceneDim: Float = 0.55f,
     val accent: Accent = Accent.AMBER,
     val imperial: Boolean = false,
     /** Eşleştirilmiş OBD-II adaptörünün Bluetooth adresi ve adı. */
@@ -54,6 +68,10 @@ class SettingsStore(private val context: Context) {
         val tripCount = intPreferencesKey("trip_count")
         val obdAddress = stringPreferencesKey("obd_address")
         val obdName = stringPreferencesKey("obd_name")
+        val theme = stringPreferencesKey("theme")
+        val scene = stringPreferencesKey("scene")
+        val sceneBg = booleanPreferencesKey("scene_bg")
+        val sceneDim = androidx.datastore.preferences.core.floatPreferencesKey("scene_dim")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -62,6 +80,10 @@ class SettingsStore(private val context: Context) {
             imperial = p[Keys.imperial] ?: false,
             obdAddress = p[Keys.obdAddress],
             obdName = p[Keys.obdName],
+            theme = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.AUTO,
+            scene = p[Keys.scene],
+            sceneBackground = p[Keys.sceneBg] ?: false,
+            sceneDim = p[Keys.sceneDim] ?: 0.55f,
         )
     }
 
@@ -84,6 +106,12 @@ class SettingsStore(private val context: Context) {
     suspend fun currentTrip(): TripSummary? = lastTrip.first()
 
     suspend fun setAccent(accent: Accent) = context.dataStore.edit { it[Keys.accent] = accent.name }
+    suspend fun setTheme(t: ThemeMode) = context.dataStore.edit { it[Keys.theme] = t.name }
+    suspend fun setScene(scene: String?) = context.dataStore.edit {
+        if (scene == null) it.remove(Keys.scene) else it[Keys.scene] = scene
+    }
+    suspend fun setSceneBackground(on: Boolean) = context.dataStore.edit { it[Keys.sceneBg] = on }
+    suspend fun setSceneDim(v: Float) = context.dataStore.edit { it[Keys.sceneDim] = v }
     suspend fun setImperial(imperial: Boolean) = context.dataStore.edit { it[Keys.imperial] = imperial }
     suspend fun setObd(address: String?, name: String?) = context.dataStore.edit {
         if (address == null) { it.remove(Keys.obdAddress); it.remove(Keys.obdName) }

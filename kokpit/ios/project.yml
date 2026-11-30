@@ -16,10 +16,12 @@ targets:
     type: application
     platform: iOS
     sources:
-      - App
+      - path: App
+        excludes: ["Scenes/**"]
       - Shared
     resources:
       - path: App/Assets.xcassets
+      - path: App/Scenes
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mutemetkafasi.kokpit
@@ -29,7 +31,6 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Kokpit
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Bulunduğun yerin hava durumunu ve sürüş hızını göstermek için konumun kullanılır. Konum cihazında kalır."
         INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "Sürüş kaydı, uygulama arka plandayken de mesafeyi ölçebilsin diye konumu kullanır."

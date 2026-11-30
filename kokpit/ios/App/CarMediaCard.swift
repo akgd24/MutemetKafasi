@@ -7,6 +7,8 @@ import UniformTypeIdentifiers
 /// "Aracım" kartı: fotoğraf, GIF ya da kısa video seçilir; kartın içinde sessiz ve döngüde oynar.
 struct CarMediaCard: View {
     @Environment(AppModel.self) private var model
+    var scene: LiveScene? = nil
+    var onPickScene: () -> Void = {}
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selection: PhotosPickerItem?
     @State private var media = CarMediaStore.current()
@@ -27,10 +29,10 @@ struct CarMediaCard: View {
                     }
                 }
                 .id(media.url)
-                LinearGradient(colors: [.clear, K.bg.opacity(0.85)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 96)
+                LinearGradient(colors: [.clear, Color(hex: 0x0A0C10).opacity(0.85)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 110)
                 HStack(spacing: 8) {
-                    Text("ARACIM").font(.caption.weight(.medium)).tracking(1.4).foregroundStyle(K.text)
+                    Text("ARACIM").font(.caption.weight(.medium)).tracking(1.4).foregroundStyle(Color(hex: 0xF2F4F7))
                     Spacer()
                     PhotosPicker(selection: $selection, matching: .any(of: [.images, .videos])) {
                         chip("Değiştir")
@@ -38,22 +40,45 @@ struct CarMediaCard: View {
                     Button { CarMediaStore.clear(); self.media = nil } label: { chip("Kaldır") }
                 }
                 .padding(16)
-            } else {
-                PhotosPicker(selection: $selection, matching: .any(of: [.images, .videos])) {
-                    VStack(spacing: 6) {
-                        Image(systemName: "photo").font(.system(size: 26)).foregroundStyle(accent)
-                            .frame(width: 64, height: 64)
-                            .background(accent.opacity(pulse ? 0.28 : 0.10), in: Circle())
-                            .padding(.bottom, 8)
-                        Text("Aracını ekle").font(.system(size: 17, weight: .semibold)).foregroundStyle(K.text)
-                        Text(failed ? "Dosya eklenemedi. 60 MB'tan küçük bir dosya seç."
-                                    : "Fotoğraf, GIF ya da kısa video seç; burada döngüde oynar.")
-                            .font(.footnote).foregroundStyle(K.muted).multilineTextAlignment(.center)
+            } else if let scene {
+                SceneView(scene: scene, playing: !reduceMotion)
+                LinearGradient(colors: [.clear, Color(hex: 0x0A0C10).opacity(0.85)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 110)
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("SAHNE").font(.caption.weight(.medium)).tracking(1.4).foregroundStyle(Color(hex: 0xC9D0DA))
+                        Text(scene.label).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color(hex: 0xF2F4F7))
                     }
-                    .padding(20)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Spacer()
+                    Button(action: onPickScene) { chip("Sahne") }
+                    PhotosPicker(selection: $selection, matching: .any(of: [.images, .videos])) { chip("Kendi videon") }
                 }
-                .buttonStyle(.plain)
+                .padding(16)
+            } else {
+                VStack(spacing: 6) {
+                    PhotosPicker(selection: $selection, matching: .any(of: [.images, .videos])) {
+                        VStack(spacing: 6) {
+                            Image(systemName: "photo").font(.system(size: 26)).foregroundStyle(accent)
+                                .frame(width: 64, height: 64)
+                                .background(accent.opacity(pulse ? 0.28 : 0.10), in: Circle())
+                                .padding(.bottom, 8)
+                            Text("Aracını ekle").font(.system(size: 17, weight: .semibold)).foregroundStyle(K.text)
+                            Text(failed ? "Dosya eklenemedi. 60 MB'tan küçük bir dosya seç."
+                                        : "Fotoğraf, GIF ya da kısa video seç; burada döngüde oynar.")
+                                .font(.footnote).foregroundStyle(K.muted).multilineTextAlignment(.center)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    Button(action: onPickScene) {
+                        Text("ya da canlı sahne seç").font(.footnote.weight(.semibold)).foregroundStyle(accent)
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background(accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 8)
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .onAppear {
                     guard !reduceMotion else { return }
                     withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { pulse = true }
@@ -79,10 +104,10 @@ struct CarMediaCard: View {
     }
 
     private func chip(_ text: LocalizedStringKey) -> some View {
-        Text(text).font(.footnote.weight(.semibold)).foregroundStyle(K.text)
+        Text(text).font(.footnote.weight(.semibold)).foregroundStyle(Color(hex: 0xF2F4F7))
             .padding(.horizontal, 12).padding(.vertical, 7)
-            .background(K.bg.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(K.outline))
+            .background(Color(hex: 0x0A0C10).opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.white.opacity(0.25)))
     }
 }
 

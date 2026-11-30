@@ -29,7 +29,7 @@ fun bondedDevices(context: Context): List<BtDevice> = runCatching {
     context.getSystemService(BluetoothManager::class.java)?.adapter?.bondedDevices.orEmpty()
         .map { BtDevice(it.name ?: it.address, it.address) }
         // OBD adaptörleri genelde "OBD", "ELM", "Vgate", "Veepeak" gibi adlar taşır; onları başa al.
-        .sortedByDescending { d -> listOf("OBD", "ELM", "VGATE", "VEEPEAK", "KONNWEI").any { d.name.uppercase().contains(it) } }
+        .sortedByDescending { d -> listOf("OBD", "ELM", "VGATE", "VEEPEAK", "KONNWEI").any { d.name.uppercase(java.util.Locale.ROOT).contains(it) } }
 }.getOrDefault(emptyList())
 
 /** Eşleştirilmiş Bluetooth cihazlarından OBD-II adaptörünü seçtiren pencere. */

@@ -2,25 +2,45 @@ import SwiftUI
 
 struct DashboardView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var customizing = false
+
+    private var backgroundScene: LiveScene? { model.sceneBackground ? model.scene : nil }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
-                HeaderView()
-                CarMediaCard()
+                HeaderView(onCustomize: { customizing = true })
+                // Sahne arka plandaysa üst kartta ikinci kez gösterilmez.
+                CarMediaCard(scene: backgroundScene == nil ? model.scene : nil, onPickScene: { customizing = true })
                 ClockCard(weather: model.weather)
                 if !model.hasLocation { LocationCard() }
                 WeatherCard()
                 DriveCard()
                 CarCard()
-                SettingsCard()
+                CustomizeEntryCard { customizing = true }
                 Text("Hava durumu verisi: Open-Meteo.com (CC BY 4.0)")
                     .font(.caption).foregroundStyle(K.faint).padding(.top, 8)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
-        .background(K.bg.ignoresSafeArea())
+        .background {
+            ZStack {
+                K.bg
+                if let scene = backgroundScene {
+                    SceneView(scene: scene, playing: !reduceMotion)
+                    K.bg.opacity(model.sceneDim)
+                }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(isPresented: $customizing) {
+            CustomizeView()
+                .environment(model)
+                .preferredColorScheme(model.colorScheme())
+                .tint(model.accent.color)
+        }
         .task {
             if model.hasLocation { await model.refreshIfStale() } else { model.requestPermission() }
         }
@@ -30,12 +50,15 @@ struct DashboardView: View {
 // MARK: - Ortak parçalar
 
 struct KCard<Content: View>: View {
+    @Environment(AppModel.self) private var model
     @ViewBuilder var content: Content
     var body: some View {
+        // Arka planda sahne oynarken kartlar yarı saydam olur.
+        let translucent = model.sceneBackground && model.scene != nil
         VStack(alignment: .leading, spacing: 0) { content }
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(K.surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .background(K.surface.opacity(translucent ? 0.8 : 1), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(K.outline, lineWidth: 1))
     }
 }
@@ -79,6 +102,7 @@ struct Stat: View {
 
 struct HeaderView: View {
     @Environment(AppModel.self) private var model
+    var onCustomize: () -> Void = {}
     var body: some View {
         TimelineView(.everyMinute) { ctx in
             HStack {
@@ -87,9 +111,12 @@ struct HeaderView: View {
                     Text(greeting(ctx.date)).font(.system(size: 26, weight: .semibold)).foregroundStyle(K.text)
                 }
                 Spacer()
-                Image(systemName: "gauge.with.dots.needle.67percent")
-                    .font(.system(size: 20)).foregroundStyle(model.accent.color)
-                    .frame(width: 44, height: 44).background(K.surfaceHi, in: Circle())
+                Button(action: onCustomize) {
+                    Image(systemName: "slider.vertical.3")
+                        .font(.system(size: 18, weight: .medium)).foregroundStyle(model.accent.color)
+                        .frame(width: 44, height: 44).background(K.surfaceHi, in: Circle())
+                }
+                .accessibilityLabel("Kişiselleştir")
             }
             .padding(.horizontal, 4).padding(.vertical, 8)
         }
@@ -159,7 +186,7 @@ struct LocationCard: View {
             Text("Bulunduğun yerin hava durumunu ve sürüş hızını gösterebilmek için konumuna ihtiyaç var. Konumun cihazında kalır; yalnızca hava durumu için yaklaşık koordinat Open-Meteo'ya gönderilir.")
                 .font(.system(size: 15)).foregroundStyle(K.muted).padding(.vertical, 12)
             Button("İzin ver") { model.requestPermission() }
-                .buttonStyle(.borderedProminent).foregroundStyle(K.bg)
+                .buttonStyle(.borderedProminent).foregroundStyle(K.onAccent)
         }
     }
 }
@@ -260,7 +287,7 @@ struct DriveCard: View {
                       systemImage: model.trip.active ? "stop.fill" : "play.fill")
                     .font(.system(size: 16, weight: .semibold))
                     .frame(maxWidth: .infinity, minHeight: 52)
-                    .foregroundStyle(model.trip.active ? accent : K.bg)
+                    .foregroundStyle(model.trip.active ? accent : K.onAccent)
                     .background(model.trip.active ? Color.clear : accent, in: Capsule())
                     .overlay(Capsule().strokeBorder(accent, lineWidth: model.trip.active ? 1 : 0))
             }
@@ -378,38 +405,39 @@ struct CarCard: View {
     }
 }
 
-// MARK: - Ayarlar
+// MARK: - Kişiselleştir kısayolu
 
-struct SettingsCard: View {
+struct CustomizeEntryCard: View {
     @Environment(AppModel.self) private var model
+    let onOpen: () -> Void
+
     var body: some View {
-        @Bindable var model = model
-        KCard {
-            SectionLabel("Ayarlar")
-            Text("Vurgu rengi").font(.footnote).foregroundStyle(K.muted).padding(.top, 14)
-            HStack(spacing: 12) {
-                ForEach(Accent.allCases) { a in
-                    Button { model.accent = a } label: {
-                        VStack(spacing: 6) {
-                            Circle().fill(a.color).frame(width: 30, height: 30)
-                                .padding(5)
-                                .overlay(Circle().strokeBorder(a == model.accent ? a.color : .clear, lineWidth: 2))
-                            Text(a.label).font(.caption).foregroundStyle(a == model.accent ? K.text : K.muted)
-                        }
-                        .frame(maxWidth: .infinity)
+        Button(action: onOpen) {
+            KCard {
+                SectionLabel("Kişiselleştir")
+                HStack(spacing: 14) {
+                    ZStack {
+                        K.surfaceHi
+                        if let p = model.scene?.poster { Image(uiImage: p).resizable().scaledToFill() }
                     }
-                    .buttonStyle(.plain)
+                    .frame(width: 72, height: 48)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(model.scene?.label ?? "Sahne yok").font(.system(size: 16, weight: .semibold)).foregroundStyle(K.text)
+                        HStack(spacing: 0) {
+                            Text(model.theme.label)
+                            Text(" · ")
+                            Text(model.accent.label)
+                        }
+                        .font(.footnote).foregroundStyle(K.muted)
+                    }
+                    Spacer()
+                    Circle().fill(model.accent.color).frame(width: 14, height: 14)
                 }
+                .padding(.top, 14)
             }
-            .padding(.top, 10)
-            Text("Birimler").font(.footnote).foregroundStyle(K.muted).padding(.top, 18)
-            Picker("Birimler", selection: $model.imperial) {
-                Text("Metrik (km, °C)").tag(false)
-                Text("İmperyal (mi, °F)").tag(true)
-            }
-            .pickerStyle(.segmented)
-            .padding(.top, 10)
         }
+        .buttonStyle(.plain)
     }
 }
 

@@ -4,6 +4,14 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.mutemetkafasi.kokpit.data.Scene
+import com.mutemetkafasi.kokpit.data.ThemeMode
+import com.mutemetkafasi.kokpit.data.WeatherSnapshot
+import java.time.LocalTime
 import androidx.core.content.ContextCompat
 import com.mutemetkafasi.kokpit.data.ObdClient
 import com.mutemetkafasi.kokpit.data.Vehicle
@@ -41,11 +49,39 @@ import com.mutemetkafasi.kokpit.data.UserSettings
 import com.mutemetkafasi.kokpit.data.WeatherRepository
 import kotlinx.coroutines.launch
 
+/**
+ * Otomatik modda: hava verisindeki gün doğumu/batımına göre; veri yoksa telefonun sistem ayarı.
+ * Arabalardaki far sensörlü gösterge paneli gibi davranır.
+ */
+fun isNight(mode: ThemeMode, weather: WeatherSnapshot?, systemDark: Boolean, now: LocalTime = LocalTime.now()): Boolean =
+    when (mode) {
+        ThemeMode.DAY -> false
+        ThemeMode.NIGHT -> true
+        ThemeMode.AUTO -> {
+            val rise = weather?.sunrise?.let { runCatching { LocalTime.parse(it) }.getOrNull() }
+            val set = weather?.sunset?.let { runCatching { LocalTime.parse(it) }.getOrNull() }
+            if (rise != null && set != null) now.isBefore(rise) || !now.isBefore(set) else systemDark
+        }
+    }
+
+/** Dakikada bir değişen değer; otomatik modun gün doğumu/batımında kendiliğinden geçmesi için. */
+@Composable
+private fun rememberMinute(): Long {
+    var minute by remember { mutableStateOf(System.currentTimeMillis() / 60_000) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(60_000 - System.currentTimeMillis() % 60_000)
+            minute = System.currentTimeMillis() / 60_000
+        }
+    }
+    return minute
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(K.bg.toArgb()),
-            navigationBarStyle = SystemBarStyle.dark(K.bg.toArgb()),
+            statusBarStyle = SystemBarStyle.dark(NightPalette.bg.toArgb()),
+            navigationBarStyle = SystemBarStyle.dark(NightPalette.bg.toArgb()),
         )
         super.onCreate(savedInstanceState)
         setContent { KokpitRoot() }
@@ -63,6 +99,17 @@ fun KokpitRoot() {
     val trip by TripTracker.state.collectAsStateWithLifecycle()
     val vehicle by Vehicle.state.collectAsStateWithLifecycle()
     var showObd by remember { mutableStateOf(false) }
+    var customizing by rememberSaveable { mutableStateOf(false) }
+    val systemDark = isSystemInDarkTheme()
+    val now = rememberMinute()
+    val night = remember(settings.theme, weather, now, systemDark) { isNight(settings.theme, weather, systemDark) }
+    val scene = Scene.of(settings.scene)
+    val activity = ctx as? ComponentActivity
+    LaunchedEffect(night) {
+        val bar = if (night) SystemBarStyle.dark(NightPalette.bg.toArgb())
+        else SystemBarStyle.light(DayPalette.bg.toArgb(), NightPalette.bg.toArgb())
+        activity?.enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
+    }
     val scope = rememberCoroutineScope()
 
     var hasLocation by remember { mutableStateOf(Locator.hasPermission(app)) }
@@ -107,9 +154,32 @@ fun KokpitRoot() {
         if (hasLocation) refresh(force = false) else askLocation()
     }
 
-    KokpitTheme(accent = Color(settings.accent.colorInt)) {
+    val actions = CustomizeActions(
+        onTheme = { scope.launch { store.setTheme(it) } },
+        onAccent = { scope.launch { store.setAccent(it); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) } },
+        onScene = { scope.launch { store.setScene(it?.name) } },
+        onSceneBackground = { scope.launch { store.setSceneBackground(it) } },
+        onSceneDim = { scope.launch { store.setSceneDim(it) } },
+        onImperial = { scope.launch { store.setImperial(it) } },
+    )
+    BackHandler(enabled = customizing) { customizing = false }
+
+    KokpitTheme(accent = Color(settings.accent.colorInt), night = night) {
+      val background = scene != null && settings.sceneBackground
+      K.translucent = background
+      if (customizing) {
+        CustomizeScreen(settings, actions, onBack = { customizing = false })
+      } else Box(Modifier.fillMaxSize().background(K.bg)) {
+        if (background && scene != null) {
+            androidx.compose.foundation.Image(
+                androidx.compose.ui.res.painterResource(scene.posterRes), null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+            )
+            VideoLoop(scene.uri(ctx), Modifier.fillMaxSize(), playing = rememberMotionEnabled())
+            Box(Modifier.fillMaxSize().background(K.bg.copy(alpha = settings.sceneDim)))
+        }
         LazyColumn(
-            modifier = Modifier.fillMaxSize().background(K.bg),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 start = 16.dp, end = 16.dp,
                 top = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() + 8.dp,
@@ -117,8 +187,9 @@ fun KokpitRoot() {
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Header() }
-            item { CarMediaCard() }
+            item { Header(onCustomize = { customizing = true }) }
+            // Sahne arka plandaysa üstte ikinci kez göstermeye gerek yok.
+            item { CarMediaCard(scene = if (background) null else scene, onPickScene = { customizing = true }) }
             item { ClockCard(weather) }
             if (!hasLocation) item { LocationCard(onAllow = askLocation) }
             item {
@@ -143,15 +214,10 @@ fun KokpitRoot() {
                 )
             }
             item { CarCard() }
-            item {
-                SettingsCard(
-                    settings = settings,
-                    onAccent = { scope.launch { store.setAccent(it); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) } },
-                    onImperial = { scope.launch { store.setImperial(it) } },
-                )
-            }
+            item { CustomizeEntryCard(settings, night, onOpen = { customizing = true }) }
             item { Footer() }
         }
+      }
         if (showObd) {
             ObdPickerDialog(
                 connectedName = settings.obdName,

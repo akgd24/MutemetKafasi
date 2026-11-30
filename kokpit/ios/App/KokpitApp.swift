@@ -6,10 +6,12 @@ struct KokpitApp: App {
 
     var body: some Scene {
         WindowGroup {
-            DashboardView()
-                .environment(model)
-                .preferredColorScheme(.dark)
-                .tint(model.accent.color)
+            TimelineView(.everyMinute) { ctx in
+                DashboardView()
+                    .environment(model)
+                    .preferredColorScheme(model.colorScheme(at: ctx.date))
+                    .tint(model.accent.color)
+            }
         }
     }
 }

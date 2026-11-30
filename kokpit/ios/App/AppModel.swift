@@ -1,6 +1,7 @@
 import CoreLocation
 import Foundation
 import Observation
+import SwiftUI
 
 struct TripState {
     var active = false
@@ -24,6 +25,33 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
     var accent: Accent = SharedStore.accent {
         didSet { SharedStore.accent = accent; SharedStore.reloadWidgets() }
     }
+    var theme: ThemeMode = SharedStore.theme {
+        didSet { SharedStore.theme = theme }
+    }
+    var scene: LiveScene? = LiveScene(rawValue: SharedStore.scene ?? "") {
+        didSet { SharedStore.scene = scene?.rawValue }
+    }
+    var sceneBackground: Bool = SharedStore.sceneBackground {
+        didSet { SharedStore.sceneBackground = sceneBackground }
+    }
+    var sceneDim: Double = SharedStore.sceneDim {
+        didSet { SharedStore.sceneDim = sceneDim }
+    }
+
+    /// Otomatik modda gün doğumu/batımına göre; hava verisi yoksa sistem görünümü (nil).
+    func colorScheme(at date: Date = .now) -> ColorScheme? {
+        switch theme {
+        case .day: return .light
+        case .night: return .dark
+        case .auto:
+            guard let w = weather else { return nil }
+            let f = DateFormatter(); f.dateFormat = "HH:mm"
+            let now = f.string(from: date)
+            // "HH:mm" dizgeleri sözlük sırasıyla da doğru karşılaştırılır.
+            return (now < w.sunrise || now >= w.sunset) ? .dark : .light
+        }
+    }
+
     var imperial: Bool = SharedStore.imperial {
         didSet { SharedStore.imperial = imperial; Task { await refresh() } }
     }

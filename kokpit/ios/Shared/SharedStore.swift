@@ -36,6 +36,22 @@ enum SharedStore {
         get { Accent(rawValue: defaults.string(forKey: "accent") ?? "") ?? .amber }
         set { defaults.set(newValue.rawValue, forKey: "accent") }
     }
+    static var theme: ThemeMode {
+        get { ThemeMode(rawValue: defaults.string(forKey: "theme") ?? "") ?? .auto }
+        set { defaults.set(newValue.rawValue, forKey: "theme") }
+    }
+    static var scene: String? {
+        get { defaults.string(forKey: "scene") }
+        set { defaults.set(newValue, forKey: "scene") }
+    }
+    static var sceneBackground: Bool {
+        get { defaults.bool(forKey: "sceneBackground") }
+        set { defaults.set(newValue, forKey: "sceneBackground") }
+    }
+    static var sceneDim: Double {
+        get { defaults.object(forKey: "sceneDim") as? Double ?? 0.55 }
+        set { defaults.set(newValue, forKey: "sceneDim") }
+    }
     static var imperial: Bool {
         get { defaults.bool(forKey: "imperial") }
         set { defaults.set(newValue, forKey: "imperial") }

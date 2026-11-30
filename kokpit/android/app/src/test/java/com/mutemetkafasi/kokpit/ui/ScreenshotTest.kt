@@ -3,6 +3,7 @@ package com.mutemetkafasi.kokpit.ui
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -70,7 +71,7 @@ class ScreenshotTest {
                         obdName = "OBDII",
                     )
                     CarCard()
-                    SettingsCard(UserSettings(accent = accent), {}, {})
+                    CustomizeEntryCard(UserSettings(accent = accent, scene = "FIRE"), night = true, onOpen = {})
                 }
             }
         }
@@ -148,6 +149,46 @@ class ScreenshotTest {
         }
         compose.mainClock.advanceTimeBy(950) // 250 ms gecikme + 700 ms yükseliş: tepe noktası
         save("phone_ignition_peak", compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    private fun customize(night: Boolean, name: String) {
+        compose.setContent {
+            KokpitTheme(Color(Accent.AMBER.colorInt), night = night) {
+                Box(Modifier.width(411.dp)) {
+                    CustomizeScreen(
+                        UserSettings(scene = com.mutemetkafasi.kokpit.data.Scene.FIRE.name, sceneBackground = true,
+                            theme = if (night) com.mutemetkafasi.kokpit.data.ThemeMode.NIGHT else com.mutemetkafasi.kokpit.data.ThemeMode.DAY),
+                        CustomizeActions({}, {}, {}, {}, {}, {}), onBack = {},
+                    )
+                }
+            }
+        }
+        save(name, compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    @Test fun customizeNight() = customize(true, "customize_night")
+
+    @Test fun customizeDay() = customize(false, "customize_day")
+
+    @Test
+    fun phoneDay() {
+        com.mutemetkafasi.kokpit.data.CarMedia.clear(ApplicationProvider.getApplicationContext())
+        compose.setContent {
+            KokpitTheme(Color(Accent.CORAL.colorInt), night = false) {
+                Column(
+                    Modifier.width(411.dp).background(K.bg).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Header()
+                    CarMediaCard(scene = com.mutemetkafasi.kokpit.data.Scene.SKY)
+                    ClockCard(weather)
+                    WeatherCard(weather, imperial = false, loading = false, failed = false, onRefresh = {})
+                    CustomizeEntryCard(UserSettings(accent = Accent.CORAL, scene = "SKY"), night = false, onOpen = {})
+                }
+            }
+        }
+        repeat(10) { Thread.sleep(100); compose.waitForIdle() }
+        save("phone_day", compose.onRoot().captureToImage().asAndroidBitmap())
     }
 
     @Test

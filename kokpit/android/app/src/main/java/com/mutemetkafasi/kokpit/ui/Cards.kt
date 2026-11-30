@@ -61,7 +61,9 @@ import com.mutemetkafasi.kokpit.R
 import com.mutemetkafasi.kokpit.data.Accent
 import com.mutemetkafasi.kokpit.data.Fmt
 import com.mutemetkafasi.kokpit.data.ObdStatus
+import com.mutemetkafasi.kokpit.data.Scene
 import com.mutemetkafasi.kokpit.data.Sky
+import com.mutemetkafasi.kokpit.data.ThemeMode
 import com.mutemetkafasi.kokpit.data.SpeedSource
 import com.mutemetkafasi.kokpit.data.Vehicle
 import com.mutemetkafasi.kokpit.data.VehicleState
@@ -86,7 +88,7 @@ fun KCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
         modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(28.dp))
-            .background(K.surface)
+            .background(if (K.translucent) K.surface.copy(alpha = 0.80f) else K.surface)
             .border(1.dp, K.outline, RoundedCornerShape(28.dp))
             .padding(20.dp),
         content = content,
@@ -98,7 +100,7 @@ fun SectionLabel(text: String, trailing: @Composable (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(6.dp).clip(CircleShape).background(LocalAccent.current))
         Spacer(Modifier.width(8.dp))
-        Text(text.uppercase(), style = K.label, color = K.muted, modifier = Modifier.weight(1f))
+        Text(text.upper(), style = K.label, color = K.muted, modifier = Modifier.weight(1f))
         trailing?.invoke()
     }
 }
@@ -132,7 +134,7 @@ private fun rememberNow(periodMs: Long = 1000): LocalDateTime {
 // ───────────────────────────── Başlık ─────────────────────────────
 
 @Composable
-fun Header() {
+fun Header(onCustomize: () -> Unit = {}) {
     val now = rememberNow(60_000)
     val greeting = when (now.hour) {
         in 5..11 -> R.string.greeting_morning
@@ -149,10 +151,13 @@ fun Header() {
             Text(stringResource(greeting), fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = K.text)
         }
         Box(
-            Modifier.size(44.dp).clip(CircleShape).background(K.surfaceHi),
+            Modifier.size(44.dp).clip(CircleShape).background(K.surfaceHi).clickable(onClick = onCustomize),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(R.drawable.ic_gauge), null, tint = LocalAccent.current, modifier = Modifier.size(22.dp))
+            Icon(
+                painterResource(R.drawable.ic_tune), stringResource(R.string.customize_title),
+                tint = LocalAccent.current, modifier = Modifier.size(22.dp),
+            )
         }
     }
 }
@@ -213,7 +218,7 @@ fun LocationCard(onAllow: () -> Unit) {
         Spacer(Modifier.height(14.dp))
         Button(
             onClick = onAllow,
-            colors = ButtonDefaults.buttonColors(containerColor = LocalAccent.current, contentColor = K.bg),
+            colors = ButtonDefaults.buttonColors(containerColor = LocalAccent.current, contentColor = K.onAccent),
         ) { Text(stringResource(R.string.location_allow), fontWeight = FontWeight.SemiBold) }
     }
 }
@@ -351,7 +356,7 @@ fun DriveCard(
         } else {
             Button(
                 onClick = onToggle, modifier = Modifier.fillMaxWidth().height(52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = K.bg),
+                colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = K.onAccent),
             ) {
                 Icon(painterResource(R.drawable.ic_play), null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
@@ -565,51 +570,43 @@ private fun WidgetChip(icon: Int, label: Int, modifier: Modifier, onClick: () ->
 
 // ───────────────────────────── Ayarlar ─────────────────────────────
 
+/** Ana ekrandaki kısayol: o anki görünüm, renk ve sahne; dokununca Kişiselleştir açılır. */
 @Composable
-fun SettingsCard(settings: UserSettings, onAccent: (Accent) -> Unit, onImperial: (Boolean) -> Unit) {
-    KCard {
-        SectionLabel(stringResource(R.string.label_settings))
+fun CustomizeEntryCard(settings: UserSettings, night: Boolean, onOpen: () -> Unit) {
+    val scene = Scene.of(settings.scene)
+    KCard(Modifier.clickable(onClick = onOpen)) {
+        SectionLabel(stringResource(R.string.customize_title))
         Spacer(Modifier.height(14.dp))
-        Text(stringResource(R.string.settings_accent), fontSize = 13.sp, color = K.muted)
-        Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Accent.entries.forEach { a ->
-                val selected = a == settings.accent
-                Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { onAccent(a) }.padding(vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box(
-                        Modifier.size(40.dp).clip(CircleShape)
-                            .border(2.dp, if (selected) Color(a.colorInt) else Color.Transparent, CircleShape)
-                            .padding(5.dp).clip(CircleShape).background(Color(a.colorInt)),
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        stringResource(a.labelRes), fontSize = 12.sp,
-                        color = if (selected) K.text else K.muted,
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(width = 72.dp, height = 48.dp).clip(RoundedCornerShape(12.dp)).background(K.surfaceHi),
+            ) {
+                if (scene != null) {
+                    androidx.compose.foundation.Image(
+                        painterResource(scene.posterRes), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.matchParentSize(),
                     )
                 }
             }
-        }
-        Spacer(Modifier.height(18.dp))
-        Text(stringResource(R.string.settings_units), fontSize = 13.sp, color = K.muted)
-        Spacer(Modifier.height(10.dp))
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(K.surfaceHi).padding(4.dp),
-        ) {
-            listOf(false to R.string.units_metric, true to R.string.units_imperial).forEach { (imp, label) ->
-                val selected = settings.imperial == imp
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
                 Text(
-                    stringResource(label),
-                    textAlign = TextAlign.Center,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                    color = if (selected) K.bg else K.muted,
-                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                        .background(if (selected) LocalAccent.current else Color.Transparent)
-                        .clickable { onImperial(imp) }.padding(vertical = 10.dp),
+                    scene?.let { stringResource(it.labelRes) } ?: stringResource(R.string.scene_none),
+                    fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = K.text,
+                )
+                Text(
+                    stringResource(
+                        when (settings.theme) {
+                            ThemeMode.AUTO -> R.string.theme_auto
+                            ThemeMode.DAY -> R.string.theme_day
+                            ThemeMode.NIGHT -> R.string.theme_night
+                        }
+                    ) + " · " + stringResource(if (night) R.string.theme_night else R.string.theme_day).lowercase() +
+                        " · " + stringResource(settings.accent.labelRes),
+                    fontSize = 13.sp, color = K.muted,
                 )
             }
+            Box(Modifier.size(14.dp).clip(CircleShape).background(LocalAccent.current))
         }
     }
 }

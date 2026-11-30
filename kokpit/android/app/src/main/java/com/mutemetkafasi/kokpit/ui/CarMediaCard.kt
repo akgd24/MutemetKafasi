@@ -7,7 +7,6 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.widget.ImageView
-import android.widget.VideoView
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -60,6 +59,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.mutemetkafasi.kokpit.R
 import com.mutemetkafasi.kokpit.data.CarMedia
+import com.mutemetkafasi.kokpit.data.Scene
+import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -70,7 +71,7 @@ import java.io.File
  * kartın içinde sessiz ve döngüde oynar. Galeri seçici (Photo Picker) izin istemez.
  */
 @Composable
-fun CarMediaCard() {
+fun CarMediaCard(scene: Scene? = null, onPickScene: () -> Unit = {}) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val motion = rememberMotionEnabled()
@@ -96,23 +97,39 @@ fun CarMediaCard() {
     ) {
         when {
             busy -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = LocalAccent.current)
-            media == null -> EmptyMedia(onPick = pick)
+            media == null && scene != null -> {
+                androidx.compose.foundation.Image(
+                    painterResource(scene.posterRes), null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+                )
+                VideoLoop(scene.uri(ctx), Modifier.fillMaxSize(), playing = motion)
+                Shade()
+                Row(
+                    Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.scene_label).upper(), style = K.label, color = OverlayMuted)
+                        Text(stringResource(scene.labelRes), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = OverlayText)
+                    }
+                    MediaButton(R.string.scene_change, onClick = onPickScene)
+                    Spacer(Modifier.width(8.dp))
+                    MediaButton(R.string.media_add_own, onClick = pick)
+                }
+            }
+            media == null -> EmptyMedia(onPick = pick, onPickScene = onPickScene)
             else -> {
                 key(media.file.path) {
-                    if (media.kind == CarMedia.Kind.VIDEO) LoopingVideo(media.file, motion)
+                    if (media.kind == CarMedia.Kind.VIDEO) VideoLoop(Uri.fromFile(media.file), Modifier.fillMaxSize(), motion)
                     else AnimatedImage(media.file, motion)
                 }
-                // Alt kenarda okunabilirlik için yumuşak karartma ve başlık
-                Box(
-                    Modifier.fillMaxWidth().height(96.dp).align(Alignment.BottomCenter)
-                        .background(Brush.verticalGradient(listOf(Color.Transparent, K.bg.copy(alpha = 0.85f)))),
-                )
+                Shade()
                 Row(
                     Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        stringResource(R.string.media_title).uppercase(), style = K.label, color = K.text,
+                        stringResource(R.string.media_title).upper(), style = K.label, color = OverlayText,
                         modifier = Modifier.weight(1f),
                     )
                     MediaButton(R.string.media_change, onClick = pick)
@@ -124,19 +141,31 @@ fun CarMediaCard() {
     }
 }
 
+/** Görüntü üstündeki yazılar her görünümde açık renk kalır; altta yumuşak karartma okunurluğu sağlar. */
+private val OverlayText = Color(0xFFF2F4F7)
+private val OverlayMuted = Color(0xFFC9D0DA)
+
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.Shade() {
+    Box(
+        Modifier.fillMaxWidth().height(110.dp).align(Alignment.BottomCenter)
+            .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD90A0C10)))),
+    )
+}
+
 @Composable
 private fun MediaButton(label: Int, onClick: () -> Unit) {
     Text(
-        stringResource(label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = K.text,
-        modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(K.bg.copy(alpha = 0.6f))
-            .border(1.dp, K.outline, RoundedCornerShape(12.dp)).clickable(onClick = onClick)
+        stringResource(label), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = OverlayText,
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0x990A0C10))
+            .border(1.dp, Color(0x40FFFFFF), RoundedCornerShape(12.dp)).clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
     )
 }
 
 /** Boş durum: yavaşça "nefes alan" vurgu halkası ve ekleme çağrısı. */
 @Composable
-private fun EmptyMedia(onPick: () -> Unit) {
+private fun EmptyMedia(onPick: () -> Unit, onPickScene: () -> Unit) {
     val accent = LocalAccent.current
     val motion = rememberMotionEnabled()
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
@@ -156,6 +185,13 @@ private fun EmptyMedia(onPick: () -> Unit) {
         Text(stringResource(R.string.media_empty_title), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = K.text)
         Spacer(Modifier.height(4.dp))
         Text(stringResource(R.string.media_empty_body), fontSize = 13.sp, color = K.muted)
+        Spacer(Modifier.height(12.dp))
+        Text(
+            stringResource(R.string.scene_pick_cta), fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            color = accent,
+            modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(accent.copy(alpha = 0.12f))
+                .clickable(onClick = onPickScene).padding(horizontal = 14.dp, vertical = 8.dp),
+        )
     }
 }
 
@@ -195,22 +231,3 @@ internal fun decode(file: File): Drawable? = runCatching {
     }
 }.getOrNull()
 
-/** Kısa video: sessiz, döngüde. */
-@Composable
-private fun LoopingVideo(file: File, motion: Boolean) {
-    AndroidView(
-        factory = { c ->
-            VideoView(c).apply {
-                setOnPreparedListener { mp ->
-                    mp.isLooping = true
-                    mp.setVolume(0f, 0f)
-                    mp.setVideoScalingMode(android.media.MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
-                    if (motion) start() else seekTo(1)
-                }
-                setVideoPath(file.path)
-            }
-        },
-        modifier = Modifier.fillMaxSize(),
-        onRelease = { it.stopPlayback() },
-    )
-}
