@@ -2,27 +2,40 @@
 
 Küçük, özgün bir tarayıcı oyununu adım adım geliştirip her aşamayı paylaşıyorum.
 
+- Oyunun kaynağı: `oyun-gunlugu/evrak-yagmuru/index.html` (tek dosya)
+- Sitedeki sayfası: `/oyun` (`src/pages/oyun.astro` aynı dosyayı kullanır)
+- Okurlar için günlük: `src/content/blog/oyun-gunlugu-evrak-yagmuru.md`
+
 ## Gün 1: Oynanabilir ilk sürüm
-
-**Fikir:** Bir mutemetin masasına durmadan evrak yağıyor. Altta bir klasör var ve onu üç şerit arasında kaydırıyorsun. Doğru evrakları yakalıyorsun, sahtelerden kaçıyorsun.
-
-**Bugün yapılanlar**
 - Üç şeritli, tuval (canvas) tabanlı oyun döngüsü kuruldu.
 - Dört evrak türü eklendi:
   - BORDRO: +10 puan
   - FATURA: +5 puan
   - KAHVE: +1 sabır
   - SAHTE: −1 sabır
-- Mesai saati 09:00'da başlıyor, 17:00'de bitiyor (yaklaşık 90 saniye). Gün ilerledikçe evraklar hızlanıyor ve sıklaşıyor.
-- Üst üste 5 doğru yakalamada seri bonusu devreye giriyor ve puanlar ×2 sayılıyor. Kaçırılan bir bordro seriyi bozuyor.
-- Klavye (← → / A D), dokunmatik tuşlar ve ekrana dokunma ile kontrol edilebiliyor.
-- En yüksek puan tarayıcıda saklanıyor.
-- Görsel kimlik: defter kâğıdı zemin, dolma kalem mavisi, ıslak imza kırmızısı.
+- Mesai saati 09:00'da başlıyor, 17:00'de bitiyor. Gün ilerledikçe evraklar hızlanıyor.
+- Üst üste 5 doğru yakalamada seri bonusu (×2) devreye giriyor.
+- Klavye, dokunmatik tuşlar ve ekrana dokunma ile kontrol edilebiliyor. En yüksek puan tarayıcıda saklanıyor.
 
-**Paylaşım için içerik notu:** "Bir mutemet bir günde kaç bordro yetiştirir?" sorusuyla 15 saniyelik bir oynanış videosu çekilebilir.
+## Gün 2: Ses, müdür, hafta, site sayfası
+- **Ses efektleri:** Web Audio ile üretiliyor, dosya yok.
+  - Bordro yakalayınca zımba, fatura yakalayınca damga sesi.
+  - Sahte evrakta uyarı sesi.
+  - Evrak düşerken kâğıt hışırtısı, müdür gelirken alarm, gün sonunda kapanış sesi.
+  - Ses düğmesi ve M kısayolu var; tercih saklanıyor.
+- **Müdür geliyor:**
+  - 1,6 saniyelik uyarının ardından ekran kararıyor.
+  - Sonraki 6 saniye boyunca sadece bordro düşüyor. Bordrolar daha hızlı ve sık geliyor, tanesi 15 puan.
+- **Haftanın günleri:**
+  - Pazartesi: ısınma
+  - Salı: fatura yağmuru
+  - Çarşamba: sahte evrak operasyonu
+  - Perşembe: iki müdür denetimi
+  - Cuma: 19:00'a kadar fazla mesai
+  - Gün sonu özetinin ardından sonraki güne geçiliyor. Sabır biterse hafta bitiyor. En iyi hafta puanı saklanıyor.
+- **Site:** `/oyun` sayfası eklendi, menüye "Oyun" bağlantısı kondu ve günlük blog yazısı yayımlandı.
 
-**Sıradaki adımlar (Gün 2 adayları)**
-- Ses efektleri: zımba, damga, kâğıt hışırtısı.
-- "Müdür geliyor" olayı: kısa süre ekran kararıyor, sadece bordrolar düşüyor.
-- Haftanın günleri: her gün yeni bir kural (Cuma: fazla mesai).
-- Oyunu MutemetKafası sitesine bir sayfa olarak eklemek.
+## Gün 3 adayları
+- Zor mod (4 şerit)
+- Ziyaretçiler arası skor tablosu
+- Yılbaşı "ikramiye haftası"

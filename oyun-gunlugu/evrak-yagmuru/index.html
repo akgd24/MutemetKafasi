@@ -9,16 +9,19 @@
 :root{
   --desk:#2f3b35;        /* koyu masa yeşili */
   --desk-2:#26302b;
+  --line:#415048;
   --paper:#eef1e6;       /* defter kâğıdı */
   --rule:#b9cdb3;        /* defter çizgisi */
   --ink:#1d2b52;         /* dolma kalem mavisi */
   --stamp:#c2362b;       /* ıslak imza kırmızısı */
   --brass:#d9b45a;       /* zımba pirinci */
+  --dim:#a9b8ad;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --mono:"Courier Prime", "Courier New", ui-monospace, monospace;
   color-scheme:dark;
 }
-html,body{height:100%}
+[hidden]{display:none!important}
+html,body{min-height:100%}
 body{
   background:var(--desk);
   background-image:radial-gradient(circle at 30% 0%, #3a4840 0, var(--desk) 55%, var(--desk-2) 100%);
@@ -30,36 +33,47 @@ body{
   box-sizing:border-box;
 }
 .wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;margin:0;letter-spacing:-.02em}
 h1 span{color:var(--brass)}
-.tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#a9b8ad}
+.sound{background:var(--desk-2);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.week span{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:4px 0;border-radius:4px;background:var(--desk-2);color:var(--dim);border:1px solid transparent}
+.week span.done{color:var(--paper);border-color:var(--line)}
+.week span.now{background:var(--brass);color:var(--ink);font-weight:700}
 .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.hud div{background:var(--desk-2);border:1px solid #415048;border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
+.hud div{background:var(--desk-2);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
 .hud b{font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--paper)}
-.hud small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#a9b8ad}
+.hud small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .stage{position:relative;width:100%;max-width:100%;aspect-ratio:3/4;border-radius:4px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(238,241,230,.93);color:var(--ink)}
-.overlay h2{font-family:var(--display);font-weight:800;font-size:1.7rem;margin:0;text-wrap:balance}
-.overlay p{margin:0;max-width:30ch;line-height:1.45;font-size:.95rem}
-.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;text-align:left;font-size:.85rem}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:rgba(238,241,230,.95);color:var(--ink);overflow-y:auto}
+.overlay h2{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:0;text-wrap:balance}
+.overlay p{margin:0;max-width:32ch;line-height:1.45;font-size:.92rem}
+.rule{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stamp)}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;text-align:left;font-size:.82rem}
 .legend span:nth-child(odd){font-weight:700}
+.legend .bad{color:var(--stamp)}
+.tally{display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-size:.85rem;text-align:left;font-variant-numeric:tabular-nums;min-width:210px}
+.tally span:nth-child(even){text-align:right;font-weight:700}
+.tally .sum{border-top:1px dashed var(--ink);padding-top:4px}
 .stampbig{font-family:var(--display);font-weight:800;color:var(--stamp);border:3px solid var(--stamp);padding:4px 12px;transform:rotate(-6deg);letter-spacing:.06em}
 button{font:inherit;cursor:pointer}
 .primary{background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:12px 22px;font-family:var(--display);font-weight:600;font-size:1.05rem}
-.primary:focus-visible,.pad button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.primary:focus-visible,.pad button:focus-visible,.sound:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .pad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pad button{background:var(--desk-2);color:var(--paper);border:1px solid #4a5a51;border-radius:8px;padding:14px;font-size:1.3rem;font-weight:700}
 .pad button:active{background:#3d4b44}
-.hint{font-size:.75rem;color:#a9b8ad;text-align:center;margin:0}
+.hint{font-size:.75rem;color:var(--dim);text-align:center;margin:0}
 </style>
 
 <div class="wrap">
   <header>
     <h1>Evrak <span>Yağmuru</span></h1>
-    <span class="tag">Oyun günlüğü · Gün 1</span>
+    <button class="sound" id="soundBtn" aria-pressed="true">Ses: açık</button>
   </header>
+
+  <div class="week" id="week" aria-label="Haftanın günleri"></div>
 
   <div class="hud" aria-live="polite">
     <div><small>Saat</small><b id="clock">09:00</b></div>
@@ -69,22 +83,13 @@ button{font:inherit;cursor:pointer}
 
   <div class="stage">
     <canvas id="cv" aria-label="Oyun alanı"></canvas>
-    <div class="overlay" id="startOv">
-      <h2>Mesai başlıyor</h2>
-      <p>Masana evrak yağıyor. Klasörü kaydırıp doğru evrakları yakala, sahtelerden uzak dur. Mesai 17:00'de biter.</p>
-      <div class="legend">
-        <span>BORDRO</span><span>+10 puan</span>
-        <span>FATURA</span><span>+5 puan</span>
-        <span>KAHVE</span><span>+1 sabır</span>
-        <span style="color:var(--stamp)">SAHTE</span><span>−1 sabır</span>
-      </div>
-      <button class="primary" id="startBtn">Mesaiye başla</button>
-    </div>
-    <div class="overlay" id="endOv" hidden>
-      <div class="stampbig" id="endStamp">MESAİ BİTTİ</div>
-      <h2 id="endTitle">Günün özeti</h2>
-      <p id="endText"></p>
-      <button class="primary" id="againBtn">Yeni gün</button>
+    <div class="overlay" id="ov">
+      <div class="stampbig" id="ovStamp" hidden></div>
+      <div class="rule" id="ovRule"></div>
+      <h2 id="ovTitle"></h2>
+      <p id="ovText"></p>
+      <div id="ovExtra"></div>
+      <button class="primary" id="ovBtn"></button>
     </div>
   </div>
 
@@ -92,80 +97,171 @@ button{font:inherit;cursor:pointer}
     <button id="leftBtn" aria-label="Sola">◀</button>
     <button id="rightBtn" aria-label="Sağa">▶</button>
   </div>
-  <p class="hint">Klavye: ← → veya A D · Dokunmatik: ekranın soluna/sağına dokun</p>
+  <p class="hint">Klavye: ← → veya A D · Dokunmatik: ekranın soluna/sağına dokun · M: ses</p>
 </div>
 
 <script>
 (() => {
   const W = 360, H = 480, LANES = 3, LANE_W = W / LANES;
-  const DAY_SECONDS = 90;           // 09:00 → 17:00 arası gerçek süre
-  const START_MIN = 9 * 60, END_MIN = 17 * 60;
+  const START_MIN = 9 * 60;
   const PLAYER_Y = H - 58;
+  const BOSS_WARN = 1.6, BOSS_LEN = 6;
 
-  const TYPES = {
-    bordro: { label: 'BORDRO', pts: 10, weight: 45 },
-    fatura: { label: 'FATURA', pts: 5,  weight: 30 },
-    sahte:  { label: 'SAHTE',  pts: 0,  weight: 20 },
-    kahve:  { label: 'KAHVE',  pts: 0,  weight: 5 },
+  const BASE = {
+    bordro: { label: 'BORDRO', pts: 10 },
+    fatura: { label: 'FATURA', pts: 5 },
+    sahte:  { label: 'SAHTE',  pts: 0 },
+    kahve:  { label: 'KAHVE',  pts: 0 },
   };
+
+  // Haftanın her günü kendi kuralıyla gelir.
+  const DAYS = [
+    { name: 'Pazartesi', short: 'Pzt', rule: 'Isınma turu',
+      desc: 'Haftanın ilk günü. Evraklar yavaş geliyor, elini alıştır.',
+      endMin: 17 * 60, secs: 70, speed: 0.8, boss: 0,
+      weights: { bordro: 45, fatura: 32, sahte: 13, kahve: 10 } },
+    { name: 'Salı', short: 'Salı', rule: 'Fatura yağmuru',
+      desc: 'Ay sonu faturaları geldi. Faturalar çoğaldı ve tanesi 8 puan.',
+      endMin: 17 * 60, secs: 80, speed: 0.95, boss: 1, pts: { fatura: 8 },
+      weights: { bordro: 25, fatura: 50, sahte: 18, kahve: 7 } },
+    { name: 'Çarşamba', short: 'Çrş', rule: 'Sahte evrak operasyonu',
+      desc: 'Piyasada sahte evrak dolaşıyor. Her üç evraktan biri sahte olabilir.',
+      endMin: 17 * 60, secs: 85, speed: 1, boss: 1,
+      weights: { bordro: 38, fatura: 22, sahte: 34, kahve: 6 } },
+    { name: 'Perşembe', short: 'Prş', rule: 'Denetim günü',
+      desc: 'Müdür bugün iki kez odaya uğrayacak. Gözü önünde bordro yetiştir.',
+      endMin: 17 * 60, secs: 90, speed: 1.1, boss: 2,
+      weights: { bordro: 42, fatura: 28, sahte: 22, kahve: 8 } },
+    { name: 'Cuma', short: 'Cuma', rule: 'Fazla mesai',
+      desc: 'Mesai 19:00\'a uzadı. Her şey daha hızlı ama kahve bol.',
+      endMin: 19 * 60, secs: 110, speed: 1.25, boss: 1,
+      weights: { bordro: 40, fatura: 24, sahte: 22, kahve: 14 } },
+  ];
 
   const css = getComputedStyle(document.documentElement);
   const C = k => css.getPropertyValue(k).trim();
-  const COL = { paper: C('--paper'), rule: C('--rule'), ink: C('--ink'), stamp: C('--stamp'), brass: C('--brass'), desk: C('--desk') };
+  const COL = { paper: C('--paper'), rule: C('--rule'), ink: C('--ink'), stamp: C('--stamp'), brass: C('--brass') };
 
   const cv = document.getElementById('cv');
   const ctx = cv.getContext('2d');
   const $ = id => document.getElementById(id);
 
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+
   function resize() {
     const r = cv.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(r.width * dpr);
-    cv.height = Math.round(r.height * dpr);
+    cv.width = Math.max(1, Math.round(r.width * dpr));
+    cv.height = Math.max(1, Math.round(r.height * dpr));
     ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
   }
   window.addEventListener('resize', resize);
 
-  let best = 0;
-  try { best = +localStorage.getItem('evrak-best') || 0; } catch (e) {}
-
-  let s; // oyun durumu
-  function newState() {
-    return { running: false, t: 0, score: 0, lives: 3, lane: 1, px: LANE_W * 1.5,
-      docs: [], spawnIn: 0.6, combo: 0, popups: [], caught: { bordro: 0, fatura: 0, sahte: 0, kahve: 0 }, flash: 0 };
+  // ---------- Ses (Web Audio ile üretilir, dosya yok) ----------
+  let actx = null;
+  let muted = store.get('evrak-muted', '0') === '1';
+  function ac() {
+    if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
   }
-  s = newState();
+  function noise(dur, freq, q, gain, delay = 0) {
+    const a = ac(); if (!a || muted) return;
+    const n = Math.floor(a.sampleRate * dur);
+    const buf = a.createBuffer(1, n, a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    const g = a.createGain(); g.gain.value = gain;
+    src.connect(f); f.connect(g); g.connect(a.destination);
+    src.start(a.currentTime + delay);
+  }
+  function tone(freq, dur, type, gain, slideTo, delay = 0) {
+    const a = ac(); if (!a || muted) return;
+    const t = a.currentTime + delay;
+    const o = a.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    const g = a.createGain();
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  const SFX = {
+    stapler() { noise(0.035, 3200, 2, 0.7); tone(1600, 0.03, 'square', 0.06); noise(0.03, 1800, 3, 0.5, 0.05); },
+    stamp()   { tone(140, 0.14, 'sine', 0.55, 45); noise(0.09, 350, 0.8, 0.6); },
+    rustle()  { noise(0.16, 2600, 0.6, 0.12); },
+    bad()     { SFX.stamp(); tone(230, 0.28, 'sawtooth', 0.12, 110, 0.05); },
+    coffee()  { tone(660, 0.09, 'triangle', 0.16); tone(990, 0.12, 'triangle', 0.13, null, 0.08); },
+    alarm()   { [0, 0.22, 0.44].forEach((d, i) => tone(i % 2 ? 520 : 760, 0.16, 'square', 0.08, null, d)); },
+    dayEnd()  { SFX.stamp(); tone(523, 0.12, 'triangle', 0.12, null, 0.15); tone(784, 0.2, 'triangle', 0.12, null, 0.27); },
+  };
+  function renderSound() {
+    $('soundBtn').textContent = muted ? 'Ses: kapalı' : 'Ses: açık';
+    $('soundBtn').setAttribute('aria-pressed', String(!muted));
+  }
+  function toggleSound() { muted = !muted; store.set('evrak-muted', muted ? '1' : '0'); renderSound(); if (!muted) SFX.coffee(); }
+
+  // ---------- Oyun durumu ----------
+  let bestWeek = +store.get('evrak-best-week', 0) || 0;
+  const week = { day: 0, total: 0, results: [] };
+  let s = null;
+
+  function newDay(i) {
+    const D = DAYS[i];
+    const boss = [];
+    for (let k = 0; k < D.boss; k++) boss.push(D.secs * (k === 0 ? (D.boss > 1 ? 0.3 : 0.45) : 0.7) + Math.random() * D.secs * 0.08);
+    return { D, running: false, t: 0, score: 0, lives: 3, lane: 1, px: LANE_W * 1.5,
+      docs: [], spawnIn: 0.8, combo: 0, popups: [], flash: 0,
+      caught: { bordro: 0, fatura: 0, sahte: 0, kahve: 0 },
+      boss, bossPhase: null, bossT: 0, bossCount: 0 };
+  }
+
+  function pts(type) { return (s.D.pts && s.D.pts[type]) || BASE[type].pts; }
+  function progress() { return Math.min(s.t / s.D.secs, 1); }
 
   function pickType() {
-    let total = 0; for (const k in TYPES) total += TYPES[k].weight;
+    if (s.bossPhase === 'active') return 'bordro';
+    const w = s.D.weights; let total = 0;
+    for (const k in w) total += w[k];
     let r = Math.random() * total;
-    for (const k in TYPES) { r -= TYPES[k].weight; if (r <= 0) return k; }
+    for (const k in w) { r -= w[k]; if (r <= 0) return k; }
     return 'bordro';
   }
-
-  function progress() { return Math.min(s.t / DAY_SECONDS, 1); }
 
   function spawn() {
     const type = pickType();
     const lane = Math.floor(Math.random() * LANES);
-    const speed = 110 + progress() * 170 + Math.random() * 30;
+    let speed = (110 + progress() * 170) * s.D.speed + Math.random() * 30;
+    if (s.bossPhase === 'active') speed *= 1.15;
     s.docs.push({ type, lane, y: -50, speed, rot: (Math.random() - .5) * .25 });
+    if (Math.random() < 0.35) SFX.rustle();
   }
 
   function move(dir) {
-    if (!s.running) return;
+    if (!s || !s.running) return;
     s.lane = Math.max(0, Math.min(LANES - 1, s.lane + dir));
   }
 
   function clockText() {
-    const m = Math.floor(START_MIN + (END_MIN - START_MIN) * progress());
+    if (!s) return '09:00';
+    const m = Math.floor(START_MIN + (s.D.endMin - START_MIN) * progress());
     return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   }
 
   function updateHud() {
     $('clock').textContent = clockText();
-    $('score').textContent = s.score;
-    $('lives').textContent = '♥'.repeat(s.lives) + '♡'.repeat(Math.max(0, 3 - s.lives));
+    $('score').textContent = s ? week.total + s.score : week.total;
+    const l = s ? s.lives : 3;
+    $('lives').textContent = '♥'.repeat(l) + '♡'.repeat(Math.max(0, 3 - l));
+  }
+
+  function renderWeek() {
+    $('week').innerHTML = DAYS.map((d, i) =>
+      `<span class="${i < week.results.length ? 'done' : ''} ${i === week.day && week.results.length === i ? 'now' : ''}">${d.short}</span>`).join('');
   }
 
   function popup(text, x, color) { s.popups.push({ text, x, y: PLAYER_Y - 20, life: 0.9, color }); }
@@ -175,25 +271,43 @@ button{font:inherit;cursor:pointer}
     s.caught[d.type]++;
     if (d.type === 'sahte') {
       s.lives--; s.combo = 0; s.flash = 0.35;
-      popup('SAHTE!', x, COL.stamp);
+      popup('SAHTE!', x, COL.stamp); SFX.bad();
     } else if (d.type === 'kahve') {
       s.lives = Math.min(3, s.lives + 1);
-      popup('+1 sabır', x, COL.ink);
+      popup('+1 sabır', x, COL.ink); SFX.coffee();
     } else {
       s.combo++;
+      let p = pts(d.type);
+      if (s.bossPhase === 'active') p = 15;
       const bonus = s.combo >= 5 ? 2 : 1;
-      const pts = TYPES[d.type].pts * bonus;
-      s.score += pts;
-      popup('+' + pts + (bonus > 1 ? ' ×2' : ''), x, COL.ink);
+      p *= bonus;
+      s.score += p;
+      popup('+' + p + (bonus > 1 ? ' ×2' : ''), x, s.bossPhase === 'active' ? COL.brass : COL.ink);
+      d.type === 'bordro' ? SFX.stapler() : SFX.stamp();
+    }
+  }
+
+  function updateBoss(dt) {
+    if (s.bossPhase === null && s.boss.length && s.t >= s.boss[0]) {
+      s.boss.shift(); s.bossPhase = 'warn'; s.bossT = BOSS_WARN; s.bossCount++; SFX.alarm();
+    } else if (s.bossPhase) {
+      s.bossT -= dt;
+      if (s.bossT <= 0) {
+        if (s.bossPhase === 'warn') { s.bossPhase = 'active'; s.bossT = BOSS_LEN; s.spawnIn = 0.2; }
+        else { s.bossPhase = null; }
+      }
     }
   }
 
   function update(dt) {
     s.t += dt;
+    updateBoss(dt);
     s.spawnIn -= dt;
     if (s.spawnIn <= 0) {
       spawn();
-      s.spawnIn = Math.max(0.32, 0.95 - progress() * 0.6) * (0.75 + Math.random() * 0.5);
+      let gap = Math.max(0.32, 0.95 - progress() * 0.6) / s.D.speed;
+      if (s.bossPhase === 'active') gap *= 0.6;
+      s.spawnIn = gap * (0.75 + Math.random() * 0.5);
     }
     const targetX = LANE_W * (s.lane + .5);
     s.px += (targetX - s.px) * Math.min(1, dt * 18);
@@ -208,11 +322,11 @@ button{font:inherit;cursor:pointer}
     s.popups = s.popups.filter(p => p.life > 0);
     s.flash = Math.max(0, s.flash - dt);
 
-    if (s.lives <= 0 || s.t >= DAY_SECONDS) end();
+    if (s.lives <= 0 || s.t >= s.D.secs) endDay();
     updateHud();
   }
 
-  // ---- çizim ----
+  // ---------- Çizim ----------
   function drawPaperBg() {
     ctx.fillStyle = COL.paper; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = COL.rule; ctx.lineWidth = 1;
@@ -233,7 +347,7 @@ button{font:inherit;cursor:pointer}
       ctx.beginPath(); ctx.arc(19, 0, 7, -Math.PI / 2, Math.PI / 2); ctx.stroke();
       ctx.fillStyle = '#6b4226'; ctx.fillRect(-13, -13, 26, 6);
       ctx.fillStyle = COL.ink; ctx.font = '700 10px "Courier Prime", monospace'; ctx.textAlign = 'center';
-      ctx.fillText('ÇAY?', 0, 10);
+      ctx.fillText('KAHVE', 0, 10);
     } else {
       ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
       ctx.fillRect(-30, -22, 60, 44); ctx.shadowColor = 'transparent';
@@ -241,7 +355,7 @@ button{font:inherit;cursor:pointer}
       for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-22, 4 + i * 6); ctx.lineTo(22 - i * 6, 4 + i * 6); ctx.stroke(); }
       ctx.fillStyle = d.type === 'sahte' ? COL.stamp : COL.ink;
       ctx.font = '700 12px "Courier Prime", monospace'; ctx.textAlign = 'center';
-      ctx.fillText(TYPES[d.type].label, 0, -6);
+      ctx.fillText(BASE[d.type].label, 0, -6);
       if (d.type === 'sahte') {
         ctx.strokeStyle = COL.stamp; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(-26, 18); ctx.lineTo(26, -18); ctx.stroke();
@@ -257,14 +371,40 @@ button{font:inherit;cursor:pointer}
     ctx.fillStyle = COL.ink;
     ctx.beginPath(); ctx.roundRect(x - 44, y - 4, 88, 30, 4); ctx.fill();
     ctx.fillStyle = COL.brass; ctx.fillRect(x - 12, y + 6, 24, 10);
-    ctx.fillStyle = COL.paper; ctx.font = '700 9px "Courier Prime", monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = COL.ink; ctx.font = '700 9px "Courier Prime", monospace'; ctx.textAlign = 'center';
     ctx.fillText('KLASÖR', x, y + 37);
+  }
+
+  function drawBoss() {
+    if (s.bossPhase === 'warn') {
+      const blink = Math.floor(s.bossT * 6) % 2 === 0;
+      ctx.fillStyle = blink ? COL.stamp : COL.ink;
+      ctx.fillRect(0, 150, W, 64);
+      ctx.fillStyle = COL.paper; ctx.textAlign = 'center';
+      ctx.font = '800 26px "Bricolage Grotesque", sans-serif';
+      ctx.fillText('MÜDÜR GELİYOR!', W / 2, 188);
+      ctx.font = '700 11px "Courier Prime", monospace';
+      ctx.fillText('Şimdi sadece bordro işle', W / 2, 205);
+    } else if (s.bossPhase === 'active') {
+      ctx.fillStyle = 'rgba(16,22,19,.62)'; ctx.fillRect(0, 0, W, H);
+      // masa lambası: klasörün üstünde ışık konisi
+      const g = ctx.createRadialGradient(s.px, PLAYER_Y, 10, s.px, PLAYER_Y, 170);
+      g.addColorStop(0, 'rgba(238,241,230,.55)'); g.addColorStop(1, 'rgba(238,241,230,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = COL.brass; ctx.textAlign = 'right';
+      ctx.font = '800 13px "Bricolage Grotesque", sans-serif';
+      ctx.fillText('MÜDÜR ODADA · ' + Math.ceil(s.bossT) + ' sn', W - 10, 22);
+    }
   }
 
   function draw() {
     drawPaperBg();
+    if (!s) return;
+    const active = s.bossPhase === 'active';
+    if (active) drawBoss();
     for (const d of s.docs) drawDoc(d);
     drawPlayer();
+    if (!active) drawBoss();
     for (const p of s.popups) {
       ctx.globalAlpha = Math.max(0, p.life / .9);
       ctx.fillStyle = p.color; ctx.font = '800 16px "Bricolage Grotesque", sans-serif'; ctx.textAlign = 'center';
@@ -281,38 +421,101 @@ button{font:inherit;cursor:pointer}
   let last = 0;
   function loop(ts) {
     const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
-    if (s.running) update(dt);
+    if (s && s.running) update(dt);
     draw();
     requestAnimationFrame(loop);
   }
 
-  function start() {
-    s = newState(); s.running = true;
-    $('startOv').hidden = true; $('endOv').hidden = true;
-    updateHud(); cv.focus?.();
+  // ---------- Ekranlar ----------
+  let onOv = null;
+  function showOv({ stamp = '', rule = '', title, text = '', extra = '', btn, action }) {
+    $('ovStamp').hidden = !stamp; $('ovStamp').textContent = stamp;
+    $('ovRule').textContent = rule; $('ovRule').hidden = !rule;
+    $('ovTitle').textContent = title;
+    $('ovText').textContent = text;
+    $('ovExtra').innerHTML = extra;
+    $('ovBtn').textContent = btn;
+    onOv = action;
+    $('ov').hidden = false;
+    $('ovBtn').focus({ preventScroll: true });
+  }
+  function ovAction() { const f = onOv; onOv = null; if (f) f(); }
+
+  const LEGEND = `<div class="legend">
+      <span>BORDRO</span><span>+10 puan</span>
+      <span>FATURA</span><span>+5 puan</span>
+      <span>KAHVE</span><span>+1 sabır</span>
+      <span class="bad">SAHTE</span><span>−1 sabır</span>
+      <span>MÜDÜR</span><span>Sadece bordro, tanesi 15</span>
+    </div>`;
+
+  function introWeek() {
+    week.day = 0; week.total = 0; week.results = [];
+    s = null; renderWeek(); updateHud();
+    showOv({ title: 'Mesai haftası başlıyor',
+      text: 'Beş gün, beş ayrı kural. Klasörü kaydırıp doğru evrakları yakala, sahtelerden uzak dur. Sabrın biterse hafta biter.',
+      extra: LEGEND + (bestWeek ? `<p style="margin-top:8px">En iyi hafta: <b>${bestWeek}</b></p>` : ''),
+      btn: 'Pazartesiye başla', action: () => introDay(0) });
   }
 
-  function end() {
+  function introDay(i) {
+    week.day = i; s = newDay(i); renderWeek(); updateHud();
+    const D = DAYS[i];
+    const end = String(D.endMin / 60).padStart(2, '0') + ':00';
+    showOv({ rule: D.name + ' · ' + D.rule, title: D.rule, text: D.desc + ' Mesai 09:00 – ' + end + '.',
+      btn: 'Mesaiye başla', action: startDay });
+  }
+
+  function startDay() {
+    ac();
+    $('ov').hidden = true;
+    s.running = true;
+    last = performance.now();
+  }
+
+  function endDay() {
     s.running = false;
     const fired = s.lives <= 0;
-    if (s.score > best) { best = s.score; try { localStorage.setItem('evrak-best', best); } catch (e) {} }
-    $('endStamp').textContent = fired ? 'SABIR TÜKENDİ' : 'MESAİ BİTTİ';
-    $('endTitle').textContent = fired ? 'Saat ' + clockText() + "'de masadan kalktın" : 'Günün özeti';
-    $('endText').textContent =
-      s.caught.bordro + ' bordro, ' + s.caught.fatura + ' fatura işledin; ' +
-      s.caught.sahte + ' sahte evrak masana düştü. Puan: ' + s.score + ' · En iyi: ' + best + '.';
-    $('endOv').hidden = false;
-    $('againBtn').focus();
+    week.total += s.score;
+    week.results.push({ day: s.D.name, score: s.score });
+    SFX.dayEnd();
+    renderWeek(); updateHud();
+
+    const tally = `<div class="tally">
+      <span>Bordro</span><span>${s.caught.bordro}</span>
+      <span>Fatura</span><span>${s.caught.fatura}</span>
+      <span>Sahte evrak</span><span>${s.caught.sahte}</span>
+      <span>Müdür ziyareti</span><span>${s.bossCount}</span>
+      <span class="sum">Günün puanı</span><span class="sum">${s.score}</span>
+      <span>Hafta toplamı</span><span>${week.total}</span></div>`;
+
+    if (fired || week.day === DAYS.length - 1) return endWeek(fired, tally);
+    showOv({ stamp: 'MESAİ BİTTİ', title: s.D.name + ' kapandı', extra: tally,
+      btn: DAYS[week.day + 1].name + ' gününe geç', action: () => introDay(week.day + 1) });
   }
 
-  $('startBtn').addEventListener('click', start);
-  $('againBtn').addEventListener('click', start);
+  function endWeek(fired, tally) {
+    const newBest = week.total > bestWeek;
+    if (newBest) { bestWeek = week.total; store.set('evrak-best-week', bestWeek); }
+    const rows = week.results.map(r => `<span>${r.day}</span><span>${r.score}</span>`).join('');
+    showOv({
+      stamp: fired ? 'SABIR TÜKENDİ' : 'HAFTA TAMAM',
+      title: fired ? s.D.name + ' günü, saat ' + clockText() + ' itibarıyla masadan kalktın' : 'Haftayı kapattın',
+      text: newBest ? 'Yeni rekor!' : 'En iyi hafta: ' + bestWeek,
+      extra: (fired ? tally : '') + `<div class="tally" style="margin-top:8px">${rows}<span class="sum">Hafta toplamı</span><span class="sum">${week.total}</span></div>`,
+      btn: 'Yeni hafta', action: introWeek });
+  }
+
+  // ---------- Girdi ----------
+  $('ovBtn').addEventListener('click', ovAction);
+  $('soundBtn').addEventListener('click', toggleSound);
   $('leftBtn').addEventListener('click', () => move(-1));
   $('rightBtn').addEventListener('click', () => move(1));
   window.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { move(-1); e.preventDefault(); }
     else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { move(1); e.preventDefault(); }
-    else if ((e.key === 'Enter' || e.key === ' ') && !s.running) { start(); e.preventDefault(); }
+    else if (e.key === 'm' || e.key === 'M') toggleSound();
+    else if ((e.key === 'Enter' || e.key === ' ') && !$('ov').hidden && document.activeElement !== $('ovBtn')) { ovAction(); e.preventDefault(); }
   });
   cv.addEventListener('pointerdown', e => {
     const r = cv.getBoundingClientRect();
@@ -320,7 +523,8 @@ button{font:inherit;cursor:pointer}
   });
 
   resize();
-  updateHud();
+  renderSound();
+  introWeek();
   requestAnimationFrame(loop);
 })();
 </script>
