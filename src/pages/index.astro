@@ -36,11 +36,15 @@ const news = (await getNews()).slice(0, 4);
   <div class="container two-col section">
     <section>
       <div class="section-head"><h2>Son yazılar</h2><a href="/blog">Tümü →</a></div>
-      <div class="stack">{latest.map((p) => <PostCard post={p} />)}</div>
+      {latest.length
+        ? <div class="stack">{latest.map((p) => <PostCard post={p} />)}</div>
+        : <p class="muted">Yeni yazılar çok yakında burada olacak.</p>}
     </section>
     <aside>
       <div class="section-head"><h2>Güncel haberler</h2><a href="/haberler">Tümü →</a></div>
-      {news.map((n) => <NewsItem item={n} />)}
+      {news.length
+        ? news.map((n) => <NewsItem item={n} />)
+        : <p class="muted">Henüz haber eklenmedi.</p>}
     </aside>
   </div>
 

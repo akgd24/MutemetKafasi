@@ -13,6 +13,7 @@ const categories = [...new Set(news.map((n) => n.data.category))];
       <button class="tag news active" data-cat="all">Tümü</button>
       {categories.map((c) => <button class="tag news" data-cat={c}>{c}</button>)}
     </div>
+    {news.length === 0 && <p class="muted">Henüz haber eklenmedi.</p>}
     <div id="list">{news.map((n) => <div data-cat={n.data.category}><NewsItem item={n} /></div>)}</div>
   </div>
 </Base>
