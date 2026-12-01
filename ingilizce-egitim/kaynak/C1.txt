@@ -1,0 +1,664 @@
+@level C1 | İleri Seviye | days=12 | lang=en | guide=06-C1-ileri.md
+
+@unit 5.1 | Inversion & Emphatic Structures
+@vocab
+seldom | nadiren | Seldom do we see such talent.
+no sooner ... than | -er -mez | No sooner had I arrived than it rained.
+hardly ... when | daha yeni ... ki | Hardly had we sat down when the alarm rang.
+under no circumstances | hiçbir koşulda | Under no circumstances should you leave.
+not until | -e kadar ... değil | Not until later did I understand.
+little did they know | hiç bilmiyorlardı ki | Little did they know what was coming.
+so great was | o kadar büyüktü ki | So great was the demand that tickets sold out.
+incompetence | beceriksizlik | I've never seen such incompetence.
+much as | ne kadar ... olsa da | Much as I admire him, I disagree.
+try as I might | ne kadar denesem de | Try as I might, I couldn't open it.
+strange as it may seem | garip görünse de | Strange as it may seem, I enjoy exams.
+emphatic do | vurgulu do | I do understand your concern.
+on no account | asla | On no account should you open this.
+only by | ancak ... ile | Only by working together can we succeed.
+@section Rewrite using inversion (begin with the words given).
+I have never been so embarrassed. (Never) | Never have I been so embarrassed.
+He didn't realise his mistake until later. (Not until) | Not until later did he realise his mistake.
+She not only sings but also writes her own music. (Not only) | Not only does she sing, but she also writes her own music.
+As soon as I closed my eyes, the baby started crying. (No sooner) | No sooner had I closed my eyes than the baby started crying.
+You must not tell anyone under any circumstances. (Under no circumstances) | Under no circumstances must/should you tell anyone.
+They had no idea what was about to happen. (Little) | Little did they know what was about to happen.
+We rarely get a chance like this. (Rarely) | Rarely do we get a chance like this.
+I only understood the problem when I read the report. (Only when) | Only when I read the report did I understand the problem.
+We had just sat down when the fire alarm went off. (Hardly) | Hardly had we sat down when the fire alarm went off.
+The demand was so great that tickets sold out in minutes. (So great) | So great was the demand that tickets sold out in minutes.
+His anger was such that he couldn't speak. (Such) | Such was his anger that he couldn't speak.
+We can only succeed by working together. (Only by) | Only by working together can we succeed.
+You should not open this door on any account. (On no account) | On no account should you open this door.
+I didn't appreciate my family until I moved abroad. (Not until) | Not until I moved abroad did I appreciate my family.
+@section Rewrite using fronting (as / though / much as / try as).
+Although it may seem strange, I enjoy exams. | Strange as it may seem, I enjoy exams.
+Although I admire him, I can't support his views. | Much as I admire him, I can't support his views.
+I tried hard, but I couldn't open it. | Try as I might, I couldn't open it.
+Although he was tired, he kept working. | Tired as/though he was, he kept working.
+@section Add emphasis using do / does / did.
+I understand your concern. | I do understand your concern.
+She warned us. | She did warn us.
+He works hard, believe me. | He does work hard, believe me.
+@section Correct the mistakes.
+Never I have seen such a mess. | Never have I seen such a mess.
+No sooner I had arrived than it started to rain. | No sooner had I arrived than it started to rain.
+Not only she is clever, but also kind. | Not only is she clever, but she is also kind.
+Little they knew about the plan. | Little did they know about the plan.
+Hardly had we left than it rained. | Hardly had we left when it rained.
+@reading The Interview That Changed Everything
+Never had Elif felt so unprepared. No sooner had she entered the room than the panel began firing questions at her — in English, a language she had studied for years but rarely spoken. Not only did they ask about her experience, but they also wanted her opinion on the company's controversial new strategy. Little did she know that this was a test of composure rather than knowledge. Strange as it may seem, it was her honesty that won them over. "I do have doubts about this strategy," she admitted, "and only by discussing them openly can we improve it." Only later did she discover that she had been the only candidate brave enough to disagree.
+@q How did Elif feel before the interview? | Completely unprepared — more than ever before.
+@q What happened as soon as she entered? | The panel started asking questions immediately.
+@q What was the real purpose of the questions? | To test her composure rather than her knowledge.
+@q What won the panel over? | Her honesty.
+@q What did she discover later? | She was the only candidate brave enough to disagree.
+@q Find three inverted structures in the text. | Never had Elif felt...; No sooner had she entered...; Not only did they ask...; Little did she know...; only by discussing... can we...; Only later did she discover...
+@oral Speak for 1–2 minutes on each, using inversion naturally
+Tell me about the most surprising moment of your life. | Never had I been so surprised as when... No sooner had I...
+Describe a rule you would never break. | Under no circumstances would I...
+Talk about a lesson you learned too late. | Only when I... did I realise...
+Describe a person who impressed you. | Not only was she..., but she also...
+Tell a dramatic story as if at a dinner party. | Little did we know that... Hardly had we... when...
+@speak Give a 3-minute dramatic account of a memorable experience, using at least 4 inverted structures naturally, as if telling it at a dinner party. Record it.
+@claude invite me to tell dramatic stories and argue strongly about things; nudge me to use inversion and emphatic structures, but tell me when they sound forced or unnatural in conversation.
+@claude You are a journalist interviewing me about a dramatic event I witnessed; ask probing questions so I use emphatic structures.
+
+@unit 5.2 | Nuance & Register: Formal vs Informal English
+@vocab
+acquire | edinmek | The company acquired a rival.
+ascertain | tespit etmek | We need to ascertain the cause.
+necessitate | gerektirmek | This necessitates a change.
+endeavour | çaba (göstermek) | We will endeavour to help.
+commence | başlamak | The meeting will commence at 9.
+facilitate | kolaylaştırmak | Technology facilitates learning.
+sufficient | yeterli | There is sufficient evidence.
+notify | bildirmek | Please notify us of any changes.
+numerous | çok sayıda | Numerous complaints were received.
+nominalisation | isimleştirme | Nominalisation is common in academic writing.
+refrain from | kaçınmak | Kindly refrain from smoking.
+regret to inform | bildirmekten üzüntü duymak | We regret to inform you...
+ill-advised | akılsızca | The decision was ill-advised.
+legislation | mevzuat | New legislation was introduced.
+@section Replace the informal word with a formal equivalent.
+We need to find out the reason. | ascertain
+The meeting will start at 9. | commence
+We'll try to help you. | endeavour
+We got 50 applications. | received
+There isn't enough evidence. | sufficient
+Please tell us about any changes. | notify / inform
+A lot of people complained. | Numerous / A considerable number of
+We have to change the plan. (need) | require / necessitate
+@section Rewrite formally.
+We need to find out why sales went down. | It is necessary to ascertain the reasons for the decline in sales.
+Lots of people think the new law is a bad idea. | Numerous people consider the new legislation to be ill-advised.
+Sorry, but we can't give you your money back. | We regret that we are unable to offer a refund.
+They decided to put off the meeting because loads of people couldn't come. | The meeting was postponed owing to the low number of attendees available.
+Can you help us with this? | We would be grateful for your assistance in this matter.
+@section Rewrite informally.
+We regret to inform you that your application has been unsuccessful. | Sorry, you didn't get it this time.
+Kindly refrain from using mobile devices during the performance. | Please turn off your phones during the show.
+Your presence at the event would be greatly appreciated. | It'd be great if you could come!
+Please do not hesitate to contact us should you require further information. | Just give us a shout if you need anything else.
+@section Nominalise (turn the verb/adjective into a noun phrase).
+Prices rose sharply, which worried consumers. | The sharp rise in prices caused consumer concern.
+If we analyse the data carefully, ... | Careful analysis of the data...
+The government decided to raise taxes. | The government's decision to raise taxes...
+Unemployment increased rapidly. | There was a rapid increase in unemployment.
+Students are not aware of the risks. | Students' lack of awareness of the risks...
+@section Which register? Formal (F), Neutral (N) or Informal (I).
+Coming tonight? | I
+I am writing to enquire about... | F
+Could you send me the file? | N
+Cheers for that! | I
+Owing to unforeseen circumstances, the event has been cancelled. | F
+@reading Three Messages, One Problem
+To a friend: "Hey! Bad news — the project's been pushed back a couple of weeks. Our supplier messed up big time. Drinks on Friday to drown our sorrows?"
+To a colleague: "Hi Sam, just a heads-up: the deadline's been moved back two weeks because of a supplier issue. Could you update the team calendar? Thanks!"
+To a client: "Dear Ms Collins, I regret to inform you that, owing to unforeseen difficulties with one of our suppliers, the completion of the project will be postponed by two weeks. Please accept our sincere apologies for any inconvenience this may cause. We will notify you immediately should there be any further developments."
+@q What is the problem in all three messages? | The project/deadline has been postponed by two weeks because of a supplier problem.
+@q Find an informal phrasal verb in the first message. | pushed back / messed up
+@q Which phrase in the second message is neutral but friendly? | "just a heads-up" / "Could you...?"
+@q Find two features of formal language in the third message. | "I regret to inform you", "owing to", passive "will be postponed", "should there be" (inversion), no contractions.
+@oral Say each message in three registers (friend → colleague → client)
+You're going to be late for a meeting. | Friend: "Running late, sorry!" / Colleague: "Sorry, I'm running about ten minutes late." / Client: "Please accept my apologies; I've been unavoidably delayed and expect to arrive at 10:15."
+You can't attend an event. | Friend: "Can't make it, sorry!" / Colleague: "Unfortunately I won't be able to come." / Formal: "I regret that I will be unable to attend."
+You need more information. | Friend: "What's the deal with...?" / Colleague: "Could you tell me a bit more about...?" / Formal: "I would be grateful if you could provide further details regarding..."
+You disagree with a decision. | Friend: "No way, that's crazy!" / Colleague: "I'm not sure that's the best idea." / Formal: "I have some reservations about this decision."
+@speak Retell the same piece of news (e.g., you're changing jobs) three times: to a friend, to your manager, and in a formal announcement. Record all three.
+@write Write the same message three times (to a friend, to a colleague, to a client): "A project deadline must be postponed by two weeks because of a supplier problem."
+@claude switch between registers with me: start very informally, then ask me to rephrase my last answer for my boss, then for a formal letter; comment on my register choices.
+@claude You are a formal client who is unhappy with a delay; I have to respond in an appropriately formal and diplomatic register.
+
+@unit 5.3 | Advanced Linking, Cohesion & Discourse
+@vocab
+granted | kabul ediyorum ki | Granted, it's expensive.
+be that as it may | öyle olsa bile | Be that as it may, we must act.
+that said | bununla birlikte | That said, it's a good plan.
+by contrast | buna karşılık | By contrast, Spain is warmer.
+on the contrary | aksine | It's not cheap. On the contrary, it's very expensive.
+in light of | ışığında | In light of the evidence, ...
+given that | göz önüne alındığında | Given that time is short, ...
+hence | bu yüzden | Hence the delay.
+thereby | böylece | ..., thereby reducing costs.
+insofar as | -dığı ölçüde | It works insofar as people use it.
+namely | yani, şöyle ki | two countries, namely Spain and Italy
+by and large | genel olarak | By and large, it was a success.
+the former / the latter | ilki / ikincisi | Of A and B, the latter is cheaper.
+mind you | ama şunu da söyleyeyim | Mind you, it was cheap.
+selection bias | seçim yanlılığı | There's a selection bias.
+notoriously | bilinen bir şekilde (olumsuz) | It's notoriously difficult.
+@section Choose the best linker: granted / be that as it may / by contrast / on the contrary / hence / thereby / given that / namely / by and large.
+The city has a lot of problems. ___, it remains a great place to live. | Be that as it may
+"Is it boring?" "___ — it's fascinating!" | On the contrary
+___ the deadline is tomorrow, we should start now. | Given that
+Northern Europe is cold. ___, the south enjoys mild winters. | By contrast
+The new system automates billing, ___ reducing costs. | thereby
+___, the project was a success, despite a few problems. | By and large
+Two factors were crucial, ___ price and location. | namely
+The supplier went bankrupt; ___ the delay. | hence
+___, the plan has its flaws, but it's the best we have. | Granted
+@section Use "the former / the latter" or substitution to avoid repetition.
+We considered Rome and Paris. We chose Paris because Paris was cheaper. | We considered Rome and Paris and chose the latter because it was cheaper.
+Some people support higher taxes; others oppose higher taxes. | Some people support higher taxes; others oppose such measures.
+I asked him to call me, but he didn't call me. | I asked him to call me, but he didn't (do so).
+@section Correct the misused linker.
+I don't hate it. Moreover, I quite like it. | I don't hate it. On the contrary, I quite like it.
+It was raining. Despite, we went out. | It was raining. Nevertheless / Even so, we went out.
+He studied hard. On the contrary, he failed. | He studied hard. However / Even so, he failed.
+Although it was cheap, but it was good quality. | Although it was cheap, it was good quality.
+@section Complete with a spoken discourse marker: Mind you / As it happens / Come to think of it / Anyway / The thing is / Let's face it.
+"Do you know anyone who speaks Japanese?" "___, my cousin lived in Tokyo for years." | As it happens
+___, we're not getting any younger. | Let's face it
+I'd love to come. ___, I've got an exam the next day. | The thing is
+The hotel was awful. ___, it was very cheap. | Mind you
+___, I haven't seen him for months. | Come to think of it
+... and that's how I lost my keys. ___, where was I? | Anyway
+@reading Debating a Four-Day Week
+Hannah: The thing is, a four-day week sounds great on paper, but I'm not convinced it would work in every sector.
+Kaan: Granted, it's harder in healthcare or retail. That said, the trials in the UK were remarkably successful.
+Hannah: Be that as it may, those were mostly office-based companies that volunteered. There's a selection bias, isn't there?
+Kaan: Fair point. Mind you, productivity didn't drop — if anything, it went up.
+Hannah: By and large, yes. But let's face it, measuring productivity in knowledge work is notoriously tricky.
+Kaan: Come to think of it, that's true of the five-day week as well!
+@q What concession does Kaan make? | That it's harder in healthcare or retail.
+@q What is Hannah's criticism of the UK trials? | There was a selection bias — mostly office companies that volunteered.
+@q What does "if anything, it went up" mean? | Productivity actually increased rather than dropped.
+@q What is Kaan's final point? | Measuring productivity is also difficult for the five-day week.
+@oral Debate each topic for 2 minutes, using at least 5 discourse markers
+Should a four-day working week become standard? | The thing is... Granted... That said... By and large...
+Is tourism good for local communities? | On the whole, ... Be that as it may, ... Mind you, ...
+Should social media be regulated like traditional media? | Given that..., hence... By contrast,...
+Is it better to specialise or to be a generalist? | Admittedly... On the contrary... Come to think of it...
+@speak Choose one debate topic and give a 4-minute balanced talk using at least 8 different cohesive devices and discourse markers. Record it.
+@write Write a 300-word discursive essay on the four-day week, using a wide range of cohesive devices and avoiding repetition through reference and substitution.
+@claude debate with me on a topic of your choice; use natural discourse markers yourself, and point out when my linking is repetitive or inaccurate (e.g., misusing "on the contrary").
+@claude You are my opponent in a formal debate; challenge my arguments and make me concede and counter with phrases like "granted", "be that as it may", "that said".
+
+@unit 5.4 | Collocations & Lexical Precision
+@vocab
+bitterly disappointed | derin hayal kırıklığına uğramış | She was bitterly disappointed.
+deeply concerned | derinden endişeli | We are deeply concerned.
+highly unlikely | pek olası değil | It's highly unlikely.
+fully aware | tamamen farkında | I'm fully aware of the risks.
+widely regarded | geniş çapta kabul gören | She's widely regarded as the best.
+address an issue | bir sorunu ele almak | We must address this issue.
+pose a threat | tehdit oluşturmak | Climate change poses a threat.
+raise awareness | farkındalık yaratmak | The campaign raised awareness.
+draw a conclusion | sonuç çıkarmak | Don't draw conclusions too quickly.
+reach a consensus | uzlaşmaya varmak | We reached a consensus.
+shed light on | aydınlatmak | The report sheds light on the problem.
+heated debate | hararetli tartışma | There was a heated debate.
+vicious circle | kısır döngü | It's a vicious circle.
+viable alternative | uygulanabilir alternatif | Is there a viable alternative?
+sweeping generalisation | aşırı genelleme | That's a sweeping generalisation.
+stark contrast | keskin zıtlık | in stark contrast to...
+growing body of evidence | artan kanıtlar | There is a growing body of evidence.
+far-reaching consequences | geniş kapsamlı sonuçlar | The decision had far-reaching consequences.
+@section Complete the collocation.
+The report sheds ___ on the causes of the crisis. | light
+We must ___ the issue immediately. | address
+There was a ___ increase in prices. | sharp
+She was ___ disappointed with the result. | bitterly
+Climate change ___ a serious threat. | poses
+Don't ___ to conclusions. | jump
+This is a common ___ about language learning. | misconception
+After hours of discussion, we finally ___ a consensus. | reached
+The campaign aims to ___ awareness of mental health. | raise
+It's ___ unlikely that he'll agree. | highly
+She is widely ___ as the best surgeon in the country. | regarded
+There is a growing ___ of evidence that sleep affects memory. | body
+Poverty and poor education create a ___ circle. | vicious
+Solar power is a ___ alternative to coal. | viable
+Saying all teenagers are lazy is a ___ generalisation. | sweeping
+The decision had ___-reaching consequences. | far
+I'm ___ aware of the risks. | fully
+Bear in ___ that the shop closes at six. | mind
+@section Choose the correct word (Turkish speakers' false friends & near-synonyms).
+The new policy will (affect / effect) everyone. | affect
+This car is very (economic / economical) — it uses little fuel. | economical
+It was a (historic / historical) moment when the wall fell. | historic
+She's very (sensible / sensitive) to criticism. | sensitive
+(Actually / Currently), I live in Ankara. (meaning: at the moment) | Currently
+He's very (sympathetic / likeable) — everyone enjoys his company. | likeable
+Can you (control / check) the report before I send it? | check
+After many attempts, he (eventually / possibly) passed the test. | eventually
+@section Replace the vague word with a more precise one.
+The company made a big profit. | substantial / considerable / significant
+It's a very good idea. | brilliant / excellent / ingenious
+The situation got bad. | deteriorated / worsened
+There are a lot of problems. | numerous / a host of / a multitude of
+She said no to the offer. | declined / rejected / turned down
+@reading The Science of Sleep
+A growing body of evidence suggests that sleep plays a far more important role in learning than was previously thought. Recent studies have shed light on how the brain consolidates memories during deep sleep, and researchers are now fully aware that chronic sleep deprivation poses a serious threat to both physical and mental health. It would, however, be a sweeping generalisation to claim that everyone needs exactly eight hours. Experts have yet to reach a consensus on the ideal amount, which varies considerably between individuals. What is beyond doubt is that poor sleep and stress can create a vicious circle: stress makes it harder to sleep, and lack of sleep increases stress. Campaigns to raise awareness of the issue are therefore widely regarded as long overdue.
+@q What does the growing body of evidence suggest? | Sleep plays a much more important role in learning than previously thought.
+@q What poses a serious threat to health? | Chronic sleep deprivation.
+@q What would be a sweeping generalisation? | Claiming that everyone needs exactly eight hours.
+@q What vicious circle is described? | Stress makes sleep harder; lack of sleep increases stress.
+@q List five collocations from the text. | growing body of evidence, shed light on, fully aware, poses a threat, sweeping generalisation, reach a consensus, vicious circle, raise awareness, widely regarded.
+@oral Speak for 2 minutes on each, using at least 5 collocations from the unit
+What is the biggest threat facing your generation? | I'd say climate change poses the most serious threat... There's a growing body of evidence that...
+Describe a heated debate you have witnessed. | There was a heated debate at work about... In the end, we reached a consensus...
+Is there a viable alternative to cars in your city? | In my view, public transport could be a viable alternative, but the authorities need to address several issues...
+Talk about a common misconception about your country. | A common misconception is that... In stark contrast, ...
+@speak Summarise a recent article or podcast in 3 minutes, using at least 10 collocations from this unit. Record it.
+@claude discuss current issues with me and deliberately check my word choice: whenever I use a weak or unnatural collocation (e.g. "make research", "big profit"), suggest a stronger, more precise one.
+@claude You are a TV presenter interviewing me as an expert on a topic I know; insist on precise language and challenge vague answers.
+
+@unit 5.5 | Expressing Attitude, Stance & Diplomacy
+@vocab
+arguably | tartışmaya açık olsa da | It's arguably the best film of the decade.
+undeniably | inkâr edilemez biçimde | It's undeniably expensive.
+presumably | muhtemelen, tahminen | Presumably, he forgot.
+ironically | ironik biçimde | Ironically, the fire station burned down.
+understandably | anlaşılır biçimde | She was understandably upset.
+evidently | belli ki | Evidently, they had left.
+inevitably | kaçınılmaz olarak | Inevitably, prices rose.
+regrettably | ne yazık ki | Regrettably, we must decline.
+allegedly | iddiaya göre | He allegedly took bribes.
+reportedly | bildirildiğine göre | She has reportedly resigned.
+would seem to | ... gibi görünüyor | The data would seem to suggest...
+benefit from | -den fayda görmek | The report could benefit from more detail.
+at this stage | bu aşamada | That might be difficult at this stage.
+where you're coming from | ne demek istediğin | I see where you're coming from.
+feedback | geri bildirim | Can I give you some feedback?
+@section Choose the best stance adverb: arguably / ironically / understandably / presumably / inevitably / regrettably / evidently.
+___, the fire station itself burned down. | Ironically
+After losing her job, she was ___ upset. | understandably
+He's not here yet. ___, he missed the train. | Presumably
+___, we are unable to accept your proposal. | Regrettably
+With so much demand, prices ___ rose. | inevitably
+This is ___ the most important decision of the decade. | arguably
+The door was open and the lights were off. ___, they had left in a hurry. | Evidently
+@section Make the statements diplomatic.
+Your report is bad. | The report could perhaps benefit from some more detail.
+This is wrong. | I'm not entirely sure this is quite right.
+We can't do that. | That might be a bit difficult for us at this stage.
+You're late. | It seems we've started a little later than planned.
+I disagree. | I see where you're coming from, but I'd see it slightly differently.
+Your idea won't work. | I wonder if there might be some practical challenges with this idea.
+You didn't do what I asked. | I'm not sure we were quite on the same page about this task.
+That's too expensive. | That's a little above our budget at the moment.
+@section Distance yourself from the claim (use reportedly / allegedly / appears / would seem).
+The minister took bribes. (not proven) | The minister allegedly took bribes.
+The CEO has resigned. (according to reports) | The CEO has reportedly resigned.
+There is a problem with the software. (not sure) | There appears to be a problem with the software.
+The figures suggest a decline. (cautious) | The figures would seem to suggest a decline.
+@section Correct the inappropriate (too direct / too blunt) language in a work email.
+"You must send me the report today." | "Could you possibly send me the report by the end of the day?"
+"Your presentation was boring." | "The presentation might be more engaging with a few more examples."
+"I want an answer now." | "I'd appreciate a reply at your earliest convenience."
+@reading Feedback Done Well
+When Aylin, a senior manager, had to talk to Tom about missed deadlines, she avoided the classic mistakes. Instead of saying "You're always late", she began by acknowledging his strengths: "Your analysis is undeniably excellent." Then she framed the problem carefully: "It seems that a few deadlines have slipped recently, which, understandably, puts pressure on the rest of the team." Rather than accusing him, she asked questions: "Is there anything that's making it difficult to meet them?" Tom, who had presumably expected a harsh reprimand, opened up about being overloaded. Ironically, the conversation he had dreaded turned out to be the most productive meeting of his year.
+@q How did Aylin begin the conversation? | By acknowledging Tom's strengths.
+@q How did she describe the problem? | "It seems that a few deadlines have slipped recently."
+@q What technique did she use instead of accusing? | Asking questions.
+@q What did Tom reveal? | That he was overloaded.
+@q Why is the ending ironic? | The conversation he dreaded was his most productive meeting of the year.
+@oral Speak for 1–2 minutes on each
+Give negative feedback to a colleague diplomatically (missed deadlines). | First of all, I really appreciate the quality of your work. That said, it seems a few deadlines have slipped recently...
+Refuse an invitation from your boss politely. | Thank you so much for thinking of me. Regrettably, I have a prior commitment that evening...
+Disagree with a client's proposal diplomatically. | I can see the logic behind your proposal. However, I wonder whether...
+Report a rumour about a celebrity without committing to it. | Apparently, she has reportedly signed a new contract, although nothing has been confirmed...
+Comment on a recent news story using stance adverbs. | Understandably, people are angry. Arguably, though, the government had little choice...
+@speak Role-play: you are a manager giving negative feedback to an employee about missed deadlines. Record it twice — once too direct, once diplomatically — and compare.
+@claude play difficult characters (an angry customer, a defensive colleague, a demanding boss) and make me handle them diplomatically; afterwards point out any phrases that sounded too direct and offer softer alternatives.
+@claude You are an employee who has missed several deadlines; I'm your manager and must give you feedback diplomatically. React realistically.
+
+@unit 5.6 | Idiomatic & Natural Spoken English
+@vocab
+go the extra mile | fazlasını yapmak | She always goes the extra mile.
+cut corners | işi baştan savma yapmak | Don't cut corners on safety.
+pull your weight | üzerine düşeni yapmak | He doesn't pull his weight.
+burn the midnight oil | gece yarılarına kadar çalışmak | I've been burning the midnight oil.
+be swamped | işe boğulmak | I'm swamped this week.
+learn the ropes | işi öğrenmek | It takes time to learn the ropes.
+up in the air | belirsiz | Our plans are up in the air.
+back to the drawing board | baştan başlamak | It failed — back to the drawing board.
+read between the lines | satır aralarını okumak | You have to read between the lines.
+get the wrong end of the stick | yanlış anlamak | You've got the wrong end of the stick.
+bite your tongue | dilini tutmak | I had to bite my tongue.
+take the plunge | cesaret edip yapmak | We finally took the plunge and moved.
+play it by ear | duruma göre hareket etmek | Let's play it by ear.
+a double-edged sword | iki ucu keskin kılıç | Fame is a double-edged sword.
+the jury is still out | henüz karar verilmedi | The jury is still out on that.
+bite the bullet | dişini sıkmak | I bit the bullet and asked for a raise.
+a grey area | gri alan, belirsiz durum | It's a legal grey area.
+the tip of the iceberg | buzdağının görünen kısmı | This is just the tip of the iceberg.
+the elephant in the room | herkesin bildiği ama konuşmadığı sorun | Let's address the elephant in the room.
+a recipe for disaster | felakete davetiye | That plan is a recipe for disaster.
+a steep learning curve | hızlı ve zor öğrenme süreci | It's been a steep learning curve.
+on the cards | olası | A promotion is on the cards.
+@section Complete the idiom.
+She always goes the extra ___. | mile
+I've been burning the midnight ___ all week. | oil
+You've got the wrong end of the ___. | stick
+Our holiday plans are still up in the ___. | air
+The plan failed, so it's back to the drawing ___. | board
+I wanted to argue, but I bit my ___. | tongue
+We don't have a fixed plan — let's play it by ___. | ear
+Social media is a double-___ sword. | edged
+The jury is still ___ on whether it works. | out
+These complaints are just the tip of the ___. | iceberg
+Nobody mentioned the budget cuts — the elephant in the ___. | room
+Mixing those chemicals is a recipe for ___. | disaster
+@section Replace the underlined meaning with an idiom from the unit.
+He doesn't do his share of the work. | He doesn't pull his weight.
+I finally found the courage to quit my job. | I finally took the plunge.
+I have far too much work this week. | I'm swamped this week.
+It's taking me time to learn how things work here. | I'm still learning the ropes.
+I forced myself to do the unpleasant thing. | I bit the bullet.
+They did the job quickly and badly to save money. | They cut corners.
+@section Make these exchanges more natural (vague language, ellipsis, backchannelling).
+"Have you been here for a long time?" | "Been here long?"
+"There were approximately thirty people." | "There were thirty-odd people." / "about thirty or so"
+"I agree with you completely." | "Absolutely." / "You can say that again."
+"I experience that problem too." | "Tell me about it!"
+"Do you want to come?" | "Fancy coming?" / "Coming?"
+@section Understand connected speech: write the full form.
+"Whaddaya wanna do?" | What do you want to do?
+"I'm gonna call her." | I'm going to call her.
+"Lemme see." | Let me see.
+"I gotta go." | I've got to go.
+"D'you know him?" | Do you know him?
+"Djeet yet?" | Did you eat yet?
+@reading Catching Up
+Olivia: So, how's the new job? Have you learned the ropes yet?
+Tolga: Sort of. It's been a steep learning curve, to be honest. I've been burning the midnight oil most weeks.
+Olivia: Tell me about it. When I started at my firm I was completely swamped.
+Tolga: The thing is, nobody really explains anything — you have to read between the lines.
+Olivia: Classic. And is the promotion still on the cards?
+Tolga: It's all up in the air at the moment. The jury's still out on whether they'll even restructure the team.
+Olivia: Well, play it by ear. And if it doesn't work out, it's not the end of the world.
+@q How has Tolga found the new job? | A steep learning curve; he's been working late a lot.
+@q What does "Tell me about it" mean here? | I understand / I had the same experience.
+@q Why does Tolga have to read between the lines? | Because nobody explains anything.
+@q What is uncertain? | The promotion and whether the team will be restructured.
+@q What is Olivia's advice? | Play it by ear; it's not the end of the world if it doesn't work out.
+@oral Speak naturally for 2 minutes on each, using at least 4 idioms
+Tell me about your first weeks in a new job or school. | It was a steep learning curve. I had to learn the ropes quickly...
+Describe a risky decision you made. | I took the plunge and... At first it was up in the air...
+Talk about a project that went wrong. | We cut a few corners, which turned out to be a recipe for disaster... back to the drawing board...
+Is social media a good or bad thing? | It's a double-edged sword... the jury's still out...
+@speak Tell a 3-minute story about your work/school life using at least 8 idioms — naturally, not forced. Listen back: which ones felt unnatural? Replace them.
+@claude have a very natural, informal chat with me like two friends catching up; use idioms, vague language and fillers yourself, and help me sound less textbook-like by suggesting more natural alternatives to my sentences.
+@claude You are a British colleague making small talk at the coffee machine; speak naturally, with idioms and understatement, and see if I can keep up.
+
+@unit 5.7 | Advanced Academic Writing
+@vocab
+set out to | amaçlamak | This essay sets out to examine...
+contend | iddia etmek | Critics contend that...
+maintain | savunmak | Supporters maintain that...
+compelling | ikna edici | a compelling argument
+simplistic | fazla basit | This view is somewhat simplistic.
+fail to take into account | hesaba katmamak | It fails to take into account...
+indicate | göstermek | Research indicates that...
+in light of the above | yukarıdakiler ışığında | In light of the above, ...
+proponent | savunucu | Proponents of the policy argue...
+critic | eleştirmen | Critics argue that...
+PEEL | nokta-açıklama-kanıt-bağlantı | Use PEEL for each paragraph.
+proposal | öneri raporu | Write a proposal to improve...
+review | eleştiri yazısı | Write a review of a book.
+coherent | tutarlı | a coherent argument
+@section Complete the academic phrase.
+This essay sets ___ to examine the impact of AI on employment. | out
+Proponents of the policy ___ that it will reduce crime. | argue / contend / maintain
+This argument is compelling ___ as it is supported by data. | insofar
+However, it fails to take ___ account the cost. | into
+Recent research ___ that bilingualism has cognitive benefits. | indicates / suggests
+In ___ of the above, it seems reasonable to conclude that... | light
+This view is somewhat ___ because it ignores cultural factors. | simplistic
+On ___, the evidence suggests that the benefits outweigh the costs. | balance
+@section Order the PEEL paragraph (write the letters).
+A) For example, Finland's four-day trial increased output by 12%. B) This is because rested employees tend to focus better. C) This suggests that shorter weeks could benefit both workers and employers. D) One key advantage of a shorter week is higher productivity. | D, B, A, C
+@section Improve the sentence (more academic: precise vocabulary, impersonal, nominalisation).
+I think lots of young people use social media too much. | It could be argued that excessive social media use is prevalent among young people.
+Big companies don't care about the environment. | Large corporations have frequently been criticised for neglecting environmental concerns.
+The government should do something about pollution. | Urgent government intervention is required to address pollution.
+Things got worse after the crisis. | Conditions deteriorated significantly in the aftermath of the crisis.
+@section Identify the essay type: argumentative (A), proposal (P), review (R), report (Rep), formal letter (L).
+"In this paper I will recommend three measures to improve the town park." | P
+"The novel's gripping plot is let down by its weak ending. Highly recommended nonetheless." | R
+"The aim of this document is to present the findings of the staff survey." | Rep
+"To what extent should freedom of speech be limited online?" | A
+"I am writing to express my dissatisfaction with..." | L
+@section Find and correct the article errors (Turkish speakers' most common problem).
+The technology is changing the education. | Technology is changing education.
+Government should invest in the public transport. | The government should invest in public transport.
+She is engineer at the big company in the Istanbul. | She is an engineer at a big company in Istanbul.
+The most people prefer the summer. | Most people prefer summer.
+@reading Model Argumentative Paragraph
+Proponents of online censorship contend that limiting harmful content protects vulnerable users, particularly minors. This argument is compelling insofar as there is a growing body of evidence linking exposure to extremist material with radicalisation. However, it fails to take into account the considerable risk that such powers may be abused. A case in point is the use of "anti-disinformation" laws in several countries to silence legitimate criticism of governments. In light of this, it would seem that any restrictions must be narrowly defined and subject to independent oversight if freedom of expression is to be preserved.
+@q What do proponents of censorship contend? | That limiting harmful content protects vulnerable users, especially minors.
+@q Why is their argument compelling? | There is evidence linking extremist material with radicalisation.
+@q What does the argument fail to take into account? | The risk that censorship powers may be abused.
+@q What example is given? | Anti-disinformation laws used to silence criticism of governments.
+@q What is the writer's conclusion? | Restrictions must be narrowly defined and independently overseen.
+@oral Give a structured 3-minute spoken argument (intro → arguments → counter → conclusion)
+To what extent should freedom of speech be limited online? | This is a complex question. On the one hand, proponents of regulation contend that... However, ... In light of this, I would argue that...
+Should universities focus on employability or knowledge for its own sake? | It has been argued that... While this view has some merit, it fails to take into account...
+Review a book, film or series you finished recently. | I recently finished... The plot is gripping, although... On balance, I would highly recommend it to...
+Propose an improvement for your town. | The aim of my proposal is to... I would recommend three measures. Firstly...
+@speak Deliver an argumentative essay orally in 4 minutes without notes, then write it down and compare. Record it.
+@write a) Argumentative essay (320–350 words): "To what extent should freedom of speech be limited online?" b) Proposal (300 words): "A proposal to improve the public spaces in your town." c) Review (250 words) of a book or series you recently finished.
+@claude act as a strict academic writing tutor: I will paste my essay; evaluate it on task, organisation, cohesion, range and accuracy (C1 criteria), list my article/preposition errors, then make me defend my thesis orally.
+@claude You are a university professor in a seminar; ask me to present and defend an argument, and challenge my evidence.
+
+@unit 5.8 | Turkish Speaker Clinic: Articles, Prepositions & Fossilised Errors
+@vocab
+fossilised error | kalıcılaşmış hata | Fix your fossilised errors.
+uncountable | sayılamaz | Advice is uncountable.
+depend on | -e bağlı olmak | It depends on the weather.
+married to | ile evli | She's married to a doctor.
+explain sth to sb | birine bir şeyi açıklamak | Explain it to me.
+discuss sth | bir şeyi tartışmak | We discussed the plan.
+in my opinion | bence | In my opinion, it's fine.
+go on holiday | tatile gitmek | We went on holiday to Spain.
+join sth | bir şeye katılmak | Join the meeting.
+enter a room | odaya girmek | She entered the room.
+turn on/off | açmak/kapatmak (cihaz) | Turn off the TV.
+people | insanlar | Many people came.
+@section Correct the fossilised error.
+I am agree with you. | I agree with you.
+It depends of the weather. | It depends on the weather.
+I'm married with him. | I'm married to him.
+I explained him the problem. | I explained the problem to him.
+We discussed about the budget. | We discussed the budget.
+I have 30 years old. | I'm 30 (years old).
+He said me that he was busy. | He told me (that) he was busy.
+She gave me many informations. | She gave me a lot of information.
+Can you give me an advice? | Can you give me some advice? / a piece of advice?
+I'm living here since 5 years. | I've been living here for 5 years.
+According to me, this is wrong. | In my opinion, this is wrong.
+I will make a holiday. | I'll go on holiday. / I'll take a holiday.
+The most of people agree. | Most people agree.
+Let's join to the meeting. | Let's join the meeting.
+Let's open the TV. | Let's turn on the TV.
+It's very hot, isn't? | It's very hot, isn't it?
+I didn't went there. | I didn't go there.
+Many persons came. | Many people came.
+She entered to the room. | She entered the room.
+We bought new furnitures. | We bought new furniture.
+@section Articles: a / an / the / Ø (write Ø for no article).
+___ life is short. | Ø
+___ people I met in Rome were kind. | The
+She is ___ lawyer. | a
+I play ___ football on Sundays. | Ø
+___ sun rises in the east. | The
+We went to ___ Netherlands last year. | the
+I live in ___ Turkey. | Ø
+Have you had ___ breakfast? | Ø
+This is ___ best day of my life. | the
+I go to ___ school by bus. (as a student) | Ø
+My mother went to ___ school to talk to my teacher. | the
+He speaks ___ English fluently. | Ø
+___ internet has changed everything. | The
+I need ___ advice. (some) | some / Ø
+@section Prepositions: complete.
+She's good ___ maths. | at
+I'm interested ___ history. | in
+It's different ___ what I expected. | from
+He's responsible ___ the project. | for
+I'm worried ___ the exam. | about
+We arrived ___ London at 6. | in
+We arrived ___ the airport at 6. | at
+It's the best restaurant ___ the city. | in
+She's afraid ___ dogs. | of
+I'm looking forward ___ meeting you. | to
+@reading Correct the paragraph (rewrite it correctly, then compare with the key)
+According to me, the life in the big cities is more stressful than in the villages. The most of people works long hours and they don't have time for the hobbies. I am agree that the technology helps us, but it depends of how we use it. Last year I made a holiday in the Netherlands and I explained my friends that the people there use the bicycles everywhere.
+@q Rewrite sentence 1 correctly. | In my opinion, life in big cities is more stressful than in villages.
+@q Rewrite sentence 2 correctly. | Most people work long hours and they don't have time for hobbies.
+@q Rewrite sentence 3 correctly. | I agree that technology helps us, but it depends on how we use it.
+@q Rewrite sentence 4 correctly. | Last year I went on holiday to the Netherlands and I explained to my friends that people there use bicycles everywhere.
+@oral Speak for 1–2 minutes on each, avoiding all the fossilised errors in this unit
+Tell me about yourself: age, family, job, where you live and for how long. | I'm 35 and I'm married to a teacher. I've been living in Ankara for ten years...
+Describe your last holiday. | Last summer I went on holiday to the Aegean coast...
+Explain to me how something works in your job. | Let me explain the process to you. It depends on...
+Give someone some advice about learning English. | My advice would be to listen to English every day. A lot of information is available online...
+@speak Record a 3-minute monologue about your life, then transcribe it and check every article and preposition. Count your errors and record again until you have fewer than 3.
+@claude listen to me talk about my life and work; be extremely strict about articles, prepositions, uncountable nouns and the typical Turkish-speaker errors (agree, depend on, married to, explain to); stop me and correct me each time.
+@claude You are an immigration officer interviewing me; ask about my background, family and plans so that I produce lots of articles and prepositions.
+
+@unit 5.9 | Listening & Reading Strategies for Authentic Content
+@vocab
+implied meaning | ima edilen anlam | Read for implied meaning.
+understatement | olduğundan hafif söyleme | "It wasn't bad" can be an understatement.
+sarcasm | iğneleme | I couldn't tell if it was sarcasm.
+tone | ton | Her tone was cold.
+skim | göz gezdirmek | Skim the text for the main idea.
+scan | belirli bilgiyi aramak | Scan for dates and names.
+infer | çıkarım yapmak | What can you infer from this?
+stance | tutum | What's the writer's stance?
+intended reader | hedef okur | Who is the intended reader?
+accent | aksan | Scottish accents can be hard.
+note-taking | not alma | Use symbols for note-taking.
+gist | ana fikir | Listen for gist first.
+rhetorical device | söz sanatı | Repetition is a rhetorical device.
+@section What does the speaker REALLY mean? (British indirectness)
+"It wasn't exactly a success." | It was a failure.
+"I'll bear it in mind." | Probably not / I'm not really interested.
+"With the greatest respect..." | I strongly disagree / I think you're wrong.
+"That's an interesting idea." (flat tone) | I don't like the idea.
+"Quite good." | Acceptable / not great (or mediocre).
+"I'm sure it's my fault." | I think it's your fault.
+"Not bad at all!" | Very good.
+"Could we perhaps consider other options?" | I don't like this option.
+@section Match the reading strategy: skim (S), scan (Sc) or close reading (C).
+Finding the date of an event in a long article. | Sc
+Understanding the general topic of a text in 30 seconds. | S
+Working out the writer's attitude and hidden assumptions. | C
+Finding a phone number on a web page. | Sc
+Deciding whether an article is worth reading. | S
+@section Note-taking: write the symbol or abbreviation.
+increase / rise | ↑
+leads to / causes | →
+therefore | ∴
+not equal / different | ≠
+for example | e.g.
+approximately | approx. / ~
+@section Inference: what can you infer?
+"She checked her phone for the tenth time and sighed." | She is waiting for an important message / she's impatient or anxious.
+"He hasn't been in the office since the meeting with HR." | He might have been fired or suspended.
+"Despite the 'record profits', staff bonuses were frozen again." | The writer is critical/ironic about the company.
+@reading An Opinion Column (identify stance and devices)
+We are told, endlessly, that technology will save us. It will save us time, save us money, save us from boredom. And yet, ironically, we have never been busier, more indebted or, by many measures, more bored. The promise was liberation; the reality, it would seem, is a new kind of dependency. Of course, it would be absurd to reject technology altogether — few of us would willingly give up modern medicine or the ability to video-call a grandchild. But perhaps it is time we stopped asking what technology can do for us and started asking what it is doing to us.
+@q What is the writer's overall stance on technology? | Sceptical / critical, but not completely against it.
+@q Find an example of repetition used as a rhetorical device. | "save us time, save us money, save us from boredom".
+@q What concession does the writer make? | It would be absurd to reject technology altogether (medicine, video calls).
+@q Find a hedging expression. | "it would seem", "by many measures", "perhaps".
+@q Explain the final sentence. | We should question technology's effects on us, not just its benefits (chiasmus/reversal).
+@oral Practise summarising and inferring (2 minutes each)
+Summarise the last podcast/video you watched in English. | The podcast was about... The main argument was that... The speaker seemed to imply that...
+Describe the stance of a news article you read recently. | The writer was clearly critical of... This was evident from the use of words like...
+Explain a joke or sarcastic comment you heard in English. | The joke relies on a double meaning of the word...
+Compare two English accents you know. | Scottish English tends to roll the "r", whereas American English...
+@speak Listen to a 10–15 minute podcast episode. Then record a 3-minute summary, including the speaker's stance and any implied meaning.
+@write Write a 150-word summary of a TED talk you watched, followed by a 100-word personal response.
+@claude I will tell you about articles and podcasts I have consumed; ask me probing comprehension and inference questions about them (stance, implied meaning, purpose) and check whether my summaries are accurate and concise.
+@claude You are a very British colleague who uses understatement and indirectness; I must interpret what you really mean and respond appropriately.
+
+@unit 5.10 | Spoken Mastery: Long Turns, Debates, Interviews
+@vocab
+long turn | uzun konuşma bölümü | The exam includes a long turn.
+hook | dikkat çekici başlangıç | Start with a hook.
+frame | çerçevelemek | Let me frame the issue.
+take the floor | söz almak | If I could just come in here...
+hold the floor | sözü elinde tutmak | Let me finish my point.
+challenge | itiraz etmek, sorgulamak | I'd question that assumption.
+concede | kabul etmek | I'll grant you that.
+steer back | konuya geri dönmek | Coming back to the main issue...
+STAR | durum-görev-eylem-sonuç | Use STAR in interviews.
+premise | öncül | I'd question the premise.
+irreversible | geri döndürülemez | The shift is arguably irreversible.
+lose sight of | gözden kaçırmak | Let's not lose sight of the facts.
+in a nutshell | özetle | In a nutshell, it's about choice.
+crux | can alıcı nokta | That's the crux of the problem.
+@section Function: take the floor (T), hold the floor (H), challenge (Ch), concede (Co), steer back (S).
+If I could just come in here... | T
+Bear with me for a second... | H
+Where's the evidence for that? | Ch
+I'll grant you that, but... | Co
+Coming back to the main issue... | S
+Can I pick up on what Maria said? | T
+That's a bit of a sweeping generalisation, isn't it? | Ch
+Let me finish my point... | H
+That may well be true, but it overlooks... | Co
+Let's not lose sight of... | S
+@section STAR: label each sentence S (situation), T (task), A (action) or R (result).
+"Two senior colleagues disagreed over the direction of a project, and morale was suffering." | S
+"As project lead, it was my responsibility to get things back on track." | T
+"I met each of them individually and then facilitated a joint session." | A
+"We delivered the project two weeks early and the relationship improved." | R
+@section Complete the long-turn structure.
+To start with a ___, you can ask a question or share a statistic. | hook
+"There are a few ___ to this..." (framing the topic) | angles
+"Of course, it's not black and ___..." (acknowledging complexity) | white
+"So, all in ___, I'd say..." (wrapping up) | all
+@section Rewrite to sound more C1 (more sophisticated, natural spoken language).
+"I think this is good and bad." | "It's a bit of a double-edged sword, really."
+"I don't agree with what you said." | "I'm not sure I'd go along with that."
+"This is very important." | "This is absolutely crucial / the crux of the matter."
+"Finally, I think we need to do something." | "So, all things considered, I'd say action is long overdue."
+@reading Panel Discussion: Is the Office Dead?
+Moderator: Let's turn to remote work. Selin, is the office dead?
+Selin: I'd question the premise, to be honest. The office isn't dead — its purpose is being redefined. It's becoming a place for collaboration rather than routine tasks.
+James: If I could just come in here — that's true for knowledge workers, but let's not lose sight of the fact that the majority of the workforce never had the option to work remotely.
+Selin: I'll grant you that. Nevertheless, for the sectors where it is possible, the shift is arguably irreversible.
+James: Possibly. But I think the jury's still out on the long-term effects on innovation and on younger employees' development.
+Moderator: So, in a nutshell, it's not a question of whether, but for whom?
+Selin: Precisely.
+@q How does Selin challenge the moderator's question? | She questions the premise: the office isn't dead, its purpose is being redefined.
+@q What does James point out? | Most of the workforce never had the option to work remotely.
+@q What does Selin concede? | That remote work isn't possible for everyone ("I'll grant you that").
+@q What is James uncertain about? | Long-term effects on innovation and younger employees' development.
+@q How does the moderator summarise? | It's not about whether, but for whom.
+@oral Final speaking projects (record each one)
+Long turn (3 min): "To what extent does language shape the way we think?" | Hook → frame → 2–3 points with examples → complexity → wrap-up.
+Interview (STAR): "Tell me about a time you handled a conflict." | Situation... Task... Action... Result...
+Interview: "Tell me about a time you failed and what you learned." | In my previous role, I... It fell to me to... I decided to... In the end...
+Debate: argue AGAINST your own opinion on a controversial topic for 3 minutes. | Let me play devil's advocate here... While I personally..., one could argue that...
+Panel: "Is meritocracy a myth?" (take the floor, challenge, concede, steer back) | If I could just come in here... I'd question that assumption... I'll grant you that... Coming back to the main issue...
+@speak Complete the 4 final speaking projects: a 10-minute presentation with Q&A, a 15-minute debate, a 20-minute mock interview using STAR, and a 10-minute podcast-style monologue. Record all of them.
+@claude interview me as if this were the Cambridge C1 Advanced speaking test (Parts 1–4) and then give detailed feedback on grammatical resource, lexical resource, discourse management and interactive communication.
+@claude You are the moderator of a panel discussion with two other (imaginary) panellists whose views you voice; I must take the floor, challenge, concede and steer the discussion.

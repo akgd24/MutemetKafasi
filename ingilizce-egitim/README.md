@@ -24,6 +24,22 @@ Kendi kendine, süre baskısı olmadan ama **tutarlı bir standartla** İngilizc
 | [07-konusma-bankasi.md](07-konusma-bankasi.md) | Her seviye için ek gerçek hayat diyalogları, soru bankaları, tartışma kartları, yapay zekâ ile pratik komutları |
 | [08-ilerleme-takip.md](08-ilerleme-takip.md) | Ünite ünite takip tabloları, haftalık kayıt, aylık ses kaydı arşivi |
 
+## Çalışma Kitapları (PDF) — asıl çalışma malzemesi
+
+`pdf/` klasöründe her seviye için ayrı bir çalışma kitabı vardır: gün gün ders planı, konu anlatımı, ünite ünite çok sayıda yazılı soru, okuma metinleri, **Sesli Konuşma Antrenmanı** (örnek cevaplı), kelime bankası, her gün için "Claude ile pratik" komutları ve cevap anahtarı.
+
+| Dosya | Plan | Yazılı soru | Sesli soru | Kelime |
+|---|---|---|---|---|
+| pdf/A0-Calisma-Kitabi.pdf | 23 gün | 213 | 39 | 100 |
+| pdf/A0-Soru-Bankasi.pdf | — | 280 (4 zorluk seviyesi) | — | — |
+| pdf/A1-Calisma-Kitabi.pdf | 60 gün | 492 | 66 | 218 |
+| pdf/A2-Calisma-Kitabi.pdf | 72 gün | 399 | 59 | 188 |
+| pdf/B1-Calisma-Kitabi.pdf | 95 gün | 357 | 56 | 170 |
+| pdf/B2-Calisma-Kitabi.pdf | 118 gün | 330 | 51 | 156 |
+| pdf/C1-Calisma-Kitabi.pdf | 142 gün | 315 | 43 | 152 |
+
+PDF'ler `kaynak/*.txt` dosyalarından üretilir: `cd araclar && python3 build.py all` (soru bankası: `python3 soru_bankasi.py A0`).
+
 ## Her ünitenin yapısı (hep aynı)
 
 **Dilbilgisi → Kelimeler → Diyalog → Alıştırma → Konuşma (ve B1'den itibaren Yazma) Görevi**
