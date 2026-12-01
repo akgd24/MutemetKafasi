@@ -60,7 +60,7 @@ Memur emeklilerinin aylıkları da genellikle aynı katsayı artışlarından et
 1. **"Enflasyon %16, zam %10, demek ki %6 enflasyon farkı alacağız."** Hayır, bileşik hesap yapılır, yaklaşık %5,45 olur.
 2. **"Enflasyon farkı her zaman ödenir."** Hayır, sadece gerçekleşen enflasyon verilen zammı aşarsa ödenir.
 3. **"Fark geçmiş ayları da karşılar."** Genel kural olarak hayır, ileriye dönük uygulanır.
-4. **"Net maaşım enflasyon farkı oranında artar."** Brüt artış ile net artış aynı olmayabilir; vergi dilimi ve sabit tutarlı kalemler farkı değiştirir. Bakınız: [Memur maaş zammı nasıl hesaplanır?](/blog/memur-maas-zammi-nasil-hesaplanir)
+4. **"Net maaşım enflasyon farkı oranında artar."** Brüt artış ile net artış aynı olmayabilir; vergi dilimi ve sabit tutarlı kalemler farkı değiştirir. Bakınız: [Memur maaş zammı nasıl hesaplanır?](/blog/memur-maasi-nasil-hesaplanir)
 
 ## Son söz
 

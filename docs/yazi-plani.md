@@ -10,7 +10,7 @@ Sıralama okuyucu ilgisine göre yapılmıştır: en çok merak edilen, doğruda
 | 2 | maasim-neden-eksik-yatti | Maaşım Neden Eksik Yattı? En Sık 12 Sebep |
 | 3 | yil-sonunda-maas-neden-dusuyor | Yıl Sonuna Doğru Maaşınız Neden Düşüyor? Vergi Dilimi Gerçeği |
 | 4 | maas-promosyonu | Maaş Promosyonu: Bankalar Neden Para Veriyor, Hakkınızı Nasıl Alırsınız? |
-| 5 | memur-maas-zammi-nasil-hesaplanir | Memur Maaş Zammı Nasıl Hesaplanır? |
+| 5 | memur-maasi-nasil-hesaplanir | Memur Maaşı ve Zammı Nasıl Hesaplanır? (birleştirildi) |
 | 6 | enflasyon-farki-nedir | Enflasyon Farkı Nedir, Maaşınıza Nasıl Yansır? |
 | 7 | fazla-odeme-geri-alinmasi | Hesabınıza Fazla Para Yattıysa: Yersiz Ödemenin Geri Alınması |
 | 8 | maasa-haciz-geldi | Maaşınıza Haciz Geldi: İcra Kesintisi Nasıl İşler? |

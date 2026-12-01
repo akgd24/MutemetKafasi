@@ -15,3 +15,9 @@
   from = "/araclar"
   to = "/maas-ve-butce/hesaplayici"
   status = 301
+
+# "Memur Maaş Zammı Nasıl Hesaplanır?" yazısı memur maaşı yazısıyla birleştirildi
+[[redirects]]
+  from = "/blog/memur-maas-zammi-nasil-hesaplanir"
+  to = "/blog/memur-maasi-nasil-hesaplanir"
+  status = 301

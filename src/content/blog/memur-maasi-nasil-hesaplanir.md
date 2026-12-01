@@ -1,12 +1,12 @@
 ---
-title: "Memur Maaşı Nasıl Hesaplanır? 2026 Katsayılarıyla Adım Adım"
-description: "Gösterge, katsayı, taban aylığı, ek gösterge, kıdem, yan ödeme ve kesintiler: bir memur maaşını oluşturan kalemleri 2026 katsayılarıyla bir mutemetin gözünden anlattım."
+title: "Memur Maaşı ve Zammı Nasıl Hesaplanır? 2026 Katsayılarıyla Adım Adım"
+description: "Gösterge, katsayı, taban aylık, ek gösterge, kıdem, yan ödeme ve kesintiler; ardından zammın maaşa neden birebir yansımadığı. Memur maaşının tüm mekaniği 2026 katsayılarıyla."
 date: 2026-12-01
-tags: ["Memur Maaşı", "Bordro", "Mutemetlik", "Kamu Mali İşlemleri"]
+tags: ["Memur Maaşı", "Maaş", "Zam", "Toplu Sözleşme", "Bordro", "Mutemetlik"]
 category: "Maaş ve Bütçe"
 ---
 
-Özel sektörde maaş genellikle tek bir brüt rakamla konuşulur. Memur maaşı ise onlarca kalemin toplamıdır ve bu kalemlerin çoğu **gösterge × katsayı** mantığıyla hesaplanır. Mutemet olarak her ay hazırladığım bordroların arkasındaki mantığı bu yazıda sadeleştirerek anlatıyorum.
+Özel sektörde maaş genellikle tek bir brüt rakamla konuşulur. Memur maaşı ise onlarca kalemin toplamıdır ve bu kalemlerin çoğu **gösterge × katsayı** mantığıyla hesaplanır. Zam da çoğu zaman doğrudan maaşa değil, bu **katsayılara** yapılır. Açıklanan zam oranıyla maaşını çarpıp maaş günü farklı bir rakam görmenin sebebi budur. Mutemet olarak her ay hazırladığım bordroların arkasındaki mantığı, önce maaşın kalemleri sonra zammın işleyişi olarak iki bölümde anlatıyorum.
 
 > Özel sektör ücretlileri için brütten nete hesap farklıdır; onun için [Maaş hesaplayıcıyı](/maas-ve-butce/hesaplayici) kullanabilirsin.
 
@@ -15,7 +15,7 @@ category: "Maaş ve Bütçe"
 Memur maaşındaki kalemlerin çoğu iki sayının çarpımıdır:
 
 - **Gösterge:** Kadronun, derece ve kademenin ya da unvanın karşılığı olan sabit bir puan. Kanunlarla belirlenir, sık değişmez.
-- **Katsayı:** Göstergeyi TL'ye çeviren çarpan. Her yıl **Ocak** ve **Temmuz** aylarında Hazine ve Maliye Bakanlığının mali ve sosyal haklar genelgesiyle güncellenir. Memur zammı aslında bu katsayıların artmasıdır.
+- **Katsayı:** Göstergeyi TL'ye çeviren çarpan. Her yıl **Ocak** ve **Temmuz** aylarında güncellenir; yeni değerler Hazine ve Maliye Bakanlığının mali ve sosyal haklara ilişkin genelgesiyle uygulamaya konur. Memur zammı aslında bu katsayıların artmasıdır.
 
 Üç ayrı katsayı vardır:
 
@@ -77,7 +77,7 @@ Brütten nete geçerken şu kalemler düşülür:
 - **Gelir vergisi:** Özel sektördeki gibi **kümülatif matrah** üzerinden hesaplanır. 2026 dilimleri 190.000, 400.000, 1.500.000 ve 5.300.000 TL'dir. Bu yüzden memur maaşı da yılın ilerleyen aylarında vergi dilimine bağlı olarak düşebilir. Bunu [Brüt Aynı, Net Neden Değişiyor?](/blog/brut-ayni-net-neden-degisiyor) yazısında ayrıntılı anlattım.
 - **Asgari ücret istisnası:** Asgari ücrete isabet eden gelir ve damga vergisi memurların bordrosunda da düşülür.
 - **Damga vergisi:** Binde 7,59 oranında uygulanır.
-- **Sosyal güvenlik primleri:** 2008'den sonra göreve başlayan (5510 sayılı Kanun kapsamındaki) memurlarda emeklilik (malullük, yaşlılık, ölüm) ve genel sağlık sigortası primlerinin kişi hisseleri, **prime esas kazanç** üzerinden kesilir. 2008 öncesinde göreve başlayanlarda (5434 sayılı Kanun) kesenek sistemi farklıdır. Hangi kalemlerin prime esas kazanca girdiği ve oranlar statüye göre değiştiği için kendi bordrondaki oranları esas almanı öneririm.
+- **Sosyal güvenlik primleri:** 2008'den sonra göreve başlayan (5510 sayılı Kanun kapsamındaki) memurlarda emeklilik (malullük, yaşlılık, ölüm) ve genel sağlık sigortası primlerinin kişi hisseleri, **prime esas kazanç** üzerinden kesilir. 2008 öncesinde göreve başlayanlarda (5434 sayılı Kanun) kesenek sistemi farklıdır. Oranları ve prime esas kazanca giren kalemleri [Memur Maaşında SGK Primleri](/blog/sgk-primleri-memur) yazısında ayrıca anlattım; kesin rakam için kendi bordrondaki oranları esas al.
 - **Diğer kesintiler:** Sendika aidatı, BES, icra ve nafaka gibi kişiye özel kesintiler.
 
 ## Neden herkesin maaşı farklı?
@@ -91,6 +91,54 @@ Aynı kurumda aynı unvanla çalışan iki memurun maaşı bile farklı olabilir
 - emeklilik statüsü (5434 / 5510),
 - sendika üyeliği gibi kişisel kesintiler.
 
+## Zam nasıl hesaplanır?
+
+Zam açıklandığında artan şey katsayılardır. Temmuz 2026'da üç katsayı da **%13,52** arttı; yukarıdaki tablodan kontrol edebilirsin. Bu oran üç kaynaktan gelebilir:
+
+### 1. Toplu sözleşme zammı
+
+Kamu görevlileri için **toplu sözleşme** iki yılda bir yapılır. Kamu işveren heyeti ile memur sendikaları konfederasyonları arasında yürütülen görüşmelerde, anlaşma olmazsa **Kamu Görevlileri Hakem Kurulu** kararıyla, iki yılın her yarıyılı için zam oranları belirlenir. Temmuz 2026 için bu oran **%7** idi.
+
+### 2. Enflasyon farkı
+
+Toplu sözleşmedeki zam, gerçekleşen enflasyonun altında kalırsa aradaki fark **enflasyon farkı** olarak bir sonraki dönemin maaşına eklenir. Temmuz 2026'da bu fark **%6,09** oldu. Toplu sözleşme zammıyla birleşince 1,07 × 1,0609 ≈ 1,1352, yani %13,52 ediyor. İki oran toplanmaz, çarpılır. Konuyu [enflasyon farkı yazısında](/blog/enflasyon-farki-nedir) ayrıntılı anlattım.
+
+### 3. Seyyanen (sabit tutarlı) artış
+
+Zaman zaman toplu sözleşme ya da yasal düzenlemelerle tüm memurlara aynı tutarda **seyyanen artış** yapılır. Bu artış genellikle taban aylığa ya da ek göstergeye eklenerek uygulanır.
+
+## Neden herkes aynı oranda zam almaz?
+
+Zam katsayılara uygulandığında, katsayıyla çarpılan kalemler aynı oranda artar. Ama maaşta katsayıya bağlı olmayan ya da farklı mantıkla hesaplanan kalemler de vardır:
+
+- **Seyyanen artışlar:** Sabit tutarlı oldukları için düşük maaşlılarda yüzde olarak daha büyük, yüksek maaşlılarda daha küçük etki yaratır.
+- **Sabit tutarlı ödemeler:** Bazı tazminat ve ödemeler katsayıya bağlı değildir.
+- **Vergi dilimi:** Zam brüt maaşı artırır, ama artan matrah seni yıl içinde daha erken bir üst dilime taşıyabilir. Bu yüzden net artış, brüt artış oranının altında kalabilir. Bakınız: [Yıl sonunda maaş neden düşer?](/blog/yil-sonunda-maas-neden-dusuyor)
+- **Kesintiler:** Prime esas kazanç da artar. Sendika aidatı oransal ise o da artar.
+
+**Hayalî rakamlarla bir örnek:**
+
+| Kalem | Zamdan önce | %10 zamdan sonra |
+|---|---|---|
+| Aylık katsayıyla çarpılan kalemler | 20.000 TL | 22.000 TL |
+| Taban aylık | 8.000 TL | 8.800 TL |
+| Yan ödeme ve tazminatlar | 12.000 TL | 13.200 TL |
+| Katsayıya bağlı olmayan kalemler | 2.000 TL | 2.000 TL |
+| **Toplam brüt** | **42.000 TL** | **46.000 TL** |
+
+Zam oranı %10 olsa da brüt artış 4.000 / 42.000 ≈ **%9,5** oluyor. Buna vergi dilimi etkisi eklenince net artış daha da farklı çıkabilir.
+
+## Zam haberlerini okurken dikkat et
+
+1. **"Ortalama memur maaşı" ifadesine dikkat et.** Haberlerdeki rakamlar genellikle belirli bir unvan ve kıdem için yapılmış hesaplamalardır.
+2. **Brüt mü, net mi?** Açıklanan rakamın hangisi olduğunu kontrol et.
+3. **Enflasyon farkı dahil mi?** Temmuz zamlarında açıklanan oran, toplu sözleşme zammı ile enflasyon farkının birleşimi olabilir.
+4. **Aile yardımı dahil mi?** "En düşük memur maaşı" rakamları çoğunlukla aile yardımı dahil verilir.
+
+## Mutemet için zam dönemi ne demek?
+
+Ocak ve temmuz ayları mutemetler için yılın en yoğun dönemleridir. Yeni katsayıların sisteme girilmesi, fark bordrolarının hazırlanması ve personelden gelen soruların yanıtlanması bu aylara sığar. Maaşın değişip değişmediğini merak ediyorsan, ilk olarak bordrondaki katsayıların yeni döneme geçip geçmediğine bak.
+
 ## 2026'da en düşük memur maaşı
 
 Haberlere yansıyan hesaplamalara göre Temmuz 2026 zammıyla **en düşük memur maaşı 61.890 TL'den 70.224 TL'ye** yükseldi (aile yardımı dahil). Bu tür rakamlar belirli varsayımlarla hesaplanmış yaklaşık değerlerdir. Kendi net tutarın için kurumunun bordrosuna ya da e-Devlet'teki maaş bilgilerine bakmalısın.
@@ -100,5 +148,7 @@ Haberlere yansıyan hesaplamalara göre Temmuz 2026 zammıyla **en düşük memu
 Katsayılar Ocak 2027'de yeniden güncellenecek. Yeni genelge yayımlandığında bu yazıyı güncelleyeceğim. Bu arada bütçeni planlamak için [Maaş ve Bütçe](/maas-ve-butce) bölümündeki araçları ve ücretsiz Excel şablonlarını kullanabilirsin.
 
 ---
+
+*Bu yazı, sitedeki "Memur Maaş Zammı Nasıl Hesaplanır?" yazısıyla birleştirildi.*
 
 *Kaynaklar: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklara İlişkin Genelgeler (Ocak ve Temmuz 2026), [alomaliye.com memur maaş katsayıları](https://www.alomaliye.com/memur-maas-katsayisi/), [Habertürk: Temmuz 2026 zamlı maaşlar](https://www.haberturk.com/bilgi/foto/temmuz-2026-zamli-maaslar-belli-oldu-en-dusuk-memur-maasi-ne-kadar-oldu-en-dusuk-emekli-memur-ayligi-ne-kadar-oldu-3896798). Bu yazı bilgi amaçlıdır; kesin hesap için kurumunun mutemetliğine ya da personel birimine danış.*
