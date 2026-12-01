@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paylaşım Kartları</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,400&display=swap">
+<style>
+/* Paylaşım kartları: 1080×1350 (4:5). Sitenin renkleri ve yazı tipleri; seriler doğrulanmış kategorik paletten. */
+:root{--bg:#fbfaf7;--surface:#fff;--text:#1f2328;--muted:#5f6672;--border:#e6e2da;--accent:#c2410c;--accent-soft:#fdeee6;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;
+  --font:'Inter',system-ui,sans-serif;--serif:'Lora',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
+.card{width:1080px;height:1350px;padding:84px 84px 64px;display:flex;flex-direction:column;gap:36px;position:relative;overflow:hidden}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--serif);font-weight:700;font-size:76px;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:32px;line-height:1.4;color:var(--muted);margin:0;max-width:30ch}
+.big{font-family:var(--serif);font-weight:700;font-size:120px;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:56px}
+.stack{display:flex;gap:4px;height:84px}
+.stack div{height:100%}
+.stack div:first-child{border-radius:8px 0 0 8px}.stack div:last-child{border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;font-size:34px;font-variant-numeric:tabular-nums}
+td{padding:16px 4px;border-bottom:2px solid var(--border)}
+.tight{font-size:32px}.tight td{padding:12px 4px}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+td.p{text-align:right;width:150px;color:var(--muted)}
+.sw{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:18px;vertical-align:-3px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;color:var(--muted);border-top:2px solid var(--border);padding-top:26px}
+.foot b{font-family:var(--serif);font-size:34px;color:var(--text)}
+.foot b span{color:var(--accent)}
+.cols{display:flex;align-items:flex-end;gap:14px;height:520px;padding-top:40px;border-bottom:3px solid var(--text);position:relative}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.col .b{width:100%;background:var(--s1);border-radius:8px 8px 0 0}
+.col .v{position:absolute;font-size:24px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.col.drop .b{background:var(--s2)}
+.mlabels{display:flex;gap:14px;font-size:24px;color:var(--muted);margin-top:-22px}
+.mlabels span{flex:1;text-align:center}
+.legend{display:flex;gap:36px;font-size:28px}
+.rule{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+.rule .name{font-size:40px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.rule .name small{font-size:26px;font-weight:500;color:var(--muted)}
+.rule .bar{height:110px;border-radius:0 10px 10px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:44px;color:var(--text);font-variant-numeric:tabular-nums}
+.ex{font-size:28px;color:var(--muted);line-height:1.5;margin:0}
+.ex b{color:var(--text)}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:999px;padding:6px 20px;font-size:26px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Hesap: araclar/hesap-araclari ile aynı 2026 bordro mantığı.
+const P={asgari:33030,tavan:297270,sgk:.14,issiz:.01,dv:.00759,dilim:[[190000,.15],[400000,.20],[1500000,.27],[5300000,.35],[Infinity,.40]]};
+const r2=x=>Math.round(Number(x.toFixed(6))*100)/100;
+function vergi(m){let t=0,p=0;for(const[l,o]of P.dilim){if(m>p)t+=(Math.min(m,l)-p)*o;p=l;}return t;}
+function bordro(brut){const am=r2(P.asgari*(1-P.sgk-P.issiz)),di=r2(P.asgari*P.dv);let k=0,ka=0;const rows=[];
+ for(let m=0;m<12;m++){const pek=Math.min(brut,P.tavan),sgk=r2(pek*P.sgk),iss=r2(pek*P.issiz),mat=r2(brut-sgk-iss);
+  const gh=r2(vergi(k+mat)-vergi(k)),gi=r2(vergi(ka+am)-vergi(ka));k=r2(k+mat);ka=r2(ka+am);
+  const gv=Math.max(0,r2(gh-gi)),dv=Math.max(0,r2(brut*P.dv-di));rows.push({brut,sgk,iss,gv,dv,net:r2(brut-sgk-iss-gv-dv)});}
+ return rows;}
+const TL=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const TL0=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
+const PCT=new Intl.NumberFormat('tr-TR',{style:'percent',maximumFractionDigits:1});
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const foot=`<div class="foot"><b>Mutemet<span>Kafası</span></b><span>2026 parametreleri · bilgi amaçlıdır</span></div>`;
+const sum=(rows,k)=>r2(rows.reduce((a,r)=>a+r[k],0));
+
+const cards={
+ dagilim(){const rows=bordro(50000);const tot=sum(rows,'brut');
+  const parts=[['Net ücret','net','--s1'],['SGK primi','sgk','--s2'],['İşsizlik primi','iss','--s3'],['Gelir vergisi','gv','--s4'],['Damga vergisi','dv','--s5']].map(([n,k,c])=>({n,c,v:sum(rows,k)}));
+  return `<div class="eyebrow">Bordro 2026</div>
+  <h1>50.000 TL brüt maaş bir yılda nereye gidiyor?</h1>
+  <p class="lede">Yıllık 600.000 TL brütün dağılımı. Özel sektör ücretlisi, 12 ay aynı brüt.</p>
+  <div class="stack">${parts.map(p=>`<div style="flex:${p.v} 1 0;background:var(${p.c})"></div>`).join('')}</div>
+  <table>${parts.map(p=>`<tr><td><span class="sw" style="background:var(${p.c})"></span>${p.n}</td><td class="n">${TL0.format(p.v)} TL</td><td class="p">${PCT.format(p.v/tot)}</td></tr>`).join('')}</table>
+  <p class="ex" style="font-size:34px">Her <b>100 TL</b> brütün <b>${TL.format(parts[0].v/tot*100)} TL</b>'si cebe giriyor.</p>
+  ${foot}`;},
+ aylar(){const rows=bordro(50000);const max=Math.max(...rows.map(r=>r.net)),min=36000,top=41000;
+  let prev=rows[0].net;
+  const cols=rows.map((r,i)=>{const h=(r.net-min)/(top-min)*100;const drop=i>0&&r.net<prev-1;prev=r.net;
+   const lab=(i===0||i===4||i===9||i===11)?`<span class="v" style="bottom:calc(${h}% + 10px)">${TL0.format(r.net)}</span>`:'';
+   return `<div class="col ${drop?'drop':''}">${lab}<div class="b" style="height:${h}%"></div></div>`;}).join('');
+  return `<div class="eyebrow">Neden maaşım düştü?</div>
+  <h1>Brüt aynı, net ay ay değişiyor</h1>
+  <p class="lede">50.000 TL brüt maaşın 2026'daki aylık neti (TL). Kümülatif matrah vergi dilimini aştıkça net azalır.</p>
+  <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Net ücret</span><span><span class="sw" style="background:var(--s2)"></span>Bir önceki aydan düşük</span></div>
+  <div class="cols">${cols}</div>
+  <div class="mlabels">${AY.map(a=>`<span>${a}</span>`).join('')}</div>
+  <p class="ex">Ocak: <b>${TL.format(rows[0].net)} TL</b> · Aralık: <b>${TL.format(rows[11].net)} TL</b><br>Fark: <b>${TL.format(rows[0].net-rows[11].net)} TL</b>. Grafik 36.000 TL'den başlar.</p>
+  ${foot}`;},
+ asgari(){const r=bordro(33030)[0];
+  return `<div class="eyebrow">Asgari ücret 2026</div>
+  <h1>Brütten nete asgari ücret</h1>
+  <div class="big">${TL.format(r.net)}<small> TL net</small></div>
+  <p class="lede">33.030,00 TL brütten yalnızca SGK ve işsizlik primi kesilir. Gelir ve damga vergisi istisnası sayesinde vergi kesintisi sıfır.</p>
+  <table class="tight">
+   <tr><td>Brüt ücret</td><td class="n">${TL.format(r.brut)} TL</td></tr>
+   <tr><td><span class="sw" style="background:var(--s2)"></span>SGK primi (%14)</td><td class="n">−${TL.format(r.sgk)} TL</td></tr>
+   <tr><td><span class="sw" style="background:var(--s3)"></span>İşsizlik primi (%1)</td><td class="n">−${TL.format(r.iss)} TL</td></tr>
+   <tr><td><span class="sw" style="background:var(--s4)"></span>Gelir vergisi</td><td class="n">0,00 TL</td></tr>
+   <tr><td><span class="sw" style="background:var(--s5)"></span>Damga vergisi</td><td class="n">0,00 TL</td></tr>
+   <tr><td><b>Net ücret</b></td><td class="n">${TL.format(r.net)} TL</td></tr>
+  </table>
+  <div><span class="chip">Bu istisna her ücretlinin bordrosunda düşülür</span></div>
+  ${foot}`;},
+ kural(){const gelir=40000;const R=[['İhtiyaçlar','Kira, market, fatura, ulaşım',.5,'--s1'],['İstekler','Dışarıda yemek, giyim, eğlence',.3,'--s2'],['Birikim','Acil durum fonu, yatırım, borç kapatma',.2,'--s3']];
+  return `<div class="eyebrow">Bütçe kuralı</div>
+  <h1>50/30/20: maaşı üçe böl</h1>
+  <p class="lede">Aylık ${TL0.format(gelir)} TL net gelir için örnek dağılım.</p>
+  <div style="display:flex;flex-direction:column;gap:34px">${R.map(([n,d,o,c])=>`<div class="rule"><div class="name">${n} <small>%${o*100}</small></div><div class="bar" style="width:${o/.5*100}%;background:var(${c})">${TL0.format(gelir*o)} TL</div></div><p class="ex" style="margin:-22px 0 0 288px">${d}</p>`).join('')}</div>
+  <p class="ex">Kendi bütçeni hesaplamak için sitedeki <b>Bütçe planlayıcı</b>yı ya da ücretsiz Excel şablonunu kullanabilirsin.</p>
+  ${foot}`;},
+};
+const k=new URLSearchParams(location.search).get('kart')||'dagilim';
+document.getElementById('root').innerHTML=`<div class="card">${cards[k]()}</div>`;
+</script>
+</body>
+</html>

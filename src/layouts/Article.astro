@@ -2,12 +2,14 @@
 import Base from './Base.astro';
 import { formatDate, slugify } from '../utils';
 import Comments from '../components/Comments.astro';
+import { categoryHref } from '../site.config';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber'; source?: string; sourceUrl?: string;
   category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
 }
 const p = Astro.props;
+const catHref = p.kind === 'blog' ? categoryHref(p.category) : undefined;
 const shareUrl = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).toString());
 const shareText = encodeURIComponent(p.title);
 ---
@@ -15,7 +17,7 @@ const shareText = encodeURIComponent(p.title);
   <article class="narrow section">
     <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>
     <header>
-      {p.category && <span class="tag news">{p.category}</span>}
+      {p.category && (catHref ? <a class="tag" href={catHref}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
       <h1>{p.title}</h1>
       <div class="meta">
         <time datetime={p.date.toISOString()}>{formatDate(p.date)}</time>

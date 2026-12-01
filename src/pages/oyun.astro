@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+// Oyunun tek kaynağı oyun-gunlugu/ klasöründe; site sayfası aynı dosyayı kullanır.
+import game from '../../oyun-gunlugu/evrak-yagmuru/index.html?raw';
+
+const doc = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}</style>${game}</html>`;
+---
+<Base title="Evrak Yağmuru" description="Bir mutemetin masasına yağan bordro ve faturaları yakaladığı, sahte evraklardan kaçtığı tarayıcı oyunu.">
+  <div class="narrow section">
+    <h1>Evrak Yağmuru</h1>
+    <p class="muted">Bir haftalık mesai, her gün yeni bir kural. Klasörü kaydır, bordroları yakala, sahte evraklardan uzak dur. Müdür geldiğinde sadece bordro işle.</p>
+    <div class="cabinet">
+      <iframe id="game" title="Evrak Yağmuru oyunu" srcdoc={doc} loading="eager"></iframe>
+    </div>
+    <p class="muted small">Klavyede ← → veya A D ile, telefonda ekranın soluna ya da sağına dokunarak oynanır. M tuşu sesi açar/kapatır. Oyunun nasıl geliştiğini <a href="/blog/oyun-gunlugu-evrak-yagmuru">oyun günlüğünde</a> anlatıyorum.</p>
+  </div>
+</Base>
+
+<script>
+  const frame = document.getElementById('game') as HTMLIFrameElement | null;
+  const fit = () => {
+    const wrap = frame?.contentDocument?.querySelector('.wrap') as HTMLElement | null;
+    if (frame && wrap) frame.style.height = wrap.offsetHeight + 40 + 'px';
+  };
+  frame?.addEventListener('load', () => {
+    fit();
+    const wrap = frame.contentDocument?.querySelector('.wrap');
+    if (wrap && 'ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
+  });
+</script>
+
+<style>
+  .cabinet { margin: 24px 0 16px; border-radius: var(--radius); overflow: hidden; background: #2f3b35; }
+  iframe { display: block; width: 100%; height: 880px; border: 0; }
+  .small { font-size: .9rem; }
+</style>

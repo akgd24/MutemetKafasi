@@ -1,11 +1,13 @@
 ---
 import { formatDate, readingTime, slugify } from '../utils';
+import { categoryHref } from '../site.config';
 const { post } = Astro.props;
 ---
 <article class="card">
   <div class="meta">
     <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
     <span>· {readingTime(post.body)} dk okuma</span>
+    {post.data.category && categoryHref(post.data.category) && <a href={categoryHref(post.data.category)}>· {post.data.category}</a>}
   </div>
   <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
   <p>{post.data.description}</p>

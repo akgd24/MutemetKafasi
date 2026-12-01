@@ -9,3 +9,9 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Eski adres: Araçlar sayfası "Maaş ve Bütçe" kategorisine taşındı
+[[redirects]]
+  from = "/araclar"
+  to = "/maas-ve-butce/hesaplayici"
+  status = 301

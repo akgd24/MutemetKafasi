@@ -35,6 +35,18 @@ export const NAV = [
   { href: '/blog', label: 'Blog' },
   { href: '/haberler', label: 'Haberler' },
   { href: '/etiketler', label: 'Etiketler' },
+  { href: '/maas-ve-butce', label: 'Maaş ve Bütçe' },
+  { href: '/oyun', label: 'Oyun' },
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/iletisim', label: 'İletişim' },
 ];
+
+// Blog kategorileri: yazının başına `category: "Maaş ve Bütçe"` yazınca o kategoriye girer.
+export const CATEGORIES = [
+  {
+    name: 'Maaş ve Bütçe',
+    href: '/maas-ve-butce',
+    description: 'Bordro, maaş hesabı, bütçe ve harcama takibi üzerine pratik içerikler, hesap araçları ve ücretsiz Excel şablonları.',
+  },
+];
+export const categoryHref = (name?: string) => CATEGORIES.find((c) => c.name === name)?.href;

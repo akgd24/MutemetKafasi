@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES } from '../../site.config';
+import { getPosts } from '../../utils';
+import { TEMPLATES, CARDS } from '../../data/maas-ve-butce';
+
+const cat = CATEGORIES.find((c) => c.href === '/maas-ve-butce')!;
+const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
+---
+<Base title={cat.name} description={cat.description}>
+  <div class="container section">
+    <p class="eyebrow">Kategori</p>
+    <h1>{cat.name}</h1>
+    <p class="muted lede">{cat.description} Hepsi 2026 parametreleriyle hazırlandı.</p>
+
+    <a class="tool" href="/maas-ve-butce/hesaplayici">
+      <div>
+        <span class="kicker">Hesap aracı</span>
+        <h2>Maaş ve Bütçe Hesaplayıcı</h2>
+        <p class="muted">Brüt maaşını yaz, 12 ayın netini ve kesintilerin nereye gittiğini gör. Bütçe planlayıcıyla netini kalemlere böl, 50/30/20 kuralıyla karşılaştır.</p>
+      </div>
+      <span class="btn">Hesapla →</span>
+    </a>
+
+    <section id="sablonlar" aria-labelledby="h-sablon">
+      <div class="section-head"><h2 id="h-sablon">Ücretsiz Excel şablonları</h2></div>
+      <p class="muted">Sarı hücreleri doldurman yeterli; toplamlar formüllerle kendiliğinden hesaplanır. Excel, LibreOffice ve Google E-Tablolar'da açılır.</p>
+      <div class="grid">
+        {TEMPLATES.map((f) => (
+          <a class="card file" href={f.href} download>
+            <span class="ext">XLSX</span>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+            <span class="go">İndir ↓</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="kartlar" aria-labelledby="h-kart">
+      <div class="section-head"><h2 id="h-kart">Paylaşım kartları</h2></div>
+      <p class="muted">Kaydedip paylaşabilirsin. Kaynak gösterirsen sevinirim.</p>
+      <div class="cards">
+        {CARDS.map((c) => (
+          <figure>
+            <a href={c.src} target="_blank" rel="noopener"><img src={c.src} alt={c.alt} loading="lazy" width="1080" height="1350" /></a>
+            <figcaption><a href={c.src} download>Görseli indir ↓</a></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="h-yazi">
+      <div class="section-head"><h2 id="h-yazi">Bu kategorideki yazılar</h2></div>
+      {posts.length
+        ? <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+        : <p class="muted">Yakında burada yazılar olacak.</p>}
+    </section>
+
+    <p class="muted small">Bordro hesapları özel sektör ücretlileri içindir; memur maaşları gösterge ve katsayı sistemiyle ayrıca hesaplanır. Rakamlar bilgi amaçlıdır.</p>
+  </div>
+</Base>
+
+<style>
+  .eyebrow { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .lede { max-width: 62ch; margin-bottom: 28px; }
+  section { margin-top: 44px; display: flex; flex-direction: column; gap: 12px; }
+  section > p { margin: 0; }
+  .section-head { margin-bottom: 0; }
+  .tool { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 26px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .tool > div { flex: 1 1 360px; min-width: 0; }
+  .tool .kicker { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .tool h2 { margin: 4px 0 6px; font-size: 1.5rem; }
+  .tool p { margin: 0; }
+  .tool .btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; padding: 10px 18px; border-radius: 8px; white-space: nowrap; }
+  .tool:hover .btn { filter: brightness(1.08); }
+  .file { text-decoration: none; color: var(--text); }
+  .file .ext { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; color: #fff; background: #1d6f42; border-radius: 6px; padding: 2px 8px; }
+  .file .go { margin-top: auto; font-weight: 600; color: var(--accent); }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+  figcaption { font-size: .9rem; }
+  .small { font-size: .9rem; margin-top: 36px; }
+</style>
