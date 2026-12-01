@@ -1,0 +1,717 @@
+@level B1 | Orta Seviye | days=8 | lang=tr | guide=04-B1-orta.md
+
+@unit 3.1 | Anlatım Zamanları: Past Perfect, Present Perfect Continuous
+@vocab
+exhausted | bitkin | I was exhausted after work.
+furious | öfkeden deliye dönmüş | My boss was furious.
+delighted | çok memnun | She was delighted with the news.
+terrified | dehşete düşmüş | I'm terrified of snakes.
+amazed | hayran kalmış, şaşkın | We were amazed by the view.
+devastated | yıkılmış | He was devastated when his dog died.
+anxious | endişeli | She feels anxious before exams.
+relieved | rahatlamış | I was relieved when I found my passport.
+embarrassed | utanmış | I was so embarrassed!
+disappointed | hayal kırıklığına uğramış | I'm disappointed with the result.
+proud | gururlu | I'm proud of you.
+confused | kafası karışmış | I'm confused by this rule.
+by the time | -dığı zamana kadar | By the time I arrived, they had left.
+realise | fark etmek | I realised I had left my phone.
+lately | son zamanlarda | I've been feeling tired lately.
+properly | düzgünce | I haven't slept properly.
+report | rapor | I've been writing this report all day.
+disaster | felaket | The trip was a disaster.
+@section Past perfect ile doldur.
+When I arrived, the film (already / start) ___. | had already started
+She was sad because she (lose) ___ her job. | had lost
+I (never / see) ___ snow before I went to Erzurum. | had never seen
+By the time we got to the station, the train (leave) ___. | had left
+He didn't come with us because he (already / see) ___ the film. | had already seen
+They (not / eat) ___ anything, so they were hungry. | hadn't eaten
+___ you (meet) ___ her before the party? | Had / met
+I realised I (forget) ___ my keys. | had forgotten
+@section Past simple mi past perfect mi?
+When I (get) ___ to the office, I (realise) ___ I (leave) ___ my laptop at home. | got / realised / had left
+The house was quiet. Everyone (go) ___ to bed. | had gone
+I (call) ___ him as soon as I (hear) ___ the news. | called / heard
+She (be) ___ nervous because she (never / fly) ___ before. | was / had never flown
+@section Present perfect continuous ile doldur.
+I (learn) ___ English for two years. | have been learning
+You look tired. ___ you (work) ___ all day? | Have / been working
+She (wait) ___ for the bus for 30 minutes. | has been waiting
+It (rain) ___ since this morning. | has been raining
+How long ___ you (live) ___ here? | have / been living
+We (not / sleep) ___ well lately. | haven't been sleeping
+@section Simple mi continuous mu? (present perfect)
+I (read) ___ three books this month. | have read
+I (read) ___ all afternoon. I'm tired. | have been reading
+She (write) ___ emails since 9 am. | has been writing
+She (write) ___ 20 emails today. | has written
+@section -ed mi -ing mi?
+The film was really (bore) ___. | boring
+I was (bore) ___ during the film. | bored
+This grammar is (confuse) ___. | confusing
+I'm (interest) ___ in history. | interested
+The trip was (tire) ___. | tiring
+She was (surprise) ___ by the news. | surprised
+@section Daha güçlü sıfatla değiştir (very + sıfat → güçlü sıfat).
+very tired | exhausted
+very angry | furious
+very happy | delighted
+very scared | terrified
+very surprised | amazed
+very sad | devastated
+@reading A Bad Morning
+Murat had been working on an important report since 7 am. At 9:30 he left home for the most important meeting of the year. When he got to the office, he realised he had left his laptop on the kitchen table. He had to go back home. By the time he returned, the meeting had already started, and his boss was furious. Murat was embarrassed, because he had never been late for a meeting before. Later, his colleague Claire asked him, "Have you been sleeping properly lately?" Murat admitted that he hadn't. He'd been feeling stressed for weeks. Claire suggested taking a few days off. In the end, the boss read the report and was delighted with it — so the day wasn't a complete disaster.
+@q How long had Murat been working on the report before he left? | Since 7 am (about two and a half hours).
+@q What had he left at home? | His laptop.
+@q What had happened by the time he returned? | The meeting had already started.
+@q Why was Murat embarrassed? | Because he had never been late for a meeting before.
+@q How had he been feeling for weeks? | Stressed.
+@q How did the day end? | The boss read the report and was delighted.
+@oral Sesli cevapla
+What have you been doing lately? | I've been studying English every day and I've been going to the gym.
+Tell me about a time you were late for something important. What had happened? | I was late for my cousin's wedding because I had lost my car keys.
+Had you ever been abroad before you were 20? | No, I hadn't. The first time I went abroad was when I was 25.
+How long have you been learning English? | I've been learning English for about six months.
+Describe a time you felt really proud. | I felt really proud when my daughter graduated. She had worked very hard.
+What's something that has been annoying you recently? | My neighbours have been making a lot of noise at night.
+@speak Son 1 yılda neler yapıyorsun? (I've been learning..., I've been trying to...) 2 dakika. Kaydet.
+@write "The worst day of my life" (gerçek veya hayalî) — 150 kelime; en az 3 past perfect, 2 past continuous.
+@claude Bana geçmişte yaşadığım kötü/ilginç bir günü anlatmamı iste; olayların sırasını sorarak past perfect kullanmamı sağla. Ayrıca son zamanlarda neler yaptığımı sor.
+@claude Sen bir arkadaşımsın ve çok yorgun göründüğümü fark ettin; ne olduğunu, ne zamandır böyle hissettiğimi soruyorsun.
+
+@unit 3.2 | Edilgen Yapı (Passive Voice)
+@vocab
+arrest | tutuklamak | The thief was arrested.
+injure | yaralamak | Two people were injured.
+damage | hasar vermek | The car was damaged.
+announce | duyurmak | The results will be announced.
+launch | piyasaya sürmek | The product was launched in May.
+elect | seçmek | He was elected president.
+ban | yasaklamak | Smoking is banned here.
+release | serbest bırakmak, yayınlamak | The film was released last year.
+investigate | soruşturmak | The case is being investigated.
+government | hükümet | The government announced new laws.
+law | yasa | A new law was passed.
+crime | suç | Crime has increased.
+build | inşa etmek | The bridge was built in 1973.
+invent | icat etmek | The telephone was invented in 1876.
+produce | üretmek | Cars are produced here.
+grow | yetiştirmek | Hazelnuts are grown in Giresun.
+deliver | teslim etmek | The package will be delivered tomorrow.
+delay | geciktirmek | The project was delayed.
+ruins | kalıntılar | Ancient ruins were found.
+@section Edilgen yap (present simple / past simple).
+They grow coffee in Brazil. | Coffee is grown in Brazil.
+Someone stole my bike. | My bike was stolen.
+Picasso painted this picture. | This picture was painted by Picasso.
+They make these cars in Germany. | These cars are made in Germany.
+They built the bridge in 1973. | The bridge was built in 1973.
+People speak English all over the world. | English is spoken all over the world.
+They cancelled the concert. | The concert was cancelled.
+Bell invented the telephone. | The telephone was invented by Bell.
+@section Edilgen yap (diğer zamanlar).
+Somebody has taken my wallet. | My wallet has been taken.
+They will deliver the package tomorrow. | The package will be delivered tomorrow.
+Someone is cleaning the room. | The room is being cleaned.
+You must keep this medicine cold. | This medicine must be kept cold.
+They are building a new hospital. | A new hospital is being built.
+They have cancelled the flight. | The flight has been cancelled.
+They will announce the results next week. | The results will be announced next week.
+You can't use phones here. | Phones can't be used here.
+@section Fiili doğru edilgen biçimde yaz.
+The thief (arrest) ___ yesterday. | was arrested
+Hazelnuts (grow) ___ in the Black Sea region. | are grown
+The new metro line (open) ___ last month. | was opened
+The road (repair) ___ at the moment. | is being repaired
+Two people (injure) ___ in the accident. | were injured
+Smoking (not / allow) ___ in restaurants. | is not allowed
+I (born) ___ in 1990. | was born
+@section have something done: cümleyi yeniden yaz.
+A hairdresser cut my hair. | I had my hair cut.
+A mechanic is repairing my car. | I'm having my car repaired.
+Painters painted our house last year. | We had our house painted last year.
+I need someone to clean my carpet. | I need to have my carpet cleaned.
+@section Hatayı düzelt.
+The bridge was build in 1973. | The bridge was built in 1973.
+English is speak in many countries. | English is spoken in many countries.
+I was borned in Izmir. | I was born in Izmir.
+The letter sent yesterday. | The letter was sent yesterday.
+My car is repairing now. | My car is being repaired now.
+@reading The New Metro Line
+After years of delays, the new metro line in the city has finally been opened. The project was started in 2018 and it was supposed to be finished in 2022. However, work was stopped for eight months when ancient ruins were discovered during construction. The ruins, which are believed to be more than 2,000 years old, were carefully removed by archaeologists. They are now being cleaned and studied, and they will be shown in a new museum next year. The line is expected to be used by 300,000 passengers a day. Tickets can be bought online or at any station.
+@q When was the project started? | In 2018.
+@q Why was work stopped? | Because ancient ruins were discovered.
+@q How old are the ruins believed to be? | More than 2,000 years old.
+@q What is being done to the ruins now? | They are being cleaned and studied.
+@q How many passengers are expected to use the line? | 300,000 a day.
+@q Where can tickets be bought? | Online or at any station.
+@oral Sesli cevapla
+What is your city famous for? What is produced or grown there? | Bursa is famous for its silk and peaches. Cars are also produced there.
+When and where were you born? | I was born in Konya in 1987.
+Name a famous building in your country. When was it built? | The Blue Mosque was built in the 17th century.
+What has been done in your city recently? | A new park has been opened and many roads have been repaired.
+What have you had done recently? (have something done) | I had my hair cut last week and I had my car washed yesterday.
+Tell me about a news story using the passive. | A famous painting was stolen from a museum. The thief was caught two days later.
+@speak Ülkende üretilen 5 ürünü ve ünlü 3 yapıyı edilgen yapıyla anlat; sonra son zamanlarda yaptırdığın 3 şeyi söyle. Kaydet.
+@claude Bana şehrim, ülkem ve son haberler hakkında sorular sor; cevaplarımda edilgen yapı kullanmamı sağla.
+@claude Sen bir müze rehberisin ve ben ziyaretçiyim; eserlerin ne zaman, kim tarafından yapıldığını, nerede bulunduğunu soralım.
+
+@unit 3.3 | Hayalî Durumlar: Second Conditional, wish
+@vocab
+lottery | piyango | What would you do if you won the lottery?
+win | kazanmak | If I won, I'd travel.
+quit | işi bırakmak | I'd quit my job.
+invisible | görünmez | If I were invisible...
+fluently | akıcı bir şekilde | I wish I spoke English fluently.
+if I were you | senin yerinde olsam | If I were you, I'd accept.
+accept | kabul etmek | I'd accept the offer.
+offer | teklif | It's a good offer.
+if only | keşke | If only I knew the answer!
+wish | keşke, dilemek | I wish I had more time.
+imagine | hayal etmek | Imagine you lived by the sea.
+afford | gücü yetmek | I can't afford a new car.
+abroad | yurt dışında | I'd love to live abroad.
+president | cumhurbaşkanı | If I were the president...
+anyway | zaten, her neyse | Take a holiday anyway.
+@section Second conditional: doğru biçimi yaz.
+If I (have) ___ more money, I (travel) ___ the world. | had / would travel
+If I (be) ___ you, I (accept) ___ the offer. | were / would accept
+What ___ you (do) ___ if you (win) ___ the lottery? | would / do / won
+If she (speak) ___ English, she (get) ___ the job. | spoke / would get
+We (buy) ___ a bigger house if we (can) ___ afford it. | would buy / could
+If I (not / have) ___ to work, I (sleep) ___ all day. | didn't have / would sleep
+If he (live) ___ by the sea, he (swim) ___ every day. | lived / would swim
+I (call) ___ her if I (know) ___ her number. | would call / knew
+@section First mi second mı? Doğru biçimi yaz.
+If it (rain) ___ tomorrow, I'll stay home. (olası) | rains
+If I (be) ___ a bird, I'd fly to Paris. (hayal) | were
+If you (study) ___, you'll pass. | study
+If I (be) ___ rich, I wouldn't work. | were
+@section wish ile yeniden yaz.
+I don't speak English fluently. | I wish I spoke English fluently.
+I don't have a car. | I wish I had a car.
+It's so cold. | I wish it weren't so cold.
+I can't swim. | I wish I could swim.
+I live far from work. | I wish I lived closer to work.
+My job is boring. | I wish my job were more interesting. / I wish my job weren't boring.
+@section Tavsiye ver: If I were you, I'd...
+I'm always tired. | If I were you, I'd go to bed earlier.
+I hate my job. | If I were you, I'd look for a new job.
+My English isn't improving. | If I were you, I'd practise speaking every day.
+I've had a toothache for a week. | If I were you, I'd see a dentist.
+@section Hatayı düzelt.
+If I would have money, I'd buy it. | If I had money, I'd buy it.
+If I was you, I'd go. | If I were you, I'd go.
+I wish I can drive. | I wish I could drive.
+If I won the lottery, I will buy a house. | If I won the lottery, I would buy a house.
+@reading The Lottery Question
+Last week our English teacher asked us, "What would you do if you won a million pounds?" Defne said she would buy a house for her parents and then quit her job. But after thinking for a minute, she changed her mind: "If I didn't work, I'd get bored. I'd probably start my own business." Liam said he would travel around the world for a year. "I wish I had more free time," he said. "If I had more time, I'd learn to play the guitar." The teacher told him, "If I were you, I wouldn't wait for the lottery. I'd start learning now!" Everyone laughed — but Liam bought a guitar the next day.
+@q What would Defne do first? | Buy a house for her parents.
+@q Why did Defne change her mind about quitting? | Because if she didn't work, she would get bored.
+@q What would Liam do? | Travel around the world for a year.
+@q What does Liam wish? | That he had more free time.
+@q What was the teacher's advice? | Don't wait for the lottery; start learning now.
+@oral Sesli cevapla
+What would you do if you won the lottery? | If I won the lottery, I'd buy a house by the sea and I'd travel a lot.
+If you could live in any country, where would you live? | If I could live anywhere, I'd live in Canada because it's peaceful.
+What would you do if you were invisible for a day? | I'd go into a football stadium without a ticket!
+What do you wish were different in your life? | I wish I had more free time and I wish I lived closer to my family.
+Give advice to someone who wants to learn English. | If I were you, I'd watch series in English and I'd speak every day.
+If you were the president, what would you change? | If I were the president, I'd invest more in education.
+@speak "What would you do if...?" — 8 hayalî soruya 3'er cümleyle cevap ver. Kaydet.
+@write "If I could change one thing about my country / city" — 180 kelime.
+@claude Bana hayalî sorular sor (What would you do if...?) ve hayatımda neyin farklı olmasını istediğimi sor (I wish...); second conditional hatalarımı düzelt.
+@claude Sen sorunlarını anlatan bir arkadaşsın (işinden memnun değil, para biriktiremiyor...); ben "If I were you, I'd..." ile tavsiye vereyim.
+
+@unit 3.4 | Aktarılan Konuşma (Reported Speech)
+@vocab
+say | söylemek | She said she was tired.
+tell | anlatmak, söylemek (birine) | He told me he was busy.
+ask | sormak | She asked me where I lived.
+explain | açıklamak | He explained that the train was late.
+suggest | önermek | She suggested going out.
+promise | söz vermek | He promised to call.
+refuse | reddetmek | She refused to help.
+offer | teklif etmek | He offered to drive me.
+remind | hatırlatmak | She reminded me to call.
+warn | uyarmak | He warned us not to go.
+admit | itiraf etmek | He admitted stealing the money.
+deny | inkâr etmek | She denied breaking the vase.
+volunteer | gönüllü olmak | Nobody volunteered.
+submit | teslim etmek | Submit your report by Friday.
+whether | -ip -mediği | She asked whether I was OK.
+@section Aktarılan cümleye çevir.
+"I'm hungry," he said. | He said (that) he was hungry.
+"We visited Rome last year," they said. | They said (that) they had visited Rome the year before.
+"I'll call you tomorrow," she said. | She said (that) she would call me the next day.
+"I can't come," he said. | He said (that) he couldn't come.
+"I'm leaving," she said. | She said (that) she was leaving.
+"I've finished my work," he told me. | He told me (that) he had finished his work.
+"I work here," she said. | She said (that) she worked there.
+"We are going to move," they said. | They said (that) they were going to move.
+@section Soruları aktar.
+"Can you help me?" she asked me. | She asked me if/whether I could help her.
+"Where is the station?" he asked. | He asked where the station was.
+"Do you like jazz?" she asked me. | She asked me if/whether I liked jazz.
+"What time does the shop open?" I asked. | I asked what time the shop opened.
+"Have you seen my keys?" he asked. | He asked if/whether I had seen his keys.
+"Why are you late?" the teacher asked me. | The teacher asked me why I was late.
+@section Emir ve ricaları aktar.
+"Don't touch it!" the teacher told us. | The teacher told us not to touch it.
+"Close the door," she told me. | She told me to close the door.
+"Please help me," he asked me. | He asked me to help him.
+"Don't be late," my boss told me. | My boss told me not to be late.
+@section say mi tell mi? (doğru biçim)
+He ___ me he was busy. | told
+She ___ that she was tired. | said
+Can you ___ me the time? | tell
+What did he ___? | say
+They ___ us to wait. | told
+@section Doğru aktarım fiilini seç ve yaz (promise / refuse / offer / remind / warn / admit / deny / suggest).
+"I'll definitely come," he said. → He ___ to come. | promised
+"No, I won't help you!" she said. → She ___ to help. | refused
+"Shall I carry your bag?" he said. → He ___ to carry my bag. | offered
+"Don't forget to call Mum," she said. → She ___ me to call Mum. | reminded
+"Don't swim here — it's dangerous!" he said. → He ___ us not to swim there. | warned
+"Yes, I broke it," she said. → She ___ breaking it. | admitted
+"I didn't take the money!" he said. → He ___ taking the money. | denied
+"Let's go to the cinema," she said. → She ___ going to the cinema. | suggested
+@reading What Did the Manager Say?
+Ayşe missed the Monday meeting because she was ill, so she asked her colleague Paul what had happened. Paul said that the manager had announced some big news: the company was opening a new office in Izmir. Ayşe asked when it would open. Paul told her it would open the next spring. He added that the manager had asked if anyone wanted to move there. "Did anyone volunteer?" Ayşe asked. Paul said Kerem had promised to think about it. Finally, Paul reminded Ayşe to submit her report by Friday, because the manager had warned everyone not to be late with it again.
+@q Why did Ayşe miss the meeting? | Because she was ill.
+@q What did the manager announce? | The company was opening a new office in Izmir.
+@q When will the new office open? | Next spring.
+@q What did Kerem promise? | To think about it (moving to Izmir).
+@q What did Paul remind Ayşe to do? | To submit her report by Friday.
+@q What had the manager warned everyone about? | Not to be late with the report again.
+@oral Sesli cevapla
+What did your boss / teacher / a family member say to you yesterday? | My mother told me that she was coming to visit on Sunday.
+What did someone ask you recently? | A tourist asked me where the metro station was.
+Report a conversation you had today (at least 5 sentences). | My colleague said she was tired. She asked me if I wanted a coffee. I told her I'd already had two...
+What did a doctor / teacher once advise you to do? | My doctor told me to do more exercise and not to eat so much sugar.
+Tell me about a promise someone made to you. | My friend promised to help me move house, but then he said he was busy.
+@speak Bugün/dün biriyle yaptığın bir konuşmayı en az 8 cümleyle aktar (He said..., she asked me..., he told me to...). Kaydet.
+@claude Bana kısa doğrudan cümleler söyle ("I'm tired," said Tom gibi); ben bunları sesli olarak aktarayım. Sonra bana son yaptığım bir konuşmayı sor ve aktarmamı iste.
+@claude Sen toplantıyı kaçırmış bir iş arkadaşımsın; bana toplantıda kimin ne dediğini soruyorsun, ben reported speech ile anlatıyorum.
+
+@unit 3.5 | Çıkarım ve Alışkanlıklar: must / might / can't, used to
+@vocab
+must be | -malı (kesin çıkarım) | He must be tired.
+might be | olabilir | She might be at home.
+can't be | olamaz | That can't be true.
+must have done | yapmış olmalı | They must have left.
+might have done | yapmış olabilir | I might have left it in the taxi.
+can't have done | yapmış olamaz | She can't have seen me.
+should have done | yapmalıydı | I should have studied.
+used to | eskiden ... -ardı | I used to smoke.
+would | -ardı (geçmiş tekrar) | We would go to the village every summer.
+be used to | alışkın olmak | I'm used to getting up early.
+get used to | alışmak | I'm getting used to the noise.
+hook | askı | Put your keys on the hook.
+drop | düşürmek | I must have dropped it.
+childhood | çocukluk | I had a happy childhood.
+neighbourhood | mahalle | My neighbourhood has changed.
+@section must / might / can't + be ile doldur.
+He's worked 12 hours. He ___ tired. (%95 eminim) | must be
+I'm not sure where she is. She ___ at home. | might be / could be
+That ___ Ali. He's in London this week! | can't be
+They've got three cars. They ___ rich. | must be
+It ___ true. I don't believe it! | can't be
+Take an umbrella. It ___ rain later. | might
+@section Geçmiş çıkarım: must / might / can't + have + V3.
+The lights are off. They (leave) ___. (eminim) | must have left
+I can't find my phone. I (leave) ___ it in the taxi. (belki) | might have left
+She didn't say hello. She (see) ___ me. (imkânsız) | can't have seen
+The ground is wet. It (rain) ___ last night. | must have rained
+He looks happy. He (pass) ___ the exam. | must have passed
+@section should have + V3 ile pişmanlık/eleştiri yaz.
+I didn't study, and I failed. | I should have studied.
+You didn't call me! | You should have called me.
+I ate too much. | I shouldn't have eaten so much.
+We didn't book a table, and the restaurant was full. | We should have booked a table.
+@section used to ile yeniden yaz.
+I smoked in the past, but I don't now. | I used to smoke.
+She had long hair when she was young. | She used to have long hair.
+We didn't have a car in the past. | We didn't use to have a car.
+Did you play football as a child? | Did you use to play football?
+There was a cinema here, but it's closed now. | There used to be a cinema here.
+@section used to do mı, be used to doing mi? Doğru biçimi yaz.
+I ___ (live) in Ankara, but now I live in Izmir. | used to live
+I'm used to ___ (get) up early. I do it every day. | getting
+She's getting used to ___ (drive) on the left. | driving
+We ___ (go) to the beach every summer when I was a kid. | used to go
+He isn't used to ___ (work) at night. | working
+@reading The Lost Keys
+Sam was standing in the hall. "I can't find my keys anywhere," he said. "You must have left them in the car," said Elif. "No, they can't be in the car. I locked it with the key!" Elif thought for a moment. "Then you might have dropped them in the garden." Sam sighed. "I should have put them on the hook, like I used to." When they were students, Sam used to be very organised. He would always put everything in its place. But since they moved to the new house, he hasn't got used to the new routine. Suddenly, Elif smiled. "Wait — what's that in your jacket pocket?" Sam looked down. "...Oh. My keys."
+@q Why can't the keys be in the car? | Because Sam locked the car with the key.
+@q What did Elif think next? | That he might have dropped them in the garden.
+@q What should Sam have done? | Put the keys on the hook.
+@q What was Sam like as a student? | Very organised.
+@q What hasn't Sam got used to? | The new routine in the new house.
+@q Where were the keys? | In his jacket pocket.
+@oral Sesli cevapla
+What did you use to do as a child that you don't do now? | I used to play in the street every day, but now I never have time.
+How has your neighbourhood changed? | There used to be a lot of gardens, but now there are only apartment buildings.
+What should you have done differently last year? | I should have started learning English earlier.
+Look at a photo of a stranger: who might they be? | She might be a teacher. She must be on holiday because she's at the beach.
+What are you used to doing? What are you getting used to? | I'm used to working long hours, but I'm still getting used to speaking English.
+Your friend didn't answer the phone all day. Why? | He might have been busy. He can't have lost his phone — he never does.
+@speak a) Çocukluğunu anlat (used to / would / didn't use to) 2 dk; b) 3 pişmanlık (should have); c) yeni alıştığın şeyler. Kaydet.
+@claude Bana çocukluğumu ve şehrimin geçmişini sor (used to / would); sonra bana bazı gizemli durumlar anlat ve must/might/can't have ile tahmin yürütmemi iste.
+@claude Sen bir dedektifsin ve bir olay yerindeyiz; ipuçlarına bakarak birlikte ne olmuş olabileceğini (must have / might have / can't have) tartışalım.
+
+@unit 3.6 | İlgi Cümleleri (İleri) ve Bağlaçlar
+@vocab
+although | -e rağmen | Although it was raining, we went out.
+even though | -diği hâlde | Even though he was tired, he kept working.
+despite | -e rağmen (+isim/-ing) | Despite the rain, we went out.
+however | ancak | It was cold. However, we swam.
+whereas | oysa | I like tea, whereas he prefers coffee.
+because of | yüzünden | We stayed in because of the rain.
+due to | nedeniyle | The flight was delayed due to fog.
+therefore | bu nedenle | It's late. Therefore, we should go.
+as a result | sonuç olarak | As a result, prices went up.
+in addition | buna ek olarak | In addition, it's cheap.
+moreover | üstelik | Moreover, it's very safe.
+for instance | örneğin | Many cities, for instance Paris, are expensive.
+such as | gibi | fruit such as apples and pears
+whose | -ın (sahiplik) | The man whose car was stolen called the police.
+advantage | avantaj | One advantage is the price.
+disadvantage | dezavantaj | The main disadvantage is the noise.
+in conclusion | sonuç olarak | In conclusion, city life has pros and cons.
+@section who / which / whose / where / when ile doldur.
+The woman ___ called you is my boss. | who / that
+The book ___ I'm reading is great. | which / that
+The man ___ car was stolen called the police. | whose
+That's the city ___ I was born. | where
+I'll never forget the day ___ we met. | when
+My brother, ___ lives in Berlin, is a doctor. | who
+Istanbul, ___ has 16 million people, is very crowded. | which
+The student ___ phone rang had to leave. | whose
+@section Virgüllü (non-defining) ilgi cümlesiyle birleştir.
+My car is ten years old. It still runs well. | My car, which is ten years old, still runs well.
+My sister lives in Paris. She is a chef. | My sister, who lives in Paris, is a chef.
+Antalya is in the south. It has beautiful beaches. | Antalya, which is in the south, has beautiful beaches.
+Mr Brown is my neighbour. His son is a pilot. | Mr Brown, whose son is a pilot, is my neighbour.
+@section Defining ilgi cümlesiyle birleştir.
+I met a man. He works with your father. | I met a man who works with your father.
+That's the restaurant. We had our first date there. | That's the restaurant where we had our first date.
+This is the laptop. I bought it last week. | This is the laptop (that/which) I bought last week.
+I know a girl. Her mother is a famous singer. | I know a girl whose mother is a famous singer.
+@section although / despite / however ile birleştir.
+She was tired. She finished the report. (although) | Although she was tired, she finished the report.
+He didn't get the job. He had experience. (despite) | Despite having experience, he didn't get the job. / Despite his experience, he didn't get the job.
+It was raining. We went out. (despite) | Despite the rain, we went out.
+The hotel was expensive. It was worth it. (however) | The hotel was expensive. However, it was worth it.
+I studied hard. I failed. (even though) | Even though I studied hard, I failed.
+@section Uygun bağlacı yaz (because of / due to / so / therefore / whereas / in addition / such as / for instance).
+We stayed at home ___ the storm. | because of
+I was tired, ___ I went to bed early. | so
+My brother is tall, ___ I am short. | whereas
+I love fruit ___ apples and cherries. | such as
+The flight was cancelled ___ bad weather. | due to
+The flat is cheap. ___, it's near the metro. | In addition
+@section Hatayı düzelt.
+My father, that is a doctor, works long hours. | My father, who is a doctor, works long hours.
+Despite of the weather, we had fun. | Despite the weather, we had fun.
+Although the rain, we went out. | Although it was raining / Despite the rain, we went out.
+The man who his car was stolen... | The man whose car was stolen...
+This is the house where I live in. | This is the house where I live. / ...which I live in.
+@reading Living in a Big City
+Living in a big city has both advantages and disadvantages. Firstly, there are more job opportunities, and salaries are usually higher. In addition, cities offer a wide range of entertainment, such as theatres, concerts and museums. Public transport, which is often fast and cheap, means you don't need a car.
+However, city life also has serious problems. Because of the large population, cities are often crowded and noisy. Moreover, the cost of living, especially rent, is very high. People who work in the centre often spend hours in traffic every day. As a result, many city dwellers feel stressed.
+In conclusion, although cities offer many opportunities, they are not the right choice for everyone. Whereas young people often enjoy the energy of the city, families may prefer the peace of a small town.
+@q Name two advantages of city life. | More job opportunities/higher salaries; entertainment such as theatres; good public transport.
+@q Why are cities crowded and noisy? | Because of the large population.
+@q What is especially expensive in cities? | Rent.
+@q Why do many city dwellers feel stressed? | Because they spend hours in traffic / high costs, crowds.
+@q Who may prefer a small town, according to the writer? | Families.
+@oral Sesli cevapla
+Describe a person who has influenced you, using "who" and "whose". | My uncle, who is a teacher, has influenced me a lot. He's a man whose advice is always useful.
+Describe the town where you grew up. | I grew up in a small town where everyone knew each other. It's a place which I still miss.
+What are the advantages and disadvantages of your job? | One advantage is the salary. However, I work long hours. In addition, the office is far from my home.
+Tell me something you did although it was difficult. | Although I was very nervous, I gave a presentation in front of 100 people.
+Compare yourself with a family member using "whereas". | I'm very organised, whereas my brother is quite messy.
+@speak Yaşadığın şehrin avantaj ve dezavantajlarını 2 dakika anlat; en az 6 farklı bağlaç kullan. Kaydet.
+@write "Living in a big city: advantages and disadvantages" — 200 kelime, en az 8 farklı bağlaç.
+@claude Bana insanları, yerleri ve nesneleri tanımlamamı gerektiren sorular sor (who/which/where/whose); sonra bir konunun avantaj/dezavantajlarını bağlaçlarla anlatmamı iste.
+@claude Sen bir ev arkadaşı arayan kişisin; ben sana şehrimi, mahallemi ve evimi anlatıyorum, sen detay soruyorsun.
+
+@unit 3.7 | E-posta ve Resmî / Gayriresmî Dil
+@vocab
+enquire | bilgi almak (resmî) | I am writing to enquire about...
+grateful | minnettar | I would be grateful if you could...
+further information | daha fazla bilgi | Please send me further information.
+attached | ekte | Please find attached my CV.
+apologise | özür dilemek | I apologise for the delay.
+inconvenience | rahatsızlık | We apologise for any inconvenience.
+complaint | şikâyet | I would like to make a complaint.
+refund | para iadesi | I would like a full refund.
+regarding | ile ilgili olarak | Regarding your email...
+look forward to | dört gözle beklemek | I look forward to hearing from you.
+Kind regards | Saygılarımla | Kind regards, Ali
+Yours sincerely | Saygılarımla (isim biliniyorsa) | Yours sincerely, Ali Demir
+Yours faithfully | Saygılarımla (isim bilinmiyorsa) | Dear Sir or Madam ... Yours faithfully
+for ages | uzun zamandır | I haven't seen you for ages.
+guess what | bil bakalım ne oldu | Guess what? I got the job!
+show around | gezdirmek | I'll show you around.
+@section Resmî karşılığını yaz.
+Hi Sarah, | Dear Ms Smith, / Dear Sarah,
+I want to ask about... | I am writing to enquire about...
+Can you send me...? | I would be grateful if you could send me...
+Sorry about the delay. | I apologise for the delay.
+Here's my CV. | Please find attached my CV.
+Write soon! | I look forward to hearing from you.
+I want a refund. | I would like a refund.
+Cheers, | Kind regards,
+@section Gayriresmî karşılığını yaz.
+I am writing to inform you that I have changed my address. | Just to let you know, I've moved.
+I would be delighted to attend. | I'd love to come!
+I look forward to hearing from you. | Write soon! / Speak soon!
+Please accept my apologies. | Sorry!
+I regret to inform you that I cannot attend. | Sorry, I can't make it.
+@section Doğru kapanışı seç: Yours sincerely / Yours faithfully / Love / Kind regards.
+Dear Sir or Madam, ... | Yours faithfully
+Dear Mr Jones, ... | Yours sincerely
+Hi Mum, ... | Love
+Dear Ms Taylor (iş e-postası, nötr) ... | Kind regards
+@section Resmî mi gayriresmî mi? (F / I)
+I'm writing to ask about the job. | F
+Guess what? I passed my driving test! | I
+Thank you in advance for your assistance. | F
+Can't wait to see you! | I
+Please do not hesitate to contact me. | F
+How's it going? | I
+@section Bu cümleleri resmî e-postaya uygun yaz.
+I want to know if there are evening classes. | I would like to know whether evening classes are available.
+The room was dirty and the air conditioning didn't work. | Unfortunately, the room was not clean and the air conditioning was not working.
+Tell me what you're going to do about it. | I would be grateful if you could inform me how you intend to resolve this matter.
+Thanks for your help. | Thank you for your assistance.
+@reading Two Emails
+Email 1 — Dear Ms Taylor, I am writing to enquire about the English course advertised on your website. I would be grateful if you could send me further information about the timetable and fees. In particular, I would like to know whether evening classes are available, as I work full-time. Could you also tell me if there is a placement test? I look forward to hearing from you. Kind regards, Ahmet Yılmaz
+
+Email 2 — Hi Emma, Thanks so much for your message — great to hear from you! Sorry I haven't written for ages; work has been crazy. Guess what? I've finally started the English course I told you about. It's hard work, but I love it! Are you still coming to Turkey in June? Let me know your dates and I'll show you around! Speak soon, Ahmet
+@q Why is Ahmet writing to Ms Taylor? | To enquire about the English course.
+@q Why does he want evening classes? | Because he works full-time.
+@q What else does he ask about? | Whether there is a placement test.
+@q Why hasn't Ahmet written to Emma for a long time? | Because work has been crazy.
+@q What does Ahmet offer to do in June? | Show Emma around Turkey.
+@oral Sesli cevapla (telefonda resmî/gayriresmî konuşma)
+(Formal) Call a language school and ask about courses. | Good morning. I'm calling to enquire about your English courses. Could you tell me if you have evening classes?
+(Formal) Complain about a hotel room on the phone. | I'm afraid I have a complaint. The room wasn't clean and the air conditioning wasn't working.
+(Informal) Leave a voice message for a friend. | Hi, it's me! Just calling to say I can't make it tonight. Sorry! Call me back when you can.
+(Formal) Apologise to a customer for a delay. | I do apologise for the delay. Your order will be delivered tomorrow morning.
+(Informal) Invite a friend to your birthday. | Hey! It's my birthday on Saturday. Do you fancy coming over for dinner?
+@speak Bir şikâyeti önce resmî (müşteri hizmetleri), sonra gayriresmî (arkadaşına anlatır gibi) iki versiyonla sesli anlat. Kaydet.
+@write a) Bir otele resmî şikâyet e-postası (150 kelime). b) Arkadaşına doğum günü davetini kabul edip geç geleceğini söyleyen gayriresmî e-posta (100 kelime).
+@claude Yazdığım resmî ve gayriresmî e-postaları kontrol et; register (resmiyet düzeyi) hatalarımı göster ve daha doğal ifadeler öner. Sonra benimle telefonda resmî bir konuşma provası yap.
+@claude Sen bir şirketin müşteri hizmetleri temsilcisisin; ben gecikmiş bir sipariş için resmî bir dille şikâyet ediyorum.
+
+@unit 3.8 | İş İngilizcesi: Collocations ve Phrasal Verbs
+@vocab
+make a decision | karar vermek | We need to make a decision today.
+make a mistake | hata yapmak | Everyone makes mistakes.
+make progress | ilerleme kaydetmek | You're making good progress.
+do research | araştırma yapmak | I did some research online.
+do overtime | fazla mesai yapmak | I did overtime last week.
+take a break | mola vermek | Let's take a break.
+take notes | not almak | Please take notes.
+take responsibility | sorumluluk almak | She took responsibility for the mistake.
+take part in | katılmak | I took part in a workshop.
+have a meeting | toplantı yapmak | We have a meeting at ten.
+set up | kurmak, ayarlamak | I've set up a call for Thursday.
+deal with | ilgilenmek, halletmek | Who's dealing with this problem?
+carry out | yürütmek | We carried out a survey.
+put off | ertelemek | Let's put off the launch.
+call off | iptal etmek | The meeting was called off.
+come up with | (fikir) bulmak | She came up with a great idea.
+bring up | (konu) açmak | Can I bring up one more thing?
+go over | gözden geçirmek | Let's go over the results.
+turn down | reddetmek | He turned down the offer.
+take over | devralmak | She took over the project.
+figure out | çözmek, anlamak | I can't figure out this problem.
+follow up | takip etmek | I'll follow up after the call.
+supplier | tedarikçi | We've had trouble with the supplier.
+launch | lansman | The product launch is in May.
+deadline | son teslim tarihi | We must meet the deadline.
+@drill makedo 22
+@section take / have ile doldur.
+Let's ___ a ten-minute break. | take
+We ___ a meeting every Monday. | have
+Please ___ notes during the presentation. | take
+Can I ___ a look at the report? | have
+She ___ part in a big conference. | took
+I need to ___ a word with you. | have
+@section Doğru phrasal verb'ü yaz.
+Let's ___ ___ last month's results. (gözden geçirmek) | go over
+The meeting was ___ ___ because the manager was ill. (iptal) | called off
+We should ___ ___ the launch until next month. (ertelemek) | put off
+Who's ___ ___ the customer complaint? (ilgilenmek) | dealing with
+She ___ ___ ___ a brilliant solution. (bulmak) | came up with
+I've ___ ___ a call with the supplier. (ayarlamak) | set up
+Could I ___ ___ one more issue? (konu açmak) | bring up
+He ___ ___ the job offer. (reddetmek) | turned down
+I can't ___ ___ how this machine works. (anlamak) | figure out
+I'll ___ ___ with an email tomorrow. (takip) | follow up
+@section Türkçeden İngilizceye çevir (iş dili).
+Bir karar vermemiz gerekiyor. | We need to make a decision.
+Geçen hafta fazla mesai yaptım. | I did overtime last week.
+Son teslim tarihine yetişmeliyiz. | We must meet the deadline.
+Hatanın sorumluluğunu aldı. | He/She took responsibility for the mistake.
+Toplantıyı perşembeye erteleyelim. | Let's put off / postpone the meeting until Thursday.
+Raporu gözden geçirebilir misin? | Could you go over the report?
+@section Hatayı düzelt.
+We need to give a decision. | We need to make a decision.
+I did a mistake. | I made a mistake.
+I made a research. | I did (some) research.
+Let's make a break. | Let's take a break.
+She is responsible of sales. | She is responsible for sales.
+@reading The Monday Meeting
+The manager started the meeting by going over last month's results. Sales had gone up by 8%, which was good news, but Selim explained that they had had trouble with the new supplier: two deliveries had been late. The manager asked who was dealing with the problem. Selim said he had set up a call with the supplier for Thursday. Then Rebecca brought up another issue: the product launch was planned for the next week, but without enough stock, it could be a disaster. She suggested putting off the launch until the problem was solved. Everyone agreed. The manager asked Selim to follow up after Thursday's call and send everyone a summary. Finally, they took a ten-minute break.
+@q How much did sales go up? | By 8%.
+@q What problem did they have with the supplier? | Two deliveries had been late.
+@q What has Selim done about it? | He has set up a call with the supplier for Thursday.
+@q What did Rebecca suggest? | Putting off the product launch until the problem was solved.
+@q What will Selim do after Thursday's call? | Follow up and send everyone a summary.
+@oral Sesli cevapla
+Describe your job and your main responsibilities. | I'm an accountant. I'm responsible for the monthly budget and I deal with payments.
+What's the most difficult decision you've made at work? | I had to decide whether to accept a job in another city. In the end, I turned it down.
+How do you deal with stress at work? | I take short breaks, I make a list and I deal with one problem at a time.
+Tell me about a mistake you made and what you learned. | I once sent an email to the wrong client. I learned to check everything twice.
+Describe a typical meeting at your workplace. | We usually go over the week's tasks, then people bring up problems and we make decisions.
+What would you change in your workplace? | I'd set up a better system for sharing information.
+@speak İşini (veya hayalindeki işi) detaylıca anlat: sorumluluklar, zorluklar, bir günün; en az 10 collocation ve 5 phrasal verb. Kaydet.
+@claude Benimle bir iş toplantısı simülasyonu yap: sen yöneticisin, ben ekip üyesiyim; durum raporu vermemi, sorun açmamı ve öneri sunmamı iste; collocation hatalarımı düzelt.
+@claude Sen bir iş görüşmesi yapan İK uzmanısın; bana işim, sorumluluklarım ve zorlu bir durumu nasıl çözdüğümle ilgili sorular sor.
+
+@unit 3.9 | Fikir Bildirme ve Tartışma
+@vocab
+in my opinion | bence | In my opinion, it's a good idea.
+personally | şahsen | Personally, I prefer the city.
+as far as I'm concerned | bana kalırsa | As far as I'm concerned, it's too expensive.
+I strongly believe | kesinlikle inanıyorum | I strongly believe education should be free.
+I totally agree | tamamen katılıyorum | I totally agree with you.
+I couldn't agree more | daha fazla katılamazdım | I couldn't agree more.
+I'm not sure about that | bundan emin değilim | I'm not sure about that.
+I see your point, but | haklısın ama | I see your point, but it's expensive.
+to some extent | bir dereceye kadar | That's true to some extent.
+on the other hand | öte yandan | On the other hand, it's very safe.
+actually | aslında | Actually, I think it's a bad idea.
+what I mean is | demek istediğim | What I mean is, it's not for everyone.
+in other words | başka bir deyişle | In other words, we need more time.
+Let me think | bir düşüneyim | Hmm, let me think...
+That's a good question | güzel soru | That's a good question.
+lonely | yalnız | Some people feel lonely at home.
+hybrid | karma | A hybrid model is the best solution.
+@section Fonksiyonuna göre sınıflandır: fikir (O), katılma (A), katılmama (D), kısmen (P).
+In my opinion, ... | O
+I couldn't agree more. | A
+I'm afraid I disagree. | D
+That's true to some extent. | P
+Personally, I think ... | O
+You're absolutely right. | A
+I don't really agree, because ... | D
+I see your point, but ... | P
+@section Kibar hâle getir (kaba itirazı yumuşat).
+You're wrong. | I'm not sure about that. / I see it differently.
+That's a stupid idea. | I'm not sure that would work.
+No! | I'm afraid I disagree.
+Your plan is bad. | I see your point, but I think there might be some problems.
+@section Zaman kazanma ifadesi yaz (en az 4 farklı).
+Bir soruya cevap vermeden önce düşünmek için ne dersin? (1) | Well...
+(2) | Let me think...
+(3) | That's a good question.
+(4) | How can I put it...
+@section Netleştirme: İngilizce yaz.
+Ne demek istiyorsun? | What do you mean (by that)?
+Yani diyorsun ki...? | So you're saying that...?
+Başka bir deyişle... | In other words...
+Demek istediğim şu: ... | What I mean is...
+@section Bağlantılı cevap yaz: fikir + gerekçe + örnek (serbest, sesli de söyle).
+Should children have smartphones? | serbest cevap — örn. Personally, I don't think young children should have smartphones, because they spend too much time online. For example, my nephew...
+Is it better to rent or buy a home? | serbest cevap
+Should university be free? | serbest cevap
+Is social media more good or more bad? | serbest cevap
+@reading Working from Home
+Nick: Personally, I think working from home is much better. No traffic, more free time and fewer interruptions.
+Aylin: I see your point, but I'm not sure it's better for everyone. Some people feel lonely, and it's harder to learn from colleagues.
+Nick: That's true to some extent. But you can meet people after work.
+Aylin: Well, in my experience, it's harder to separate work and life. I mean, you never really leave the office — it's in your living room!
+Nick: You have a point. Maybe a hybrid model is the best solution?
+Aylin: I couldn't agree more. Two or three days at home would be perfect.
+@q What three advantages does Nick mention? | No traffic, more free time and fewer interruptions.
+@q What problems does Aylin mention? | Some people feel lonely, it's harder to learn from colleagues, harder to separate work and life.
+@q How does Nick partly agree? | He says "That's true to some extent."
+@q What solution do they agree on? | A hybrid model (two or three days at home).
+@oral Tartış: her soruya 1 dakika (fikir + gerekçe + örnek + karşı görüş)
+Should children have smartphones? | In my opinion, children under 12 shouldn't have smartphones. Firstly... On the other hand, they can be useful for safety...
+Is it better to rent or buy a home? | Personally, I think buying is better in the long term, although renting gives you more freedom...
+Social media: more good or more bad? | That's a good question. I'd say it depends on how you use it...
+Should university be free? | I strongly believe that education should be free, because...
+Are cities better places to live than villages? | As far as I'm concerned, cities offer more opportunities, but villages are healthier...
+Should people work four days a week? | I totally agree with the idea, because people would be happier and more productive...
+@speak Tartışma kartlarından 3 konu seç; her birinde 2 dakika: fikrin → karşı görüş → sonuç. Kaydet.
+@claude Benimle bir konuda tartış (konuyu sen seç); sen benim tersimi savun ve itirazlarına cevap vermemi sağla. Sonunda kullandığım fikir bildirme ifadelerini değerlendir.
+@claude Sen bir radyo programının sunucusun ve ben dinleyici olarak telefonla bağlandım; bana güncel bir konuda fikrimi sor ve beni zorla.
+
+@unit 3.10 | Geçmişe Dair Hayaller: Third Conditional, wish + past perfect
+@vocab
+regret | pişmanlık, pişman olmak | I regret not studying.
+in the end | sonunda | Did you get the job in the end?
+prepare | hazırlanmak | I should have prepared more.
+panic | paniğe kapılmak | I panicked in the interview.
+nervous | gergin | I was so nervous.
+apply | başvurmak | I applied for the job.
+opportunity | fırsat | I missed a great opportunity.
+turning point | dönüm noktası | It was a turning point in my life.
+be hard on yourself | kendine yüklenmek | Don't be too hard on yourself.
+miss (a chance) | (fırsatı) kaçırmak | I missed my chance.
+otherwise | aksi takdirde | I left early; otherwise, I'd have missed the train.
+would have | -ırdı (geçmiş hayal) | I would have helped.
+if only | keşke | If only I had known!
+@section Third conditional: doğru biçimi yaz.
+If I (study) ___, I (pass) ___. | had studied / would have passed
+If we (not / miss) ___ the bus, we (not / be) ___ late. | hadn't missed / wouldn't have been
+She (come) ___ if you (invite) ___ her. | would have come / had invited
+If I (know) ___ you were ill, I (visit) ___ you. | had known / would have visited
+If it (not / rain) ___, we (go) ___ to the beach. | hadn't rained / would have gone
+What ___ you (do) ___ if you (not / become) ___ a teacher? | would / have done / hadn't become
+@section Third conditional cümlesi yaz.
+I didn't know her number, so I didn't call her. | If I had known her number, I would have called her.
+He didn't set an alarm, so he overslept. | If he had set an alarm, he wouldn't have overslept.
+We took a taxi, so we arrived on time. | If we hadn't taken a taxi, we wouldn't have arrived on time.
+She didn't apply, so she didn't get the job. | If she had applied, she might/would have got the job.
+I didn't bring an umbrella, so I got wet. | If I had brought an umbrella, I wouldn't have got wet.
+@section wish + past perfect ile yeniden yaz.
+I regret not learning English as a child. | I wish I had learned English as a child.
+I said something stupid. | I wish I hadn't said that.
+I didn't take that job. | I wish I had taken that job.
+I ate too much. | I wish I hadn't eaten so much.
+@section Hangi koşul tipi? (0 / 1 / 2 / 3)
+If you heat water to 100°C, it boils. | 0
+If I had more time, I'd learn the piano. | 2
+If it rains, I'll stay home. | 1
+If I'd known, I'd have told you. | 3
+If I were you, I'd apologise. | 2
+@section Hatayı düzelt.
+If I would have known, I would have come. | If I had known, I would have come.
+If you had told me, I would help you. | If you had told me, I would have helped you.
+I wish I didn't say that yesterday. | I wish I hadn't said that yesterday.
+If I had studied, I passed. | If I had studied, I would have passed.
+@reading The Missed Opportunity
+Okan had wanted to work for an international company for years. Last month he finally got an interview. But when they asked him to describe a project in English, he panicked. "If I had practised speaking more, I wouldn't have been so nervous," he told his friend Jess. "I wish I had prepared more." Jess was kind. "Don't be too hard on yourself. If you hadn't applied, you wouldn't have learned what you need to improve." She was right. Okan joined a conversation club the next week. Two months later, another company invited him for an interview — and this time, he got the job. "If I hadn't failed the first interview," he said later, "I would never have started practising seriously."
+@q Why did Okan panic? | Because they asked him to describe a project in English.
+@q What does Okan wish? | That he had prepared more.
+@q What did Jess say? | If he hadn't applied, he wouldn't have learned what he needs to improve.
+@q What did Okan do the next week? | He joined a conversation club.
+@q What happened two months later? | Another company invited him for an interview and he got the job.
+@oral Sesli cevapla
+Tell me about a turning point in your life. What would have happened if it hadn't happened? | If I hadn't moved to Ankara, I wouldn't have met my wife.
+What's something you wish you had done differently? | I wish I had started learning English when I was at school.
+What would you have done if you hadn't chosen your current job? | If I hadn't become an accountant, I would have become a teacher.
+Think of a lucky moment. What would have happened otherwise? | I missed a flight once, and later I found out it was delayed for 10 hours. If I had caught it, I would have waited at the airport all night!
+What advice would you give your 18-year-old self? | I'd tell myself to travel more and worry less.
+@speak Hayatındaki 3 dönüm noktasını anlat; her biri için "If I hadn't..., I wouldn't have..." söyle; sonra 3 "I wish I had..." pişmanlığı. Kaydet.
+@claude Bana hayatımdaki önemli kararları ve dönüm noktalarını sor; third conditional ve wish + past perfect kullanmamı sağla, karışık koşul hatalarımı düzelt.
+@claude Sen bir podcast sunucususun ve "Hayatımı değiştiren an" konulu bir röportaj yapıyorsun; benimle derinlemesine konuş.
