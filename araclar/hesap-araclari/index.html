@@ -1,0 +1,390 @@
+<title>Maaş ve Bütçe Hesabı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,400&display=swap">
+<style>
+/* Layout: tek sütun araç; üstte sekmeler, solda girdiler, sağda sonuç; dar ekranda alt alta.
+   Renkler MutemetKafası sitesinin tokenlarıyla aynı; grafik serileri doğrulanmış kategorik paletten. */
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1f2328; --muted:#5f6672; --border:#e6e2da;
+  --accent:#c2410c; --accent-soft:#fdeee6; --good:#0f766e; --bad:#b42318;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif:'Lora', Georgia, serif;
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14161a; --surface:#1c1f25; --text:#e8e6e1; --muted:#9aa1ab; --border:#2c3038;
+  --accent:#fb923c; --accent-soft:#3a2418; --good:#2dd4bf; --bad:#f97066;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#14161a; --surface:#1c1f25; --text:#e8e6e1; --muted:#9aa1ab; --border:#2c3038;
+  --accent:#fb923c; --accent-soft:#3a2418; --good:#2dd4bf; --bad:#f97066;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; color-scheme:dark }
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,4vw,2.1rem);margin:0;line-height:1.2;text-wrap:balance}
+.lede{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border)}
+.tabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+#view-butce.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:760px){.grid,#view-butce.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+label,.lbl{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+input[type=number]{font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px;gap:3px}
+.seg button{font:inherit;font-size:.9rem;font-weight:600;border:0;border-radius:6px;padding:7px;background:none;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+.note b{color:var(--text)}
+.hero{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.hero .big{font-family:var(--serif);font-size:clamp(2rem,6vw,2.8rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.hero .sub{font-size:.9rem;color:var(--muted)}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.chart{display:flex;flex-direction:column;gap:10px}
+.bar{position:relative;display:flex;gap:2px;height:30px;width:100%}
+.bar div{height:100%;min-width:2px;cursor:default}
+.bar div:first-child{border-radius:4px 0 0 4px}
+.bar div:last-child{border-radius:0 4px 4px 0}
+.legend{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.legend td{padding:5px 4px;border-bottom:1px solid var(--border)}
+.legend td.n{text-align:right;white-space:nowrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:.82rem;padding:6px 9px;border-radius:6px;z-index:5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table.months{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums;min-width:760px}
+table.months th,table.months td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+table.months th:first-child,table.months td:first-child{text-align:left}
+table.months thead th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg);position:sticky;top:0}
+table.months tr.jump td{background:var(--accent-soft)}
+table.months tfoot td{font-weight:700}
+h2{font-size:1.05rem;margin:0}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px 104px 30px;gap:6px;align-items:center}
+@media (max-width:460px){.row{grid-template-columns:minmax(0,1fr) 92px 30px}.row select{grid-column:1 / span 2}}
+.row button{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;font-size:1.1rem;border-radius:6px;height:34px}
+.row button:hover{background:var(--accent-soft);color:var(--accent)}
+.add{font:inherit;font-weight:600;align-self:flex-start;border:1px dashed var(--border);background:none;color:var(--accent);border-radius:8px;padding:8px 12px;cursor:pointer}
+.link{font:inherit;font-size:.85rem;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.rule{display:grid;grid-template-columns:110px minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:.9rem}
+@media (max-width:520px){.rule{grid-template-columns:minmax(0,1fr) auto}.rule .track{grid-column:1 / -1;grid-row:2}}
+.track{position:relative;height:14px;background:var(--bg);border:1px solid var(--border);border-radius:4px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.track .target{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text)}
+.rule .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:6px}
+.pill.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.pill.over{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.remain{font-family:var(--serif);font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.remain.neg{color:var(--bad)}
+.badge{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;align-self:flex-start}
+</style>
+
+<div class="wrap">
+  <div>
+    <h1>Maaş ve Bütçe Hesabı</h1>
+    <p class="lede">2026 parametreleriyle brütten nete maaş hesabı ve aylık bütçe planı. Hesaplar tarayıcında yapılır, hiçbir veri bir yere gönderilmez.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-maas" aria-selected="true" aria-controls="view-maas">Maaş hesaplayıcı</button>
+    <button role="tab" id="tab-butce" aria-selected="false" aria-controls="view-butce">Bütçe planlayıcı</button>
+  </div>
+
+  <!-- MAAŞ -->
+  <section id="view-maas" role="tabpanel" aria-labelledby="tab-maas" class="grid">
+    <div class="panel">
+      <div class="field">
+        <span class="lbl">Hesap yönü</span>
+        <div class="seg" role="group">
+          <button id="dirBN" aria-pressed="true">Brüt → Net</button>
+          <button id="dirNB" aria-pressed="false">Net → Brüt</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="amount" id="amountLbl">Aylık brüt ücret (TL)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="100" value="50000">
+      </div>
+      <p class="note" id="dirNote">Aynı brüt ücretin 12 ay boyunca ödendiği varsayılır.</p>
+      <p class="note"><b>2026 parametreleri:</b> asgari ücret brüt 33.030 TL, SGK tavanı 297.270 TL, SGK işçi payı %14, işsizlik %1, damga vergisi binde 7,59. Gelir vergisi dilimleri 190 bin / 400 bin / 1,5 milyon / 5,3 milyon TL. Asgari ücrete isabet eden gelir ve damga vergisi istisna edilir.</p>
+      <p class="note">Özel sektör ücretlileri içindir. Memur maaşları gösterge ve katsayı sistemiyle ayrıca hesaplanır. Sonuçlar bilgi amaçlıdır.</p>
+    </div>
+
+    <div class="panel">
+      <div class="hero">
+        <div class="kpi"><span class="lbl" id="heroLbl">Ocak net ücret</span><span class="big" id="heroVal">–</span></div>
+        <div class="kpi"><span class="lbl">Yıllık net</span><b id="yearNet">–</b></div>
+        <div class="kpi"><span class="lbl">Aralık net</span><b id="decNet">–</b></div>
+      </div>
+      <p class="note" id="heroNote"></p>
+      <div class="chart">
+        <span class="lbl">Yıllık brüt ücret nereye gidiyor?</span>
+        <div class="bar" id="bar" role="img" aria-label="Yıllık brüt ücretin dağılımı"></div>
+        <table class="legend" id="legend"></table>
+      </div>
+    </div>
+  </section>
+
+  <div class="tablewrap" id="monthsWrap">
+    <table class="months">
+      <thead><tr><th>Ay</th><th>Brüt</th><th>SGK %14</th><th>İşsizlik %1</th><th>Kümülatif matrah</th><th>Gelir vergisi</th><th>Damga vergisi</th><th>Net</th></tr></thead>
+      <tbody id="monthsBody"></tbody>
+      <tfoot id="monthsFoot"></tfoot>
+    </table>
+  </div>
+  <p class="note" id="monthsNote">↑ işaretli aylarda kümülatif matrah bir sonraki vergi dilimine geçer ve net ücret düşer. Temmuz'dan itibaren asgari ücret istisnası da büyür.</p>
+
+  <!-- BÜTÇE -->
+  <section id="view-butce" role="tabpanel" aria-labelledby="tab-butce" class="grid" hidden>
+    <div class="panel">
+      <span class="badge" id="sampleBadge">Örnek bütçe: kendi rakamlarınla değiştir</span>
+      <div class="field">
+        <label for="income">Aylık net gelir (TL)</label>
+        <input id="income" type="number" inputmode="decimal" min="0" step="100">
+      </div>
+      <button class="link" id="useNet">Maaş hesabındaki Ocak netini kullan</button>
+      <div class="field">
+        <span class="lbl">Kalemler</span>
+        <div class="rows" id="rows"></div>
+        <button class="add" id="addRow">+ Kalem ekle</button>
+      </div>
+      <button class="link" id="resetBudget">Örnek bütçeye dön</button>
+    </div>
+
+    <div class="panel">
+      <div class="kpi"><span class="lbl">Ay sonunda kalan</span><span class="remain" id="remain">–</span></div>
+      <p class="note" id="remainNote"></p>
+      <h2>50/30/20 kuralına göre</h2>
+      <p class="note">Gelirin %50'si ihtiyaçlara, %30'u isteklere, %20'si birikime. Dikey çizgi hedefi gösterir.</p>
+      <div class="rows" id="rules"></div>
+      <p class="note">Bütçen yalnızca bu tarayıcıda saklanır.</p>
+    </div>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const TL = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const TL0 = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 });
+  const PCT = new Intl.NumberFormat('tr-TR', { style: 'percent', maximumFractionDigits: 1 });
+  // Kayan nokta hatasını (4211.325 → 4211.32) önlemek için önce 6 haneye yuvarla.
+  const r2 = x => Math.round(Number(x.toFixed(6)) * 100) / 100;
+
+  // Sitenin içinde açıldıysa sitenin temasını izle.
+  try {
+    const host = window.parent !== window && window.parent.document.documentElement;
+    if (host) {
+      const sync = () => { if (host.dataset.theme) document.documentElement.dataset.theme = host.dataset.theme; };
+      sync(); new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  } catch (e) {}
+
+  // ---------- 2026 bordro parametreleri ----------
+  const P = {
+    asgari: 33030, tavan: 297270, sgk: 0.14, issiz: 0.01, dv: 0.00759,
+    dilim: [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]],
+  };
+  const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+  function vergi(matrah) {
+    let t = 0, prev = 0;
+    for (const [lim, oran] of P.dilim) { if (matrah > prev) t += (Math.min(matrah, lim) - prev) * oran; prev = lim; }
+    return t;
+  }
+
+  // 12 aylık bordro: kümülatif matrah, asgari ücret istisnası dahil.
+  function bordro(brut) {
+    const asgMatrah = r2(P.asgari * (1 - P.sgk - P.issiz));
+    const dvIst = r2(P.asgari * P.dv);
+    let kum = 0, kumA = 0; const rows = [];
+    for (let m = 0; m < 12; m++) {
+      const pek = Math.min(brut, P.tavan);
+      const sgk = r2(pek * P.sgk), iss = r2(pek * P.issiz);
+      const matrah = r2(brut - sgk - iss);
+      const gvHam = r2(vergi(kum + matrah) - vergi(kum));
+      const gvIst = r2(vergi(kumA + asgMatrah) - vergi(kumA));
+      kum = r2(kum + matrah); kumA = r2(kumA + asgMatrah);
+      const gv = Math.max(0, r2(gvHam - gvIst));
+      const dv = Math.max(0, r2(brut * P.dv - dvIst));
+      const net = r2(brut - sgk - iss - gv - dv);
+      rows.push({ ay: AYLAR[m], brut, sgk, iss, kum, gv, dv, net, oran: dilimOrani(kum) });
+    }
+    return rows;
+  }
+  function dilimOrani(kum) { for (const [lim, o] of P.dilim) if (kum <= lim) return o; return .40; }
+
+  function brutFromNet(netHedef) {
+    let lo = 0, hi = netHedef * 3 + 10000;
+    for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; (bordro(mid)[0].net < netHedef ? lo = mid : hi = mid); }
+    return r2(hi);
+  }
+
+  // ---------- Maaş görünümü ----------
+  let dir = store.get('maas-dir', 'bn');
+  let lastNet = 0;
+  const SERIES = [
+    { key: 'net', name: 'Net ücret', color: 'var(--s1)' },
+    { key: 'sgk', name: 'SGK primi', color: 'var(--s2)' },
+    { key: 'iss', name: 'İşsizlik primi', color: 'var(--s3)' },
+    { key: 'gv', name: 'Gelir vergisi', color: 'var(--s4)' },
+    { key: 'dv', name: 'Damga vergisi', color: 'var(--s5)' },
+  ];
+
+  function renderMaas() {
+    $('dirBN').setAttribute('aria-pressed', String(dir === 'bn'));
+    $('dirNB').setAttribute('aria-pressed', String(dir === 'nb'));
+    $('amountLbl').textContent = dir === 'bn' ? 'Aylık brüt ücret (TL)' : 'Ocak ayında istenen net ücret (TL)';
+    $('dirNote').textContent = dir === 'bn'
+      ? 'Aynı brüt ücretin 12 ay boyunca ödendiği varsayılır.'
+      : 'Ocak netini verecek brüt ücret bulunur; sonraki aylarda vergi dilimi yükseldikçe net düşebilir.';
+    const v = Math.max(0, parseFloat($('amount').value) || 0);
+    let brut = v;
+    if (dir === 'nb') brut = v > 0 ? brutFromNet(v) : 0;
+    if (brut > 0 && brut < P.asgari) $('heroNote').textContent = 'Uyarı: tutar 2026 brüt asgari ücretin (33.030 TL) altında.';
+    else $('heroNote').textContent = '';
+
+    const rows = bordro(brut);
+    const sum = k => r2(rows.reduce((a, r) => a + r[k], 0));
+    lastNet = rows[0].net;
+    $('heroLbl').textContent = dir === 'bn' ? 'Ocak net ücret' : 'Gereken aylık brüt';
+    $('heroVal').textContent = TL.format(dir === 'bn' ? rows[0].net : brut);
+    $('yearNet').textContent = TL0.format(sum('net'));
+    $('decNet').textContent = TL.format(rows[11].net);
+
+    // Grafik: yıllık brütün dağılımı
+    const total = sum('brut');
+    const parts = SERIES.map(s => ({ ...s, val: sum(s.key) }));
+    $('bar').innerHTML = total > 0 ? parts.filter(p => p.val > 0).map(p =>
+      `<div style="flex:${p.val} 1 0;background:${p.color}" data-tip="${p.name}: ${TL.format(p.val)} (${PCT.format(p.val / total)})"></div>`).join('') : '';
+    $('legend').innerHTML = parts.map(p =>
+      `<tr><td><span class="sw" style="background:${p.color}"></span>${p.name}</td><td class="n">${TL0.format(p.val)}</td><td class="n">${total ? PCT.format(p.val / total) : '–'}</td></tr>`).join('') +
+      `<tr><td><b>Yıllık brüt</b></td><td class="n"><b>${TL0.format(total)}</b></td><td class="n"></td></tr>`;
+
+    // Aylık tablo
+    let prevOran = rows[0].oran;
+    $('monthsBody').innerHTML = rows.map((r, i) => {
+      const jump = i > 0 && r.oran > prevOran; prevOran = r.oran;
+      return `<tr class="${jump ? 'jump' : ''}" title="${jump ? 'Bu ay vergi dilimi %' + Math.round(r.oran * 100) + "'e yükseldi" : ''}"><td>${r.ay}${jump ? ' ↑' : ''}</td><td>${TL.format(r.brut)}</td><td>${TL.format(r.sgk)}</td><td>${TL.format(r.iss)}</td><td>${TL.format(r.kum)}</td><td>${TL.format(r.gv)}</td><td>${TL.format(r.dv)}</td><td><b>${TL.format(r.net)}</b></td></tr>`;
+    }).join('');
+    $('monthsFoot').innerHTML = `<tr><td>Toplam</td><td>${TL.format(sum('brut'))}</td><td>${TL.format(sum('sgk'))}</td><td>${TL.format(sum('iss'))}</td><td></td><td>${TL.format(sum('gv'))}</td><td>${TL.format(sum('dv'))}</td><td>${TL.format(sum('net'))}</td></tr>`;
+    store.set('maas-amount', $('amount').value); store.set('maas-dir', dir);
+  }
+
+  // ---------- Bütçe görünümü ----------
+  const TYPES = { ihtiyac: 'İhtiyaç', istek: 'İstek', birikim: 'Birikim' };
+  const SAMPLE = { income: 40000, items: [
+    ['Kira', 14000, 'ihtiyac'], ['Market', 7000, 'ihtiyac'], ['Faturalar', 2500, 'ihtiyac'],
+    ['Ulaşım', 2000, 'ihtiyac'], ['Dışarıda yemek', 3000, 'istek'], ['Giyim', 2000, 'istek'],
+    ['Abonelikler', 600, 'istek'], ['Birikim / yatırım', 5000, 'birikim'] ] };
+  let budget, isSample;
+  function loadBudget() {
+    try { const b = JSON.parse(store.get('butce', 'null')); if (b && Array.isArray(b.items)) { budget = b; isSample = false; return; } } catch (e) {}
+    budget = JSON.parse(JSON.stringify(SAMPLE)); isSample = true;
+  }
+  function saveBudget() { isSample = false; store.set('butce', JSON.stringify(budget)); }
+  const escAttr = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function renderRows() {
+    $('rows').innerHTML = budget.items.map((it, i) => `<div class="row" data-i="${i}">
+      <input aria-label="Kalem adı" id="ad-${i}" value="${escAttr(it[0])}" data-f="0">
+      <input aria-label="Tutar (TL)" id="tutar-${i}" type="number" inputmode="decimal" min="0" step="50" value="${it[1]}" data-f="1">
+      <select aria-label="Tür" id="tur-${i}" data-f="2">${Object.keys(TYPES).map(k => `<option value="${k}" ${k === it[2] ? 'selected' : ''}>${TYPES[k]}</option>`).join('')}</select>
+      <button aria-label="Kalemi sil" data-del="${i}">×</button></div>`).join('');
+  }
+
+  function renderBudget() {
+    $('income').value = budget.income;
+    $('sampleBadge').hidden = !isSample;
+    const inc = Math.max(0, +budget.income || 0);
+    const by = { ihtiyac: 0, istek: 0, birikim: 0 };
+    let spent = 0;
+    for (const [, v, t] of budget.items) { const n = Math.max(0, +v || 0); spent += n; by[t] += n; }
+    const rem = inc - spent;
+    $('remain').textContent = TL0.format(rem);
+    $('remain').classList.toggle('neg', rem < 0);
+    $('remainNote').textContent = inc ? (rem < 0 ? 'Harcamalar geliri ' + TL0.format(-rem) + ' aşıyor.' : 'Gelirin ' + PCT.format(spent / inc) + "'i planlandı.") : 'Önce aylık net gelirini yaz.';
+    const RULES = [['ihtiyac', .5, 'var(--s1)'], ['istek', .3, 'var(--s2)'], ['birikim', .2, 'var(--s3)']];
+    $('rules').innerHTML = RULES.map(([k, hedef, col]) => {
+      const share = inc ? by[k] / inc : 0;
+      const ok = k === 'birikim' ? share >= hedef : share <= hedef;
+      const scale = 0.7; // izin verilen en geniş oran = %70
+      const w = Math.min(share / scale, 1) * 100, tx = hedef / scale * 100;
+      return `<div class="rule"><span>${TYPES[k]}<span class="pill ${ok ? 'ok' : 'over'}">${ok ? 'Hedefte' : (k === 'birikim' ? 'Az' : 'Fazla')}</span></span>
+        <div class="track" title="${TYPES[k]}: ${PCT.format(share)} · hedef ${PCT.format(hedef)}"><div class="fill" style="width:${w}%;background:${col}"></div><div class="target" style="left:${tx}%"></div></div>
+        <span class="n">${TL0.format(by[k])} · ${PCT.format(share)}</span></div>`;
+    }).join('');
+  }
+
+  $('rows').addEventListener('input', e => {
+    const row = e.target.closest('.row'); if (!row) return;
+    const i = +row.dataset.i, f = +e.target.dataset.f;
+    budget.items[i][f] = f === 1 ? (parseFloat(e.target.value) || 0) : e.target.value;
+    saveBudget(); renderBudget();
+  });
+  $('rows').addEventListener('click', e => {
+    const d = e.target.closest('[data-del]'); if (!d) return;
+    budget.items.splice(+d.dataset.del, 1); saveBudget(); renderRows(); renderBudget();
+  });
+  $('addRow').addEventListener('click', () => {
+    budget.items.push(['Yeni kalem', 0, 'istek']); saveBudget(); renderRows(); renderBudget();
+    const last = $('ad-' + (budget.items.length - 1)); if (last) { last.focus(); last.select(); }
+  });
+  $('income').addEventListener('input', () => { budget.income = parseFloat($('income').value) || 0; saveBudget(); renderBudget(); });
+  $('useNet').addEventListener('click', () => { budget.income = Math.round(lastNet); saveBudget(); renderBudget(); });
+  $('resetBudget').addEventListener('click', () => { store.set('butce', ''); try { localStorage.removeItem('butce'); } catch (e) {} loadBudget(); renderRows(); renderBudget(); });
+
+  // ---------- Sekmeler ----------
+  function show(view) {
+    const maas = view !== 'butce';
+    $('view-maas').hidden = !maas; $('monthsWrap').hidden = !maas; $('monthsNote').hidden = !maas; $('view-butce').hidden = maas;
+    $('tab-maas').setAttribute('aria-selected', String(maas));
+    $('tab-butce').setAttribute('aria-selected', String(!maas));
+  }
+  // Sitede iframe içinde açıldıysa sayfanın adresindeki #butce'yi de dikkate al.
+  const hostHash = () => { try { return window.parent !== window ? window.parent.location.hash : ''; } catch (e) { return ''; } };
+  const setHash = h => { try { history.replaceState(null, '', h); } catch (e) {} };
+  $('tab-maas').addEventListener('click', () => { setHash('#maas'); show('maas'); });
+  $('tab-butce').addEventListener('click', () => { setHash('#butce'); show('butce'); });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  try { if (window.parent !== window) window.parent.addEventListener('hashchange', () => show(hostHash().slice(1))); } catch (e) {}
+
+  // ---------- İpucu (grafik üzeri) ----------
+  const tip = $('tip');
+  $('bar').addEventListener('pointermove', e => {
+    const seg = e.target.closest('[data-tip]'); if (!seg) { tip.hidden = true; return; }
+    tip.textContent = seg.dataset.tip; tip.hidden = false;
+    const x = Math.min(e.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY - 38) + 'px';
+  });
+  $('bar').addEventListener('pointerleave', () => { tip.hidden = true; });
+
+  $('amount').addEventListener('input', renderMaas);
+  $('dirBN').addEventListener('click', () => { if (dir !== 'bn') { dir = 'bn'; $('amount').value = Math.round(bordro(brutFromNet(+$('amount').value || 0))[0].brut) || 50000; renderMaas(); } });
+  $('dirNB').addEventListener('click', () => { if (dir !== 'nb') { dir = 'nb'; $('amount').value = Math.round(lastNet) || 40000; renderMaas(); } });
+
+  $('amount').value = store.get('maas-amount', '50000');
+  if (dir !== 'bn' && dir !== 'nb') dir = 'bn';
+  renderMaas();
+  loadBudget(); renderRows(); renderBudget();
+  show((location.hash || hostHash()).slice(1));
+
+  // Test ve kontrol için dışarı açılan saf fonksiyonlar
+  window.__bordro = { bordro, brutFromNet, vergi };
+})();
+</script>
