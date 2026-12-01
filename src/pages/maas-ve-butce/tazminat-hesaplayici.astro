@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+// Hesaplayıcının tek kaynağı araclar/tazminat-araclari/index.html; site aynı dosyayı kullanır.
+import tool from '../../../araclar/tazminat-araclari/index.html?raw';
+
+// Sayfanın kendi başlığı olduğu için aracın iç başlığını gizle.
+const doc = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>.wrap>div:first-child{display:none}body{padding:4px 0 0!important}.wrap{max-width:none!important}</style>${tool}</html>`;
+---
+<Base title="Tazminat ve İzin Hesaplayıcı" description="2026 parametreleriyle kıdem ve ihbar tazminatı, fazla mesai ücreti ve kullanılmayan yıllık izin ücreti hesaplayıcı.">
+  <div class="container section">
+    <a href="/maas-ve-butce" class="back">← Maaş ve Bütçe</a>
+    <h1>Tazminat ve İzin Hesaplayıcı</h1>
+    <p class="muted lede">Kıdem ve ihbar tazminatını, fazla mesai ücretini ve kullanılmayan yıllık izin ücretini hesapla. Her sonucun altında hesabın adım adım dökümü var.</p>
+
+    <iframe id="tool" title="Tazminat ve izin hesaplayıcı" srcdoc={doc} loading="eager"></iframe>
+
+    <p class="muted small">Ayrıntılı açıklamalar için: <a href="/blog/kidem-tazminati-nasil-hesaplanir">Kıdem tazminatı</a> · <a href="/blog/ihbar-tazminati-nedir">İhbar tazminatı</a> · <a href="/blog/fazla-mesai-ucreti-hesaplama">Fazla mesai</a> · <a href="/blog/yillik-izin-ucreti-hesaplama">Yıllık izin ücreti</a>. Hesaplar İş Kanunu kapsamındaki çalışanlar içindir; memurlar için farklı kurallar uygulanır. Sonuçlar bilgi amaçlıdır.</p>
+  </div>
+</Base>
+
+<script>
+  const frame = document.getElementById('tool') as HTMLIFrameElement | null;
+  const fit = () => {
+    const wrap = frame?.contentDocument?.querySelector('.wrap') as HTMLElement | null;
+    if (frame && wrap) frame.style.height = wrap.offsetHeight + 48 + 'px';
+  };
+  frame?.addEventListener('load', () => {
+    fit();
+    const wrap = frame.contentDocument?.querySelector('.wrap');
+    if (wrap && 'ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
+  });
+</script>
+
+<style>
+  .back { font-size: .9rem; text-decoration: none; display: inline-block; margin-bottom: 12px; }
+  .lede { max-width: 62ch; }
+  iframe { display: block; width: 100%; height: 1100px; border: 0; margin: 12px 0 8px; }
+  .small { font-size: .9rem; }
+</style>
