@@ -72,6 +72,8 @@ table.calc .f{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
         <div class="field"><label for="k-giris">İşe giriş</label><input id="k-giris" type="date" value="2020-03-15"></div>
         <div class="field"><label for="k-cikis">İşten çıkış</label><input id="k-cikis" type="date" value="2026-09-30"></div>
       </div>
+      <div class="field"><label for="k-sgk">Bu işyerindeki SGK prim günü (isteğe bağlı)</label><input id="k-sgk" type="number" min="0" step="1" placeholder="Boş bırakılırsa tarihlere göre hesaplanır"></div>
+      <p class="note">Doldurursanız kıdem süresi prim gününe göre hesaplanır (SGK'da 1 ay = 30, 1 yıl = 360 gün). Ücretsiz izin gibi kıdemden düşülen süreler varsa prim günü daha doğru sonuç verir. Kısmi süreli (part-time) çalışmada ise prim günü az göründüğü halde kıdem tam sayılır; bu durumda boş bırakın.</p>
       <div class="field"><label for="k-ucret">Son aylık brüt ücret (TL)</label><input id="k-ucret" type="number" min="0" step="100" value="50000"></div>
       <div class="field"><label for="k-yan">Düzenli yan ödemeler, aylık brüt (TL)</label><input id="k-yan" type="number" min="0" step="50" value="5000"></div>
       <p class="note">Yemek, yol, düzenli prim ve ikramiyenin aylık payı gibi süreklilik arz eden ödemeler buraya yazılır. Ücretle birlikte "giydirilmiş ücret"i oluşturur.</p>
@@ -192,14 +194,20 @@ table.calc .f{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
   const tavanFor = tarih => (P.tavan.find(t => tarih >= t.from && tarih <= t.to) || {}).v;
 
   // ---------- Kıdem ----------
-  function kidem({ giris, cikis, ucret, yan, tavan }) {
+  // SGK usulü gün sayısı (1 ay = 30, 1 yıl = 360 gün) ↔ yıl/ay/gün
+  const sgkToSure = g => ({ y: Math.floor(g / 360), m: Math.floor((g % 360) / 30), d: g % 30 });
+  const sureToSgk = s => s.y * 360 + s.m * 30 + s.d;
+  function kidem({ giris, cikis, ucret, yan, tavan, sgkGun = 0 }) {
     const f = fark(giris, cikis); if (!f) return { hata: 'Çıkış tarihi giriş tarihinden sonra olmalı.' };
+    const kaynak = sgkGun > 0 ? 'sgk' : 'tarih';
+    const s = kaynak === 'sgk' ? sgkToSure(Math.floor(sgkGun)) : f;   // hesapta kullanılan süre
     const giydirilmis = r2(ucret + yan);
     const esas = Math.min(giydirilmis, tavan || Infinity);
-    const yilP = r2(f.y * esas), ayP = r2(f.m * esas / 12), gunP = r2(f.d * esas / 365);
+    const yilP = r2(s.y * esas), ayP = r2(s.m * esas / 12), gunP = r2(s.d * esas / 365);
     const brut = r2(yilP + ayP + gunP);
     const dv = r2(brut * P.dv);
-    return { f, giydirilmis, esas, tavanli: tavan && giydirilmis > tavan, yilP, ayP, gunP, brut, dv, net: r2(brut - dv), hak: f.y >= 1 };
+    return { f, s, kaynak, tarihGun: sureToSgk(f), farkGun: kaynak === 'sgk' ? sureToSgk(f) - Math.floor(sgkGun) : 0,
+      giydirilmis, esas, tavanli: tavan && giydirilmis > tavan, yilP, ayP, gunP, brut, dv, net: r2(brut - dv), hak: s.y >= 1 };
   }
   function renderKidem() {
     const cikis = $('k-cikis').value;
@@ -208,21 +216,27 @@ table.calc .f{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
     $('k-tavan-not').textContent = otomatik
       ? `Çıkış tarihine göre 2026 tavanı otomatik dolduruldu (${TL.format(otomatik)}). Başka bir dönem için değiştirebilirsiniz.`
       : 'Çıkış tarihi 2026 dışında: o döneme ait tavanı kendiniz yazın.';
-    const r = kidem({ giris: $('k-giris').value, cikis, ucret: num('k-ucret'), yan: num('k-yan'), tavan: num('k-tavan') });
+    const r = kidem({ giris: $('k-giris').value, cikis, ucret: num('k-ucret'), yan: num('k-yan'), tavan: num('k-tavan'), sgkGun: num('k-sgk') });
     const al = $('k-alert');
     if (r.hata) { al.hidden = false; al.textContent = r.hata; $('k-table').innerHTML = ''; ['k-net', 'k-brut', 'k-sure'].forEach(i => $(i).textContent = '–'); return; }
-    $('k-sure').textContent = sureText(r.f);
-    if (!r.hak) { al.hidden = false; al.textContent = 'Kıdem tazminatına hak kazanmak için aynı işverende en az 1 yıl çalışmış olmak gerekir. Bu süreyle kıdem tazminatı doğmaz.'; }
-    else if (r.tavanli) { al.hidden = false; al.textContent = `Giydirilmiş ücretiniz (${TL.format(r.giydirilmis)}) tavanı aşıyor; hesap tavan üzerinden yapıldı.`; }
-    else al.hidden = true;
+    $('k-sure').textContent = sureText(r.s) + (r.kaynak === 'sgk' ? ' (SGK)' : '');
+    const uyarilar = [];
+    if (!r.hak) uyarilar.push('Kıdem tazminatına hak kazanmak için aynı işverende en az 1 yıl çalışmış olmak gerekir. Bu süreyle kıdem tazminatı doğmaz.');
+    if (r.tavanli) uyarilar.push(`Giydirilmiş ücretiniz (${TL.format(r.giydirilmis)}) tavanı aşıyor; hesap tavan üzerinden yapıldı.`);
+    if (r.kaynak === 'sgk' && r.farkGun !== 0) uyarilar.push(r.farkGun > 0
+      ? `Tarihlere göre süre ${sureText(r.f)} (${r.tarihGun} gün); SGK prim gününüz bundan ${r.farkGun} gün az. Fark ücretsiz izin gibi kıdemden düşülen sürelerden geliyorsa prim gününe göre hesap doğrudur. Kısmi süreli çalışma ya da eksik bildirimden geliyorsa SGK alanını boş bırakın.`
+      : `SGK prim gününüz, giriş ve çıkış tarihleri arasındaki süreden ${-r.farkGun} gün fazla. Tarihleri ve prim gününü kontrol edin; kıdem yalnızca bu işyerindeki süre için hesaplanır.`);
+    al.hidden = uyarilar.length === 0;
+    al.innerHTML = uyarilar.map(u => `<p style="margin:0 0 6px">${u}</p>`).join('');
     const brut = r.hak ? r.brut : 0, dv = r.hak ? r.dv : 0, net = r.hak ? r.net : 0;
     $('k-net').textContent = TL.format(net); $('k-brut').textContent = TL.format(brut);
     $('k-table').innerHTML = `
       <tr><td>Giydirilmiş aylık brüt ücret<span class="f">ücret + düzenli yan ödemeler</span></td><td>${TL.format(r.giydirilmis)}</td></tr>
       <tr><td>Hesaba esas ücret<span class="f">giydirilmiş ücret ile tavandan küçük olanı</span></td><td>${TL.format(r.esas)}</td></tr>
-      <tr><td>${r.f.y} tam yıl<span class="f">${r.f.y} × ${TL.format(r.esas)}</span></td><td>${TL.format(r.yilP)}</td></tr>
-      <tr><td>${r.f.m} ay<span class="f">${r.f.m} × esas ücret ÷ 12</span></td><td>${TL.format(r.ayP)}</td></tr>
-      <tr><td>${r.f.d} gün<span class="f">${r.f.d} × esas ücret ÷ 365</span></td><td>${TL.format(r.gunP)}</td></tr>
+      <tr><td>Kıdem süresi<span class="f">${r.kaynak === 'sgk' ? `${num('k-sgk')} prim günü ÷ 360 / 30` : 'giriş ve çıkış tarihleri arası'}</span></td><td>${sureText(r.s)}</td></tr>
+      <tr><td>${r.s.y} tam yıl<span class="f">${r.s.y} × ${TL.format(r.esas)}</span></td><td>${TL.format(r.yilP)}</td></tr>
+      <tr><td>${r.s.m} ay<span class="f">${r.s.m} × esas ücret ÷ 12</span></td><td>${TL.format(r.ayP)}</td></tr>
+      <tr><td>${r.s.d} gün<span class="f">${r.s.d} × esas ücret ÷ 365</span></td><td>${TL.format(r.gunP)}</td></tr>
       <tr><td>Brüt kıdem tazminatı</td><td>${TL.format(brut)}</td></tr>
       <tr><td>Damga vergisi<span class="f">brüt × binde 7,59</span></td><td>−${TL.format(dv)}</td></tr>
       <tr class="total"><td>Net kıdem tazminatı</td><td>${TL.format(net)}</td></tr>`;

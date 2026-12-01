@@ -60,6 +60,17 @@ Hangi tavanın uygulanacağına **işten ayrılış tarihi** karar verir.
    - artan günler × esas ücret ÷ 365.
 4. **Vergiyi düş:** Kıdem tazminatı **gelir vergisinden istisnadır** ve **SGK primi kesilmez**. Yalnızca **binde 7,59 damga vergisi** kesilir.
 
+## Tarihler mi, SGK prim günü mü?
+
+Kıdem süresi esas olarak **işe giriş ile çıkış tarihleri arasındaki süredir**. Ancak bazı süreler kıdemden düşülür; en yaygını **ücretsiz izindir**. Bu süreler SGK'ya da bildirilmediği için, hizmet dökümündeki **prim günü** çoğu zaman daha doğru bir kıdem süresi verir. SGK'da 1 ay 30 gün, 1 yıl 360 gün sayılır.
+
+Dikkat edilmesi gereken iki durum:
+
+- **Kısmi süreli (part-time) çalışma:** Prim günü az görünür ama kıdem süresi **tam** sayılır. Burada prim günü kullanılmamalıdır.
+- **Eksik bildirim:** İşveren primleri eksik bildirmişse prim günü gerçeği yansıtmaz. Bu durumda tarihler esas alınır, eksik bildirim için ayrıca hak aranabilir.
+
+[Hesaplayıcıda](/maas-ve-butce/tazminat-hesaplayici) prim günü alanı bu yüzden isteğe bağlı. Doldurursan hesap prim gününe göre yapılır ve tarihlerle arasındaki fark ayrıca gösterilir. Örneğin aşağıdaki ilk örnekte tarihlere göre 2.355 gün, prim günü ise 2.300 olsaydı, 55 günlük fark brüt tazminatı 359.760,27 TL'den 351.347,03 TL'ye indirirdi.
+
 ## Örnek 1: Tavanın altında
 
 - İşe giriş: 15 Mart 2020, çıkış: 30 Eylül 2026 → **6 yıl 6 ay 15 gün**
