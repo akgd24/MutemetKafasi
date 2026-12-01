@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Article from '../../../layouts/Article.astro';
+import { getAuthors, getColumns, readingTime } from '../../../utils';
+
+export async function getStaticPaths() {
+  const [authors, columns] = await Promise.all([getAuthors(), getColumns()]);
+  return columns.map((column) => {
+    const author = authors.find((a) => a.id === column.data.author.id)!;
+    const own = columns.filter((c) => c.data.author.id === author.id);
+    const i = own.indexOf(column);
+    return {
+      params: { yazar: author.id, slug: column.id },
+      props: { column, author, next: own[i - 1], prev: own[i + 1] },
+    };
+  });
+}
+const { column, author, next, prev } = Astro.props;
+const { Content } = await render(column);
+const link = (c: any) => c && { href: `/kose-yazarlari/${author.id}/${c.id}`, title: c.data.title };
+---
+<Article
+  kind="kose"
+  title={column.data.title}
+  description={column.data.description}
+  date={column.data.date}
+  cover={column.data.cover}
+  tags={[]}
+  minutes={readingTime(column.body)}
+  author={{ name: author.data.name, href: `/kose-yazarlari/${author.id}` }}
+  next={link(next)}
+  prev={link(prev)}
+>
+  <Content />
+</Article>

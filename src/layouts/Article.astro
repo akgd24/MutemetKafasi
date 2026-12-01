@@ -5,7 +5,7 @@ import Comments from '../components/Comments.astro';
 import { categoryHref } from '../site.config';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
-  minutes?: number; cover?: string; kind: 'blog' | 'haber'; source?: string; sourceUrl?: string;
+  minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
   category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
 }
 const p = Astro.props;
@@ -15,11 +15,14 @@ const shareText = encodeURIComponent(p.title);
 ---
 <Base title={p.title} description={p.description} image={p.cover} type="article">
   <article class="narrow section">
-    <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>
+    {p.kind === 'kose'
+      ? <a href="/kose-yazarlari" class="back">← Köşe Yazarları</a>
+      : <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>}
     <header>
       {p.category && (catHref ? <a class="tag" href={catHref}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
       <h1>{p.title}</h1>
       <div class="meta">
+        {p.author && <a href={p.author.href} class="byline">{p.author.name}</a>}
         <time datetime={p.date.toISOString()}>{formatDate(p.date)}</time>
         {p.updated && <span>· Güncellendi: {formatDate(p.updated)}</span>}
         {p.minutes && <span>· {p.minutes} dk okuma</span>}
@@ -65,6 +68,7 @@ const shareText = encodeURIComponent(p.title);
 </script>
 <style>
   .back { font-size: .9rem; text-decoration: none; }
+  .byline { font-weight: 600; color: var(--text); text-decoration: none; }
   header { margin: 20px 0 28px; }
   header h1 { margin-top: 10px; }
   .cover { margin-bottom: 24px; }

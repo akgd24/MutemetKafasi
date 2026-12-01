@@ -35,3 +35,15 @@ export async function getAllTags() {
   return [...map.entries()].map(([slug, v]) => ({ slug, ...v }))
     .sort((a, b) => b.count - a.count);
 }
+
+export async function getAuthors() {
+  return (await getCollection('yazarlar', visible)).sort(
+    (a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, 'tr'));
+}
+
+export async function getColumns() {
+  const authors = new Set((await getAuthors()).map((a) => a.id));
+  return (await getCollection('koseYazilari', visible))
+    .filter((c) => authors.has(c.data.author.id))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
