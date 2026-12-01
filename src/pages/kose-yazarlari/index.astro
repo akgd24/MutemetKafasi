@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../utils';
+import { getAuthors, getColumns } from '../../utils';
+
+const authors = await getAuthors();
+const columns = await getColumns();
+const latestByAuthor = new Map<string, (typeof columns)[number]>();
+for (const c of columns) if (!latestByAuthor.has(c.data.author.id)) latestByAuthor.set(c.data.author.id, c);
+const nameOf = (id: string) => authors.find((a) => a.id === id)?.data.name ?? '';
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
+---
+<Base title="Köşe Yazarları" description="MutemetKafası köşe yazarları: kamu maliyesi, bordro, mevzuat ve gündem üzerine imzalı yazılar.">
+  <div class="container section">
+    <p class="eyebrow">Köşe Yazarları</p>
+    <h1>Farklı kalemlerden, imzalı yazılar</h1>
+    <p class="muted lede">Kamu maliyesi, bordro, mevzuat ve gündem üzerine; alanında deneyimli yazarların kendi bakış açılarıyla kaleme aldığı köşe yazıları.</p>
+
+    {authors.length === 0 ? (
+      <section class="soon" aria-labelledby="soon-title">
+        <span class="badge">Hazırlanıyor</span>
+        <h2 id="soon-title">Köşe yazarlarımız çok yakında burada</h2>
+        <p>Bu bölüm yeni açılıyor. İlk köşe yazarlarımızla birlikte yazılar da burada yayımlanacak.</p>
+        <p>Bu bölümde yazmak ister misin? Kısa bir tanıtım ve yazmak istediğin konularla <a href="/iletisim">iletişim sayfasından</a> bana ulaşabilirsin.</p>
+      </section>
+    ) : (
+      <>
+        <section aria-labelledby="h-yazarlar">
+          <h2 id="h-yazarlar" class="sr">Yazarlar</h2>
+          <div class="authors">
+            {authors.map((a) => {
+              const last = latestByAuthor.get(a.id);
+              return (
+                <a class="author" href={`/kose-yazarlari/${a.id}`}>
+                  {a.data.photo
+                    ? <img src={a.data.photo} alt="" width="72" height="72" />
+                    : <span class="avatar" aria-hidden="true">{initials(a.data.name)}</span>}
+                  <span class="who">
+                    <strong>{a.data.name}</strong>
+                    {a.data.role && <small>{a.data.role}</small>}
+                  </span>
+                  {last
+                    ? <span class="last">Son yazısı: {last.data.title}</span>
+                    : <span class="last muted">İlk yazısı yakında</span>}
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        {columns.length > 0 && (
+          <section aria-labelledby="h-son">
+            <div class="section-head"><h2 id="h-son">Son köşe yazıları</h2></div>
+            <div class="list">
+              {columns.slice(0, 10).map((c) => (
+                <article>
+                  <div class="meta"><span>{nameOf(c.data.author.id)}</span><time datetime={c.data.date.toISOString()}>{formatDate(c.data.date)}</time></div>
+                  <h3><a href={`/kose-yazarlari/${c.data.author.id}/${c.id}`}>{c.data.title}</a></h3>
+                  <p class="muted">{c.data.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </>
+    )}
+  </div>
+</Base>
+
+<style>
+  .eyebrow { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { text-wrap: balance; }
+  .lede { max-width: 62ch; margin-bottom: 32px; }
+  .soon { max-width: 640px; padding: 28px; border: 1px dashed var(--border); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+  .soon h2 { margin: 0; font-size: 1.35rem; }
+  .soon p { margin: 0; color: var(--muted); }
+  .badge { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .authors { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .author { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
+  .author:hover { border-color: var(--accent); }
+  .author img, .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; grid-row: span 2; }
+  .avatar { display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+  .who { display: flex; flex-direction: column; }
+  .who small { color: var(--muted); }
+  .last { font-size: .88rem; }
+  section + section { margin-top: 44px; }
+  .list article { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .list .meta { display: flex; gap: 10px; }
+  .list .meta span { font-weight: 600; color: var(--text); }
+  .list h3 { margin: 4px 0; font-size: 1.15rem; }
+  .list h3 a { color: var(--text); text-decoration: none; }
+  .list p { margin: 0; }
+</style>

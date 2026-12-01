@@ -16,6 +16,8 @@ npm run build    # yayın dosyaları dist/ klasörüne
 |---------------|-------------------------------|
 | Blog yazısı   | `src/content/blog/yazi-adi.md` |
 | Haber         | `src/content/haberler/haber-adi.md` |
+| Köşe yazarı   | `src/content/yazarlar/yazar-adi.md` |
+| Köşe yazısı   | `src/content/kose-yazilari/yazi-adi.md` |
 | Hakkımda      | `src/pages/hakkimda.astro`    |
 | Site adı, sosyal linkler, yorum / istatistik ayarları | `src/site.config.ts` |
 | Görseller     | `public/images/`              |
@@ -47,6 +49,31 @@ tags: ["Teknoloji"]
 ---
 Kısa yorumun...
 ```
+
+**Köşe yazarı şablonu** (`src/content/yazarlar/ayse-yilmaz.md`; dosya adı yazarın adresi olur: `/kose-yazarlari/ayse-yilmaz`):
+```md
+---
+name: "Ayşe Yılmaz"
+role: "Emekli Mutemet"              # isteğe bağlı
+bio: "Kartlarda görünen 1-2 cümlelik tanıtım."
+photo: "/images/yazarlar/ayse.jpg"  # isteğe bağlı; yoksa baş harfler gösterilir
+order: 1                            # listedeki sıra (isteğe bağlı)
+---
+Yazar sayfasında görünen uzun biyografi...
+```
+
+**Köşe yazısı şablonu** (`src/content/kose-yazilari/yazi-adi.md`):
+```md
+---
+title: "Başlık"
+description: "Kısa açıklama"
+date: 2026-12-01
+author: ayse-yilmaz                 # yazar dosyasının adı
+---
+Yazı metni...
+```
+
+Hiç yazar yokken Köşe Yazarları sayfası "yakında" durumunda görünür; ilk yazar eklenince kendiliğinden dolar.
 
 > Not: Dosya adı yalnızca sayıdan oluşmasın (`2.md` gibi) — blog sayfalama adresleriyle çakışır.
 

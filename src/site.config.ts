@@ -33,6 +33,7 @@ export const ANALYTICS = {
 export const NAV = [
   { href: '/', label: 'Ana Sayfa' },
   { href: '/blog', label: 'Blog' },
+  { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
   { href: '/haberler', label: 'Haberler' },
   { href: '/etiketler', label: 'Etiketler' },
   { href: '/maas-ve-butce', label: 'Maaş ve Bütçe' },

@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const blog = defineCollection({
@@ -30,4 +30,31 @@ const haberler = defineCollection({
   }),
 });
 
-export const collections = { blog, haberler };
+// Köşe yazarları: her yazar src/content/yazarlar/<yazar-adi>.md dosyasıdır; dosya adı yazarın adresi olur.
+const yazarlar = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/yazarlar' }),
+  schema: z.object({
+    name: z.string(),                       // Ad Soyad
+    role: z.string().optional(),            // Unvan / uzmanlık (ör. "Emekli Mutemet")
+    bio: z.string(),                        // Kartlarda görünen kısa tanıtım (1-2 cümle)
+    photo: z.string().optional(),           // /images/yazarlar/... (yoksa baş harf gösterilir)
+    order: z.number().default(100),         // Listedeki sıra (küçük olan önce)
+    draft: z.boolean().default(false),      // true iken yayında görünmez
+  }),
+});
+
+// Köşe yazıları: src/content/kose-yazilari/<yazi-adi>.md; `author` alanı yazar dosyasının adıdır.
+const koseYazilari = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/kose-yazilari' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    author: reference('yazarlar'),
+    tags: z.array(z.string()).default([]),
+    cover: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, haberler, yazarlar, koseYazilari };
