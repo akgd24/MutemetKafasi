@@ -495,3 +495,156 @@ Summarise the main findings of a report about your workplace. | The aim of this 
 @write a) Opinion essay (250–280 words): "Governments should invest more in public transport than in roads." b) Report (200 words): "Improving employee satisfaction in your workplace."
 @claude act as my writing tutor: I will paste my essay; give feedback on structure, cohesion, hedging and register, then ask me to defend my thesis orally while you challenge it.
 @claude You are an examiner; ask me an essay question and let me plan and deliver it orally in 3 minutes, then evaluate my structure and linking.
+
+@unit 4.9 | Vocabulary Building: Word Formation, Idioms, Advanced Phrasal Verbs
+@vocab
+a piece of cake | çok kolay | The exam was a piece of cake.
+break the ice | buzları eritmek | He told a joke to break the ice.
+hit the nail on the head | tam üstüne basmak | You've hit the nail on the head.
+once in a blue moon | kırk yılda bir | I eat fast food once in a blue moon.
+cost an arm and a leg | çok pahalı olmak | That car cost an arm and a leg.
+on the same page | aynı fikirde | Are we on the same page?
+get the hang of | alışmak, kavramak | I'm getting the hang of it.
+the last straw | bardağı taşıran son damla | That was the last straw.
+under the weather | keyifsiz, hafif hasta | I'm feeling under the weather.
+sit on the fence | taraf tutmamak | Stop sitting on the fence!
+a blessing in disguise | hayırlı bir aksilik | Losing that job was a blessing in disguise.
+call it a day | paydos etmek | Let's call it a day.
+beat around the bush | lafı dolandırmak | Stop beating around the bush.
+keep an eye on | göz kulak olmak | Keep an eye on the kids.
+in the long run | uzun vadede | It'll pay off in the long run.
+come across | rastlamak | I came across an old photo.
+put up with | katlanmak | I can't put up with the noise.
+look into | araştırmak | We'll look into the problem.
+rule out | olasılık dışı bırakmak | We can't rule out an accident.
+stand out | göze çarpmak | Her CV stands out.
+cut back on | azaltmak | I'm cutting back on sugar.
+fall through | suya düşmek | Our plans fell through.
+get away with | yanına kâr kalmak | He got away with cheating.
+live up to | beklentiyi karşılamak | The film didn't live up to the hype.
+make up for | telafi etmek | I'll make up for it.
+run into | karşılaşmak | I ran into an old friend.
+weigh up | tartmak | Weigh up the pros and cons.
+@drill wordform 25
+@drill negprefix 15
+@section Complete the sentence with the correct form of the word in brackets.
+He's a very ___ colleague. (RELY) | reliable
+The ___ of the new hospital took three years. (BUILD) | building / construction
+Her ___ to help surprised everyone. (REFUSE) | refusal
+It's ___ to drive without a licence. (LEGAL) | illegal
+The ___ of the river is 2 km at this point. (WIDE) | width
+We need to ___ the process. (SIMPLE) | simplify
+She gave a very ___ speech. (POWER) | powerful
+There's a strong ___ that prices will rise. (POSSIBLE) | possibility
+@section Complete the idiom.
+The exam was a piece of ___. | cake
+I'm feeling a bit under the ___ today. | weather
+That restaurant costs an ___ and a ___. | arm / leg
+Let's call it a ___ and go home. | day
+Stop beating around the ___ and tell me! | bush
+He told a joke to break the ___. | ice
+I only see him once in a blue ___. | moon
+Losing my job was a blessing in ___. | disguise
+That was the last ___ — I'm leaving! | straw
+I'm finally getting the ___ of it. | hang
+@section Complete with the correct particle(s).
+The film didn't live ___ ___ my expectations. | up to
+We need to cut ___ ___ spending. | back on
+I can't put ___ ___ this noise anymore. | up with
+The police are looking ___ the case. | into
+Our holiday plans fell ___. | through
+I came ___ an old letter in the attic. | across
+How can I make ___ ___ being so late? | up for
+He always gets ___ ___ breaking the rules. | away with
+We can't rule ___ the possibility of rain. | out
+I ran ___ my old teacher at the supermarket. | into
+@reading A Language Learner's Diary
+At first, learning English felt like climbing a mountain. Grammar rules seemed illogical and irregular verbs were endless. Once in a blue moon I understood a whole sentence in a film, and I felt like a genius! But I didn't give up. I cut back on Turkish TV and came across a brilliant podcast for learners. Slowly, I started to get the hang of it. My first conversation with a native speaker was terrifying — I was beating around the bush, trying to avoid words I didn't know. But she was patient and helped me break the ice. Now I know that in the long run, consistency matters more than talent. Speaking every day is not always a piece of cake, but it's definitely worth it.
+@q How did the writer feel at first? | Like he/she was climbing a mountain; grammar seemed illogical.
+@q What did the writer cut back on? | Turkish TV.
+@q What did the writer come across? | A brilliant podcast for learners.
+@q Why was the writer beating around the bush? | To avoid words he/she didn't know.
+@q What matters more than talent in the long run? | Consistency.
+@oral Speak for 1 minute on each, using at least 2 idioms or phrasal verbs
+Tell me about something that was a blessing in disguise. | When my flight was cancelled, I was furious, but it turned out to be a blessing in disguise because I ran into an old friend at the airport...
+What do you have to put up with in your daily life? | I have to put up with a lot of traffic and noisy neighbours...
+What are you trying to cut back on? | I'm cutting back on sugar and screen time...
+Describe a time your plans fell through. | Last summer our holiday plans fell through because...
+What was the last straw in a bad situation you experienced? | The last straw was when my landlord raised the rent again...
+Did a film or place ever not live up to your expectations? | Venice didn't really live up to my expectations because it was so crowded...
+@speak Tell a 3-minute story about your English learning journey using at least 6 idioms and 6 phrasal verbs from this unit. Record it.
+@claude chat with me naturally and deliberately use idioms and phrasal verbs from this unit; ask me to explain what they mean, and make me use them in my answers.
+@claude You are a friend telling me about a terrible week; I respond using idioms (the last straw, a blessing in disguise, under the weather...) and phrasal verbs.
+
+@unit 4.10 | Presenting, Negotiating & Small Talk
+@vocab
+outline | ana hatlar | Let me give you an outline.
+move on to | geçmek | Let's move on to the next point.
+as you can see | gördüğünüz gibi | As you can see from this chart...
+stress | vurgulamak | I'd like to stress that...
+takeaway | ana mesaj | The key takeaway is...
+get back to you | size dönüş yapmak | I'll get back to you on that.
+proposal | öneri | Here is our proposal.
+consider | değerlendirmek | Would you consider a discount?
+in that case | o durumda | In that case, we could lower the price.
+meet halfway | ortada buluşmak | Let's meet halfway.
+middle ground | orta yol | Could we find a middle ground?
+deal | anlaşma | Do we have a deal?
+unit | birim | €12 per unit
+contract | sözleşme | a one-year contract
+delivery | teslimat | Delivery is included.
+small talk | sohbet, havadan sudan konuşma | Small talk is important in business.
+follow-up question | takip sorusu | Ask follow-up questions.
+@section Put the presentation phrases in the correct category: Opening (O), Moving on (M), Visuals (V), Concluding (C).
+Good morning, everyone. Thank you for coming. | O
+This brings me to my next point. | M
+As you can see from this chart, ... | V
+To sum up, ... | C
+Let's move on to ... | M
+If you look at the figures, ... | V
+The key takeaway is ... | C
+Today I'd like to talk about ... | O
+@section Complete the presentation language.
+I've divided my talk ___ three parts. | into
+Let's move ___ to the costs. | on
+As you can ___ from this graph, sales rose by 20%. | see
+I'd like to ___ that this is only a first estimate. | stress
+Thank you for your ___. | attention
+That's a great question. I'm afraid I don't have those figures, but I'll ___ back to you. | get
+@section Make these negotiation phrases more diplomatic.
+Your price is too high. | Your price is a bit higher than we expected.
+No, we won't accept that. | I'm afraid that's not quite what we had in mind.
+Give us a discount. | Would you consider offering a discount?
+We want free delivery. | Could you possibly include delivery?
+@section Complete the conditional offer.
+We could offer a 5% discount if you ___ (agree) to a two-year contract. | agreed
+If you ___ (increase) your order, we'd lower the price. | increased
+What if we ___ (pay) in advance? | paid
+@section Small talk: write a natural follow-up question.
+"I went to Italy last month." | Oh, nice! Where did you go? / How was it?
+"I've just started a new job." | Congratulations! How are you finding it?
+"I'm exhausted — I was up all night." | Oh no, what happened?
+"I'm training for a marathon." | Wow! When is it?
+@reading The Negotiation
+Supplier: So, our price is €12 per unit for an order of 5,000.
+Buyer: I appreciate that, but it's a bit higher than we expected. What if we increased the order to 8,000 units?
+Supplier: In that case, we could go down to €11.20.
+Buyer: That's an improvement. Would you consider €10.80 if we also signed a one-year contract?
+Supplier: Hmm, €10.80 would be difficult for us. Could we meet halfway at €11?
+Buyer: €11, with free delivery?
+Supplier: ...Alright, you've got a deal.
+Buyer: Great. Let me just confirm: 8,000 units at €11, a one-year contract, delivery included.
+@q What was the original price? | €12 per unit for 5,000 units.
+@q What did the buyer offer to change first? | Increase the order to 8,000 units.
+@q What extra commitment did the buyer offer? | To sign a one-year contract.
+@q What was the final price? | €11 per unit.
+@q What else was included? | Free delivery.
+@oral Speak for 1–2 minutes on each
+Open a presentation about your company or your city and give an outline. | Good morning, everyone. Thank you for coming. Today I'd like to talk about my city, Izmir. I've divided my talk into three parts...
+Describe a chart (imagine sales rising and then falling). | As you can see from this chart, sales rose steadily in the first half of the year, peaked in June and then fell sharply...
+Negotiate: your landlord wants to raise the rent by 20%. | I understand costs have gone up, but 20% is a bit more than I expected. Would you consider 10% if I signed a two-year contract?
+Make small talk with a colleague on Monday morning. | Morning! How was your weekend? Did you do anything nice?
+Answer a difficult question you don't know the answer to. | That's a great question. I'm afraid I don't have the exact figures with me, but I'll check and get back to you by tomorrow.
+@speak Prepare and record a 5-minute presentation on a topic from your work or interests, with the full structure; then answer 3 imaginary questions.
+@claude act as my audience: I'll give a short presentation; interrupt with realistic questions, then give feedback on structure, signposting and clarity.
+@claude You are a tough supplier and I'm the buyer; negotiate a price, delivery and contract terms with me. Don't give in easily.
