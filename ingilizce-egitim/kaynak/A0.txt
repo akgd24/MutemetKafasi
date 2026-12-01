@@ -1,0 +1,379 @@
+@level A0 | Sıfırdan Başlangıç | days=3 | lang=tr | guide=01-A0-sifir-baslangic.md
+
+@unit 0.1 | Alfabe ve Heceleme
+@vocab
+letter | harf | "A" is a letter.
+spell | hecelemek | How do you spell it?
+name | isim | My name is Ali.
+surname | soyadı | What's your surname?
+first name | ilk ad | My first name is Ayşe.
+city | şehir | I live in a big city.
+country | ülke | Turkey is a country.
+word | kelime | This word is long.
+capital letter | büyük harf | Names start with a capital letter.
+again | tekrar | Say it again, please.
+@section Harfin okunuşunu Türkçe harflerle yaz (örn. B → bi).
+E | i
+I | ay
+A | ey
+G | ci
+J | cey
+R | ar
+H | eyç
+Y | vay
+W | dabılyu
+Q | kyu
+U | yu
+K | key
+@section Okunuşu verilen harfi yaz.
+"ay" | I
+"i" | E
+"ci" | G
+"cey" | J
+"ey" | A
+"zed" | Z
+"eks" | X
+"yu" | U
+@section Hecelenen kelimeyi yaz.
+bi – ou – ou – key | BOOK
+si – ey – ar | CAR
+ti – i – ey | TEA
+em – ou – ti – eyç – i – ar | MOTHER
+cey – yu – ay – si – i | JUICE
+ci – ay – ar – el | GIRL
+dabılyu – ey – ti – i – ar | WATER
+kyu – yu – i – i – en | QUEEN
+@oral Sesli hecele ve cevapla
+How do you spell your first name? | My first name is Mehmet: M-E-H-M-E-T.
+How do you spell your surname? | My surname is Yılmaz: Y-I-L-M-A-Z.
+How do you spell your city? | I live in İzmir: I-Z-M-I-R.
+How do you spell "phone"? | P-H-O-N-E.
+How do you spell "house"? | H-O-U-S-E.
+How do you spell "teacher"? | T-E-A-C-H-E-R.
+@speak Adını, soyadını, şehrini ve en sevdiğin 5 kelimeyi hecele ve kaydet.
+@claude Bana kelimeler hecele ve ben hangi kelime olduğunu yazayım; sonra sen bana kelime söyle, ben heceleyeyim.
+@claude Sen bir otel resepsiyonistisin ve benim adımı, soyadımı ve şehrimi heceletiyorsun.
+
+@unit 0.2 | İngilizcenin Sesleri
+@vocab
+think | düşünmek | I think so.
+three | üç | I have three books.
+this | bu | This is my car.
+mother | anne | My mother is kind.
+water | su | Water, please.
+work | iş, çalışmak | I go to work.
+very | çok | It's very good.
+ship | gemi | The ship is big.
+sheep | koyun | The sheep is white.
+cat | kedi | I have a cat.
+cut | kesmek | Cut the bread.
+live | yaşamak | I live in Ankara.
+leave | ayrılmak | I leave at five.
+night | gece | Good night!
+know | bilmek | I know.
+write | yazmak | Write your name.
+phone | telefon | My phone is new.
+station | istasyon | The station is near.
+@section Bu kelimede hangi ses var? (th / w / v / sh / ch / ph=f)
+three | th
+water | w
+very | v
+she | sh
+chair | ch
+photo | ph (f sesi)
+mother | th
+west | w
+vest | v
+fish | sh
+@section Kelimede OKUNMAYAN harf hangisi?
+know | k
+write | w
+hour | h
+name (son harf) | e
+knife | k
+wrong | w
+@section Hangi kelime uzun "i:" sesiyle okunur? (a veya b)
+a) ship  b) sheep | b
+a) live  b) leave | b
+a) sit  b) seat | b
+a) fill  b) feel | b
+a) chip  b) cheap | b
+@section Okunuşu "ay" olan "-igh" kelimesini tamamla.
+n___t (gece) | night
+l___t (ışık) | light
+r___t (doğru, sağ) | right
+h___ (yüksek) | high
+@oral Her çifti 5 kez sesli söyle, sonra cümleyi oku
+think – sink | Think, think, think. I think it's good.
+three – tree | Three trees. There are three trees here.
+west – vest | We went west on Wednesday.
+ship – sheep | The sheep is on the ship.
+live – leave | I live here, but I leave at six.
+this – these | This is my bag. These are my books.
+@speak "Three thin thinkers thinking thick thoughts" ve "We went west on Wednesday" tekerlemelerini 3'er kez kaydet.
+@claude Bana th, w, v ve uzun/kısa i sesleri içeren 10 kelime ver; her birinin okunuşunu Türkçe harflerle göster ve ağzımı nasıl kullanacağımı anlat.
+@claude Bana minimal pair (ship/sheep gibi) cümleleri söyle, ben hangisi olduğunu tahmin edeyim.
+
+@unit 0.3 | Sayılar
+@vocab
+number | sayı | What's your phone number?
+zero | sıfır | Zero, one, two...
+hundred | yüz | A hundred people.
+thousand | bin | Two thousand lira.
+million | milyon | A million stars.
+first | birinci | My first day.
+second | ikinci | The second floor.
+third | üçüncü | The third street.
+age | yaş | What's your age?
+year | yıl | This year is great.
+price | fiyat | The price is ten pounds.
+how much | ne kadar (fiyat) | How much is it?
+how many | kaç tane | How many books?
+old | yaşlı, eski | How old are you?
+@section Rakamla yaz.
+fourteen | 14
+forty | 40
+seventeen | 17
+seventy | 70
+eighteen | 18
+eighty | 80
+twelve | 12
+twenty | 20
+a hundred and five | 105
+two thousand and twenty-six | 2026
+@drill numbers 20
+@drill ordinals 12
+@section Doğru yazılışı seç.
+a) fourty  b) forty | b
+a) ninteen  b) nineteen | b
+a) twelf  b) twelve | b
+a) eigth  b) eighth | b
+a) thirtteen  b) thirteen | b
+@section Hesapla ve İngilizce yaz.
+five + seven = ? | twelve
+twenty – six = ? | fourteen
+ten × three = ? | thirty
+fifty + fifty = ? | a hundred
+eleven + nine = ? | twenty
+@oral Sesli cevapla (sayıları İngilizce söyle)
+How old are you? | I'm thirty-four (years old).
+What's your phone number? | It's oh-five-three-two, four-five-six, seventy-eight, ninety.
+What year is it? | It's two thousand and twenty-six. / It's twenty twenty-six.
+How many people are in your family? | There are four people in my family.
+What's your house number? | My house number is twenty-three.
+Count from 10 to 20. | ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty
+Count in tens from 10 to 100. | ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, a hundred
+@speak Telefon numaranı, yaşını, doğum yılını ve ailenin yaşlarını sesli söyle ve kaydet.
+@claude Bana rastgele sayılar söyle (yazıyla), ben rakamla yazayım; sonra ben sayı yazayım, sen okunuşunu kontrol et.
+@claude Sen bir mağaza kasiyerisin, ben müşteriyim; bana fiyatları söyle, ben toplamı İngilizce söyleyeyim.
+
+@unit 0.4 | İlk Kalıplar: Selamlaşma ve Nezaket
+@vocab
+hello | merhaba | Hello, I'm Can.
+goodbye | hoşça kal | Goodbye, see you!
+please | lütfen | Water, please.
+thank you | teşekkür ederim | Thank you very much.
+sorry | özür dilerim | Sorry, I'm late.
+excuse me | affedersiniz | Excuse me, where is the bank?
+nice to meet you | tanıştığıma memnun oldum | Nice to meet you, Anna.
+understand | anlamak | I don't understand.
+repeat | tekrarlamak | Can you repeat, please?
+slowly | yavaşça | Speak slowly, please.
+mean | anlamına gelmek | What does "big" mean?
+fine | iyi | I'm fine, thanks.
+see you | görüşürüz | See you tomorrow!
+welcome | hoş geldin; rica ederim | You're welcome.
+@section Doğru cevabı seç (a / b / c).
+"How are you?" → a) I'm Ali.  b) I'm fine, thanks.  c) Nice to meet you. | b
+"Thank you!" → a) You're welcome.  b) Sorry.  c) Please. | a
+"Nice to meet you." → a) Good night.  b) Nice to meet you too.  c) Yes. | b
+Saat 09:00, birini görüyorsun → a) Good evening  b) Good morning  c) Good night | b
+Yatmaya giderken → a) Good night  b) Good evening  c) Hello | a
+Birinin dikkatini çekmek → a) Sorry  b) Excuse me  c) Please | b
+Birine çarptın → a) Excuse me  b) Sorry!  c) Thanks | b
+"What's your name?" → a) I'm fine.  b) My name is Elif.  c) Yes, I am. | b
+@section Kelimeleri sırala ve cümle yap.
+name / your / what's / ? | What's your name?
+meet / to / nice / you | Nice to meet you.
+understand / I / don't | I don't understand.
+repeat / you / please / can / , / ? | Can you repeat, please?
+does / mean / what / "kitap" / ? | What does "kitap" mean?
+are / how / you / ? | How are you?
+@section İngilizce yaz.
+Günaydın. | Good morning.
+Teşekkürler, ya sen? | Thanks, and you?
+Yavaş lütfen. | Slowly, please.
+"Masa" İngilizcede nasıl denir? | How do you say "masa" in English?
+Görüşürüz! | See you!
+Rica ederim. | You're welcome.
+@reading Tanışma Kartı
+Hello! My name is Leyla. I'm from Turkey. I'm in London now. I'm a student. Nice to meet you!
+
+Hi! I'm Tom. I'm from England. I'm a teacher. Nice to meet you too, Leyla!
+@q What's her name? | Her name is Leyla. / Leyla.
+@q Where is she from? | She's from Turkey.
+@q Is she a teacher? | No, she isn't. She's a student.
+@q Where is Tom from? | He's from England.
+@q What is Tom's job? | He's a teacher.
+@oral Sesli cevapla
+Hello! What's your name? | Hello! My name is Murat. / I'm Murat.
+How are you? | I'm fine, thanks. And you?
+Nice to meet you. | Nice to meet you too.
+Where are you from? | I'm from Turkey. I'm from Bursa.
+(Anlamadın) | Sorry, I don't understand. Can you repeat, please?
+(Biri çok hızlı konuşuyor) | Slowly, please.
+(Teşekkür et ve vedalaş) | Thank you. Goodbye! See you!
+@speak Diyalog 0.4'ü kendi bilgilerinle 3 kez kaydet. Sonra rol değiştir.
+@claude Benimle ilk tanışma sohbeti yap: adımı, nereli olduğumu, nasıl olduğumu sor; çok kısa ve basit cümleler kullan.
+@claude Sen bir kafede tanıştığım yabancı birisin; selamlaş, tanış, vedalaş. Anlamadığımda "Can you repeat, please?" dememi bekle.
+
+@unit 0.5 | Temel Kelimeler
+@vocab
+red | kırmızı | The car is red.
+blue | mavi | The sky is blue.
+green | yeşil | The tree is green.
+yellow | sarı | The banana is yellow.
+black | siyah | My bag is black.
+white | beyaz | The milk is white.
+brown | kahverengi | The table is brown.
+Monday | pazartesi | Today is Monday.
+Wednesday | çarşamba | See you on Wednesday.
+Saturday | cumartesi | I'm at home on Saturday.
+January | ocak | My birthday is in January.
+August | ağustos | It's hot in August.
+father | baba | My father is fifty.
+sister | kız kardeş | My sister is a student.
+brother | erkek kardeş | My brother is tall.
+husband | koca | Her husband is a doctor.
+wife | eş (kadın) | His wife is a teacher.
+door | kapı | Open the door, please.
+window | pencere | The window is open.
+table | masa | The book is on the table.
+chair | sandalye | Sit on the chair.
+key | anahtar | Where is my key?
+bread | ekmek | Bread and cheese, please.
+egg | yumurta | One egg, please.
+where | nerede | Where is the bank?
+who | kim | Who is she?
+when | ne zaman | When is the lesson?
+why | neden | Why are you sad?
+@section Türkçesini yaz.
+Thursday | perşembe
+Friday | cuma
+Sunday | pazar
+Tuesday | salı
+February | şubat
+December | aralık
+daughter | kız evlat
+son | oğul
+window | pencere
+cheese | peynir
+@section İngilizcesini yaz.
+turuncu | orange
+gri | grey
+pembe | pink
+mor | purple
+mart | March
+temmuz | July
+anne | mother
+çanta | bag
+süt | milk
+elma | apple
+@section Doğru soru kelimesini yaz (what / who / where / when / why / how).
+___ is your name? | What
+___ is that man? – He's my father. | Who
+___ are you? – I'm fine. | How
+___ is the station? – It's near. | Where
+___ is your birthday? – In May. | When
+___ are you happy? – Because it's Friday! | Why
+@section Hangisi farklı? (Grubu bozan kelime)
+red – blue – apple – green | apple
+Monday – March – Friday – Sunday | March
+mother – sister – table – brother | table
+tea – coffee – milk – door | door
+@oral Sesli cevapla
+What day is it today? | Today is Tuesday.
+What's your favourite colour? | My favourite colour is blue.
+When is your birthday? | My birthday is in October.
+What colour is your phone? | My phone is black.
+Who is in your family? | My mother, my father, my sister and me.
+What's on your table now? | A phone, a cup of tea and a book.
+@speak Odandaki 10 eşyayı ve renklerini sesli söyle: "The door is white. The chair is brown..."
+@claude Bana Türkçe 15 kelime ver (renk, gün, ay, aile, ev eşyası), ben İngilizcelerini söyleyeyim; yanlışlarımı düzelt.
+@claude Bana evimdeki eşyaları ve renklerini sor; ben "The ... is ..." kalıbıyla cevap vereyim.
+
+@unit 0.6 | İlk Cümle Yapısı: to be (am / is / are)
+@vocab
+I am | ben -im | I am happy.
+you are | sen -sin | You are kind.
+he is | o (erkek) | He is my brother.
+she is | o (kadın) | She is a nurse.
+it is | o (nesne) | It is cold.
+we are | biz -iz | We are friends.
+they are | onlar | They are at home.
+happy | mutlu | I'm happy today.
+tired | yorgun | She's tired.
+hungry | aç | Are you hungry?
+student | öğrenci | I'm a student.
+teacher | öğretmen | He's a teacher.
+doctor | doktor | She's a doctor.
+friend | arkadaş | You're my friend.
+at home | evde | We're at home.
+here | burada | I'm here.
+@section am / is / are ile doldur.
+I ___ a student. | am
+She ___ from Izmir. | is
+They ___ my friends. | are
+It ___ hot today. | is
+We ___ at work. | are
+You ___ very kind. | are
+My father ___ a driver. | is
+The books ___ on the table. | are
+Ali and Can ___ brothers. | are
+The cat ___ black. | is
+@section Kısaltmayı yaz.
+I am | I'm
+she is | she's
+they are | they're
+we are | we're
+it is | it's
+is not | isn't
+are not | aren't
+@section Olumsuz yap.
+I am hungry. | I'm not hungry.
+She is a doctor. | She isn't a doctor.
+We are late. | We aren't late.
+It is expensive. | It isn't expensive.
+They are at school. | They aren't at school.
+@section Soru yap ve kısa cevap ver (olumlu).
+You are tired. | Are you tired? – Yes, I am.
+He is Turkish. | Is he Turkish? – Yes, he is.
+They are ready. | Are they ready? – Yes, they are.
+She is at home. | Is she at home? – Yes, she is.
+@drill aan 15
+@section İngilizceye çevir.
+Ben öğretmenim. | I'm a teacher.
+O (kadın) yorgun değil. | She isn't tired.
+Aç mısın? | Are you hungry?
+Biz evdeyiz. | We're at home.
+Onlar benim arkadaşlarım. | They're my friends.
+Hava soğuk. | It's cold.
+@reading My Family
+Hello! I'm Deniz. I'm 25 and I'm a nurse. I'm from Ankara. This is my family. My father is Ahmet. He's 55. He's a driver. My mother is Selma. She's 52. She isn't a teacher; she's a doctor. My brother is Efe. He's 18 and he's a student. We are a happy family!
+@q How old is Deniz? | She's 25.
+@q What is Deniz's job? | She's a nurse.
+@q Is her father a teacher? | No, he isn't. He's a driver.
+@q Is her mother a teacher? | No, she isn't. She's a doctor.
+@q Who is Efe? | He's her brother. He's a student.
+@q Are they a happy family? | Yes, they are.
+@oral Sesli cevapla (tam cümle)
+Are you a student? | No, I'm not. I'm an accountant. / Yes, I am.
+Are you tired today? | Yes, I am. I'm very tired. / No, I'm not.
+Is your mother a teacher? | No, she isn't. She's a housewife.
+Where are you now? | I'm at home.
+Are your friends from Turkey? | Yes, they are.
+Is it hot today? | No, it isn't. It's cold.
+Tell me about your family in 4 sentences. | My father is Ali. He's 60. My mother is Ayşe. She's a nurse.
+@speak Aileni am/is/are ile 8 cümleyle tanıt (isim, yaş, meslek, nasıl biri) ve kaydet.
+@claude Bana am/is/are ile basit sorular sor (Are you...? Is your...?), ben "Yes, I am / No, I'm not" ile ve bir ek cümleyle cevap vereyim.
+@claude Sen bir okulda kayıt görevlisisin; bana adımı, yaşımı, mesleğimi, nereli olduğumu sor ve formu doldur.

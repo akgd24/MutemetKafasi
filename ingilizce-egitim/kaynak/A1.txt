@@ -1,0 +1,745 @@
+@level A1 | Temel Kullanıcı | days=5 | lang=tr | guide=02-A1-temel.md
+
+@unit 1.1 | Kişiler ve Eşyalar: this/that, çoğullar, iyelik
+@vocab
+lawyer | avukat | My sister is a lawyer.
+nurse | hemşire | The nurse is very kind.
+engineer | mühendis | He's an engineer.
+accountant | muhasebeci | She works as an accountant.
+driver | şoför | The bus driver is friendly.
+cook | aşçı | My uncle is a cook.
+civil servant | memur | My father is a civil servant.
+shop assistant | tezgâhtar | The shop assistant is helpful.
+police officer | polis memuru | Ask a police officer.
+retired | emekli | My grandfather is retired.
+unemployed | işsiz | He's unemployed at the moment.
+parents | anne-baba | My parents live in Konya.
+uncle | amca, dayı | My uncle's house is big.
+aunt | teyze, hala | My aunt is a nurse.
+cousin | kuzen | My cousin is ten.
+grandmother | büyükanne | My grandmother is 80.
+grandfather | büyükbaba | My grandfather is retired.
+glasses | gözlük | Where are my glasses?
+umbrella | şemsiye | This is my umbrella.
+wallet | cüzdan | That's his wallet.
+photo | fotoğraf | Look at this photo.
+people | insanlar | These people are my friends.
+@section this / that / these / those ile doldur.
+___ is my phone. (elimde) | This
+___ are my keys. (elimde) | These
+___ is our house. (uzakta) | That
+___ are my children. (uzakta) | Those
+Is ___ your bag? (masada, yanında) | this
+Who are ___ people over there? | those
+___ shoes are new. (ayağımda) | These
+What's ___ building? (uzakta) | that
+@drill plural 20
+@section my / your / his / her / its / our / their ile doldur.
+I'm Ali. ___ wife is a nurse. | My
+She's Elif. ___ brother is a student. | Her
+He's Mark. ___ car is red. | His
+We are from Izmir. ___ house is near the sea. | Our
+They are my neighbours. ___ children are noisy. | Their
+The dog is hungry. ___ food is in the kitchen. | Its
+Are you OK? Is this ___ bag? | your
+@section 's ile cümleyi yeniden yaz.
+the car of my father | my father's car
+the name of my teacher | my teacher's name
+the toys of the children | the children's toys
+the house of Ayşe | Ayşe's house
+the books of the students | the students' books
+@section Hatayı bul ve düzelt.
+This are my keys. | These are my keys.
+She is engineer. | She is an engineer.
+Those man is my uncle. | That man is my uncle.
+I have two childs. | I have two children.
+Is this you bag? | Is this your bag?
+Ali car is new. | Ali's car is new.
+@reading A Family Photo
+This is a photo of my family. I'm in the middle. My name is Emre and I'm 30. I'm an engineer. The woman next to me is my wife, Zeynep. She's a lawyer. Those two children are our son and daughter. Their names are Can and Ela. Can is eight and Ela is five. That old man is my grandfather. He's 82 and he's retired. His dog, Paşa, is in the photo too. Its eyes are closed!
+@q What is Emre's job? | He's an engineer.
+@q Who is Zeynep? | She's Emre's wife. She's a lawyer.
+@q How many children have they got? | Two: a son and a daughter.
+@q How old is Ela? | She's five.
+@q Is the grandfather a driver? | No, he isn't. He's retired.
+@q Whose dog is Paşa? | It's the grandfather's dog.
+@oral Sesli cevapla (tam cümle)
+What do you do? | I'm an accountant. I work in a bank.
+What does your father do? | My father is retired. He was a teacher.
+What's your best friend's name? | My best friend's name is Ahmet.
+Look at the things on your table. What's this? | This is my phone, and these are my glasses.
+What's your mother's job? | My mother is a housewife.
+Tell me about a photo of your family. | This is my brother. His name is Can. He's a doctor. These are his children.
+Are your parents retired? | Yes, they are. / My father is retired, but my mother works.
+@speak 3 fotoğraf seç; her biri için 5 cümle söyle (This is.../These are.../His/Her name is.../He's a...).
+@claude Bana ailemi ve arkadaşlarımı sor; ben this/that/these/those ve my/his/her kullanarak cevap vereyim. Mesleklerini de sor.
+@claude Sen bir partide tanıştığım birisin; bana telefonumdaki fotoğraflardaki insanları sor (Who is this? What does she do?).
+
+@unit 1.2 | Geniş Zaman (Present Simple) — Olumlu
+@vocab
+wake up | uyanmak | I wake up at seven.
+get up | kalkmak | She gets up early.
+have a shower | duş almak | I have a shower every morning.
+get dressed | giyinmek | He gets dressed quickly.
+have breakfast | kahvaltı yapmak | We have breakfast at eight.
+go to work | işe gitmek | I go to work by bus.
+start | başlamak | Work starts at nine.
+finish | bitirmek | I finish work at five.
+have lunch | öğle yemeği yemek | We have lunch at one.
+come home | eve gelmek | My wife comes home at six.
+cook dinner | akşam yemeği pişirmek | My husband cooks dinner.
+go to bed | yatmak | I go to bed at eleven.
+brush my teeth | dişlerimi fırçalamak | I brush my teeth twice a day.
+take the bus | otobüse binmek | She takes the bus to work.
+walk | yürümek | I walk to school.
+every day | her gün | I drink tea every day.
+in the morning | sabah | I read in the morning.
+at night | geceleyin | He works at night.
+at the weekend | hafta sonu | We relax at the weekend.
+usually | genellikle | I usually walk.
+early | erken | She gets up early.
+late | geç | He comes home late.
+@drill third 25
+@section Parantezdeki fiili doğru biçimde yaz.
+She (watch) ___ TV every evening. | watches
+My father (go) ___ to work by bus. | goes
+They (live) ___ in Ankara. | live
+He (study) ___ English at night. | studies
+It (have) ___ four legs. | has
+We (play) ___ football on Sundays. | play
+My brother (fix) ___ cars. | fixes
+The shop (open) ___ at nine. | opens
+I (drink) ___ two cups of coffee a day. | drink
+My cat (sleep) ___ all day. | sleeps
+Selin (teach) ___ maths. | teaches
+You (speak) ___ English very well. | speak
+@section Saati ve rutini İngilizce yaz.
+Sabah 7'de kalkarım. | I get up at seven (o'clock) in the morning.
+O (erkek) kahvaltı yapar. | He has breakfast.
+Annem akşam yemeği pişirir. | My mother cooks dinner.
+Biz otobüse bineriz. | We take the bus.
+O (kadın) 11'de yatar. | She goes to bed at eleven.
+İş saat 9'da başlar. | Work starts at nine.
+@section Telaffuz: -s sonu nasıl okunur? (/s/, /z/, /ız/)
+works | /s/
+lives | /z/
+watches | /ız/
+plays | /z/
+gets | /s/
+washes | /ız/
+reads | /z/
+kisses | /ız/
+@reading A Day in the Life of a Nurse
+Hatice is a nurse. She works in a big hospital in Istanbul. She gets up at half past five every day. She has a quick shower and a cup of tea. She doesn't have time for a big breakfast! She takes the metro to work and starts at seven. She finishes at three in the afternoon. In the evening, she cooks dinner with her husband, Murat. Murat is a chef, so he cooks very well. After dinner, they watch TV or read. Hatice goes to bed at ten because she is always very tired.
+@q What does Hatice do? | She's a nurse.
+@q What time does she get up? | At half past five.
+@q How does she go to work? | She takes the metro.
+@q When does she finish work? | At three in the afternoon.
+@q What is Murat's job? | He's a chef.
+@q Why does Hatice go to bed at ten? | Because she is always very tired.
+@oral Sesli cevapla (tam cümle)
+What time do you get up? | I get up at seven o'clock.
+What do you have for breakfast? | I usually have bread, cheese, olives and tea.
+How do you go to work? | I take the bus. / I drive. / I walk.
+What time do you start work? | I start work at nine.
+What do you do in the evening? | I cook dinner and watch TV.
+What time does your partner/mother get up? | My wife gets up at half past six.
+Describe your morning in 5 sentences. | I wake up at seven. I have a shower. I get dressed. I have breakfast. I go to work at eight.
+@speak "My Day": 10 cümle (I...). Sonra aynı rutini bir aile üyen için anlat (He/She ...s). İkisini de kaydet.
+@claude Bana günlük rutinimi saat saat sor; ben geniş zaman kullanayım. Sonra bir aile üyemin rutinini sor, he/she -s hatalarımı düzelt.
+@claude Sen bir gazetecisin ve "Bir günüm" röportajı yapıyorsun; bana sabahtan geceye ne yaptığımı sor.
+
+@unit 1.3 | Geniş Zaman: Olumsuz, Soru, Sıklık Zarfları
+@vocab
+always | her zaman | I always drink tea.
+usually | genellikle | She usually walks.
+often | sık sık | We often eat out.
+sometimes | bazen | I sometimes read.
+rarely | nadiren | He rarely cooks.
+never | asla | I never smoke.
+how often | ne sıklıkla | How often do you swim?
+once a week | haftada bir | I go swimming once a week.
+twice a month | ayda iki kez | We meet twice a month.
+free time | boş zaman | What do you do in your free time?
+hobby | hobi | My hobby is painting.
+go swimming | yüzmeye gitmek | I go swimming on Fridays.
+go shopping | alışverişe gitmek | She goes shopping on Saturdays.
+play tennis | tenis oynamak | Do you play tennis?
+listen to music | müzik dinlemek | I listen to music every day.
+meet friends | arkadaşlarla buluşmak | I meet friends at the weekend.
+eat out | dışarıda yemek | We rarely eat out.
+like | sevmek, hoşlanmak | I don't like football.
+know | bilmek | Do you know her?
+understand | anlamak | He doesn't understand.
+@section Olumsuz yap.
+He drinks coffee. | He doesn't drink coffee.
+They work on Saturdays. | They don't work on Saturdays.
+I know the answer. | I don't know the answer.
+She likes fish. | She doesn't like fish.
+We live in a flat. | We don't live in a flat.
+My son plays the guitar. | My son doesn't play the guitar.
+It rains a lot here. | It doesn't rain a lot here.
+@section Soru yap ve kısa cevap ver.
+She speaks French. (Yes) | Does she speak French? – Yes, she does.
+You live near here. (No) | Do you live near here? – No, I don't.
+Your brother plays football. (Yes) | Does your brother play football? – Yes, he does.
+They have a car. (No) | Do they have a car? – No, they don't.
+He works at night. (No) | Does he work at night? – No, he doesn't.
+@section Soru kelimesiyle soru yap (cevaptaki kalın kısmı sor).
+She lives **in Bursa**. | Where does she live?
+They get up **at six**. | What time do they get up?
+He **teaches English**. | What does he do?
+I go to the gym **twice a week**. | How often do you go to the gym?
+We go to work **by car**. | How do you go to work?
+She likes **pizza**. | What does she like?
+@section Zarfı doğru yere koyarak cümleyi yaz.
+I am late. (never) | I am never late.
+We eat fish. (sometimes) | We sometimes eat fish.
+She is happy. (usually) | She is usually happy.
+He walks to work. (always) | He always walks to work.
+They are at home on Sundays. (often) | They are often at home on Sundays.
+I drink coffee at night. (rarely) | I rarely drink coffee at night.
+@section Hatayı bul ve düzelt.
+Does she likes coffee? | Does she like coffee?
+He don't work here. | He doesn't work here.
+I go always to bed late. | I always go to bed late.
+Where you live? | Where do you live?
+She doesn't plays tennis. | She doesn't play tennis.
+@reading Two Brothers
+Kerem and Burak are brothers, but they are very different. Kerem gets up early every day. He always goes running before breakfast and he never eats junk food. He doesn't watch TV; he reads books. Burak is the opposite. He never gets up before ten at the weekend. He rarely does sport, and he often eats pizza for dinner. He loves films, so he watches TV every evening. But they both love one thing: football! They play football together once a week, on Saturday afternoons.
+@q Who gets up early? | Kerem does.
+@q Does Kerem watch TV? | No, he doesn't. He reads books.
+@q How often does Burak do sport? | Rarely.
+@q What does Burak often eat for dinner? | Pizza.
+@q What do they both love? | Football.
+@q How often do they play football together? | Once a week, on Saturday afternoons.
+@oral Sesli cevapla
+What do you do in your free time? | I often read books and I sometimes go swimming.
+Do you like football? | No, I don't. I like basketball.
+How often do you cook? | I cook every day.
+Does your best friend live near you? | Yes, she does. She lives in my street.
+What don't you like doing? | I don't like cleaning the house.
+What do you never do? | I never smoke.
+How often do you see your parents? | I see them once a week, on Sundays.
+@speak 8 soruyu kendine sor ve cevapla (Ünite 1.3 Konuşma Görevi). Sonra bir arkadaşın için "He/She doesn't..." ile 5 cümle söyle.
+@claude Bana boş zamanım ve alışkanlıklarım hakkında "Do you...? How often...?" soruları sor; ben always/usually/sometimes/never kullanarak cevap vereyim.
+@claude Sen yeni bir iş arkadaşımsın ve öğle arasında tanışıyoruz; hobilerimi, neyi sevip sevmediğimi soruyorsun. Ben de sana soru sorayım.
+
+@unit 1.4 | There is / There are, Yer Edatları, Ev ve Şehir
+@vocab
+living room | oturma odası | The TV is in the living room.
+bedroom | yatak odası | There are two bedrooms.
+kitchen | mutfak | The kitchen is small.
+bathroom | banyo | Is there a bath in the bathroom?
+balcony | balkon | We have a big balcony.
+garden | bahçe | There isn't a garden.
+fridge | buzdolabı | The milk is in the fridge.
+sofa | kanepe | The cat is on the sofa.
+cupboard | dolap | The cups are in the cupboard.
+mirror | ayna | There's a mirror in the hall.
+shelf | raf | The books are on the shelf.
+pharmacy | eczane | Is there a pharmacy near here?
+bus stop | otobüs durağı | The bus stop is opposite the bank.
+post office | postane | The post office is next to the school.
+traffic lights | trafik ışıkları | Turn left at the traffic lights.
+corner | köşe | The café is on the corner.
+next to | yanında | The bank is next to the café.
+between | arasında | The shop is between the bank and the school.
+opposite | karşısında | The park is opposite my house.
+behind | arkasında | The car is behind the house.
+in front of | önünde | Meet me in front of the cinema.
+under | altında | The shoes are under the bed.
+go straight on | düz git | Go straight on for 200 metres.
+turn left/right | sola/sağa dön | Turn right at the corner.
+@section There is / There are / Is there / Are there ile doldur.
+___ a big window in my room. | There is
+___ two bathrooms in the flat. | There are
+___ a bank near here? | Is there
+___ any chairs in the kitchen? | Are there
+___ a lot of people in the park. | There are
+___ a mirror in the bathroom? | Is there
+@section Olumsuz yap.
+There is a garden. | There isn't a garden.
+There are some shops in my street. | There aren't any shops in my street.
+There is a lift in the building. | There isn't a lift in the building.
+There are books on the shelf. | There aren't any books on the shelf.
+@section Doğru edatı yaz (in / on / under / next to / between / opposite / behind / in front of).
+The cat is ___ the bed. (altında) | under
+The keys are ___ the table. (üstünde) | on
+The milk is ___ the fridge. (içinde) | in
+The bank is ___ the café and the school. (arasında) | between
+The park is ___ my house. (karşısında) | opposite
+The car is ___ the house. (arkasında) | behind
+Wait ___ the cinema. (önünde) | in front of
+The pharmacy is ___ the bakery. (yanında) | next to
+@section Yol tarifi cümlesini İngilizce yaz.
+Düz git. | Go straight on.
+Trafik ışıklarında sola dön. | Turn left at the traffic lights.
+İkinci sokaktan sağa dön. | Take the second street on the right.
+Sağında. | It's on your right.
+Yakın mı? | Is it near? / Is it far?
+Yürüyerek beş dakika. | It's five minutes on foot.
+@section Soruları cevapla (kendi evin için, tam cümle).
+Is there a balcony in your flat? | serbest cevap — örn. Yes, there is. / No, there isn't.
+How many bedrooms are there? | serbest cevap — örn. There are three bedrooms.
+Is there a TV in your bedroom? | serbest cevap
+Are there any plants in your living room? | serbest cevap
+@reading My New Flat
+I live in a new flat in the city centre. It's on the third floor. There are two bedrooms, a living room, a kitchen and a bathroom. There isn't a garden, but there is a small balcony. In the living room there is a big sofa and a TV. My books are on the shelves next to the window. The kitchen is small, but there is a new fridge. My street is great. There is a supermarket opposite my building and there is a pharmacy next to it. The bus stop is in front of the supermarket. There aren't any parks near here, and that's a problem for my dog!
+@q Where is the flat? | In the city centre, on the third floor.
+@q How many bedrooms are there? | There are two.
+@q Is there a garden? | No, there isn't. There's a small balcony.
+@q Where are the books? | On the shelves next to the window.
+@q What is opposite the building? | A supermarket.
+@q What is the problem for the dog? | There aren't any parks near the flat.
+@oral Sesli cevapla
+Describe your living room. | There's a big sofa, a TV and a carpet. There are two windows.
+What's in your kitchen? | There's a fridge, a cooker and a table. There are four chairs.
+Is there a park near your house? | Yes, there is. It's five minutes on foot.
+What's opposite your house? | There's a school opposite my house.
+How do I get from your house to the nearest supermarket? | Go out and turn left. Go straight on. The supermarket is on your right, next to the bank.
+Where are your keys now? | They're on the table, next to my phone.
+@speak Evini 10 cümleyle anlat; sonra evinden en yakın markete/eczaneye yol tarifi ver. Kaydet.
+@claude Bana evimi ve mahallemi sor; there is/there are ve yer edatlarını kullanmamı sağla.
+@claude Sen şehirde kaybolmuş bir turistsin ve benden eczaneye, otobüs durağına ve bir restorana yol tarifi istiyorsun.
+
+@unit 1.5 | Can / Can't, Emir Cümleleri
+@vocab
+can | -ebilmek | I can swim.
+can't | -emez | She can't drive.
+swim | yüzmek | Can you swim?
+drive | araba sürmek | I can drive a car.
+ride a bike | bisiklete binmek | My son can ride a bike.
+sing | şarkı söylemek | She can sing very well.
+dance | dans etmek | I can't dance.
+draw | çizmek | He can draw cars.
+play the piano | piyano çalmak | Can you play the piano?
+speak | konuşmak | I can speak a little English.
+use a computer | bilgisayar kullanmak | Can you use a computer?
+fix | tamir etmek | My dad can fix anything.
+type | klavyeyle yazmak | I can type fast.
+help | yardım etmek | Can you help me?
+open | açmak | Can I open the window?
+close | kapatmak | Close the door, please.
+sit down | oturmak | Please sit down.
+stand up | ayağa kalkmak | Stand up, please.
+listen | dinlemek | Listen to me.
+look | bakmak | Look at the board.
+touch | dokunmak | Don't touch it!
+wait | beklemek | Wait here, please.
+a little | biraz | I speak a little German.
+very well | çok iyi | He swims very well.
+@section can / can't ile doldur (anlama göre).
+I ___ swim. I'm a swimming teacher! | can
+She ___ drive. She hasn't got a licence. | can't
+Babies ___ walk. | can't
+Fish ___ swim. | can
+I ___ hear you. Speak louder! | can't
+___ you help me, please? | Can
+@section Soru yap ve kısa cevapla.
+you / swim (Yes) | Can you swim? – Yes, I can.
+she / speak French (No) | Can she speak French? – No, she can't.
+they / come tomorrow (Yes) | Can they come tomorrow? – Yes, they can.
+he / play the guitar (No) | Can he play the guitar? – No, he can't.
+@section İzin veya rica cümlesi yaz (Can I...? / Can you...?).
+Pencereyi açabilir miyim? | Can I open the window?
+Bana yardım edebilir misin? | Can you help me?
+Yavaş konuşabilir misiniz? | Can you speak slowly, please?
+Kartla ödeyebilir miyim? | Can I pay by card?
+Bir bardak su alabilir miyim? | Can I have a glass of water, please?
+Tekrar eder misin? | Can you repeat that, please?
+@section Emir cümlesi yaz.
+Kapıyı kapat. | Close the door.
+Otur, lütfen. | Sit down, please.
+Buraya dokunma! | Don't touch this!
+Beni dinle. | Listen to me.
+Geç kalma! | Don't be late!
+Burada bekle. | Wait here.
+Tahtaya bak. | Look at the board.
+@section Hatayı düzelt.
+She cans swim. | She can swim.
+I can to drive. | I can drive.
+Do you can help me? | Can you help me?
+He can sings. | He can sing.
+Not touch it! | Don't touch it!
+@reading Job Advert
+WANTED: SHOP ASSISTANT. Can you work at the weekend? Can you speak English? Can you use a computer? Then this job is for you! You don't need experience, but you must be friendly. You can't work for us if you can't start early: the shop opens at 8 am. Call Mrs Brown on 0207 555 1234. Don't send emails. Call between 9 and 5.
+@q What is the job? | Shop assistant.
+@q Do you need experience? | No, you don't.
+@q What time does the shop open? | At 8 am.
+@q Can you send an email? | No. You must call.
+@q When can you call? | Between 9 and 5.
+@oral Sesli cevapla
+Can you swim? | Yes, I can. I can swim very well.
+Can you cook? What can you cook? | Yes, I can. I can cook rice, soup and köfte.
+What languages can you speak? | I can speak Turkish and a little English.
+What can't you do? | I can't dance and I can't play the piano.
+Can you drive? | No, I can't. I haven't got a licence.
+Ask me 3 questions with "Can you...?" | Can you sing? Can you ride a bike? Can you speak German?
+Give 3 instructions to a new colleague. | Sit here. Use this computer. Don't be late.
+@speak 5 yapabildiğin, 5 yapamadığın şeyi söyle; sonra bir arkadaşına 5 "Can you...?" sorusu sor (kaydet).
+@claude Bana yeteneklerimi "Can you...?" diye sor; ben "Yes, I can / No, I can't" ve bir ek cümleyle cevap vereyim.
+@claude Sen bir işveren, ben iş başvurusunda bulunan biriyim; can/can't ile ne yapabildiğimi sor.
+
+@unit 1.6 | Şimdiki Zaman (Present Continuous), Giysiler ve Hava
+@vocab
+wear | giymek | She's wearing a red dress.
+shirt | gömlek | He's wearing a white shirt.
+trousers | pantolon | These trousers are too long.
+jeans | kot pantolon | I usually wear jeans.
+dress | elbise | What a beautiful dress!
+skirt | etek | Her skirt is black.
+jacket | ceket | Take your jacket.
+coat | palto | It's cold. Wear your coat.
+shoes | ayakkabı | My shoes are new.
+boots | bot | I wear boots in winter.
+hat | şapka | He's wearing a hat.
+sunny | güneşli | It's sunny today.
+rainy | yağmurlu | It's a rainy day.
+cloudy | bulutlu | It's cloudy this morning.
+windy | rüzgârlı | It's very windy.
+cold | soğuk | It's cold outside.
+warm | ılık | It's warm in spring.
+rain | yağmur yağmak | It's raining.
+snow | kar yağmak | Look! It's snowing.
+now | şimdi | I'm busy now.
+right now | şu anda | She's sleeping right now.
+at the moment | şu an | They're working at the moment.
+this week | bu hafta | I'm working from home this week.
+@drill ing 25
+@section Present continuous ile doldur.
+Look! It (snow) ___. | is snowing
+I (not / watch) ___ TV. You can turn it off. | 'm not watching
+She (talk) ___ on the phone. | is talking
+We (wait) ___ for the bus. | are waiting
+What ___ you (do) ___ right now? | are / doing
+They (not / sleep) ___. They're playing. | aren't sleeping
+___ he (work) ___ today? | Is / working
+My parents (travel) ___ in Italy this week. | are travelling
+@section Geniş zaman mı şimdiki zaman mı? Doğru biçimi yaz.
+She usually (walk) ___ to work, but today she (take) ___ a taxi. | walks / is taking
+I (drink) ___ tea every morning. | drink
+Be quiet! The baby (sleep) ___. | is sleeping
+He (not / like) ___ cold weather. | doesn't like
+What ___ you (do) ___? – I'm a teacher. | do / do
+What ___ you (do) ___? – I'm cooking. | are / doing
+I (need) ___ help. | need
+Listen! Someone (sing) ___. | is singing
+@section Durum fiili: doğru olanı seç (a / b).
+a) I'm wanting a coffee.  b) I want a coffee. | b
+a) Do you understand?  b) Are you understanding? | a
+a) She's knowing the answer.  b) She knows the answer. | b
+a) I love this song.  b) I'm loving this song. | a
+@section Hava durumunu İngilizce yaz.
+Yağmur yağıyor. | It's raining.
+Hava güneşli. | It's sunny.
+Kar yağıyor. | It's snowing.
+Hava rüzgârlı ve soğuk. | It's windy and cold.
+Bugün hava nasıl? | What's the weather like today?
+@reading A Postcard from Scotland
+Dear Ayla,
+Greetings from Edinburgh! I'm sitting in a café near the castle and I'm writing this postcard. The weather is terrible: it's raining and it's very windy. But I'm having a great time! I'm wearing my big coat and boots every day. My sister is shopping at the moment, and I'm drinking hot chocolate. We usually go to the beach on holiday, but this year we're visiting cities. See you soon!
+Love, Melis
+@q Where is Melis? | In Edinburgh, in a café near the castle.
+@q What's the weather like? | It's raining and very windy.
+@q What is Melis wearing every day? | Her big coat and boots.
+@q What is her sister doing? | She's shopping.
+@q Where do they usually go on holiday? | To the beach.
+@oral Sesli cevapla
+What are you doing right now? | I'm studying English and I'm drinking tea.
+What are you wearing today? | I'm wearing jeans, a blue shirt and black shoes.
+What's the weather like today? | It's cloudy and a bit cold.
+What is your family doing at the moment? | My wife is cooking and my son is playing.
+What do you usually wear at work? | I usually wear a shirt and trousers.
+Look out of the window. What can you see? What's happening? | A man is walking his dog. Two children are playing. It's raining.
+@speak 1 dakika boyunca pencereden gördüğün veya bir fotoğraftaki her şeyi present continuous ile anlat. Kaydet.
+@claude Benimle telefonda konuşuyormuş gibi yap: şu an ne yaptığımı, ne giydiğimi, havanın nasıl olduğunu sor; geniş zaman ve şimdiki zamanı karıştırırsam düzelt.
+@claude Sen bir giyim mağazasında satış görevlisisin; ne aradığımı, hangi rengi ve bedeni istediğimi sor.
+
+@unit 1.7 | Yiyecek ve Alışveriş: Sayılabilen / Sayılamayan
+@vocab
+vegetables | sebzeler | Eat more vegetables.
+fruit | meyve | I eat fruit every day.
+meat | et | I don't eat meat.
+fish | balık | We have fish on Fridays.
+rice | pirinç | Rice with chicken, please.
+sugar | şeker | No sugar, thanks.
+salt | tuz | Pass the salt, please.
+butter | tereyağı | Bread and butter.
+oil | yağ | Olive oil is healthy.
+juice | meyve suyu | An orange juice, please.
+bottle | şişe | A bottle of water.
+cup | fincan | A cup of tea.
+glass | bardak | A glass of milk.
+slice | dilim | A slice of bread.
+piece | parça | A piece of cake.
+kilo | kilo | A kilo of tomatoes.
+packet | paket | A packet of rice.
+order | sipariş vermek | Are you ready to order?
+menu | menü | Can I see the menu?
+bill | hesap | Can I have the bill, please?
+change | para üstü | Keep the change.
+pay by card | kartla ödemek | Can I pay by card?
+cash | nakit | I pay in cash.
+I'd like | istiyorum (kibar) | I'd like a sandwich.
+@section Sayılabilen (C) mi sayılamayan (U) mi?
+apple | C
+water | U
+egg | C
+bread | U
+money | U
+banana | C
+milk | U
+information | U
+chair | C
+rice | U
+@section much / many ile doldur.
+How ___ sugar do you want? | much
+How ___ children do they have? | many
+How ___ money have you got? | much
+How ___ eggs do we need? | many
+There isn't ___ milk. | much
+There aren't ___ people here. | many
+@section some / any ile doldur.
+There are ___ eggs in the fridge. | some
+There isn't ___ milk. | any
+Do we have ___ bread? | any
+Would you like ___ tea? | some
+I don't have ___ money. | any
+Can I have ___ water, please? | some
+Are there ___ apples? | any
+@section Doğru ölçü kelimesini yaz (bottle / cup / glass / slice / piece / kilo / packet).
+a ___ of water | bottle
+a ___ of tea | cup
+a ___ of bread | slice
+a ___ of cake | piece
+a ___ of tomatoes | kilo
+a ___ of rice | packet
+a ___ of milk | glass
+@section Kafede ne dersin? İngilizce yaz.
+Bir peynirli sandviç istiyorum, lütfen. | I'd like a cheese sandwich, please.
+Ne kadar? | How much is it?
+Kartla ödeyebilir miyim? | Can I pay by card?
+Hesabı alabilir miyim? | Can I have the bill, please?
+Başka bir şey yok, teşekkürler. | Nothing else, thanks. / That's all, thanks.
+Menüyü görebilir miyim? | Can I see the menu, please?
+@reading Shopping List
+Mum's note: Hi Can! Please go to the supermarket after school. We haven't got any milk and there isn't much bread. Please buy two bottles of milk, a loaf of bread and a kilo of apples. We have some eggs, so don't buy eggs. We need some cheese for breakfast, too — a small piece is fine. There's some money on the kitchen table. Don't buy any sweets! Thanks, love you.
+@q Where does Can go? | To the supermarket.
+@q How much milk does he buy? | Two bottles.
+@q Does he buy eggs? Why? | No, he doesn't. Because they have some eggs.
+@q What do they need for breakfast? | Some cheese.
+@q Where is the money? | On the kitchen table.
+@q What can't he buy? | Sweets.
+@oral Sesli cevapla
+What's in your fridge now? | There's some milk, some cheese and a lot of vegetables. There isn't any meat.
+What do you usually have for lunch? | I usually have soup, rice and salad.
+How much water do you drink a day? | I drink about two litres of water.
+How many cups of tea do you drink a day? | I drink four or five cups of tea.
+(Kafede) Order a drink and something to eat. | I'd like a cup of coffee and a piece of chocolate cake, please.
+(Markette) Ask the price. | Excuse me, how much are these tomatoes?
+@speak Buzdolabını anlat (some/any/a lot of), sonra bir markette alışveriş diyaloğu yaz ve iki rolü de sesli oyna.
+@claude Bana yemek alışkanlıklarımı sor; some/any/much/many kullanmamı gerektiren sorular sor.
+@claude Sen bir kafede garsonsun; ben sipariş veriyorum, fiyat soruyorum ve kartla ödüyorum. Bir de ürün bitmiş olsun, bana başka bir şey öner.
+
+@unit 1.8 | Saat, Tarih ve Planlar
+@vocab
+o'clock | saat (tam) | It's five o'clock.
+quarter | çeyrek | It's quarter past six.
+half | buçuk | It's half past nine.
+past | geçiyor | ten past four
+to | var | ten to five
+early | erken | You're early!
+on time | zamanında | The train is on time.
+late | geç | Sorry, I'm late.
+appointment | randevu | I have a doctor's appointment.
+meeting | toplantı | The meeting is at ten.
+birthday | doğum günü | When's your birthday?
+free | boş, müsait | Are you free on Saturday?
+busy | meşgul | I'm busy on Monday.
+calendar | takvim | Check your calendar.
+date | tarih | What's the date today?
+tomorrow | yarın | See you tomorrow.
+next week | gelecek hafta | I'm on holiday next week.
+weekend | hafta sonu | Have a nice weekend!
+Let's... | Hadi... | Let's meet at six.
+See you then | O zaman görüşürüz | OK, see you then!
+@drill time 20
+@drill preptime 18
+@drill ordinals 10
+@section Tarihi İngilizce söylediğin gibi yaz (İngiliz usulü: the ... of ...).
+3 Mayıs | the third of May
+21 Haziran | the twenty-first of June
+12 Şubat | the twelfth of February
+1 Ocak | the first of January
+30 Ekim | the thirtieth of October
+@section Randevu cümlesi yaz.
+Cumartesi boş musun? | Are you free on Saturday?
+Hadi sinemaya gidelim. | Let's go to the cinema.
+Film saat dördü çeyrek geçe başlıyor. | The film starts at quarter past four.
+Nerede buluşalım? | Where can we meet? / Where shall we meet?
+Pazartesi meşgulüm. | I'm busy on Monday.
+O zaman görüşürüz! | See you then!
+@reading Liam's Week
+Liam is a busy man. On Monday at 9 am he has a meeting with his boss. On Tuesday he goes to the gym at half past six in the evening. On Wednesday, the 14th of May, it's his mother's birthday, so he has dinner with his family at eight o'clock. On Thursday he's free! On Friday he has a doctor's appointment at quarter to eleven. At the weekend he plays football on Saturday morning and he relaxes at home on Sunday.
+@q When is Liam's meeting? | On Monday at 9 am.
+@q What time does he go to the gym? | At half past six in the evening.
+@q When is his mother's birthday? | On Wednesday, the 14th of May.
+@q When is he free? | On Thursday.
+@q What time is the doctor's appointment? | At quarter to eleven on Friday.
+@oral Sesli cevapla
+What time is it now? | It's twenty past seven.
+What time do you have lunch? | I have lunch at half past twelve.
+When is your birthday? | My birthday is on the ninth of March.
+What's the date today? | It's the first of December.
+What are you doing this weekend? | On Saturday I'm meeting my friends. On Sunday I'm at home.
+Invite me to something. | Are you free on Friday evening? Let's have dinner at seven.
+Tell me your plan for tomorrow, hour by hour. | At seven I get up. At eight I go to work. At one I have lunch...
+@speak Bu haftanın programını gün gün ve saat saat anlat; sonra aileni doğum günleriyle söyle. Kaydet.
+@claude Benimle buluşma ayarlayalım: müsait olduğum günleri ve saatleri sor, bir yer ve saat belirleyelim; in/on/at hatalarımı düzelt.
+@claude Sen bir dişçi muayenehanesinde sekretersin; telefonda bana randevu veriyorsun, ilk önerdiğin saat bana uymuyor.
+
+@unit 1.9 | Geçmiş Zaman 1: was/were ve Düzenli Fiiller
+@vocab
+yesterday | dün | I was at home yesterday.
+last night | dün gece | Where were you last night?
+last week | geçen hafta | I visited my aunt last week.
+last year | geçen yıl | We moved last year.
+ago | önce | two days ago
+born | doğmuş | I was born in 1990.
+visit | ziyaret etmek | I visited my grandparents.
+stay | kalmak | We stayed at home.
+clean | temizlemek | I cleaned the house.
+watch | izlemek | We watched a film.
+cook | pişirmek | She cooked pasta.
+walk | yürümek | They walked in the park.
+call | aramak (telefon) | I called my mother.
+play | oynamak | The kids played outside.
+travel | seyahat etmek | We travelled to Rome.
+move | taşınmak | They moved to Izmir.
+start | başlamak | I started a new job.
+finish | bitirmek | I finished my homework.
+relaxing | dinlendirici | It was a relaxing weekend.
+@drill pastreg 25
+@section was / were ile doldur.
+I ___ tired last night. | was
+They ___ at the cinema. | were
+___ you at work yesterday? | Were
+She ___ (değil) happy. | wasn't
+We ___ (değil) late. | weren't
+The film ___ great! | was
+Where ___ you born? | were
+@section Geçmiş zamanla doldur.
+We (watch) ___ a film yesterday. | watched
+She (not / like) ___ the food. | didn't like
+___ you (call) ___ your mother? | Did / call
+He (study) ___ all night. | studied
+I (stop) ___ the car. | stopped
+They (not / visit) ___ us last week. | didn't visit
+It (rain) ___ all day on Sunday. | rained
+___ she (finish) ___ the report? | Did / finish
+@section Telaffuz: -ed sonu nasıl okunur? (/t/, /d/, /ıd/)
+worked | /t/
+played | /d/
+wanted | /ıd/
+needed | /ıd/
+watched | /t/
+lived | /d/
+started | /ıd/
+stopped | /t/
+@section Soru yap.
+you / be / at home / yesterday | Were you at home yesterday?
+she / visit / her parents | Did she visit her parents?
+where / you / be / born | Where were you born?
+what / you / watch / last night | What did you watch last night?
+they / enjoy / the party | Did they enjoy the party?
+@reading A Rainy Weekend
+Last weekend was very rainy. On Saturday morning I stayed in bed until ten. Then I cleaned the house and cooked lunch. In the afternoon I called my best friend, Selin, and we talked for an hour. In the evening I watched two films. On Sunday the weather was a bit better, so I walked to the market and visited my grandmother. She was very happy. We played cards and laughed a lot. It was a quiet but nice weekend.
+@q What was the weather like? | It was very rainy.
+@q What did the writer do on Saturday morning? | Stayed in bed until ten, cleaned the house and cooked lunch.
+@q Who did she call? | Her best friend, Selin.
+@q How many films did she watch? | Two.
+@q Who did she visit on Sunday? | Her grandmother.
+@q How was the weekend? | Quiet but nice.
+@oral Sesli cevapla
+Where were you born? | I was born in Samsun in 1988.
+Where were you last night at 9 pm? | I was at home. I was tired.
+What did you do yesterday evening? | I cooked dinner, watched TV and called my sister.
+Did you work last Saturday? | No, I didn't. I stayed at home and relaxed.
+How was your weekend? | It was great. I visited my parents.
+When did you start learning English? | I started two weeks ago.
+@speak "Yesterday": dünü sabahtan akşama 10 cümleyle anlat (sadece düzenli fiiller + was/were). Kaydet.
+@claude Bana dünü ve geçen hafta sonunu sor; was/were ve -ed fiilleri kullanmamı sağla, "Did you...?" sorularıyla devam et.
+@claude Sen bir iş arkadaşımsın ve pazartesi sabahı "How was your weekend?" diye soruyorsun; detay iste.
+
+@unit 1.10 | Geçmiş Zaman 2: Düzensiz Fiiller + Gelecek: going to
+@vocab
+went | gitti | I went to Antalya.
+saw | gördü | I saw a good film.
+ate | yedi | We ate fish.
+bought | satın aldı | She bought a new phone.
+took | aldı, götürdü | I took a lot of photos.
+met | tanıştı, buluştu | I met my friends.
+had | sahipti, yedi/içti | We had a great time.
+gave | verdi | He gave me a gift.
+came | geldi | They came late.
+holiday | tatil | We went on holiday in July.
+beach | plaj | We swam at the beach.
+hotel | otel | The hotel was clean.
+sightseeing | gezip görme | We went sightseeing.
+souvenir | hediyelik eşya | I bought some souvenirs.
+plan | plan | What are your plans?
+save money | para biriktirmek | I'm going to save money.
+learn | öğrenmek | I'm going to learn to drive.
+next summer | gelecek yaz | Next summer we're going to visit Rome.
+tonight | bu gece | What are you going to do tonight?
+in two days | iki gün içinde | I'm leaving in two days.
+@drill irregpast 30
+@section Geçmiş zamanla doldur.
+I (see) ___ Ali yesterday. | saw
+She (not / go) ___ to school. | didn't go
+What ___ you (buy) ___? | did / buy
+We (eat) ___ pizza last night. | ate
+He (give) ___ me a book. | gave
+They (come) ___ home late. | came
+I (not / sleep) ___ well. | didn't sleep
+Where ___ she (meet) ___ her husband? | did / meet
+@section going to ile doldur.
+They (move) ___ to a new house next month. | are going to move
+___ you (study) ___ tonight? | Are / going to study
+I (not / buy) ___ a new car. | 'm not going to buy
+She (learn) ___ Spanish. | is going to learn
+We (visit) ___ Cappadocia next summer. | are going to visit
+What ___ he (do) ___ tomorrow? | is / going to do
+@section Hatayı düzelt.
+Did you saw him? | Did you see him?
+I goed to Paris. | I went to Paris.
+She didn't bought it. | She didn't buy it.
+I going to travel. | I'm going to travel.
+We are go to visit them. | We are going to visit them.
+@section Türkçeden İngilizceye çevir.
+Geçen yaz İzmir'e gittik. | We went to Izmir last summer.
+Çok fotoğraf çektim. | I took a lot of photos.
+Dün akşam ne yedin? | What did you eat last night?
+Gelecek yıl araba kullanmayı öğreneceğim. | I'm going to learn to drive next year.
+Bu gece ne yapacaksın? | What are you going to do tonight?
+Arkadaşlarımla buluştum. | I met my friends.
+@reading My Holiday in Fethiye
+Last August I went to Fethiye with my husband and our two children. We stayed in a small hotel near the beach. Every morning we had a big breakfast and then we swam in the sea. One day we took a boat trip and saw twelve islands! The children loved it. In the evenings we ate fresh fish in the old town and I bought some souvenirs. It was the best holiday of my life. Next year we're going to visit Cappadocia, and we're going to fly in a hot-air balloon!
+@q When did she go to Fethiye? | Last August.
+@q Who did she go with? | With her husband and two children.
+@q Where did they stay? | In a small hotel near the beach.
+@q How many islands did they see? | Twelve.
+@q What did they eat in the evenings? | Fresh fish.
+@q What are they going to do next year? | Visit Cappadocia and fly in a hot-air balloon.
+@oral Sesli cevapla
+Where did you go on your last holiday? | I went to Trabzon with my family.
+What did you do there? | We visited Sümela Monastery, ate a lot of local food and took photos.
+What did you eat yesterday? | I had eggs for breakfast and chicken with rice for dinner.
+Who did you meet last week? | I met my old school friend. We had coffee together.
+What are you going to do next weekend? | I'm going to visit my parents and I'm going to clean my car.
+What are you going to do this year? | I'm going to learn English and I'm going to save money.
+Tell me about a great day in your life. | It was my wedding day. I got up early, I was very nervous...
+@speak "My last holiday" (2 dakika) + "My plans" (5 plan, going to). İkisini de kaydet.
+@claude Bana son tatilimi detaylı sor (nereye, kimle, ne yaptın, nasıldı), sonra gelecek planlarımı sor; düzensiz fiil hatalarımı düzelt.
+@claude Sen eski bir arkadaşımsın ve uzun zamandır görüşmedik; son bir yılda neler yaptığımı ve gelecek planlarımı soruyorsun.
