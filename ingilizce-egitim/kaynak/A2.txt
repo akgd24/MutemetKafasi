@@ -1,0 +1,732 @@
+@level A2 | Temel Üstü | days=6 | lang=tr | guide=03-A2-temel-ust.md
+
+@unit 2.1 | Hikâye Anlatmak: Past Continuous + Past Simple
+@vocab
+accident | kaza | I saw an accident yesterday.
+noise | gürültü | I heard a strange noise.
+storm | fırtına | There was a big storm.
+suddenly | aniden | Suddenly, the lights went out.
+luckily | neyse ki | Luckily, nobody was hurt.
+unfortunately | maalesef | Unfortunately, I missed the bus.
+fall (fell) | düşmek | She fell off her bike.
+break (broke) | kırmak | I broke my phone.
+hear (heard) | duymak | I heard a scream.
+happen | olmak, meydana gelmek | What happened?
+realise | fark etmek | I realised I was lost.
+shout | bağırmak | He shouted for help.
+ring (rang) | çalmak | The phone rang.
+knock | kapıyı çalmak | Someone knocked on the door.
+drop | düşürmek | I dropped my keys.
+while | -iken | While I was cooking, he called.
+when | -dığında | I was sleeping when you called.
+then | sonra | Then we went home.
+in the end | sonunda | In the end, everything was OK.
+scared | korkmuş | I was really scared.
+@section Past continuous ile doldur.
+At 8 pm yesterday I (watch) ___ TV. | was watching
+They (not / sleep) ___ at midnight. | weren't sleeping
+What ___ you (do) ___ at 10 last night? | were / doing
+It (rain) ___ when I left the house. | was raining
+We (have) ___ dinner at seven. | were having
+She (not / listen) ___ to the teacher. | wasn't listening
+@section İki zamanı doğru kullan (past simple / past continuous).
+I (read) ___ when the lights (go) ___ out. | was reading / went
+While we (have) ___ dinner, someone (knock) ___ on the door. | were having / knocked
+She (fall) ___ while she (run) ___. | fell / was running
+When I (arrive) ___, they (play) ___ cards. | arrived / were playing
+He (cut) ___ his finger while he (cook) ___. | cut / was cooking
+The phone (ring) ___ while I (have) ___ a shower. | rang / was having
+I (see) ___ an accident while I (drive) ___ to work. | saw / was driving
+What ___ you (do) ___ when the earthquake (happen) ___? | were / doing / happened
+@section when mi while mı?
+___ I was walking home, I met an old friend. | While
+I was cooking ___ the phone rang. | when
+___ she saw the spider, she screamed. | When
+He fell asleep ___ he was watching TV. | while
+@section Hikâye sırası: boşluğa First / Then / After that / Suddenly / In the end yaz.
+___, I woke up late. | First
+___, I ran to the bus stop. | Then
+___, I was waiting for the bus, a car stopped. | Suddenly / While
+The driver was my boss! ___, he gave me a lift. | In the end
+@section İngilizceye çevir.
+Sen aradığında uyuyordum. | I was sleeping when you called.
+Yemek yaparken parmağımı kestim. | I cut my finger while I was cooking.
+Dün saat 9'da ne yapıyordun? | What were you doing at 9 yesterday?
+Neyse ki kimse yaralanmadı. | Luckily, nobody was hurt.
+@reading The Night of the Storm
+It was a cold night in January. I was sitting in my living room and I was reading a book. My husband was sleeping upstairs. Outside, it was raining and the wind was blowing hard. Suddenly, I heard a loud noise. I went to the window. A big tree was lying across the road! A car was coming, and the driver didn't see the tree. I ran outside and shouted. Luckily, the driver heard me and stopped just in time. He was shaking, but he was OK. In the end, we called the police and they moved the tree. I didn't sleep at all that night!
+@q What was the woman doing? | She was reading a book in the living room.
+@q What was her husband doing? | He was sleeping upstairs.
+@q What was the weather like? | It was raining and the wind was blowing hard.
+@q What did she see from the window? | A big tree across the road.
+@q Why did the driver stop? | Because she shouted and he heard her.
+@q Who moved the tree? | The police.
+@oral Sesli cevapla
+What were you doing at 8 o'clock last night? | I was having dinner with my family.
+What were you doing when I called you? (hayal et) | I was driving, so I didn't answer.
+Tell me about an accident or a problem you had. | Last year I was cycling in the park when a dog ran in front of me. I fell and hurt my arm.
+Where were you and what were you doing when you heard some big news? | I was working at the office when my sister called. She said she was pregnant!
+Describe a funny moment from your childhood. | When I was eight, I was playing football in the garden and I broke our neighbour's window.
+@speak "A strange / funny / scary day" — 2 dakikalık bir hikâye; en az 4 kez when/while. Kaydet.
+@claude Bana geçmişten bir hikâye anlatmamı iste; past continuous ve past simple'ı doğru kullanmam için "What were you doing when...?" gibi sorularla beni yönlendir.
+@claude Sen bir polis memurusun, ben bir kazaya tanık oldum; olay anında herkesin ne yaptığını ve ne olduğunu sor.
+
+@unit 2.2 | Karşılaştırma: Comparatives & Superlatives
+@vocab
+crowded | kalabalık | Istanbul is very crowded.
+quiet | sessiz | My village is quiet.
+noisy | gürültülü | The street is noisy.
+safe | güvenli | This area is safe.
+dangerous | tehlikeli | That road is dangerous.
+modern | modern | The building is modern.
+historic | tarihî | It's a historic city.
+polluted | kirli (çevre) | The air is polluted.
+clean | temiz | The beach is clean.
+expensive | pahalı | London is expensive.
+cheap | ucuz | The bus is cheaper than a taxi.
+friendly | arkadaş canlısı | People here are friendly.
+boring | sıkıcı | The film was boring.
+exciting | heyecan verici | City life is exciting.
+population | nüfus | Istanbul has a big population.
+than | -den daha | She is taller than me.
+as ... as | ... kadar | He's as tall as his father.
+prefer | tercih etmek | I prefer tea to coffee.
+definitely | kesinlikle | It's definitely better.
+village | köy | My grandparents live in a village.
+@drill compar 30
+@section Comparative cümle yaz.
+Ankara / Istanbul (small) | Ankara is smaller than Istanbul.
+A car / a bike (expensive) | A car is more expensive than a bike.
+Today / yesterday (hot) | Today is hotter than yesterday.
+My English / last year (good) | My English is better than last year.
+This exam / the last one (easy) | This exam is easier than the last one.
+The city / the village (noisy) | The city is noisier than the village.
+@section Superlative ile doldur.
+Everest is ___ (high) mountain in the world. | the highest
+This is ___ (bad) film I've ever seen. | the worst
+She is ___ (intelligent) student in the class. | the most intelligent
+August is ___ (hot) month in Turkey. | the hottest
+It was ___ (happy) day of my life. | the happiest
+@section as ... as / not as ... as ile yeniden yaz.
+Ali is 1.80. Can is 1.80. (tall) | Ali is as tall as Can.
+Today is cold. Yesterday was colder. (cold) | Today isn't as cold as yesterday.
+My car is fast. Your car is faster. (fast) | My car isn't as fast as your car.
+@section Hatayı düzelt.
+She is more tall than me. | She is taller than me.
+This is the most cheap hotel. | This is the cheapest hotel.
+He is gooder than his brother. | He is better than his brother.
+Istanbul is bigger that Ankara. | Istanbul is bigger than Ankara.
+It's the more beautiful city. | It's the most beautiful city.
+@reading Istanbul or Eskişehir?
+Mert lives in Istanbul, and his cousin Ece lives in Eskişehir. Istanbul is much bigger than Eskişehir — it has about 16 million people, and Eskişehir has less than one million. Istanbul is more exciting, and there are more jobs, but it's also more expensive and more crowded. Mert spends two hours in traffic every day! Ece cycles to work in fifteen minutes. Eskişehir is cleaner and quieter, and many people say it's the friendliest student city in Turkey. But Ece thinks Istanbul has the most beautiful views in the world. "Maybe the best place is a city between them," Mert says.
+@q Which city is bigger? | Istanbul.
+@q Is Istanbul cheaper than Eskişehir? | No, it's more expensive.
+@q How does Ece go to work? | She cycles.
+@q What do many people say about Eskişehir? | It's the friendliest student city in Turkey.
+@q What does Ece think about Istanbul? | It has the most beautiful views in the world.
+@oral Sesli cevapla
+Compare your city with another city you know. | Ankara is quieter than Istanbul, but Istanbul is more beautiful.
+Who is the oldest person in your family? | My grandmother is the oldest. She's 85.
+What's the best restaurant in your town? | The best restaurant is a small fish restaurant near the sea.
+Which is better: summer or winter? Why? | Summer is better because it's warmer and the days are longer.
+Is English more difficult than Turkish? | I think English grammar is easier, but pronunciation is more difficult.
+What's the most interesting place you know? | Cappadocia is the most interesting place I know.
+@speak Şehrini başka bir şehirle 10 cümleyle karşılaştır; sonra ailendeki 3 kişiyi karşılaştır. Kaydet.
+@claude Bana iki şeyi karşılaştırmamı gerektiren sorular sor (şehirler, mevsimler, yemekler, telefonlar); comparative/superlative hatalarımı düzelt.
+@claude Sen bir emlakçısın; bana iki ev gösteriyorsun ve hangisini seçeceğimi soruyorsun. Ben karşılaştırarak karar vereyim.
+
+@unit 2.3 | Present Perfect 1: Deneyimler, just / already / yet
+@vocab
+ever | hiç (soruda) | Have you ever been to Paris?
+never | hiç (olumsuz) | I've never eaten sushi.
+just | az önce | I've just finished.
+already | zaten, çoktan | She's already left.
+yet | henüz | I haven't called him yet.
+been | bulunmuş (gidip dönmüş) | I've been to Italy.
+gone | gitmiş (hâlâ orada) | He's gone to the shop.
+try | denemek | Have you tried this cake?
+experience | deneyim | It was a great experience.
+abroad | yurt dışı | Have you ever lived abroad?
+book | rezervasyon yapmak | I've booked a hotel.
+pack | bavul hazırlamak | Have you packed yet?
+fly | uçmak | I've never flown in a helicopter.
+win | kazanmak | Have you ever won a prize?
+lose | kaybetmek | I've lost my keys!
+famous | ünlü | Have you ever met a famous person?
+once | bir kez | I've been there once.
+twice | iki kez | I've seen it twice.
+several times | birkaç kez | I've tried it several times.
+so far | şimdiye kadar | So far, so good.
+@drill irreg3 30
+@section Present perfect ile doldur.
+I (visit) ___ ten countries. | have visited
+She (never / see) ___ snow. | has never seen
+___ you ever (eat) ___ sushi? | Have / eaten
+We (not / finish) ___ yet. | haven't finished
+He (lose) ___ his wallet. | has lost
+They (just / arrive) ___. | have just arrived
+I (already / do) ___ my homework. | have already done
+___ she (call) ___ you yet? | Has / called
+@section just / already / yet / ever / never ile doldur.
+Have you ___ been to London? | ever
+I've ___ had lunch. I'm not hungry. (az önce) | just
+Don't tell me! I've ___ seen the film. | already
+Has the bus left ___? | yet
+I've ___ been on a plane. I'm scared! | never
+She hasn't replied ___. | yet
+@section been mi gone mu?
+Ali isn't here. He's ___ to the bank. | gone
+I've ___ to Spain three times. | been
+Where have you ___? I was worried! | been
+My parents have ___ on holiday. They're back next week. | gone
+@section Soru yap: Have you ever...?
+(fly / in a helicopter) | Have you ever flown in a helicopter?
+(meet / a famous person) | Have you ever met a famous person?
+(break / your arm) | Have you ever broken your arm?
+(win / a competition) | Have you ever won a competition?
+(write / a poem) | Have you ever written a poem?
+@reading The Travel Blogger
+My name is Sophie and I'm a travel blogger. I've visited 47 countries so far! I've climbed Mount Kilimanjaro, I've swum with dolphins in Egypt and I've seen the Northern Lights in Norway. I've eaten some strange food too — I've tried insects in Thailand! But there are many things I haven't done yet. I've never been to South America, and I've never driven a car abroad. I've just booked a ticket to Peru for next month. I haven't packed yet, but I'm very excited!
+@q How many countries has Sophie visited? | 47.
+@q Where has she seen the Northern Lights? | In Norway.
+@q What strange food has she tried? | Insects in Thailand.
+@q Has she ever been to South America? | No, she hasn't.
+@q What has she just done? | She has just booked a ticket to Peru.
+@q Has she packed yet? | No, she hasn't.
+@oral Sesli cevapla
+Have you ever been abroad? | Yes, I have. I went to Germany in 2019. / No, I've never been abroad.
+Have you ever eaten something really strange? | Yes, I have. I ate snails in France.
+What's the most beautiful place you've ever visited? | The most beautiful place I've ever visited is Uzungöl.
+Have you finished your work today yet? | No, not yet. I still have two emails to write.
+What have you just done? | I've just had a coffee.
+Have you ever met a famous person? | No, I haven't, but I've seen a famous singer in a restaurant.
+@speak 10 "Have you ever...?" sorusu sor ve cevapla; her "Yes" cevabına bir past simple ayrıntı ekle. Kaydet.
+@claude Benimle "deneyimler" sohbeti yap: Have you ever...? diye sor; "Yes" dersem ne zaman olduğunu (past simple) sor, iki zamanı karıştırırsam düzelt.
+@claude Sen bir seyahat acentesindesin; yurt dışı deneyimlerimi ve tatil hazırlığımı (booked/packed yet?) soruyorsun.
+
+@unit 2.4 | Present Perfect 2: for / since ve Past Simple ile Farkı
+@vocab
+for | -dır (süre) | for ten years
+since | -den beri | since 2016
+how long | ne kadar zamandır | How long have you lived here?
+current | şu anki | my current job
+company | şirket | I work for a big company.
+manage | yönetmek | She manages a team.
+colleague | iş arkadaşı | My colleagues are friendly.
+experience | deneyim | I have five years' experience.
+married | evli | They've been married for 20 years.
+know (known) | tanımak | I've known her since school.
+own | sahip olmak | We've owned this car since 2015.
+recently | son zamanlarda | Have you seen him recently?
+lately | son zamanlarda | I've been busy lately.
+ago | önce | I started three years ago.
+designer | tasarımcı | She's a graphic designer.
+@section for mı since mi?
+___ ten years | for
+___ 2010 | since
+___ Monday | since
+___ two hours | for
+___ I was a child | since
+___ a long time | for
+___ last summer | since
+___ three weeks | for
+@section Present perfect + for/since ile cümle kur.
+I live in Izmir. I moved here in 2015. | I've lived in Izmir since 2015.
+She works here. She started 6 years ago. | She has worked here for six years.
+We know each other. We met at school. | We've known each other since school.
+He has this car. He bought it in 2020. | He has had this car since 2020.
+They're married. They got married 25 years ago. | They've been married for 25 years.
+@section Present perfect mi past simple mı? Doğru biçimi yaz.
+I (know) ___ him since school. | 've known
+She (move) ___ to Izmir in 2015. | moved
+We (be) ___ married for 12 years. | 've been
+___ you (see) ___ the news yesterday? | Did / see
+I (not / see) ___ her since Monday. | haven't seen
+When ___ you (start) ___ this job? | did / start
+I (have) ___ three coffees today. | 've had
+I (have) ___ three coffees yesterday. | had
+He (work) ___ in London from 2010 to 2015. | worked
+How long ___ you (be) ___ a teacher? | have / been
+@section Soru yap: How long...?
+you / live / here | How long have you lived here?
+she / work / for this company | How long has she worked for this company?
+they / know / each other | How long have they known each other?
+you / have / your phone | How long have you had your phone?
+@section Hatayı düzelt.
+I am living here for five years. | I've lived / I've been living here for five years.
+When have you arrived? | When did you arrive?
+I've seen him yesterday. | I saw him yesterday.
+She works here since 2019. | She has worked here since 2019.
+I know him for a long time. | I've known him for a long time.
+@reading A Job Interview
+Interviewer: How long have you worked as a designer?
+Ece: For about six years. I started my first job in 2020.
+Interviewer: And how long have you been at your current company?
+Ece: Since 2022. Before that, I worked for a small agency in Ankara for two years.
+Interviewer: Have you ever managed a team?
+Ece: Yes, I have. Last year I managed a team of four people on a big project for a bank.
+Interviewer: Have you used our software before?
+Ece: Yes, I've used it since my first job.
+@q When did Ece start her first job? | In 2020.
+@q How long has she worked as a designer? | For about six years.
+@q Where did she work before her current company? | At a small agency in Ankara.
+@q When did she manage a team? | Last year.
+@q How long has she used their software? | Since her first job.
+@oral Sesli cevapla
+How long have you lived in your home? | I've lived here for eight years. We moved here in 2018.
+How long have you known your best friend? | I've known her since primary school — for about thirty years.
+How long have you had your phone? | I've had it for two years.
+When did you start your job? How long have you worked there? | I started in 2017, so I've worked there for nine years.
+What have you done today? | I've had breakfast, I've answered some emails and I've studied English.
+What did you do last weekend? | I visited my aunt and watched a football match.
+@speak Kendi hayat çizelgeni anlat: ne zamandan beri bu şehirde, bu işte, bu hobide; her birine bir past simple başlangıç cümlesi ekle. Kaydet.
+@claude Benimle bir iş görüşmesi provası yap; "How long have you...?" ve "When did you...?" sorularını karıştırarak sor.
+@claude Sen yeni tanıştığım bir komşusun; bana ne kadar zamandır burada yaşadığımı, işimi, ailemi soruyorsun.
+
+@unit 2.5 | Gelecek: will / going to / present continuous
+@vocab
+will | -ecek (karar, tahmin) | I'll help you.
+won't | -meyecek | I won't tell anyone.
+probably | muhtemelen | It'll probably rain.
+definitely | kesinlikle | I'll definitely come.
+I think | sanırım | I think she'll win.
+promise | söz vermek | I promise I'll call.
+offer | teklif etmek | Shall I carry that?
+shall I | ... yapayım mı? | Shall I open the window?
+arrangement | ayarlama, randevu | I have an arrangement with Ali.
+plan | plan | What are your plans?
+intend | niyet etmek | I'm going to study harder.
+predict | tahmin etmek | Nobody can predict the future.
+future | gelecek | What will the future be like?
+robot | robot | Robots will do housework.
+flat | daire | We're going to paint the flat.
+party | parti | I'm having a party on Sunday.
+bring | getirmek | Shall I bring something?
+@section Anlık karar / söz / teklif: will ile tamamla.
+It's cold. I ___ (close) the window. | 'll close
+"The phone is ringing." "I ___ (answer) it." | 'll answer
+Don't worry, I ___ (not / tell) anyone. | won't tell
+That bag looks heavy. I ___ (carry) it for you. | 'll carry
+I'm hungry. I think I ___ (have) a sandwich. | 'll have
+I promise I ___ (be) on time. | 'll be
+@section Plan mı (going to) anlık karar mı (will)? Doğru biçimi yaz.
+"We need milk." "OK, I ___ (buy) some." | 'll buy
+I ___ (learn) to drive next year. I've already found a school. | 'm going to learn
+"Why are you wearing old clothes?" "I ___ (paint) my room." | 'm going to paint
+"I can't open this jar." "Give it to me. I ___ (do) it." | 'll do
+@section Kanıtlı tahmin (going to) mı görüş tahmini (will) mı?
+Look at those black clouds! It ___ (rain). | 's going to rain
+I think Turkey ___ (win) the match. | will win
+Be careful! You ___ (fall)! | 're going to fall
+In 2050 people ___ (live) on Mars, I think. | will live
+@section Kesin ayarlama: present continuous ile yaz.
+I / meet / Ali / at 6 tomorrow | I'm meeting Ali at 6 tomorrow.
+We / fly / to Rome / on Friday | We're flying to Rome on Friday.
+She / have / a party / on Sunday | She's having a party on Sunday.
+They / get married / in June | They're getting married in June.
+What / you / do / this weekend? | What are you doing this weekend?
+@section Shall I...? ile teklif yap.
+Pencereyi açayım mı? | Shall I open the window?
+Sana yardım edeyim mi? | Shall I help you?
+Taksi çağırayım mı? | Shall I call a taxi?
+Bir şey getireyim mi? | Shall I bring something?
+@reading Messages
+Leyla: Hi Mike! What are you doing this weekend?
+Mike: I'm meeting my brother on Saturday. We're going to paint his flat. I think it'll take all day!
+Leyla: Poor you! I'm having a small party on Sunday afternoon. Will you come?
+Mike: Sure, I'll come! What time?
+Leyla: At four. Lots of people are coming.
+Mike: Great. Shall I bring something?
+Leyla: Maybe some drinks. Oh, and the weather forecast says it's going to be sunny, so we'll be in the garden.
+Mike: Perfect. I'll bring my guitar too!
+@q What is Mike doing on Saturday? | He's meeting his brother and they're going to paint his flat.
+@q When is Leyla's party? | On Sunday afternoon at four.
+@q What will Mike bring? | Some drinks and his guitar.
+@q Where will the party be? Why? | In the garden, because it's going to be sunny.
+@oral Sesli cevapla
+What are you doing this weekend? | On Saturday I'm visiting my parents, and on Sunday I'm meeting a friend for lunch.
+What are you going to do this year? | I'm going to finish this English course and I'm going to travel to Georgia.
+What will the world be like in 2050? | I think cars will drive themselves and people will work from home.
+Do you think it will rain tomorrow? | I don't think it'll rain. It'll probably be sunny.
+(Arkadaşın "I'm so thirsty" diyor) | Shall I get you some water? / I'll get you a glass of water.
+Make a promise to your English teacher. | I promise I'll study every day and I won't skip my speaking practice.
+@speak a) Hafta sonu ayarlamaların (present continuous), b) bu yılki planların (going to), c) 2050 için 5 tahmin (will). Kaydet.
+@claude Bana planlarımı, kesinleşmiş randevularımı ve gelecek tahminlerimi sor; will / going to / present continuous'ı yanlış kullanırsam nedenini açıkla.
+@claude Sen bir arkadaşımsın ve birlikte bir hafta sonu gezisi planlıyoruz; anlık kararlar (I'll...), teklifler (Shall I...?) içeren bir konuşma yapalım.
+
+@unit 2.6 | Zorunluluk ve Tavsiye: must / have to / should — Sağlık
+@vocab
+headache | baş ağrısı | I've got a headache.
+stomachache | mide ağrısı | She has a stomachache.
+toothache | diş ağrısı | You should see a dentist for that toothache.
+sore throat | boğaz ağrısı | I have a sore throat.
+cough | öksürük | He has a bad cough.
+fever / temperature | ateş | Have you got a temperature?
+cold | soğuk algınlığı | I've caught a cold.
+flu | grip | She's in bed with flu.
+feel sick | midesi bulanmak | I feel sick.
+hurt | acımak, incitmek | My back hurts.
+prescription | reçete | Here's your prescription.
+medicine | ilaç | Take this medicine twice a day.
+rest | dinlenmek | You should rest.
+uniform | üniforma | I have to wear a uniform.
+seatbelt | emniyet kemeri | You must wear a seatbelt.
+rule | kural | What are the rules?
+allowed | izin verilen | Smoking isn't allowed.
+@section have to / don't have to / mustn't ile doldur.
+Tomorrow is Sunday, so I ___ get up early. | don't have to
+You ___ smoke in the hospital. It's forbidden. | mustn't
+Nurses ___ wear a uniform at work. | have to
+You ___ come if you don't want to. | don't have to
+You ___ touch that. It's dangerous! | mustn't
+In Turkey, you ___ drive on the right. | have to
+Students ___ use phones in the exam. | mustn't
+We ___ pay for the museum. It's free. | don't have to
+@section should / shouldn't ile tavsiye ver.
+I have a headache. (take an aspirin) | You should take an aspirin.
+I'm always tired. (go to bed so late) | You shouldn't go to bed so late.
+I want to learn English quickly. (practise every day) | You should practise every day.
+My tooth hurts. (eat sweets) | You shouldn't eat sweets.
+I can't sleep. (drink coffee at night) | You shouldn't drink coffee at night.
+I feel stressed. (do some exercise) | You should do some exercise.
+@section Geçmiş zaman: had to ile yaz.
+I must work late. (yesterday) | I had to work late yesterday.
+She has to take a taxi. (last night) | She had to take a taxi last night.
+Do you have to wait? (yesterday) | Did you have to wait yesterday?
+@section Doktorda: İngilizce yaz.
+Başım ağrıyor. | I've got a headache. / I have a headache.
+Üç gündür boğazım ağrıyor. | I've had a sore throat for three days.
+Ateşim var. | I've got a temperature.
+Sırtım ağrıyor. | My back hurts.
+Antibiyotik almam gerekiyor mu? | Do I have to take antibiotics?
+Ne kadar sıklıkla almalıyım? | How often should I take it?
+@section Hatayı düzelt.
+You mustn't to smoke here. | You mustn't smoke here.
+She have to work on Saturdays. | She has to work on Saturdays.
+You should to see a doctor. | You should see a doctor.
+I musted go yesterday. | I had to go yesterday.
+@reading At the Doctor's
+Doctor: Good morning. What's the problem?
+Patient: I've had a terrible headache and a sore throat for three days.
+Doctor: Have you got a temperature?
+Patient: Yes, a bit. It was 38 degrees last night.
+Doctor: Let me check... It's the flu. You should stay in bed and drink a lot of water.
+Patient: Do I have to take antibiotics?
+Doctor: No, you don't have to. Antibiotics don't help with flu. But you must take this medicine three times a day, after meals. And you shouldn't go to work this week.
+@q How long has the patient had a headache? | For three days.
+@q What was the temperature last night? | 38 degrees.
+@q What is the illness? | The flu.
+@q Does the patient have to take antibiotics? | No, he/she doesn't.
+@q How often must the patient take the medicine? | Three times a day, after meals.
+@oral Sesli cevapla
+What do you have to do at work every day? | I have to answer emails, go to meetings and write reports.
+What don't you have to do at the weekend? | I don't have to get up early and I don't have to wear a suit.
+What mustn't you do in your workplace? | We mustn't smoke inside and we mustn't use our phones in meetings.
+Your friend is always tired. Give 4 pieces of advice. | You should sleep more. You should eat healthy food. You shouldn't drink so much coffee. You should do some exercise.
+(At the doctor's) Describe a health problem. | I've had a bad cough for a week and I feel very tired.
+What did you have to do yesterday? | I had to go to the bank and I had to cook for six people.
+@speak a) İş/ev kurallarını anlat (have to / don't have to / mustn't). b) "Sürekli yorgunum" diyen arkadaşına 6 tavsiye ver. Kaydet.
+@claude Bana işimdeki ve evimdeki kuralları sor; have to, don't have to ve mustn't farkını doğru kullanmamı sağla.
+@claude Sen bir doktorsun, ben hastayım; şikâyetlerimi sor, teşhis koy ve should/must ile tavsiyeler ver. Ben de sorular sorayım.
+
+@unit 2.7 | Koşullar: First Conditional ve Zaman Cümleleri
+@vocab
+if | eğer | If it rains, I'll stay home.
+unless | -medikçe | Unless you hurry, you'll be late.
+as soon as | -er -mez | Call me as soon as you arrive.
+before | -den önce | Finish this before you leave.
+after | -den sonra | I'll call you after the meeting.
+until | -e kadar | Wait until I come back.
+on time | zamanında | Will we be on time?
+miss | kaçırmak | Hurry or you'll miss the bus.
+hurry | acele etmek | Hurry up!
+flight | uçuş | My flight is at 7 am.
+traffic | trafik | If there's traffic, we'll be late.
+drive sb | birini arabayla götürmek | I'll drive you to the airport.
+deal | anlaştık | It's a deal!
+melt | erimek | Ice melts if you heat it.
+boil | kaynamak | Water boils at 100 degrees.
+pass an exam | sınavı geçmek | If you study, you'll pass the exam.
+@section First conditional: doğru biçimi yaz.
+If it (rain) ___ tomorrow, I (stay) ___ at home. | rains / 'll stay
+I (call) ___ you if I (have) ___ time. | 'll call / have
+If you (not / hurry) ___, you (miss) ___ the bus. | don't hurry / 'll miss
+If she (study) ___, she (pass) ___ the exam. | studies / 'll pass
+We (go) ___ to the beach if the weather (be) ___ nice. | 'll go / is
+If you (eat) ___ all that cake, you (feel) ___ sick. | eat / 'll feel
+What ___ you (do) ___ if you (not / get) ___ the job? | will / do / don't get
+If I (see) ___ him, I (tell) ___ him. | see / 'll tell
+@section Zaman bağlaçları: doğru biçimi yaz.
+I'll call you when I (arrive) ___. | arrive
+As soon as I (finish) ___, I'll come. | finish
+Wait here until I (come) ___ back. | come
+We'll have dinner after the film (end) ___. | ends
+Before you (leave) ___, turn off the lights. | leave
+@section Zero conditional: cümleyi tamamla.
+If you heat ice, it ___. | melts
+If you mix blue and yellow, you ___ green. | get
+Water ___ if you heat it to 100 degrees. | boils
+If I drink coffee at night, I ___ sleep. | can't / don't
+@section unless ile yeniden yaz.
+If you don't study, you won't pass. | Unless you study, you won't pass.
+If it doesn't rain, we'll play football. | Unless it rains, we'll play football.
+If you don't hurry, you'll be late. | Unless you hurry, you'll be late.
+@section "If" zinciri: bir sonraki halkayı yaz.
+If I learn English, I'll get a better job. If I get a better job, ... | I'll earn more money.
+If I earn more money, ... | I'll buy a house.
+If it rains, I'll stay at home. If I stay at home, ... | I'll watch a film.
+@section Hatayı düzelt.
+If it will rain, I'll take an umbrella. | If it rains, I'll take an umbrella.
+I'll call you when I will get home. | I'll call you when I get home.
+If you will study, you pass. | If you study, you'll pass.
+@reading Airport Plans
+Sophie has a flight at 7 am tomorrow. If she leaves home at 4 am, she'll be at the airport at 5, but only if there isn't any traffic. Her friend Ali has offered to drive her. "If you take a taxi, it will cost a lot of money," he said. "I'll drive you. Send me a message as soon as you're ready." Sophie was very happy. "Thanks! I'll buy you breakfast when we get to the airport," she said. If everything goes well, she'll be in London by lunchtime.
+@q What time is Sophie's flight? | At 7 am.
+@q When will she be at the airport if she leaves at 4? | At 5, if there isn't any traffic.
+@q Why doesn't Ali want her to take a taxi? | Because it will cost a lot of money.
+@q When will Sophie send Ali a message? | As soon as she's ready.
+@q What will Sophie do at the airport? | She'll buy Ali breakfast.
+@oral Sesli cevapla
+What will you do if it rains this weekend? | If it rains, I'll stay at home and watch a series.
+What will you do if you finish work early today? | If I finish early, I'll go for a walk.
+What will happen if you don't practise English? | If I don't practise, I'll forget everything.
+What will you do as soon as you get home today? | As soon as I get home, I'll have a shower.
+Make an "If" chain about your future (5 links). | If I learn English, I'll find a better job. If I find a better job, I'll earn more...
+What happens if you don't sleep enough? | If I don't sleep enough, I feel tired and I can't concentrate.
+@speak "If..." zinciri: en az 8 halka. Kaydet.
+@claude Bana "What will you do if...?" ve "What will you do when/as soon as...?" soruları sor; if cümlesinde will kullanırsam beni düzelt.
+@claude Sen birlikte seyahat planı yaptığım arkadaşımsın; olası sorunları (uçuş gecikirse, yağmur yağarsa) konuşuyoruz.
+
+@unit 2.8 | Fiil Kalıpları: -ing mi, to mu?
+@vocab
+enjoy | zevk almak | I enjoy cooking.
+mind | sakıncası olmak | Do you mind waiting?
+avoid | kaçınmak | Avoid eating late.
+keep | -meye devam etmek | He keeps calling me.
+miss | özlemek | I miss living by the sea.
+suggest | önermek | She suggested going out.
+practise | pratik yapmak | Practise speaking every day.
+decide | karar vermek | I decided to leave.
+hope | ummak | I hope to see you soon.
+agree | kabul etmek | He agreed to help.
+promise | söz vermek | She promised to call.
+forget | unutmak | Don't forget to lock the door.
+look forward to | dört gözle beklemek | I look forward to seeing you.
+interested in | ilgili | I'm interested in learning photography.
+good at | -de iyi | She's good at drawing.
+afraid of | -den korkmak | I'm afraid of flying.
+photography | fotoğrafçılık | I'm taking a photography course.
+course | kurs | I've joined an English course.
+@section -ing mi to mu? Doğru biçimi yaz.
+I don't mind ___ (wait). | waiting
+She decided ___ (leave). | to leave
+He's good at ___ (draw). | drawing
+We need ___ (talk). | to talk
+Stop ___ (make) noise! | making
+I went to the bank ___ (get) some money. | to get
+Thanks for ___ (help) me. | helping
+I enjoy ___ (read) before bed. | reading
+They hope ___ (buy) a house next year. | to buy
+He promised ___ (call) me. | to call
+I'm thinking of ___ (change) my job. | changing
+Would you like ___ (come) with us? | to come
+She keeps ___ (forget) my name! | forgetting
+I'm interested in ___ (learn) Spanish. | learning
+We agreed ___ (meet) at six. | to meet
+I look forward to ___ (hear) from you. | hearing
+He avoided ___ (answer) the question. | answering
+I want ___ (travel) around the world. | to travel
+She suggested ___ (go) to the cinema. | going
+Don't forget ___ (lock) the door. | to lock
+@section Amaç bildir: to + fiil ile cümleyi tamamla.
+I went to the supermarket ___ (buy milk). | to buy milk
+She's learning English ___ (get a better job). | to get a better job
+I called him ___ (say happy birthday). | to say happy birthday
+We saved money ___ (go on holiday). | to go on holiday
+@section like + -ing mi would like + to mu?
+I ___ (like / swim) — it's my favourite sport. | like swimming
+I ___ (would like / swim) now. It's so hot! | would like to swim
+Do you ___ (like / cook)? | like cooking
+___ you ___ (would like / dance)? | Would / like to dance
+@section Hatayı düzelt.
+I enjoy to read. | I enjoy reading.
+I want going home. | I want to go home.
+I look forward to see you. | I look forward to seeing you.
+He went to the shop for buy bread. | He went to the shop to buy bread.
+She is good at to sing. | She is good at singing.
+@reading A New Hobby
+Emre has always loved cooking, but last year he decided to try something new: photography. He joined an evening course to learn the basics. "At first I kept making mistakes," he says. "I forgot to change the settings, and my photos were too dark!" But he didn't give up. Now he practises taking photos every weekend. He enjoys walking around the old town early in the morning. He's interested in photographing people, but he's afraid of asking strangers. His teacher suggested starting with friends and family. Emre hopes to have his own exhibition one day, and he's looking forward to finishing his course in June.
+@q What did Emre decide to do last year? | To try photography / to learn photography.
+@q What mistakes did he keep making? | He forgot to change the settings and his photos were too dark.
+@q When does he practise? | Every weekend.
+@q What is he afraid of? | Asking strangers (to take their photo).
+@q What did his teacher suggest? | Starting with friends and family.
+@q What is he looking forward to? | Finishing his course in June.
+@oral Sesli cevapla
+What do you enjoy doing in your free time? | I enjoy walking by the sea and reading novels.
+What are you good at? What are you bad at? | I'm good at cooking, but I'm bad at singing.
+What do you want to do next year? | I want to travel abroad and I hope to speak English well.
+What do you avoid doing? | I avoid eating fast food.
+What are you looking forward to? | I'm looking forward to seeing my family at the weekend.
+Why are you learning English? | I'm learning English to get a better job and to travel.
+@speak Hobilerini ve gelecek isteklerini anlat: en az 6 farklı "-ing" ve 6 farklı "to" kalıbı kullan. Kaydet.
+@claude Bana hobilerimi, yeteneklerimi ve hedeflerimi sor; enjoy/want/decide/interested in gibi kalıplarda -ing/to hatalarımı düzelt.
+@claude Sen bir kursa kayıt görevlisisin; bana neden kursa katılmak istediğimi, nelerden hoşlandığımı ve neyi öğrenmeyi umduğumu soruyorsun.
+
+@unit 2.9 | Miktar ve Derece: too / enough, Zarflar, Belirsiz Zamirler
+@vocab
+too | fazla, aşırı | It's too expensive.
+enough | yeterli | We don't have enough time.
+very | çok | It's very nice.
+quickly | hızlı bir şekilde | He eats quickly.
+carefully | dikkatle | Drive carefully.
+well | iyi (zarf) | She speaks English well.
+hard | çok çalışarak | He works hard.
+hardly | neredeyse hiç | I hardly know him.
+someone | biri | Someone is at the door.
+something | bir şey | I want something to eat.
+somewhere | bir yer | Let's go somewhere warm.
+anyone | kimse (soru/olumsuz) | Is anyone here?
+anything | hiçbir şey | I didn't buy anything.
+no one | hiç kimse | No one called.
+nothing | hiçbir şey | There's nothing in the fridge.
+everyone | herkes | Everyone is here.
+everything | her şey | Everything is OK.
+everywhere | her yer | I looked everywhere.
+@drill adverb 22
+@section too mu enough mu? Cümleyi tamamla.
+This coffee is ___ hot. I can't drink it. | too
+He isn't old ___ to drive. | enough
+We don't have ___ chairs for everyone. | enough
+The music is ___ loud. Turn it down! | too
+Is the room big ___ for four people? | enough
+This box is ___ heavy for me. | too
+I can't buy it. I don't have ___ money. | enough
+It's ___ late to call him now. | too
+@section Sıfat mı zarf mı?
+She's a (careful) ___ driver. | careful
+She drives (careful) ___. | carefully
+He speaks English (good) ___. | well
+His English is (good) ___. | good
+Please speak (slow) ___. | slowly
+The test was (easy) ___. | easy
+I passed the test (easy) ___. | easily
+He works very (hard) ___. | hard
+@section some- / any- / no- / every- ile doldur.
+I didn't see ___. (kimse) | anyone / anybody
+There's ___ at the door. (biri) | someone / somebody
+I'm hungry. I want ___ to eat. | something
+___ called while you were out. (hiç kimse) | No one / Nobody
+Is there ___ in the fridge? (bir şey) | anything
+I looked ___ for my keys! (her yer) | everywhere
+___ is ready. Let's go! (her şey) | Everything
+Let's go ___ quiet. (bir yer) | somewhere
+@section Hatayı düzelt.
+It's too much hot. | It's too hot.
+He isn't enough old. | He isn't old enough.
+She sings beautiful. | She sings beautifully.
+I didn't see nobody. | I didn't see anybody. / I saw nobody.
+You speak English very good. | You speak English very well.
+@reading Hotel Review
+We stayed at the Sunset Hotel for three nights. The location was perfect, but our room was too small for a family of four, and there weren't enough towels. The walls were very thin, so we could hear everything from the next room! The staff spoke English well and they were very friendly. The breakfast was good, but it finished too early — at 9 am. Everyone in my family loved the pool, but it wasn't big enough when everyone was there. In short: nice people, nice place, but nothing special. 3/5.
+@q How long did they stay? | Three nights.
+@q What was the problem with the room? | It was too small for a family of four.
+@q What wasn't there enough of? | Towels.
+@q What did they say about the staff? | They spoke English well and were very friendly.
+@q What was the problem with the breakfast? | It finished too early.
+@q What score did they give? | 3/5.
+@oral Sesli cevapla
+What's wrong with your city / home? (too / not enough) | My kitchen is too small and there isn't enough light in the living room.
+Describe how your best friend does things. | She speaks quietly, works very hard and drives carefully.
+Do you speak English well? | Not very well yet, but I'm improving quickly.
+Is there anything you want to buy this month? | Yes, I want to buy some new shoes.
+Did you meet anyone interesting this week? | No, I didn't meet anyone new. I stayed at home.
+Is there somewhere you want to visit? | I want to go somewhere warm, like Bodrum.
+@speak Odanı/evini eleştir (too / not enough); sonra bir arkadaşını işleri nasıl yaptığıyla tarif et (zarflar). Kaydet.
+@claude Bana evimi, şehrimi ve işimi sor; too/enough ve zarfları kullanmamı sağla.
+@claude Sen bir otel müdürüsün; ben şikâyet eden bir misafirim (oda çok küçük, yeterli havlu yok...). Sorunu çözmeye çalış.
+
+@unit 2.10 | Seyahat ve Pratik İngilizce: Relative Clauses, Phrasal Verbs
+@vocab
+passport | pasaport | Don't forget your passport.
+boarding pass | biniş kartı | Show your boarding pass.
+luggage | bagaj | How much luggage do you have?
+suitcase | valiz | My suitcase is heavy.
+gate | kapı (havalimanı) | Go to gate 12.
+delay | rötar | There's a two-hour delay.
+cancelled | iptal edilmiş | The flight was cancelled.
+departure | kalkış | Departures are on the first floor.
+arrival | varış | Arrivals hall
+reservation | rezervasyon | I have a reservation.
+single room | tek kişilik oda | A single room, please.
+double room | çift kişilik oda | We'd like a double room.
+receipt | fiş | Can I have a receipt?
+return ticket | gidiş-dönüş bilet | A return ticket to Bath.
+one-way ticket | tek yön bilet | A one-way ticket, please.
+check in | giriş yapmak | We checked in at noon.
+check out | çıkış yapmak | Check-out is at 11.
+fill in | doldurmak | Fill in this form.
+pick up | almak (birini) | I'll pick you up at 8.
+look for | aramak | I'm looking for the station.
+look after | bakmak, ilgilenmek | She looks after her mother.
+find out | öğrenmek | I found out the truth.
+give up | vazgeçmek | Don't give up!
+run out of | tükenmek | We've run out of milk.
+get on / get off | binmek / inmek | Get off at the next stop.
+turn on / turn off | açmak / kapatmak | Turn off the lights.
+put on / take off | giymek / çıkarmak | Take off your shoes.
+@section who / which / where ile birleştir.
+A doctor is a person ___ helps sick people. | who
+This is the phone ___ I bought yesterday. | which / that
+That's the hotel ___ we stayed. | where
+The woman ___ lives next door is a pilot. | who
+I lost the book ___ you gave me. | which / that
+This is the café ___ we first met. | where
+@section Tanımla: relative clause ile cümle kur.
+a chef (cooks in a restaurant) | A chef is a person who cooks in a restaurant.
+a library (you borrow books) | A library is a place where you borrow books.
+a fridge (keeps food cold) | A fridge is a machine which keeps food cold.
+a passenger (travels on a plane, bus...) | A passenger is a person who travels on a plane, bus or train.
+@section Doğru phrasal verb'ü yaz (look for / look after / find out / give up / pick up / fill in / run out of / turn off / put on / get off).
+I'm ___ my keys. Have you seen them? | looking for
+Can you ___ my cat while I'm on holiday? | look after
+Please ___ this form. | fill in
+I'll ___ you ___ at the station at 8. | pick / up
+We've ___ ___ milk. Can you buy some? | run out of
+He ___ ___ smoking last year. | gave up
+___ ___ your coat. It's cold outside. | Put on
+___ ___ the lights before you leave. | Turn off
+How did you ___ ___ about the party? | find out
+___ ___ the bus at the next stop. | Get off
+@section Seyahat: İngilizce yaz.
+Rezervasyonum var. | I have a reservation.
+Check-out saat kaçta? | What time is check-out?
+Uçuşum iptal edildi. | My flight was cancelled.
+Gidiş-dönüş bir bilet, lütfen. | A return ticket, please.
+Bavulumu nereye bırakabilirim? | Where can I leave my luggage?
+Fiş alabilir miyim? | Can I have a receipt, please?
+@reading At the Hotel
+Receptionist: Good evening. How can I help you?
+Guest: Hi, I have a reservation. My name is Kaya.
+Receptionist: Let me check... Yes, a double room for three nights. Can you fill in this form, please?
+Guest: Sure. What time is check-out?
+Receptionist: It's 11 am. Breakfast is served from 7 to 10 in the restaurant which is on the first floor.
+Guest: Great. Is there anywhere I can leave my luggage on the last day?
+Receptionist: Yes, you can leave it at reception.
+Guest: Perfect. And the air conditioning — how do I turn it on?
+Receptionist: There's a remote control next to the bed.
+@q What kind of room does Mr/Ms Kaya have? | A double room.
+@q How many nights is the reservation? | Three nights.
+@q Where is the restaurant? | On the first floor.
+@q Where can the guest leave luggage on the last day? | At reception.
+@q How does the guest turn on the air conditioning? | With the remote control next to the bed.
+@oral Sesli cevapla
+(At the airport) Your flight is delayed. Ask for information. | Excuse me, my flight to Izmir is delayed. Do you know how long the delay is?
+(At the hotel) Check in. | Hello, I have a reservation for two nights. My name is Demir.
+(At the train station) Buy a ticket. | A return ticket to Oxford, please. What time is the next train?
+Describe a person who is important to you, using "who". | My aunt is a woman who always helps everyone. She's the person who taught me to cook.
+Describe a place which is special for you, using "where". | My grandmother's village is the place where I spent every summer as a child.
+What do you do when you run out of milk? | I go to the shop to buy some, or I drink my tea without milk.
+@speak Havalimanı → otel → restoran → müze: 4 kısa sahnenin her birini yaz (6–8 satır) ve iki rolü de oynayarak kaydet.
+@claude Benimle bir seyahat simülasyonu yap: havalimanında check-in, otel resepsiyonu ve restoran sahnelerinde karşı tarafı oyna; phrasal verb kullanmamı sağla.
+@claude Sen bir otel resepsiyonistisin; ben check-in yapıyorum ama odamda bir sorun var (klima çalışmıyor). Rolünden çıkma.
