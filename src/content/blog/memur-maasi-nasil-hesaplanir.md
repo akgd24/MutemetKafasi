@@ -1,7 +1,7 @@
 ---
 title: "Memur Maaşı ve Zammı Nasıl Hesaplanır? 2026 Katsayılarıyla Adım Adım"
 description: "Gösterge, katsayı, taban aylık, ek gösterge, kıdem, yan ödeme ve kesintiler; ardından zammın maaşa neden birebir yansımadığı. Memur maaşının tüm mekaniği 2026 katsayılarıyla."
-date: 2026-12-01
+date: 2026-12-01T21:30:00Z
 tags: ["Memur Maaşı", "Maaş", "Zam", "Toplu Sözleşme", "Bordro", "Mutemetlik"]
 category: "Maaş ve Bütçe"
 ---

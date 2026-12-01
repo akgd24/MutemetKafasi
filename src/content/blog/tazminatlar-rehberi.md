@@ -1,0 +1,96 @@
+---
+title: "Makam, Görev, Temsil ve Özel Hizmet Tazminatları"
+description: "Memur bordrosundaki tazminat kalemleri ne anlama gelir? Makam, görev, temsil ve özel hizmet tazminatlarının farkları, kimlere ödendiği ve emekliliğe etkisi."
+date: 2026-12-01T15:10:00Z
+tags: ["Maaş", "Tazminat", "Rehber"]
+---
+
+Bordronuzda "tazminat" kelimesiyle biten birkaç kalem görebilirsiniz: **makam tazminatı, görev tazminatı, temsil tazminatı, özel hizmet tazminatı...** Adları birbirine benzese de her birinin dayanağı, kimlere ödendiği ve maaş üzerindeki etkisi farklıdır.
+
+Bu yazıda bu tazminatları ayrı ayrı açıklıyorum.
+
+## 1. Özel hizmet tazminatı
+
+### Nedir?
+
+657 sayılı Devlet Memurları Kanunu'nun **152. maddesine** göre, memurlara **hizmet sınıflarına** ve **unvanlarına** göre ödenen tazminattır. Çok sayıda memura ödenen, en yaygın tazminat türüdür.
+
+### Nasıl hesaplanır?
+
+Kanuna ekli cetvellerde her unvan için belirlenen **oranın**, **en yüksek Devlet memuru aylığına** (gösterge ve ek gösterge dahil) uygulanmasıyla hesaplanır.
+
+> Özel hizmet tazminatı = Oran × En yüksek Devlet memuru aylığı
+
+### Kimlere ödenir?
+
+Kanunda sayılan hizmet sınıflarında (genel idare, teknik, sağlık, eğitim-öğretim, avukatlık, din hizmetleri, emniyet vb.) ve unvanlarda görev yapan memurlara.
+
+## 2. Makam tazminatı
+
+### Nedir?
+
+Belirli **üst düzey kadrolarda** görev yapanlara, bu makamın gerektirdiği sorumluluk karşılığında ödenen tazminattır.
+
+### Kimlere ödenir?
+
+657 sayılı Kanun'a ekli cetvelde sayılan **müsteşar, genel müdür, daire başkanı, il müdürü** gibi belirli kadrolar ve bu kadrolarda **en az belirli süre** görev yapmış olanlar. Makam tazminatı, kadro ve göstergeye göre farklı tutarlarda ödenir.
+
+### Emekliliğe etkisi
+
+Makam tazminatı, belirli şartlarla **emekli aylığına da yansır.** Kanunda belirtilen süre boyunca makam tazminatı alan kadrolarda görev yapmış olanlar, emekliliklerinde de makam tazminatı alabilir. Bu, makam tazminatını özellikle önemli kılar.
+
+## 3. Görev tazminatı
+
+### Nedir?
+
+Belirli kadrolarda görev yapanlara, **görevin niteliği** gereği ödenen tazminattır. Makam tazminatına benzer şekilde, kanunda sayılan kadrolar için öngörülür.
+
+### Kimlere ödenir?
+
+Kanunda veya ilgili kararnamelerde sayılan, genellikle **orta ve üst kademe yönetici** kadroları.
+
+### Makam tazminatından farkı
+
+Görev tazminatı, makam tazminatından farklı olarak genellikle **görevin fiilen yürütüldüğü süre** için ödenir ve emekliliğe yansıma kuralları farklıdır.
+
+## 4. Temsil tazminatı
+
+### Nedir?
+
+**Temsil yetkisi** olan üst düzey kadrolarda görev yapanlara ödenen tazminattır. Kurumu dış ilişkilerde temsil etmenin gerektirdiği giderlere karşılık gelir.
+
+### Kimlere ödenir?
+
+Kanunda belirtilen üst düzey kadrolar (bakan yardımcısı, genel müdür, daire başkanı gibi belirli unvanlar).
+
+## 5. Diğer tazminatlar
+
+Bordrolarda karşılaşabileceğiniz diğer tazminatlar:
+
+- **Yabancı dil tazminatı:** Bakınız: [Yabancı dil tazminatı](/blog/yabanci-dil-tazminati).
+- **Ek tazminat:** Belirli kadrolar için kanunda öngörülen ek tazminat.
+- **Eğitim-öğretim ödeneği:** Öğretmenlere ödenen ödenek.
+- **Kurumsal tazminatlar:** Bazı kurumlara özgü tazminatlar.
+
+## Tazminatlar vergiye tabi mi?
+
+Evet. Tazminatlar ücret niteliğinde olduğu için **gelir vergisi** ve **damga vergisi** kesilir. SGK primi açısından durumu, tabi olunan sisteme ve prime esas kazanç tanımına göre değişir.
+
+## Vekâleten görevde tazminat
+
+Vekâleten bir göreve atanan memur, kanunda belirtilen şartlarla vekâlet ettiği kadronun makam, görev veya temsil tazminatını alabilir. Bakınız: [Vekâlet aylığı](/blog/vekalet-ayligi).
+
+## Özet tablo
+
+| Tazminat | Kimlere | Emekliliğe yansıma |
+|----------|---------|--------------------|
+| Özel hizmet | Hizmet sınıfına göre çok sayıda memura | Sınırlı (sisteme göre) |
+| Makam | Belirli üst düzey kadrolara | Şartlarla yansır |
+| Görev | Belirli yönetici kadrolarına | Şartlara bağlı |
+| Temsil | Temsil yetkili üst kadrolara | Şartlara bağlı |
+
+## Son söz
+
+Tazminatlar, memur maaşının unvana ve göreve göre farklılaşan kısmıdır. Özellikle yönetici kadrolara atanmayı düşünüyorsanız, hangi tazminatları alacağınızı ve bunların emekliliğinize etkisini bilmek, kariyer kararlarınızı etkileyebilir.
+
+> *Bu yazı genel bilgilendirme amaçlıdır. Kadronuza özgü tazminatlar ve tutarlar için mutemedinize danışın.*
