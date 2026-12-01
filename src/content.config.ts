@@ -12,6 +12,7 @@ const blog = defineCollection({
     cover: z.string().optional(),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
+    category: z.string().optional(),   // Ör. "Maaş ve Bütçe" (site.config.ts → CATEGORIES)
   }),
 });
 

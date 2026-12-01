@@ -3,12 +3,13 @@ title: "Brüt Aynı, Net Neden Değişiyor? 2026 Bordro Rehberi"
 description: "Aynı brüt maaşı alan birinin neti neden yıl içinde düşer? Kümülatif matrah, vergi dilimleri ve asgari ücret istisnasını 2026 rakamlarıyla anlatıyorum."
 date: 2026-12-01
 tags: ["Bordro", "Maaş", "Vergi", "Kişisel Finans"]
+category: "Maaş ve Bütçe"
 cover: "/images/kartlar/01-brut-maasin-dagilimi.png"
 ---
 
 Mutemetlik yaptığım yıllarda en çok duyduğum soru şu oldu: *"Maaşım değişmedi ama bu ay elime daha az geçti, neden?"* Cevap büyük ölçüde **kümülatif vergi matrahında** saklı. Bu yazıda 2026 rakamlarıyla adım adım anlatıyorum.
 
-> Kendi maaşını hesaplamak istersen: **[Maaş hesaplayıcı](/araclar)**. Excel'de çalışmayı seviyorsan aynı sayfadan ücretsiz bordro şablonunu indirebilirsin.
+> Kendi maaşını hesaplamak istersen: **[Maaş hesaplayıcı](/maas-ve-butce/hesaplayici)**. Excel'de çalışmayı seviyorsan [Maaş ve Bütçe](/maas-ve-butce) bölümünden ücretsiz bordro şablonunu indirebilirsin.
 
 ## Brüt maaştan neler kesilir?
 
@@ -55,8 +56,8 @@ Grafikte dikkatini çekmiş olabilir: Temmuz ve Ağustos'ta net yeniden yükseli
 
 ## Kendi hesabını yap
 
-- **[Maaş hesaplayıcı](/araclar):** Brüt ücretini yaz, 12 ayın tablosunu ve brütünün nereye gittiğini gör. Net → brüt yönünde de çalışır.
-- **[Bütçe planlayıcı](/araclar#butce):** Netini kalemlere böl, 50/30/20 kuralına ne kadar yakın olduğunu gör.
-- **Excel şablonları:** Bordro hesaplama, aylık bütçe ve harcama takibi. Hepsi [Araçlar sayfasında](/araclar).
+- **[Maaş hesaplayıcı](/maas-ve-butce/hesaplayici):** Brüt ücretini yaz, 12 ayın tablosunu ve brütünün nereye gittiğini gör. Net → brüt yönünde de çalışır.
+- **[Bütçe planlayıcı](/maas-ve-butce/hesaplayici#butce):** Netini kalemlere böl, 50/30/20 kuralına ne kadar yakın olduğunu gör.
+- **Excel şablonları:** Bordro hesaplama, aylık bütçe ve harcama takibi. Hepsi [Maaş ve Bütçe sayfasında](/maas-ve-butce).
 
 *Not: Bu hesaplar özel sektör ücretlileri içindir. Memur maaşları gösterge ve katsayı sistemiyle ayrıca hesaplanır; ona ayrı bir yazıda değineceğim. Rakamlar 2026 parametrelerine göredir ve bilgi amaçlıdır.*
