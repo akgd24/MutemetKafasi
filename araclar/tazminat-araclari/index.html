@@ -1,0 +1,335 @@
+<title>Tazminat ve İzin Hesabı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600&display=swap">
+<style>
+/* Layout: sekmeli araç; solda girdiler, sağda sonuç ve hesap dökümü; dar ekranda alt alta.
+   Renkler MutemetKafası sitesinin tokenlarıyla aynı. */
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1f2328; --muted:#5f6672; --border:#e6e2da;
+  --accent:#c2410c; --accent-soft:#fdeee6; --good:#0f766e; --warn:#b54708; --warn-soft:#fef0c7;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --serif:'Lora', Georgia, serif; --radius:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14161a; --surface:#1c1f25; --text:#e8e6e1; --muted:#9aa1ab; --border:#2c3038;
+  --accent:#fb923c; --accent-soft:#3a2418; --good:#2dd4bf; --warn:#fdb022; --warn-soft:#3b2a10; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#14161a; --surface:#1c1f25; --text:#e8e6e1; --muted:#9aa1ab; --border:#2c3038;
+  --accent:#fb923c; --accent-soft:#3a2418; --good:#2dd4bf; --warn:#fdb022; --warn-soft:#3b2a10; color-scheme:dark }
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,4vw,2.1rem);margin:0;line-height:1.2}
+.lede{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+label{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+input[type=number]{font-variant-numeric:tabular-nums}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+.big{font-family:var(--serif);font-size:clamp(2rem,6vw,2.6rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.lbl{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpis{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+table.calc{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+table.calc td{padding:7px 4px;border-bottom:1px solid var(--border);vertical-align:top}
+table.calc td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+table.calc tr.total td{font-weight:700;border-bottom:0;padding-top:10px}
+table.calc .f{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.alert{border-radius:8px;padding:10px 12px;font-size:.88rem;background:var(--warn-soft);color:var(--text);border-left:3px solid var(--warn)}
+.ok{color:var(--good);font-weight:600}
+</style>
+
+<div class="wrap">
+  <div>
+    <h1>Tazminat ve İzin Hesabı</h1>
+    <p class="lede">İş Kanunu kapsamındaki çalışanlar için kıdem ve ihbar tazminatı, fazla mesai ve kullanılmayan yıllık izin ücreti. 2026 parametreleriyle, tarayıcında hesaplanır.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-kidem" aria-selected="true" data-view="kidem">Kıdem tazminatı</button>
+    <button role="tab" id="tab-ihbar" aria-selected="false" data-view="ihbar">İhbar tazminatı</button>
+    <button role="tab" id="tab-mesai" aria-selected="false" data-view="mesai">Fazla mesai</button>
+    <button role="tab" id="tab-izin" aria-selected="false" data-view="izin">Yıllık izin</button>
+  </div>
+
+  <!-- ORTAK: kıdem + ihbar girdileri -->
+  <section id="view-kidem" class="grid">
+    <div class="panel">
+      <div class="two">
+        <div class="field"><label for="k-giris">İşe giriş</label><input id="k-giris" type="date" value="2020-03-15"></div>
+        <div class="field"><label for="k-cikis">İşten çıkış</label><input id="k-cikis" type="date" value="2026-09-30"></div>
+      </div>
+      <div class="field"><label for="k-ucret">Son aylık brüt ücret (TL)</label><input id="k-ucret" type="number" min="0" step="100" value="50000"></div>
+      <div class="field"><label for="k-yan">Düzenli yan ödemeler, aylık brüt (TL)</label><input id="k-yan" type="number" min="0" step="50" value="5000"></div>
+      <p class="note">Yemek, yol, düzenli prim ve ikramiyenin aylık payı gibi süreklilik arz eden ödemeler buraya yazılır. Ücretle birlikte "giydirilmiş ücret"i oluşturur.</p>
+      <div class="field"><label for="k-tavan">Kıdem tazminatı tavanı (TL)</label><input id="k-tavan" type="number" min="0" step="0.01"></div>
+      <p class="note" id="k-tavan-not"></p>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi"><span class="lbl">Net kıdem tazminatı</span><span class="big" id="k-net">–</span></div>
+        <div class="kpi"><span class="lbl">Brüt</span><b id="k-brut">–</b></div>
+        <div class="kpi"><span class="lbl">Çalışma süresi</span><b id="k-sure">–</b></div>
+      </div>
+      <div class="alert" id="k-alert" hidden></div>
+      <table class="calc" id="k-table"></table>
+      <p class="note">Kıdem tazminatı gelir vergisinden istisnadır; yalnızca damga vergisi (binde 7,59) kesilir. SGK primi kesilmez. Hak kazanma koşulları (en az 1 yıl kıdem ve fesih nedeni) için yazıya bakın.</p>
+    </div>
+  </section>
+
+  <section id="view-ihbar" class="grid" hidden>
+    <div class="panel">
+      <div class="two">
+        <div class="field"><label for="i-giris">İşe giriş</label><input id="i-giris" type="date" value="2020-03-15"></div>
+        <div class="field"><label for="i-cikis">İşten çıkış</label><input id="i-cikis" type="date" value="2026-09-30"></div>
+      </div>
+      <div class="field"><label for="i-ucret">Son aylık brüt ücret (TL)</label><input id="i-ucret" type="number" min="0" step="100" value="50000"></div>
+      <div class="field"><label for="i-yan">Düzenli yan ödemeler, aylık brüt (TL)</label><input id="i-yan" type="number" min="0" step="50" value="5000"></div>
+      <div class="field"><label for="i-kum">Bu yıl şimdiye kadarki gelir vergisi matrahı (TL)</label><input id="i-kum" type="number" min="0" step="1000" value="0"></div>
+      <p class="note">İhbar tazminatı gelir vergisine tabidir ve yıl içindeki kümülatif matrahın üstüne eklenir. Bordronuzdaki "kümülatif matrah" tutarını yazın; bilmiyorsanız 0 bırakın (en düşük dilimden hesaplanır).</p>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi"><span class="lbl">Net ihbar tazminatı</span><span class="big" id="i-net">–</span></div>
+        <div class="kpi"><span class="lbl">Brüt</span><b id="i-brut">–</b></div>
+        <div class="kpi"><span class="lbl">İhbar süresi</span><b id="i-sure">–</b></div>
+      </div>
+      <table class="calc" id="i-table"></table>
+      <p class="note">İhbar tazminatı, bildirim süresine uyulmadan iş sözleşmesini fesheden tarafın ödediği tutardır. Gelir ve damga vergisi kesilir, SGK primi kesilmez.</p>
+    </div>
+  </section>
+
+  <section id="view-mesai" class="grid" hidden>
+    <div class="panel">
+      <div class="field"><label for="m-ucret">Aylık brüt ücret (TL)</label><input id="m-ucret" type="number" min="0" step="100" value="50000"></div>
+      <div class="field"><label for="m-fazla">Haftalık 45 saati aşan çalışma (saat, ay içinde toplam)</label><input id="m-fazla" type="number" min="0" step="0.5" value="12"></div>
+      <div class="field"><label for="m-sureli">Sözleşme süresini aşan ama 45 saate kadar olan çalışma (saat)</label><input id="m-sureli" type="number" min="0" step="0.5" value="0"></div>
+      <div class="field"><label for="m-ubgt">Çalışılan ulusal bayram / genel tatil günü (gün)</label><input id="m-ubgt" type="number" min="0" step="0.5" value="1"></div>
+      <div class="field"><label for="m-dilim">Gelir vergisi diliminiz (yaklaşık net için)</label>
+        <select id="m-dilim"><option value="0.15">%15</option><option value="0.20">%20</option><option value="0.27">%27</option><option value="0.35">%35</option><option value="0.40">%40</option></select></div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi"><span class="lbl">Toplam brüt ek ödeme</span><span class="big" id="m-brut">–</span></div>
+        <div class="kpi"><span class="lbl">Yaklaşık net</span><b id="m-net">–</b></div>
+        <div class="kpi"><span class="lbl">Saatlik ücret</span><b id="m-saat">–</b></div>
+      </div>
+      <div class="alert" id="m-alert" hidden></div>
+      <table class="calc" id="m-table"></table>
+      <p class="note">Saatlik ücret aylık brüt ücretin 225'e bölünmesiyle bulunur (30 gün × 7,5 saat). Fazla mesai ücreti, ödendiği ayın maaşına eklenir ve SGK, gelir ve damga vergisine tabidir; yaklaşık net, seçtiğiniz dilime göre hesaplanır.</p>
+    </div>
+  </section>
+
+  <section id="view-izin" class="grid" hidden>
+    <div class="panel">
+      <div class="two">
+        <div class="field"><label for="z-giris">İşe giriş</label><input id="z-giris" type="date" value="2019-05-02"></div>
+        <div class="field"><label for="z-dogum">Doğum yılı</label><input id="z-dogum" type="number" min="1940" max="2015" value="1985"></div>
+      </div>
+      <div class="field"><label for="z-tarih">Hesap tarihi</label><input id="z-tarih" type="date" value="2026-12-01"></div>
+      <div class="field"><label for="z-ucret">Aylık brüt ücret (TL)</label><input id="z-ucret" type="number" min="0" step="100" value="50000"></div>
+      <div class="field"><label for="z-gun">Kullanılmayan izin (gün)</label><input id="z-gun" type="number" min="0" step="1" value="10"></div>
+      <div class="field"><label for="z-dilim">Gelir vergisi diliminiz (yaklaşık net için)</label>
+        <select id="z-dilim"><option value="0.15">%15</option><option value="0.20">%20</option><option value="0.27">%27</option><option value="0.35">%35</option><option value="0.40">%40</option></select></div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi"><span class="lbl">Yıllık izin hakkı</span><span class="big" id="z-hak">–</span></div>
+        <div class="kpi"><span class="lbl">Kullanılmayan izin ücreti (brüt)</span><b id="z-brut">–</b></div>
+        <div class="kpi"><span class="lbl">Yaklaşık net</span><b id="z-net">–</b></div>
+      </div>
+      <table class="calc" id="z-table"></table>
+      <p class="note">Kullanılmayan yıllık izin ücreti, iş sözleşmesi sona erdiğinde son ücret üzerinden ödenir ve SGK, gelir ve damga vergisine tabidir. İzin hakkı, kıdem yılına göre en az 14, 20 veya 26 iş günüdür.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const TL = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const r2 = x => Math.round(Number(x.toFixed(6)) * 100) / 100;
+  const num = id => Math.max(0, parseFloat($(id).value) || 0);
+
+  // Sitenin içinde açıldıysa temayı izle
+  try {
+    const host = window.parent !== window && window.parent.document.documentElement;
+    if (host) { const sync = () => { if (host.dataset.theme) document.documentElement.dataset.theme = host.dataset.theme; };
+      sync(); new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ['data-theme'] }); }
+  } catch (e) {}
+
+  // ---------- 2026 parametreleri ----------
+  const P = {
+    dv: 0.00759, sgk: 0.14, issiz: 0.01,
+    tavan: [{ from: '2026-01-01', to: '2026-06-30', v: 64948.77 }, { from: '2026-07-01', to: '2026-12-31', v: 73729.87 }],
+    dilim: [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]],
+  };
+  function vergi(m) { let t = 0, p = 0; for (const [l, o] of P.dilim) { if (m > p) t += (Math.min(m, l) - p) * o; p = l; } return t; }
+
+  // Tarih farkı: yıl / ay / gün
+  function fark(a, b) {
+    const d1 = new Date(a + 'T00:00:00'), d2 = new Date(b + 'T00:00:00');
+    if (!(d1 < d2)) return null;
+    let y = d2.getFullYear() - d1.getFullYear(), m = d2.getMonth() - d1.getMonth(), d = d2.getDate() - d1.getDate();
+    if (d < 0) { m -= 1; d += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); }
+    if (m < 0) { y -= 1; m += 12; }
+    return { y, m, d, toplamAy: y * 12 + m + d / 30 };
+  }
+  const sureText = f => [f.y && f.y + ' yıl', f.m && f.m + ' ay', f.d && f.d + ' gün'].filter(Boolean).join(' ') || '0 gün';
+  const tavanFor = tarih => (P.tavan.find(t => tarih >= t.from && tarih <= t.to) || {}).v;
+
+  // ---------- Kıdem ----------
+  function kidem({ giris, cikis, ucret, yan, tavan }) {
+    const f = fark(giris, cikis); if (!f) return { hata: 'Çıkış tarihi giriş tarihinden sonra olmalı.' };
+    const giydirilmis = r2(ucret + yan);
+    const esas = Math.min(giydirilmis, tavan || Infinity);
+    const yilP = r2(f.y * esas), ayP = r2(f.m * esas / 12), gunP = r2(f.d * esas / 365);
+    const brut = r2(yilP + ayP + gunP);
+    const dv = r2(brut * P.dv);
+    return { f, giydirilmis, esas, tavanli: tavan && giydirilmis > tavan, yilP, ayP, gunP, brut, dv, net: r2(brut - dv), hak: f.y >= 1 };
+  }
+  function renderKidem() {
+    const cikis = $('k-cikis').value;
+    const otomatik = tavanFor(cikis);
+    if (!$('k-tavan').dataset.edited) $('k-tavan').value = otomatik || '';
+    $('k-tavan-not').textContent = otomatik
+      ? `Çıkış tarihine göre 2026 tavanı otomatik dolduruldu (${TL.format(otomatik)}). Başka bir dönem için değiştirebilirsiniz.`
+      : 'Çıkış tarihi 2026 dışında: o döneme ait tavanı kendiniz yazın.';
+    const r = kidem({ giris: $('k-giris').value, cikis, ucret: num('k-ucret'), yan: num('k-yan'), tavan: num('k-tavan') });
+    const al = $('k-alert');
+    if (r.hata) { al.hidden = false; al.textContent = r.hata; $('k-table').innerHTML = ''; ['k-net', 'k-brut', 'k-sure'].forEach(i => $(i).textContent = '–'); return; }
+    $('k-sure').textContent = sureText(r.f);
+    if (!r.hak) { al.hidden = false; al.textContent = 'Kıdem tazminatına hak kazanmak için aynı işverende en az 1 yıl çalışmış olmak gerekir. Bu süreyle kıdem tazminatı doğmaz.'; }
+    else if (r.tavanli) { al.hidden = false; al.textContent = `Giydirilmiş ücretiniz (${TL.format(r.giydirilmis)}) tavanı aşıyor; hesap tavan üzerinden yapıldı.`; }
+    else al.hidden = true;
+    const brut = r.hak ? r.brut : 0, dv = r.hak ? r.dv : 0, net = r.hak ? r.net : 0;
+    $('k-net').textContent = TL.format(net); $('k-brut').textContent = TL.format(brut);
+    $('k-table').innerHTML = `
+      <tr><td>Giydirilmiş aylık brüt ücret<span class="f">ücret + düzenli yan ödemeler</span></td><td>${TL.format(r.giydirilmis)}</td></tr>
+      <tr><td>Hesaba esas ücret<span class="f">giydirilmiş ücret ile tavandan küçük olanı</span></td><td>${TL.format(r.esas)}</td></tr>
+      <tr><td>${r.f.y} tam yıl<span class="f">${r.f.y} × ${TL.format(r.esas)}</span></td><td>${TL.format(r.yilP)}</td></tr>
+      <tr><td>${r.f.m} ay<span class="f">${r.f.m} × esas ücret ÷ 12</span></td><td>${TL.format(r.ayP)}</td></tr>
+      <tr><td>${r.f.d} gün<span class="f">${r.f.d} × esas ücret ÷ 365</span></td><td>${TL.format(r.gunP)}</td></tr>
+      <tr><td>Brüt kıdem tazminatı</td><td>${TL.format(brut)}</td></tr>
+      <tr><td>Damga vergisi<span class="f">brüt × binde 7,59</span></td><td>−${TL.format(dv)}</td></tr>
+      <tr class="total"><td>Net kıdem tazminatı</td><td>${TL.format(net)}</td></tr>`;
+  }
+
+  // ---------- İhbar ----------
+  function ihbarHafta(f) { const ay = f.toplamAy; return ay < 6 ? 2 : ay < 18 ? 4 : ay < 36 ? 6 : 8; }
+  function ihbar({ giris, cikis, ucret, yan, kum }) {
+    const f = fark(giris, cikis); if (!f) return { hata: true };
+    const hafta = ihbarHafta(f), gun = hafta * 7;
+    const giydirilmis = r2(ucret + yan), gunluk = r2(giydirilmis / 30);
+    const brut = r2(giydirilmis * gun / 30);   // yuvarlanmamış günlük ücretle
+    const gv = r2(vergi(kum + brut) - vergi(kum));
+    const dv = r2(brut * P.dv);
+    return { f, hafta, gun, giydirilmis, gunluk, brut, gv, dv, net: r2(brut - gv - dv) };
+  }
+  function renderIhbar() {
+    const r = ihbar({ giris: $('i-giris').value, cikis: $('i-cikis').value, ucret: num('i-ucret'), yan: num('i-yan'), kum: num('i-kum') });
+    if (r.hata) { $('i-table').innerHTML = '<tr><td>Çıkış tarihi giriş tarihinden sonra olmalı.</td><td></td></tr>'; return; }
+    $('i-net').textContent = TL.format(r.net); $('i-brut').textContent = TL.format(r.brut);
+    $('i-sure').textContent = `${r.hafta} hafta (${r.gun} gün)`;
+    $('i-table').innerHTML = `
+      <tr><td>Çalışma süresi</td><td>${sureText(r.f)}</td></tr>
+      <tr><td>İhbar süresi<span class="f">6 aydan az: 2 hafta · 6 ay–1,5 yıl: 4 · 1,5–3 yıl: 6 · 3 yıldan fazla: 8 hafta</span></td><td>${r.hafta} hafta</td></tr>
+      <tr><td>Günlük giydirilmiş brüt ücret<span class="f">${TL.format(r.giydirilmis)} ÷ 30</span></td><td>${TL.format(r.gunluk)}</td></tr>
+      <tr><td>Brüt ihbar tazminatı<span class="f">${r.gun} gün × günlük ücret</span></td><td>${TL.format(r.brut)}</td></tr>
+      <tr><td>Gelir vergisi<span class="f">kümülatif matrahın üstüne eklenerek</span></td><td>−${TL.format(r.gv)}</td></tr>
+      <tr><td>Damga vergisi<span class="f">brüt × binde 7,59</span></td><td>−${TL.format(r.dv)}</td></tr>
+      <tr class="total"><td>Net ihbar tazminatı</td><td>${TL.format(r.net)}</td></tr>`;
+  }
+
+  // ---------- Fazla mesai ----------
+  function yaklasikNet(brut, dilim) {
+    const sgk = r2(brut * (P.sgk + P.issiz)), gv = r2((brut - sgk) * dilim), dv = r2(brut * P.dv);
+    return { sgk, gv, dv, net: r2(brut - sgk - gv - dv) };
+  }
+  function mesai({ ucret, fazla, sureli, ubgt, dilim }) {
+    const saat = r2(ucret / 225), gunluk = r2(ucret / 30);
+    // yuvarlanmamış saatlik/günlük ücretle çarp, sonucu yuvarla
+    const fz = r2(fazla * ucret / 225 * 1.5), fs = r2(sureli * ucret / 225 * 1.25), ub = r2(ubgt * ucret / 30);
+    const brut = r2(fz + fs + ub);
+    return { saat, gunluk, fz, fs, ub, brut, ...yaklasikNet(brut, dilim) };
+  }
+  function renderMesai() {
+    const r = mesai({ ucret: num('m-ucret'), fazla: num('m-fazla'), sureli: num('m-sureli'), ubgt: num('m-ubgt'), dilim: +$('m-dilim').value });
+    $('m-brut').textContent = TL.format(r.brut); $('m-net').textContent = TL.format(r.net); $('m-saat').textContent = TL.format(r.saat);
+    const al = $('m-alert');
+    if (num('m-fazla') > 270 / 12) { al.hidden = false; al.textContent = 'Uyarı: Yıllık fazla çalışma en fazla 270 saat olabilir. Bu tempo her ay sürerse sınır aşılır.'; } else al.hidden = true;
+    $('m-table').innerHTML = `
+      <tr><td>Saatlik brüt ücret<span class="f">${TL.format(num('m-ucret'))} ÷ 225</span></td><td>${TL.format(r.saat)}</td></tr>
+      <tr><td>Fazla çalışma (%50 zamlı)<span class="f">${num('m-fazla')} saat × saatlik × 1,5</span></td><td>${TL.format(r.fz)}</td></tr>
+      <tr><td>Fazla sürelerle çalışma (%25 zamlı)<span class="f">${num('m-sureli')} saat × saatlik × 1,25</span></td><td>${TL.format(r.fs)}</td></tr>
+      <tr><td>Ulusal bayram / genel tatil çalışması<span class="f">${num('m-ubgt')} gün × günlük ücret (normal ücrete ek)</span></td><td>${TL.format(r.ub)}</td></tr>
+      <tr><td>Toplam brüt</td><td>${TL.format(r.brut)}</td></tr>
+      <tr><td>SGK + işsizlik (%15)</td><td>−${TL.format(r.sgk)}</td></tr>
+      <tr><td>Gelir vergisi (yaklaşık)<span class="f">(brüt − SGK) × seçilen dilim</span></td><td>−${TL.format(r.gv)}</td></tr>
+      <tr><td>Damga vergisi</td><td>−${TL.format(r.dv)}</td></tr>
+      <tr class="total"><td>Yaklaşık net</td><td>${TL.format(r.net)}</td></tr>`;
+  }
+
+  // ---------- Yıllık izin ----------
+  function izinHakki(giris, tarih, dogumYili) {
+    const f = fark(giris, tarih); if (!f) return { hata: true };
+    const yas = new Date(tarih).getFullYear() - dogumYili;
+    let gun = f.y < 1 ? 0 : f.y <= 5 ? 14 : f.y < 15 ? 20 : 26;
+    const yasKurali = f.y >= 1 && (yas <= 18 || yas >= 50) && gun < 20;
+    if (yasKurali) gun = 20;
+    return { f, gun, yas, yasKurali };
+  }
+  function renderIzin() {
+    const h = izinHakki($('z-giris').value, $('z-tarih').value, num('z-dogum'));
+    const ucret = num('z-ucret'), gunluk = r2(ucret / 30), brut = r2(num('z-gun') * ucret / 30);
+    const n = yaklasikNet(brut, +$('z-dilim').value);
+    if (h.hata) { $('z-hak').textContent = '–'; } else $('z-hak').textContent = h.gun + ' gün';
+    $('z-brut').textContent = TL.format(brut); $('z-net').textContent = TL.format(n.net);
+    $('z-table').innerHTML = (h.hata ? '' : `
+      <tr><td>Kıdem<span class="f">işe girişten hesap tarihine</span></td><td>${sureText(h.f)}</td></tr>
+      <tr><td>Yıllık izin hakkı<span class="f">1–5 yıl (5 dahil): 14 · 5–15 yıl: 20 · 15 yıl ve üzeri: 26 gün${h.yasKurali ? ' · 18 yaş ve altı ile 50 yaş ve üstüne en az 20 gün' : ''}</span></td><td>${h.f.y < 1 ? 'Henüz hak doğmadı' : h.gun + ' gün'}</td></tr>`) + `
+      <tr><td>Günlük brüt ücret<span class="f">${TL.format(ucret)} ÷ 30</span></td><td>${TL.format(gunluk)}</td></tr>
+      <tr><td>Kullanılmayan izin ücreti<span class="f">${num('z-gun')} gün × günlük ücret</span></td><td>${TL.format(brut)}</td></tr>
+      <tr><td>SGK + işsizlik (%15)</td><td>−${TL.format(n.sgk)}</td></tr>
+      <tr><td>Gelir vergisi (yaklaşık)</td><td>−${TL.format(n.gv)}</td></tr>
+      <tr><td>Damga vergisi</td><td>−${TL.format(n.dv)}</td></tr>
+      <tr class="total"><td>Yaklaşık net</td><td>${TL.format(n.net)}</td></tr>`;
+  }
+
+  // ---------- Sekmeler ve olaylar ----------
+  const views = ['kidem', 'ihbar', 'mesai', 'izin'];
+  function show(v) {
+    if (!views.includes(v)) v = 'kidem';
+    views.forEach(k => { $('view-' + k).hidden = k !== v; $('tab-' + k).setAttribute('aria-selected', String(k === v)); });
+  }
+  const hostHash = () => { try { return window.parent !== window ? window.parent.location.hash : ''; } catch (e) { return ''; } };
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-view]'); if (!b) return;
+    try { history.replaceState(null, '', '#' + b.dataset.view); } catch (err) {}
+    show(b.dataset.view);
+  });
+  $('k-tavan').addEventListener('input', () => { $('k-tavan').dataset.edited = '1'; });
+  $('k-cikis').addEventListener('change', () => { delete $('k-tavan').dataset.edited; });
+  const all = () => { renderKidem(); renderIhbar(); renderMesai(); renderIzin(); };
+  document.querySelector('.wrap').addEventListener('input', all);
+  document.querySelector('.wrap').addEventListener('change', all);
+  all();
+  show((location.hash || hostHash()).slice(1));
+  try { if (window.parent !== window) window.parent.addEventListener('hashchange', () => show(hostHash().slice(1))); } catch (e) {}
+
+  window.__tazminat = { kidem, ihbar, mesai, izinHakki, fark, vergi };
+})();
+</script>

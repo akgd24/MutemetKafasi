@@ -23,6 +23,15 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
       <span class="btn">Hesapla →</span>
     </a>
 
+    <a class="tool" href="/maas-ve-butce/tazminat-hesaplayici">
+      <div>
+        <span class="kicker">Hesap aracı</span>
+        <h2>Tazminat ve İzin Hesaplayıcı</h2>
+        <p class="muted">Kıdem ve ihbar tazminatı, fazla mesai ücreti ve kullanılmayan yıllık izin ücreti. Her sonucun altında adım adım hesap dökümü.</p>
+      </div>
+      <span class="btn">Hesapla →</span>
+    </a>
+
     <section id="sablonlar" aria-labelledby="h-sablon">
       <div class="section-head"><h2 id="h-sablon">Ücretsiz Excel şablonları</h2></div>
       <p class="muted">Sarı hücreleri doldurman yeterli; toplamlar formüllerle kendiliğinden hesaplanır. Excel, LibreOffice ve Google E-Tablolar'da açılır.</p>
@@ -68,6 +77,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
   section { margin-top: 44px; display: flex; flex-direction: column; gap: 12px; }
   section > p { margin: 0; }
   .section-head { margin-bottom: 0; }
+  .tool + .tool { margin-top: 14px; }
   .tool { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 26px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
   .tool > div { flex: 1 1 360px; min-width: 0; }
   .tool .kicker { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
