@@ -1,0 +1,497 @@
+@level B2 | Orta Üstü | days=10 | lang=en | guide=05-B2-orta-ust.md
+
+@unit 4.1 | Advanced Future Forms
+@vocab
+artificial intelligence | yapay zekâ | Artificial intelligence is changing every industry.
+automation | otomasyon | Automation will replace some jobs.
+breakthrough | çığır açan buluş | Scientists have made a major breakthrough.
+cutting-edge | en son teknoloji | They use cutting-edge equipment.
+obsolete | modası geçmiş | Fax machines are almost obsolete.
+transform | dönüştürmek | Technology has transformed education.
+sustainable | sürdürülebilir | We need sustainable energy.
+renewable energy | yenilenebilir enerji | Solar power is a renewable energy source.
+data breach | veri ihlali | The company suffered a data breach.
+keep up with | ayak uydurmak | It's hard to keep up with new technology.
+adapt to | uyum sağlamak | Workers must adapt to change.
+be bound to | kesin -ecek | He's bound to be late.
+be due to | -mesi planlanmak | The train is due to arrive at six.
+be about to | -mek üzere olmak | The film is about to start.
+on the verge of | eşiğinde | The company is on the verge of collapse.
+pay off (a debt) | borcu kapatmak | I'll have paid off my loan by 2030.
+ambitious | hırslı | That's an ambitious plan.
+@section Put the verb into the future continuous or future perfect.
+This time tomorrow, I (fly) ___ to London. | will be flying
+By 2030, I (pay off) ___ my mortgage. | will have paid off
+Don't call at 8 — we (have) ___ dinner. | will be having
+By the time you arrive, I (finish) ___ the report. | will have finished
+In ten years, people (use) ___ self-driving cars. | will be using
+By June, I (work) ___ here for ten years. | will have been working
+___ you (use) ___ the car tonight? (polite question) | Will / be using
+By the end of the course, we (learn) ___ over 2,000 words. | will have learned
+@section Complete with be about to / be due to / be bound to / be on the verge of.
+Hurry up! The film ___ start. | is about to
+The plane ___ land at 6:45. | is due to
+He's always late. He ___ be late again. | is bound to
+The company ___ bankruptcy. | is on the verge of
+I ___ leave when the phone rang. | was about to
+The new law ___ come into force next month. | is due to
+@section Choose the best future form (will / going to / present continuous / future continuous / future perfect).
+"There's no milk." "OK, I ___ (get) some." | 'll get
+I ___ (meet) the director at 3 pm tomorrow. It's in my diary. | 'm meeting
+Look at that sky. It ___ (snow). | 's going to snow
+By next Friday, they ___ (finish) the project. | will have finished
+At midnight, I ___ (sleep). | will be sleeping
+I've decided. I ___ (start) a business. | 'm going to start
+@section Correct the mistakes.
+By 2030 I will pay off my loan. | By 2030 I will have paid off my loan.
+This time next week I will lie on a beach. | This time next week I will be lying on a beach.
+The train is due arriving at six. | The train is due to arrive at six.
+He's bound being late. | He's bound to be late.
+@reading The Office of 2035
+By 2035, the way we work will have changed dramatically. Experts predict that artificial intelligence will be handling most routine tasks, such as data entry and scheduling, while humans will be focusing on creativity, strategy and relationships. Many offices will have become "hubs" — places people visit to collaborate rather than to sit at a desk all day.
+However, not everyone is optimistic. Some economists warn that millions of jobs are on the verge of disappearing, and that governments are bound to face pressure to retrain workers. "Those who adapt quickly will have gained a huge advantage by the time the change is complete," says one researcher. "Those who don't will be struggling to keep up."
+@q What will AI be doing by 2035, according to experts? | Handling most routine tasks such as data entry and scheduling.
+@q What will humans be focusing on? | Creativity, strategy and relationships.
+@q How will offices have changed? | They will have become hubs for collaboration.
+@q What are some economists worried about? | Millions of jobs disappearing.
+@q Who will have an advantage? | Those who adapt quickly.
+@oral Speak for 1 minute on each
+Where do you see yourself in five years? | By then, I'll have finished my degree and I'll probably be working for an international company...
+What will you be doing this time next year? | This time next year, I'll be living in a new flat and I'll be speaking English much more confidently.
+How will technology have changed your job by 2035? | I think AI will have automated most of the reporting, so I'll be spending more time on analysis...
+What are you about to do in your life? Any big changes? | I'm about to start a new job, and I'm due to move house in March.
+Will robots ever replace teachers? | I doubt it. Robots are bound to play a bigger role, but students will always need human contact...
+@speak "My life in 10 years" — 3 minutes. Use at least 2 examples each of future continuous, future perfect and be bound to / be likely to. Record it.
+@claude ask me about my plans, my career and how technology will change the world; push me to use future continuous and future perfect.
+@claude You are a recruiter interviewing me for a job and asking about my long-term career goals; be demanding and ask follow-up questions.
+
+@unit 4.2 | Mixed Conditionals & Alternatives to "if"
+@vocab
+unless | -medikçe | I won't go unless you come.
+provided that | şartıyla | You can borrow it provided that you return it.
+as long as | -dığı sürece | As long as you're honest, I'll help.
+in case | -e karşı, ihtimaline karşı | Take an umbrella in case it rains.
+otherwise | aksi takdirde | Hurry, otherwise we'll be late.
+suppose | farz et | Suppose you lost your job...
+even if | -se bile | Even if it rains, we'll go.
+but for | olmasaydı | But for your help, I'd have failed.
+attached to | bağlı | He's very attached to his family.
+without thinking twice | hiç düşünmeden | I'd do it without thinking twice.
+regret | pişman olmak | Do you regret it?
+necessarily | ille de | Not necessarily better.
+go ahead | gerçekleşmek | The match will go ahead.
+resign | istifa etmek | Were I you, I'd resign.
+@section Mixed conditionals: complete with the correct form.
+If I (take) ___ that job, I (be) ___ rich now. | had taken / would be
+If I (not / be) ___ so shy, I (speak) ___ to her at the party last night. | weren't / would have spoken
+If she (not / miss) ___ the flight, she (be) ___ here now. | hadn't missed / would be
+If he (be) ___ more organised, he (not / forget) ___ the meeting yesterday. | were / wouldn't have forgotten
+If we (buy) ___ that house, we (live) ___ by the sea now. | had bought / would be living
+If I (speak) ___ English, I (get) ___ that promotion last year. | spoke / would have got
+@section Rewrite as a mixed conditional.
+I didn't study medicine, so I'm not a doctor now. | If I had studied medicine, I would be a doctor now.
+I'm not good at maths, so I didn't become an engineer. | If I were good at maths, I would have become an engineer.
+I didn't sleep last night, so I'm exhausted now. | If I had slept last night, I wouldn't be exhausted now.
+She doesn't speak German, so she didn't get the job in Berlin. | If she spoke German, she would have got the job in Berlin.
+@section Choose: unless / provided that / as long as / in case / otherwise / even if / suppose.
+Take a jacket ___ it gets cold. | in case
+I won't go ___ you come too. | unless
+You can borrow my car ___ you drive carefully. | provided that / as long as
+Hurry up, ___ we'll miss the train. | otherwise
+___ it rains, the concert will go ahead. | Even if
+___ you lost your job tomorrow — what would you do? | Suppose
+I'll help you ___ you tell me the truth. | as long as / provided that
+@section Rewrite using inversion.
+If I had known, I would have called. | Had I known, I would have called.
+If you need any help, call me. | Should you need any help, call me.
+If I were in your position, I'd resign. | Were I in your position, I'd resign.
+If they had left earlier, they would have arrived on time. | Had they left earlier, they would have arrived on time.
+@section Correct the mistakes.
+Take an umbrella if it rains. (meaning: as a precaution) | Take an umbrella in case it rains.
+Unless you don't hurry, you'll be late. | Unless you hurry, you'll be late.
+If I would have taken the job, I'd be rich. | If I had taken the job, I'd be rich.
+Had I knew, I'd have helped. | Had I known, I'd have helped.
+@reading Roads Not Taken
+Twenty years ago, Barış was offered a job in Berlin. He turned it down because his mother was ill. "If I had taken that job, I'd probably be speaking fluent German now, and I might be earning twice as much," he says. "But then I wouldn't have met my wife, and I wouldn't have my two wonderful children." His friend Mia agrees that it's pointless to have regrets. "As long as you're happy now, that's what matters." Barış admits he sometimes wonders. "If I weren't so attached to my family, I would have gone without thinking twice. Had I left, my life would be completely different — not necessarily better, just different."
+@q Why did Barış turn down the Berlin job? | Because his mother was ill.
+@q What would be different now if he had taken it? | He'd speak fluent German and might earn twice as much.
+@q What wouldn't have happened? | He wouldn't have met his wife or had his children.
+@q What is Mia's view? | As long as you're happy now, that's what matters.
+@q Does Barış think his life would be better? | Not necessarily — just different.
+@oral Speak for 1 minute on each
+If you had made a different decision at 18, how would your life be different now? | If I had studied abroad, I would probably be living in Europe now...
+Is there a personal trait that has affected your past decisions? | If I weren't so cautious, I would have started my own business years ago.
+What would make you leave your job? | I'd leave my job only if... / Unless they offered me more flexibility, I wouldn't stay.
+What do you always take with you, just in case? | I always carry a power bank in case my phone dies.
+Suppose you could relive one day of your life. Which one? | Suppose I could relive one day — I'd choose my graduation day, because...
+@speak Talk for 2 minutes about a past decision and its effect on your life now. Use at least 3 mixed conditionals and 2 alternatives to "if". Record it.
+@write "A decision that changed my life" — 250 words; at least 3 mixed conditionals and 2 inversions.
+@claude ask me about important decisions in my life and how my life would be different now; make me use mixed conditionals and alternatives to "if" (unless, as long as, in case, provided that).
+@claude You are my friend who is thinking about moving abroad; I will give you advice using conditionals, and you challenge each point.
+
+@unit 4.3 | Advanced Passive & Causatives
+@vocab
+it is said that | denildiğine göre | It is said that he is a millionaire.
+be believed to | -dığına inanılmak | He is believed to have left the country.
+be thought to | -dığı düşünülmek | The painting is thought to be fake.
+be reported to | -dığı bildirilmek | 20 people are reported to have been injured.
+allegedly | iddiaya göre | He allegedly stole the money.
+suspect | şüpheli | The suspect was arrested.
+get fired | kovulmak | He got fired last month.
+have sth done | bir şey yaptırmak | I had my eyes tested.
+get sb to do | birini ikna edip yaptırmak | I got my brother to help me.
+make sb do | zorla yaptırmak | My parents made me study.
+let sb do | izin vermek | My boss let me leave early.
+renew | yenilemek | I need to get my passport renewed.
+estimate | tahmin etmek | The damage is estimated at €2 million.
+expect | beklemek | The minister is expected to resign.
+@section Rewrite using reporting passives (He is said to... / It is believed that...).
+People say that he is a millionaire. | He is said to be a millionaire.
+They believe the painting was stolen in 1990. | The painting is believed to have been stolen in 1990.
+It is reported that 20 people were injured. | 20 people are reported to have been injured.
+People think the suspect is hiding in the forest. | The suspect is thought to be hiding in the forest.
+They expect the minister to resign. | The minister is expected to resign.
+People say that the castle was built in the 12th century. | The castle is said to have been built in the 12th century.
+It is known that she speaks five languages. | She is known to speak five languages.
+They claim that he has stolen millions. | He is claimed to have stolen millions.
+@section Causatives: rewrite.
+A mechanic is repairing my car. | I'm having my car repaired.
+I persuaded my friend to lend me money. | I got my friend to lend me money.
+The dentist checked my teeth yesterday. | I had my teeth checked yesterday.
+My boss allowed me to work from home. | My boss let me work from home.
+My parents forced me to study every evening. | My parents made me study every evening.
+Someone stole our car last night. | We had our car stolen last night.
+I'll ask my assistant to call you. | I'll have my assistant call you.
+@section Correct the mistakes.
+He is said to leave the country last week. | He is said to have left the country last week.
+I had cut my hair yesterday. (by a hairdresser) | I had my hair cut yesterday.
+She made me to wait. | She made me wait.
+My boss let me to leave early. | My boss let me leave early.
+I got my brother help me. | I got my brother to help me.
+@section Passive with "get": rewrite informally.
+He was fired. | He got fired.
+Our car was stolen. | Our car got stolen.
+She was promoted last year. | She got promoted last year.
+They were married in June. | They got married in June.
+@reading Art Theft Mystery
+A painting worth an estimated €4 million is reported to have been stolen from the City Museum on Saturday night. The thieves are believed to have entered through a window on the roof, and they are thought to have spent less than ten minutes inside. The painting, which is said to be one of the artist's finest works, had been insured, but the museum's director said it was "irreplaceable". Police have had all CCTV recordings analysed, and a suspect is understood to be helping them with their enquiries. The museum is expected to reopen next week, after it has had its security system upgraded.
+@q How much is the painting estimated to be worth? | €4 million.
+@q How are the thieves believed to have entered? | Through a window on the roof.
+@q How long are they thought to have stayed inside? | Less than ten minutes.
+@q What have the police done? | They have had all CCTV recordings analysed.
+@q What will happen before the museum reopens? | It will have its security system upgraded.
+@oral Speak for 1 minute on each
+Report a current news story using "It is reported / is said to / is believed to have". | It is reported that... The government is said to be planning...
+What services do you regularly have done? | I have my hair cut every month and I have my car serviced once a year.
+What did your parents make you do as a child? What did they let you do? | My parents made me go to bed at nine, but they let me play outside until dark.
+Tell me about a time you got someone to do something for you. | I got my brother to drive me to the airport at 4 am!
+Describe a famous mystery or legend from your country. | Troy is said to have been located near Çanakkale...
+@speak Choose 3 news stories. Report each in 1 minute using reporting passives. Record them.
+@claude play a news editor; give me short news facts and ask me to report them using "It is said / is believed to have / is reported to"; then ask about things I have done for me (have/get something done).
+@claude You are a police officer and I'm a witness to a burglary; ask me what happened, what was taken and what I think the thieves are believed to have done.
+
+@unit 4.4 | Advanced Modals
+@vocab
+needn't have | gerek yokken yaptı | You needn't have brought food.
+didn't need to | gerek yoktu | I didn't need to wake up early.
+be supposed to | -mesi gerekiyor/beklenmek | You're supposed to wear a tie.
+had better | -sen iyi olur | You'd better leave now.
+would rather | tercih ederim | I'd rather stay in tonight.
+manage to | başarmak | We managed to get there on time.
+could have | -ebilirdi | You could have told me!
+might as well | -sek de olur | We might as well go home.
+show up | gelmek, ortaya çıkmak | The bus never showed up.
+bother | rahatsız etmek | I didn't want to bother you.
+sleep in | geç kalkmak | I slept in on Sunday.
+plenty | bolca | We had plenty of food.
+@section needn't have or didn't need to?
+You ___ (bring) food — we had plenty. (you brought some) | needn't have brought
+I ___ (wake up) early, so I slept in. | didn't need to wake up
+We ___ (hurry). The train was late anyway. (we hurried) | needn't have hurried
+She ___ (pay) for the tickets — they were free, so she didn't. | didn't need to pay
+@section Complete with be supposed to / had better / would rather / might as well.
+You ___ wear a suit in the office. It's the rule. | are supposed to
+It's getting dark. We ___ go home now. | 'd better
+I ___ stay in tonight. I'm tired. | 'd rather
+Nobody's coming. We ___ go home. | might as well
+The train ___ arrive at 5, but it's still not here. | was supposed to
+You ___ not tell anyone — it's a secret! | 'd better
+I ___ you didn't smoke in here. | 'd rather
+@section could / was able to / managed to: choose the correct option.
+I ___ swim when I was five. (general ability) | could
+Despite the traffic, we ___ get to the airport on time. (single success) | managed to / were able to
+The door was locked, but I ___ open it with a credit card. | managed to / was able to
+She ___ speak three languages as a child. | could
+@section Modal perfect: complete.
+You ___ (tell) me! I would have helped. (criticism) | could have told
+I ___ (help) you, but I didn't know you needed it. | would have helped
+He ___ (take) a taxi instead of walking in the rain. | could have taken / should have taken
+They ___ (see) us — they didn't stop. | can't have seen
+@section Correct the mistakes.
+You'd better to leave now. | You'd better leave now.
+I'd rather to stay at home. | I'd rather stay at home.
+I could pass the exam last week. | I was able to / managed to pass the exam last week.
+You needn't to have bought it. | You needn't have bought it.
+We are supposed wear a uniform. | We are supposed to wear a uniform.
+@reading A Late Arrival
+The guest arrived an hour late, holding a large chocolate cake. "You needn't have brought a cake," the host said, "but it looks amazing — thank you!" The guest apologised. "The bus was supposed to come at six, but it never showed up. I waited for 40 minutes." "You could have called me," said the host. "I would have picked you up." "I didn't want to bother you," the guest replied. "Anyway, I managed to get a taxi in the end." The host laughed. "Well, you'd better get something to eat before it's all gone." "Actually, I'd rather have a drink first, if you don't mind."
+@q What did the guest bring? | A large chocolate cake.
+@q Why was the guest late? | The bus was supposed to come at six but never showed up.
+@q What does the host say the guest could have done? | Called him/her.
+@q Why didn't the guest call? | He/She didn't want to bother the host.
+@q How did the guest finally get there? | By taxi.
+@oral Speak for 1 minute on each
+Describe a situation that went wrong recently. What could you have done differently? | Last week I missed an important call. I could have set a reminder...
+What are you supposed to do at work that you don't always do? | We're supposed to submit reports by Friday, but I'm sometimes late.
+Would you rather live in the city or the countryside? Why? | I'd rather live in the countryside because...
+Tell me about something you managed to do despite difficulties. | I managed to finish my degree while working full-time.
+Give someone a warning using "had better". | You'd better book your tickets now, or they'll sell out.
+@speak Describe a recent situation that went wrong using: was supposed to, could have, should have, needn't have, managed to, had better. Record it.
+@claude ask me about recent problems, preferences and obligations so that I use needn't have, be supposed to, had better, would rather and managed to; correct my modal verbs.
+@claude You are my flatmate who is annoyed because I forgot to do several things; we discuss what I should have done and what I'd better do now.
+
+@unit 4.5 | Verb Patterns with a Change in Meaning
+@vocab
+remember doing | yaptığını hatırlamak | I remember locking the door.
+remember to do | yapmayı unutmamak | Remember to lock the door.
+stop doing | yapmayı bırakmak | I stopped smoking.
+stop to do | yapmak için durmak | I stopped to buy coffee.
+try doing | denemek (deney) | Try restarting it.
+try to do | çabalamak | I tried to open it.
+regret doing | yaptığına pişman olmak | I regret saying that.
+regret to inform | bildirmekten üzüntü duymak | We regret to inform you...
+mean doing | gerektirmek | This job means travelling.
+mean to do | niyetinde olmak | I didn't mean to hurt you.
+go on doing | devam etmek | She went on talking.
+go on to do | sonra ... yapmak | She went on to become CEO.
+can't stand | dayanamamak | I can't stand waiting.
+consider | düşünmek, değerlendirmek | She's considering moving abroad.
+encourage | cesaretlendirmek | My teacher encouraged me to apply.
+persuade | ikna etmek | He persuaded me to stay.
+@section Gerund or infinitive? Write the correct form.
+I'll never forget ___ (see) the sea for the first time. | seeing
+Did you remember ___ (buy) milk? | to buy
+He stopped ___ (check) his phone and then continued driving. | to check
+If the door won't open, try ___ (push) it harder. | pushing
+I didn't mean ___ (upset) you. | to upset
+She considered ___ (move) abroad. | moving
+My teacher encouraged me ___ (take) the exam. | to take
+I regret ___ (not / study) harder at school. | not studying
+We regret ___ (inform) you that the flight is cancelled. | to inform
+After university, she went on ___ (become) a famous lawyer. | to become
+He went on ___ (talk) even though nobody was listening. | talking
+I tried ___ (open) the window, but it was stuck. | to open
+Taking this job means ___ (move) to another city. | moving
+I remember ___ (meet) him at a party years ago. | meeting
+Please stop ___ (interrupt) me! | interrupting
+I can't stand ___ (wait) in queues. | waiting
+@section Verb + object + infinitive: complete.
+My doctor advised me ___ (do) more exercise. | to do
+They don't allow us ___ (use) phones. | to use
+She reminded me ___ (send) the email. | to send
+I warned him ___ (not / touch) it. | not to touch
+He persuaded me ___ (join) the team. | to join
+@section Explain the difference in meaning (in English or Turkish).
+I stopped smoking. / I stopped to smoke. | Quit smoking vs. paused (another activity) in order to smoke.
+I remember telling her. / Remember to tell her. | Memory of the past vs. don't forget a future task.
+I tried taking a pill. / I tried to take a pill. | Experimented with a pill as a solution vs. made an effort (but maybe couldn't).
+@section Correct the mistakes.
+I'm considering to change my job. | I'm considering changing my job.
+She suggested me to apply. | She suggested that I apply. / She suggested applying.
+I can't stand to wait. | I can't stand waiting.
+Don't forget locking the door. | Don't forget to lock the door.
+He admitted to steal the money. | He admitted stealing the money.
+@reading Career Changes
+When Selin left university, she never imagined she would go on to become a successful chef. She had studied law and spent three years working in a firm. "I remember sitting in meetings and thinking about recipes," she laughs. "I tried to enjoy the work, but I couldn't." Her husband encouraged her to take a cooking course. At first, she considered keeping her job and cooking at weekends, but in the end she stopped working as a lawyer completely. "Running a restaurant means working 14 hours a day," she says. "But I don't regret leaving law for a second. I only regret not doing it sooner."
+@q What did Selin study? | Law.
+@q What does she remember? | Sitting in meetings and thinking about recipes.
+@q Who encouraged her to take a cooking course? | Her husband.
+@q What does running a restaurant mean? | Working 14 hours a day.
+@q What does she regret? | Not changing careers sooner.
+@oral Speak for 1 minute on each
+What do you remember doing as a child that you loved? | I remember spending every summer at my grandparents' farm...
+What have you stopped doing recently, and why? | I've stopped drinking coffee after 4 pm because I couldn't sleep.
+What do you regret not doing? | I regret not learning to play an instrument.
+What can't you stand? | I can't stand people talking loudly on their phones.
+Who encouraged you to do something important? | My teacher encouraged me to apply for a scholarship...
+What does your job mean doing every day? | My job means answering dozens of emails and attending meetings.
+@speak Talk for 2 minutes about a change in your life using remember, stop, try, regret, mean and go on (both patterns). Record it.
+@claude ask me questions that require remember/forget/stop/try/regret/mean with both -ing and to-infinitive; correct me and explain the meaning difference when I make a mistake.
+@claude You are a career coach; I'm thinking of changing careers and we discuss my past, what I regret and what I'm considering doing.
+
+@unit 4.6 | Participle Clauses & Cleft Sentences
+@vocab
+participle clause | ortaç cümleciği | Feeling tired, I went to bed.
+having finished | bitirdikten sonra | Having finished, she left.
+dangling | sarkık (hatalı) | Avoid dangling participles.
+snore | horlamak | The man sitting next to me was snoring.
+export | ihraç etmek | Goods made here are exported.
+refuse to comment | yorum yapmayı reddetmek | Asked about it, he refused to comment.
+scandal | skandal | The scandal shocked the country.
+attraction | turistik yer | The castle is a major attraction.
+what I need is | ihtiyacım olan şey | What I need is a holiday.
+it was ... who | ... olan oydu | It was Mark who broke it.
+all I want is | tek istediğim | All I want is some peace.
+the thing that | ... olan şey | The thing that annoys me is noise.
+peace and quiet | huzur | I need some peace and quiet.
+@section Combine using a participle clause.
+She opened the letter. She started to cry. | Opening the letter, she started to cry.
+The book was written in 1920. It is still popular. | Written in 1920, the book is still popular.
+I had lost my keys. I couldn't get in. | Having lost my keys, I couldn't get in.
+He felt nervous. He couldn't speak. | Feeling nervous, he couldn't speak.
+The castle was built in 1453. It's a major attraction. | Built in 1453, the castle is a major attraction.
+She had finished the report. She went home. | Having finished the report, she went home.
+I was walking down the street. I saw an old friend. | Walking down the street, I saw an old friend.
+He was asked about the scandal. He refused to comment. | Asked about the scandal, he refused to comment.
+@section Reduce the relative clause.
+The man who was sitting next to me was snoring. | The man sitting next to me was snoring.
+Most of the goods which are made in this factory are exported. | Most of the goods made in this factory are exported.
+The woman who is talking to Ali is my boss. | The woman talking to Ali is my boss.
+Students who want to join should register today. | Students wanting to join should register today.
+The car which was damaged in the accident was mine. | The car damaged in the accident was mine.
+@section Rewrite as a cleft sentence.
+I want a good night's sleep. (What...) | What I want is a good night's sleep.
+Mark broke the window, not Tom. (It was...) | It was Mark who broke the window.
+People being late annoys me most. (The thing that...) | The thing that annoys me most is people being late.
+I only want some peace and quiet. (All...) | All I want is some peace and quiet.
+I met her in Paris, not in London. (It was...) | It was in Paris that I met her.
+We need more time. (What...) | What we need is more time.
+@section Correct the dangling participle.
+Walking to school, the rain started. | Walking to school, I got caught in the rain.
+Having finished dinner, the TV was turned on. | Having finished dinner, we turned on the TV.
+Driving to work, a deer jumped in front of the car. | Driving to work, I saw a deer jump in front of the car.
+@reading The Old Lighthouse
+Built in 1872 and abandoned for over fifty years, the old lighthouse on Rock Point has finally been restored. Having raised over £2 million through local donations, a group of volunteers spent three years repairing the tower. "What we wanted was to give something back to the town," explains Margaret Hill, who led the project. "It was the fishermen who first suggested it." Visitors climbing the 150 steps to the top are rewarded with spectacular views. Asked whether the project had been worth it, Margaret smiled. "All I can say is: come and see for yourself."
+@q When was the lighthouse built? | In 1872.
+@q How was the money raised? | Through local donations.
+@q How long did the repairs take? | Three years.
+@q Who first suggested the project? | The fishermen.
+@q What do visitors get when they climb the steps? | Spectacular views.
+@oral Speak for 1 minute on each
+Describe a historic place using participle clauses. | Built in the 6th century, Hagia Sophia is one of the most famous buildings in the world...
+What do you really need in your life right now? (What I need is...) | What I really need right now is a long holiday...
+What annoys you most about modern life? (The thing that...) | The thing that annoys me most is how much time we spend on our phones.
+Who taught you the most important lesson in your life? (It was...who) | It was my grandfather who taught me to be patient.
+Describe your morning routine using participle clauses. | Having woken up at 7, I make coffee. Drinking it on the balcony, I check the news...
+@speak Describe a place you love in 2 minutes, using at least 3 participle clauses and 3 cleft sentences. Record it.
+@write Write a 200-word description of a historic place in your country for a travel website; use participle clauses and cleft sentences.
+@claude ask me to describe places, people and experiences, and encourage me to use participle clauses and cleft sentences for emphasis; point out dangling participles.
+@claude You are a tourist visiting my city; I'm your guide and I describe the historic places we see.
+
+@unit 4.7 | Hypotheticals: wish / would rather / it's time / as if
+@vocab
+wish + would | keşke ... -se (şikâyet) | I wish you would stop interrupting.
+it's high time | çoktan zamanı geldi | It's high time we left.
+as if / as though | sanki | He talks as if he knew everything.
+once in a while | arada bir | Wash your dishes once in a while!
+schedule | program | Let's make a cleaning schedule.
+strict | katı | The rules are too strict.
+fair enough | haklısın, makul | Fair enough.
+sort out | halletmek, çözmek | Let's sort it out tonight.
+flatmate | ev arkadaşı | My flatmate is messy.
+interrupt | sözünü kesmek | Stop interrupting me!
+@section Complete with the correct form.
+I wish I (live) ___ closer to work. | lived
+I wish I (not / eat) ___ so much last night. | hadn't eaten
+I wish you (stop) ___ interrupting me! | would stop
+I'd rather you (not / tell) ___ anyone. | didn't tell
+It's high time we (leave) ___. | left
+He talks as if he (know) ___ everything. | knew
+It's time you (get) ___ a job. | got
+I wish it (stop) ___ raining. | would stop
+I wish I (can) ___ speak Japanese. | could
+She looks as though she (see) ___ a ghost. | had seen
+@section Rewrite using the word in brackets.
+I'm annoyed that you always leave the door open. (wish) | I wish you wouldn't leave the door open.
+I regret not going to the party. (wish) | I wish I had gone to the party.
+You should have started this years ago. (high time) | It's high time you started this.
+I'd prefer you not to smoke here. (rather) | I'd rather you didn't smoke here.
+It's a pity I'm not taller. (wish) | I wish I were taller.
+@section Correct the mistakes.
+I wish I would be taller. | I wish I were taller.
+It's time we go home. | It's time we went home.
+I'd rather you don't come. | I'd rather you didn't come.
+I wish I didn't say that yesterday. | I wish I hadn't said that yesterday.
+@reading Flatmates
+Zoe: I wish you would wash your dishes once in a while.
+Arda: Sorry, I've been so busy. I wish I had more time.
+Zoe: It's time we made a cleaning schedule, honestly.
+Arda: Fine — but I'd rather we didn't make it too strict.
+Zoe: You're talking as if I were the one causing the problem!
+Arda: OK, OK. Fair enough. Let's sit down tonight and sort it out.
+@q What does Zoe wish Arda would do? | Wash his dishes once in a while.
+@q What does Arda wish? | That he had more time.
+@q What does Zoe suggest? | Making a cleaning schedule.
+@q What would Arda prefer? | That the schedule isn't too strict.
+@q How do they plan to solve it? | Sit down tonight and sort it out.
+@oral Speak for 1 minute on each
+What do you wish were different about your life? | I wish I had more time for my hobbies and I wish I lived closer to the sea.
+What do you wish other people would stop doing? | I wish people would stop throwing rubbish in the street.
+What do you wish you had done when you were younger? | I wish I had travelled more before I started working.
+What is it high time you did? | It's high time I started exercising regularly.
+Describe someone who acts as if they knew everything. | My colleague talks as if he were the boss...
+@speak Talk for 2 minutes: "Things I wish were different in my life / in my city / in the world." Use every structure from this unit at least once. Record it.
+@claude ask me about my regrets, frustrations and things I'd like to change; make me use wish, would rather, it's (high) time and as if, and correct the tense after each.
+@claude You are my annoying flatmate; we have a polite but honest argument about household rules.
+
+@unit 4.8 | Academic & Professional Writing: Essays, Reports, Hedging
+@vocab
+thesis | ana fikir, tez | State your thesis clearly.
+paraphrase | başka sözcüklerle ifade etmek | Paraphrase the question.
+furthermore | ayrıca | Furthermore, it is cheaper.
+nevertheless | yine de | Nevertheless, there are risks.
+conversely | tersine | Conversely, some argue that...
+consequently | sonuç olarak | Consequently, prices rose.
+owing to | nedeniyle | Owing to the weather, the event was cancelled.
+a case in point | buna iyi bir örnek | A case in point is Denmark.
+admittedly | kabul etmek gerekir ki | Admittedly, it is expensive.
+on balance | her şey göz önüne alındığında | On balance, the benefits outweigh the costs.
+hedging | temkinli dil | Hedging makes claims less absolute.
+tend to | -me eğiliminde olmak | People tend to prefer...
+to some extent | bir ölçüde | This is true to some extent.
+there is evidence to suggest | ... olduğunu gösteren kanıtlar var | There is evidence to suggest that...
+respondent | ankete katılan | Most respondents were satisfied.
+recommend | tavsiye etmek | It is recommended that...
+@section Make these statements more cautious (hedging).
+Social media destroys relationships. | Social media may, in some cases, contribute to weaker relationships.
+Young people don't read books. | Young people tend to read fewer books than previous generations.
+This policy will fail. | This policy is likely to face significant challenges.
+Exercise cures depression. | There is evidence to suggest that exercise can help reduce symptoms of depression.
+Everyone wants to work from home. | Many people appear to prefer working from home.
+@section Choose a suitable linker: Furthermore / Nevertheless / Consequently / Conversely / Admittedly / On balance / A case in point is.
+Public transport reduces pollution. ___, it reduces traffic. | Furthermore
+The project was expensive. ___, it was a great success. | Nevertheless
+Prices rose sharply. ___, demand fell. | Consequently
+Some argue cities are lonely. ___, others say they offer more social opportunities. | Conversely
+___, the plan has some weaknesses. However, ... | Admittedly
+___, I believe the advantages outweigh the disadvantages. | On balance
+Many countries invest in cycling. ___ the Netherlands. | A case in point is
+@section Rewrite in a formal, impersonal style.
+We found out that most people liked the new system. | It was found that the majority of respondents were satisfied with the new system.
+I think the company should give workers more training. | It is recommended that the company (should) provide more training for employees.
+Lots of people complained about the canteen. | A significant number of complaints were received regarding the canteen.
+This report wants to look at staff satisfaction. | The aim of this report is to examine staff satisfaction.
+@section Put the essay parts in the correct order (write the letters).
+A) Counter-argument + rebuttal  B) Introduction + thesis  C) Conclusion  D) Body paragraph 1  E) Body paragraph 2 | B, D, E, A, C
+@section Write a topic sentence for a paragraph about each idea.
+Public transport and the environment | One of the most significant benefits of public transport is its positive impact on the environment.
+Cost of university education | The rising cost of university education has become a major concern for many families.
+Remote work and productivity | It has been argued that remote work can lead to higher productivity.
+@reading Model Essay Extract
+It is often argued that governments should invest more in roads than in public transport. While it is true that many people rely on cars, I believe that public transport deserves greater investment.
+Firstly, public transport tends to be more environmentally friendly. A single bus can replace dozens of cars, which consequently reduces both emissions and congestion. A case in point is Copenhagen, where heavy investment in public transport and cycling has significantly improved air quality.
+Admittedly, building new metro lines is extremely expensive. Nevertheless, the long-term savings in healthcare and fuel costs are likely to outweigh the initial investment. On balance, therefore, it would seem that public transport offers the more sustainable solution.
+@q What is the writer's thesis? | Public transport deserves greater investment than roads.
+@q What example does the writer give? | Copenhagen.
+@q What counter-argument is mentioned? | Building new metro lines is extremely expensive.
+@q How does the writer rebut it? | Long-term savings in healthcare and fuel are likely to outweigh the initial cost.
+@q Find two hedging expressions. | "tends to be", "are likely to", "it would seem".
+@oral Give a 1-minute structured answer (intro → 2 points → conclusion)
+Should governments invest more in public transport than in roads? | It's often argued that... Personally, I believe... Firstly... Secondly... On balance...
+Is technology making us less social? | There is some evidence to suggest that... However, it could also be argued that...
+Should unhealthy food be taxed? | This is a complex issue. On the one hand... On the other hand... All things considered...
+Summarise the main findings of a report about your workplace. | The aim of this report was to... It was found that... It is recommended that...
+@speak Give a 3-minute spoken "essay" on one of the topics above, using essay language and at least 3 hedging expressions. Record it.
+@write a) Opinion essay (250–280 words): "Governments should invest more in public transport than in roads." b) Report (200 words): "Improving employee satisfaction in your workplace."
+@claude act as my writing tutor: I will paste my essay; give feedback on structure, cohesion, hedging and register, then ask me to defend my thesis orally while you challenge it.
+@claude You are an examiner; ask me an essay question and let me plan and deliver it orally in 3 minutes, then evaluate my structure and linking.

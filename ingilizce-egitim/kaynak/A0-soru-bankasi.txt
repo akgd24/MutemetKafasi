@@ -1,0 +1,351 @@
+@title A0 Soru Bankası
+
+@topic 0.1 | Alfabe ve Heceleme
+@mc Kolay
+"B" harfi nasıl okunur? || bı || bi || be || bay || b
+"A" harfi nasıl okunur? || a || e || ey || ay || c
+"How do you spell your name?" ne demek? || Adın ne? || Adını nasıl hecelersin? || Kaç yaşındasın? || Nerelisin? || b
+"ef" diye okunan harf hangisi? || F || V || P || H || a
+"M" harfi nasıl okunur? || mı || me || em || am || c
+@mc Orta
+"E" harfi nasıl okunur? || e || i || ay || ey || b
+"I" harfi nasıl okunur? || ı || i || ay || ey || c
+"ci" diye okunan harf hangisi? || J || G || C || Z || b
+"cey" diye okunan harf hangisi? || G || J || Y || C || b
+"ar" diye okunan harf hangisi? || A || R || O || H || b
+@mc Zor
+"dabılyu" diye okunan harf hangisi? || V || U || W || Y || c
+"Y" harfi nasıl okunur? || ye || yi || vay || yu || c
+"kyu" diye okunan harf hangisi? || K || C || Q || U || c
+"ci – ay – ar – el" diye hecelenen kelime hangisi? || GIRL || JIRL || GERL || JEAL || a
+"H" harfi nasıl okunur? || he || eyç || aş || hı || b
+@mc Ultra Zor
+"cey – ey – em" diye hecelenen kelime hangisi? || GEM || JAM || GAM || JEM || b
+"ay – si – i" diye hecelenen kelime hangisi? || ICE || ESE || ISE || ACE || a
+"i – ay – ci – eyç – ti" diye hecelenen kelime hangisi? || EIGHT || IEGHT || AIGHT || EAGHT || a
+"dabılyu – ar – ay – ti – i" diye hecelenen kelime hangisi? || WHITE || WRITE || WAITE || RITE || b
+"Z" harfi İngiliz ve Amerikan İngilizcesinde nasıl okunur? || zed / zi || zi / zed || zet / zi || zed / zed || a
+@fill Kolay
+"C" harfi ___ diye okunur. || si
+"D" harfi ___ diye okunur. || di
+How do you ___ your name? (hecelemek) || spell
+"O" harfi ___ diye okunur. || ou
+İngiliz alfabesinde ___ harf vardır (rakamla yaz). || 26
+@fill Orta
+"E" harfi ___ diye okunur. || i
+"I" harfi ___ diye okunur. || ay
+"G" harfi ___ diye okunur. || ci
+"J" harfi ___ diye okunur. || cey
+"K" harfi ___ diye okunur. || key
+@fill Zor
+"W" harfi ___ diye okunur. || dabılyu
+"Q" harfi ___ diye okunur. || kyu
+"X" harfi ___ diye okunur. || eks
+"U" harfi ___ diye okunur. || yu
+"eyç – ou – yu – es – i" diye hecelenen kelime: ___ || HOUSE
+@fill Ultra Zor
+"kyu – yu – i – i – en" diye hecelenen kelime: ___ || QUEEN
+"cey – yu – ay – si – i" diye hecelenen kelime: ___ || JUICE
+PHONE kelimesini harf okunuşlarıyla hecele: ___ || pi – eyç – ou – en – i
+"ay – ti – i – em" diye hecelenen kelime: ___ || ITEM
+YES kelimesini harf okunuşlarıyla hecele: ___ || vay – i – es
+
+@topic 0.2 | İngilizcenin Sesleri
+@mc Kolay
+"think" kelimesinin başındaki ses hangisi? || t || th || s || f || b
+"sh" (she, fish) Türkçede hangi sese yakındır? || s || ş || ç || z || b
+"ch" (chair) Türkçede hangi sese yakındır? || ş || k || ç || c || c
+"ph" (phone) nasıl okunur? || p || f || h || v || b
+"water" kelimesindeki "w" nasıl okunur? || Türkçe "v" gibi || Dudaklar yuvarlak, "u" ile başlayan ses || "f" gibi || Okunmaz || b
+@mc Orta
+"knife" kelimesinin başındaki harflerden hangisi okunmaz? || k || n || i || f || a
+"write" kelimesinin başındaki harflerden hangisi okunmaz? || w || r || i || t || a
+Uzun "i:" sesi hangi kelimede var? || ship || sheep || sit || fill || b
+"night" kelimesindeki "igh" nasıl okunur? || ig || ay || i || eyg || b
+"station" kelimesinin sonundaki "-tion" nasıl okunur? || tiyon || şın || siyon || çın || b
+@mc Zor
+Hangi çiftte uzun/kısa ses farkı anlamı değiştirir? || cat – cats || live – leave || book – books || go – goes || b
+"this" kelimesindeki "th" nasıl bir sestir? || Sert, titreşimsiz || Yumuşak, titreşimli || "t" sesi || "d" sesi || b
+Hangi kelimede sondaki -e okunmaz ve önceki ünlüyü uzatır? || bed || name || red || ten || b
+"teacher" kelimesinin sonundaki zayıf ses (schwa) en çok hangi Türkçe sese yakındır? || a || e || ı || ö || c
+"sing" kelimesinin sonu nasıl okunur? || "g" net duyulur || "ng" genizden, "g" duyulmaz || "nk" || Sadece "n" || b
+@mc Ultra Zor
+Hangi kelimede "th" sesi YUMUŞAK (titreşimli)? || three || think || mother || thank || c
+Hangi kelime "sheep" ile aynı uzun ünlüye sahip? || live || meet || sit || fish || b
+Hangi kelimede okunmayan harf YOKTUR? || hour || know || wrong || desk || d
+Neden "a hour" değil de "an hour" denir? || "h" okunmaz, kelime ünlü sesle başlar || "h" sert okunur || Kelime çoğuldur || Kural dışı bir yazımdır || a
+Hangi kelimede "w" hiç okunmaz? || water || west || write || work || c
+@fill Kolay
+"fish" kelimesindeki "sh", Türkçedeki ___ sesi gibi okunur. || ş
+"chair" kelimesindeki "ch", Türkçedeki ___ sesi gibi okunur. || ç
+"photo" kelimesindeki "ph", ___ sesi gibi okunur. || f
+"three" kelimesi ___ demektir (rakamla yaz). || 3
+"ship" gemi demektir, "sheep" ise ___ demektir. || koyun
+@fill Orta
+"know" kelimesinin başındaki ___ harfi okunmaz. || k
+"write" kelimesinin başındaki ___ harfi okunmaz. || w
+"night" ve "light" kelimelerindeki "igh" ___ diye okunur. || ay
+"see" ve "tea" kelimelerindeki ünlü, uzun ___ sesidir. || i (i:)
+"station" kelimesinin sonu ___ diye okunur. || şın
+@fill Zor
+"live" yaşamak demektir, "leave" ise ___ demektir. || ayrılmak
+"full" dolu demektir, "fool" ise ___ demektir. || aptal
+"th" sesini çıkarırken dilin ucu ___ arasına konur. || dişlerin
+"time" kelimesindeki sondaki ___ harfi okunmaz. || e
+"food" ve "moon" kelimelerindeki "oo", uzun ___ sesidir. || u (u:)
+@fill Ultra Zor
+"hour" kelimesinde okunmayan harf ___ harfidir. || h
+"knife" kelimesinde okunmayan iki harf ___ ve ___ harfleridir. || k / e
+"wrong" kelimesinin Türkçe harflerle yaklaşık okunuşu: ___ || rong
+"thirteen" kelimesinde vurgu ___ hecededir (ilk / son). || son (thir-TEEN)
+"thirty" kelimesinde vurgu ___ hecededir (ilk / son). || ilk (THIR-ty)
+
+@topic 0.3 | Sayılar
+@mc Kolay
+7 || six || seven || eleven || nine || b
+10 || ten || two || twelve || twenty || a
+3 || tree || three || thirty || third || b
+"five" kaçtır? || 4 || 5 || 15 || 50 || b
+Telefon numarası söylerken 0 nasıl da söylenebilir? || oh || no || o'clock || one || a
+@mc Orta
+13 || thirty || thirteen || threeteen || thirtyteen || b
+40 || fourty || forty || fourteen || fourthy || b
+12 || twelve || twelf || twenty || twoteen || a
+80 || eighteen || eighty || eightty || eigthy || b
+"How old are you?" sorusunun doğru cevabı hangisi? || I'm 30 years. || I'm 30. || I have 30 years. || I am 30 year old. || b
+@mc Zor
+115 || one hundred fifteen and || a hundred and fifteen || hundred fifteen || one hundreds fifteen || b
+3. (üçüncü) || threeth || third || thirth || three || b
+12. (on ikinci) || twelveth || twelfth || twelfe || twelvth || b
+"How many ___?" boşluğa hangisi gelir? || money || water || books || milk || c
+"How much is it?" ne sorar? || Yaş || Fiyat || Saat || Adet || b
+@mc Ultra Zor
+2026 ("and" ile, sayı olarak) || two thousand twenty-six || two thousand and twenty-six || twenty thousand twenty-six || two thousands and twenty-six || b
+1.000.000 || a thousand thousand || a million || a billion || ten hundred thousand || b
+21. (yirmi birinci) || twenty-oneth || twenty-first || twentieth-first || twenty-one || b
+99 || ninety-nine || nineteen-nine || ninty-nine || ninety nineteen || a
+8. (sekizinci) || eightth || eigth || eighth || eighteenth || c
+@fill Kolay
+1 → ___ || one
+2 → ___ || two
+6 → ___ || six
+9 → ___ || nine
+11 → ___ || eleven
+@fill Orta
+14 → ___ || fourteen
+20 → ___ || twenty
+15 → ___ || fifteen
+50 → ___ || fifty
+1. (birinci) → ___ || first
+@fill Zor
+47 → ___ || forty-seven
+99 → ___ || ninety-nine
+2. (ikinci) → ___ || second
+100 → ___ || a hundred / one hundred
+5. (beşinci) → ___ || fifth
+@fill Ultra Zor
+1015 → ___ || a thousand and fifteen / one thousand and fifteen
+909 → ___ || nine hundred and nine
+9. (dokuzuncu) → ___ || ninth
+20. (yirminci) → ___ || twentieth
+3456 → ___ || three thousand four hundred and fifty-six
+
+@topic 0.4 | İlk Kalıplar: Selamlaşma ve Nezaket
+@mc Kolay
+"Hello" ne demek? || Hoşça kal || Merhaba || Teşekkürler || Lütfen || b
+"Thank you" ne demek? || Teşekkür ederim || Özür dilerim || Lütfen || Evet || a
+"Goodbye" ne demek? || Günaydın || Hoşça kal || Merhaba || Nasılsın || b
+"Please" ne demek? || Lütfen || Pardon || Hayır || Evet || a
+"Yes" ne demek? || Hayır || Evet || Belki || Tamam || b
+@mc Orta
+"How are you?" sorusunun cevabı hangisi? || I'm Ali. || I'm fine, thanks. || I'm from Izmir. || Nice to meet you. || b
+"Thank you!" diyene ne dersin? || You're welcome. || Me too. || Goodbye. || Sorry. || a
+"Nice to meet you." diyene ne dersin? || Nice to meet you too. || You're welcome. || Good night. || I'm fine. || a
+Sabah 8'de birini görünce ne dersin? || Good evening || Good morning || Good night || Good afternoon || b
+"Anlamıyorum" İngilizcede hangisidir? || I don't understand. || I not understand. || I no understand. || I am not understand. || a
+@mc Zor
+Saat 15:00'te selamlaşırken ne dersin? || Good morning || Good afternoon || Good night || Good evening || b
+Akşam 20:00'de bir restorana girerken ne dersin? || Good night || Good evening || Good afternoon || Goodbye || b
+Birinin önünden kibarca geçmek için ne dersin? || Sorry || Excuse me || Please || Thanks || b
+"What does 'tired' mean?" ne demek? || "Tired" ne demek? || "Tired" nasıl yazılır? || "Tired" nerede? || "Tired" sever misin? || a
+"Tekrar eder misiniz?" İngilizcede hangisidir? || Can you repeat, please? || Can you again? || Do you repeat? || Repeat me please? || a
+@mc Ultra Zor
+Gece yatmaya giderken ailene ne dersin? || Good evening || Good night || Goodbye evening || Night morning || b
+"Slowly, please." ne zaman söylenir? || Biri çok hızlı konuşunca || Teşekkür ederken || Vedalaşırken || Selamlaşırken || a
+Hangisi doğru? || How do you say "masa" in English? || How you say "masa" in English? || How do you tell "masa" in English? || What do you say "masa" English? || a
+"And you?" ne için kullanılır? || "I'm fine, thanks. And you?" — soruyu karşı tarafa geri sormak için || Vedalaşmak için || Teşekkür etmek için || Özür dilemek için || a
+Birinin ayağına bastın. Ne dersin? || Excuse me! || Sorry! || Please! || You're welcome! || b
+@fill Kolay
+___ morning! (Günaydın!) || Good
+Thank ___! || you
+Nice to ___ you. || meet
+My ___ is Ali. || name
+I'm ___, thanks. (İyiyim, teşekkürler.) || fine
+@fill Orta
+What's ___ name? || your
+You're ___. (Rica ederim.) || welcome
+Can you ___, please? (Tekrar eder misiniz?) || repeat
+I don't ___. (Anlamıyorum.) || understand
+___ me, where is the bank? (Affedersiniz...) || Excuse
+@fill Zor
+Nice to meet you ___. (Ben de memnun oldum.) || too
+How do you ___ "elma" in English? || say
+What ___ "happy" mean? || does
+I'm fine, thanks. And ___? || you
+___, please. (Yavaş lütfen.) || Slowly
+@fill Ultra Zor
+"Hello" yerine kullanılan daha samimi, kısa selam: ___ || Hi
+Akşam bir yere girerken: Good ___. || evening
+Gece yatarken: Good ___. || night
+Kısaca "Görüşürüz!": See ___! || you
+How do you ___ your name? (Adını nasıl hecelersin?) || spell
+
+@topic 0.5 | Temel Kelimeler
+@mc Kolay
+"red" ne demek? || mavi || kırmızı || yeşil || sarı || b
+"Monday" ne demek? || pazartesi || salı || pazar || cuma || a
+"mother" ne demek? || baba || kız kardeş || anne || teyze || c
+"water" ne demek? || süt || su || çay || ekmek || b
+"Kapı" İngilizcede nedir? || window || door || table || chair || b
+@mc Orta
+"Thursday" ne demek? || salı || perşembe || çarşamba || cuma || b
+"Ağustos" İngilizcede nedir? || April || August || October || June || b
+"Kahverengi" İngilizcede nedir? || brown || black || grey || orange || a
+"Kız evlat" İngilizcede nedir? || son || sister || daughter || wife || c
+"___ is your name?" boşluğa hangisi gelir? || What || Where || Who || How || a
+@mc Zor
+"___ is the station? – It's near the bank." || When || Where || Who || Why || b
+"___ is that woman? – She's my aunt." || What || Who || How || Where || b
+Hangisi grubu bozar? || Tuesday || Friday || March || Sunday || c
+Hafta pazartesi başlarsa "Wednesday" kaçıncı gündür? || 2 || 3 || 4 || 5 || b
+"___ is your birthday? – In May." || Where || When || What || Why || b
+@mc Ultra Zor
+Doğru yazılış hangisi? || Febuary || February || Februery || Febrary || b
+Doğru yazılış hangisi? || Wensday || Wednesday || Wendesday || Wednsday || b
+Hangisi doğru? || on monday || on Monday || in Monday || at monday || b
+"How ___ apples?" boşluğa hangisi gelir? || much || many || more || any || b
+Hafta pazartesi başlarsa haftanın son günü hangisidir? || Saturday || Sunday || Monday || Friday || b
+@fill Kolay
+blue = ___ (Türkçe) || mavi
+bread = ___ (Türkçe) || ekmek
+father = ___ (Türkçe) || baba
+sarı = ___ (İngilizce) || yellow
+masa = ___ (İngilizce) || table
+@fill Orta
+Cumartesi = ___ || Saturday
+Haziran = ___ || June
+Erkek kardeş = ___ || brother
+___ are you? – I'm fine. || How
+Anahtar = ___ || key
+@fill Zor
+___ are you sad? – Because it's Monday! || Why
+Monday, Tuesday, ___, Thursday || Wednesday
+January, February, ___, April || March
+Koca (eş) = ___ || husband
+Pencere = ___ || window
+@fill Ultra Zor
+"child" kelimesinin çoğulu: ___ || children
+Aralık = ___ (doğru yazımla) || December
+Ekim = ___ || October
+How ___ is it? – Ten pounds. || much
+Sunday'den önceki gün: ___ || Saturday
+
+@topic 0.6 | İlk Cümle Yapısı: to be (am / is / are)
+@mc Kolay
+I ___ a student. || am || is || are || be || a
+She ___ a doctor. || am || is || are || be || b
+They ___ my friends. || is || am || are || be || c
+"I am" kelimesinin kısaltması hangisi? || Im || I'm || Iam || I'am || b
+___ apple || a || an || the || (boş) || b
+@mc Orta
+We ___ at home. || is || are || am || be || b
+It ___ cold today. || are || is || am || be || b
+He ___ tired. (olumsuz) || isn't || aren't || amn't || not || a
+___ you hungry? || Is || Am || Are || Be || c
+___ university || a || an || the || (boş) || a
+@mc Zor
+"Are you Turkish?" sorusunun kısa olumlu cevabı hangisi? || Yes, I'm. || Yes, I am. || Yes, you are. || Yes, I is. || b
+"Is she your sister?" sorusunun kısa olumsuz cevabı hangisi? || No, she isn't. || No, she not. || No, she aren't. || No, isn't she. || a
+My parents ___ teachers. || is || are || am || be || b
+___ hour || a || an || the || (boş) || b
+Hangisi doğru? || I amn't tired. || I'm not tired. || I not tired. || I no am tired. || b
+@mc Ultra Zor
+Hangisi doğru? || My brother and I is students. || My brother and I are students. || My brother and I am students. || My brother and me is students. || b
+Hangisi doğru? || She is engineer. || She is an engineer. || She a engineer. || She is a engineer. || b
+Hangisi doğru bir sorudur? || Is your keys on the table? || Are your keys on the table? || Am your keys on the table? || Your keys are on the table? || b
+___ honest man || a || an || the || (boş) || b
+The money ___ in my bag. || is || are || am || be || a
+@fill Kolay
+I ___ happy. || am
+You ___ my friend. || are
+He ___ a teacher. || is
+We ___ students. || are
+___ apple || an
+@fill Orta
+She ___ at home. (olumsuz, kısaltma) || isn't
+___ you tired? || Are
+They ___ ready. (olumsuz, kısaltma) || aren't
+It ___ a cat. || is
+___ book || a
+@fill Zor
+___ he Turkish? – Yes, he ___. || Is / is
+___ egg || an
+___ umbrella || an
+I ___ not hungry. || am
+The children ___ at school. || are
+@fill Ultra Zor
+___ hour || an
+___ university || a
+My mother and father ___ retired. || are
+Are you OK? – No, I'm ___. || not
+This is ___ European city. || a
+
+@topic Tekrar | Karışık Tekrar (Haftalık ve Seviye Tekrarı İçin)
+@mc Kolay
+"C" harfi nasıl okunur? || si || ce || ki || ci || a
+6 || sex || six || sixteen || sixty || b
+"Good morning" ne demek? || İyi geceler || Günaydın || İyi akşamlar || Merhaba || b
+"green" ne demek? || yeşil || gri || mavi || sarı || a
+I ___ fine. || is || are || am || be || c
+@mc Orta
+"J" harfi nasıl okunur? || ci || cey || jey || gey || b
+18 || eighty || eighteen || eightteen || eigthteen || b
+"Rica ederim" İngilizcede hangisidir? || Thank you || You're welcome || Please || Sorry || b
+"Friday" ne demek? || cuma || cumartesi || perşembe || pazar || a
+They ___ here. (olumsuz) || isn't || aren't || not || amn't || b
+@mc Zor
+"phone" kelimesindeki "ph" nasıl okunur? || p || f || h || ph || b
+30 || thirteen || thirty || threety || thirdy || b
+"___ is your birthday?" || Who || When || Where || Why || b
+___ orange || a || an || the || (boş) || b
+Can you ___, please? (tekrar) || again || repeat || return || back || b
+@mc Ultra Zor
+"eyç – ay" diye hecelenen kelime hangisi? || HI || HE || HY || AI || a
+4. (dördüncü) || fourth || forth || fourrth || fourd || a
+Hangisi doğru? || She's a nurse. || She's nurse. || She a nurse. || She are a nurse. || a
+Hangi kelimede "w" okunmaz? || window || write || west || wife || b
+Hangi kullanım doğru? || Good night! (sabah karşılaşınca) || Good evening! (akşam bir yere girince) || Good afternoon! (gece yatarken) || Good morning! (akşam karşılaşınca) || b
+@fill Kolay
+8 → ___ || eight
+My ___ is Can. || name
+mavi = ___ || blue
+I ___ a student. || am
+Goodbye = ___ (Türkçe) || hoşça kal
+@fill Orta
+"G" harfi ___ diye okunur. || ci
+16 → ___ || sixteen
+Nice to meet you ___. || too
+___ she your sister? || Is
+Salı = ___ || Tuesday
+@fill Zor
+72 → ___ || seventy-two
+___ engineer || an
+"know" kelimesinde okunmayan harf: ___ || k
+___ are you from? – I'm from Turkey. || Where
+We ___ late. (olumsuz, kısaltma) || aren't
+@fill Ultra Zor
+3. (üçüncü) → ___ || third
+CAT kelimesini harf okunuşlarıyla hecele: ___ || si – ey – ti
+1999 yılı genellikle nasıl söylenir? ___ || nineteen ninety-nine
+___ hour || an
+Pazartesiden sonraki iki gün: ___ ve ___ || Tuesday / Wednesday
