@@ -3,6 +3,7 @@ title: "Doğum Yardımı: Kimler Alır, Nasıl Başvurulur?"
 description: "Memurlara çocuk doğumunda ödenen bir defalık doğum yardımı: şartlar, başvuru, eşlerin ikisi de memursa ne olur ve diğer doğum destekleri."
 date: 2026-12-01T17:40:00Z
 tags: ["Maaş", "Doğum", "Aile"]
+category: "Maaş ve Bütçe"
 ---
 
 Bebeğiniz dünyaya geldi, tebrikler! Bu mutlu olayın memurlar için küçük ama hoş bir maddi karşılığı var: **doğum yardımı.** Ancak birçok memur bu yardımı ya geç alıyor ya da başvurmayı unutuyor.

@@ -3,6 +3,7 @@ title: "Memur Maaşı Sözlüğü: Bordrodaki 50 Terimin Anlamı"
 description: "Gösterge, katsayı, kıst, matrah, kesenek, tahakkuk... Bordronuzda ve mutemetle konuşurken karşılaşacağınız 50 terimi alfabetik olarak açıkladım."
 date: 2026-12-01T13:10:00Z
 tags: ["Maaş", "Sözlük", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Mutemetle konuşurken ya da bordronuza bakarken karşılaştığınız terimler bazen yabancı bir dil gibi gelebilir. Bu sözlükte, kamu maaş ve mali işlemlerinde en sık kullanılan 50 terimi alfabetik sırayla ve sade bir dille açıkladım.

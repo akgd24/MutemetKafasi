@@ -3,6 +3,7 @@ title: "MUHSGK: Muhtasar ve Prim Hizmet Beyannamesi"
 description: "Kamu kurumlarının maaş ödemelerinden kestiği vergi ve primleri bildirdiği MUHSGK beyannamesi: içeriği, süresi, düzeltme ve mutemetin rolü."
 date: 2026-12-01T09:40:00Z
 tags: ["Mutemetlik", "SGK", "Vergi"]
+category: "Maaş ve Bütçe"
 ---
 
 Maaşlar ödendikten sonra mutemetin işi bitmez. Personelden kesilen **gelir vergisi, damga vergisi** ve **SGK primleri,** ilgili kurumlara bildirilmeli ve ödenmelidir. Bu bildirimin aracı **Muhtasar ve Prim Hizmet Beyannamesi**, kısaca **MUHSGK**'dır.

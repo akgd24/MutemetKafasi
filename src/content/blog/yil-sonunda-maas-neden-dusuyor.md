@@ -3,6 +3,7 @@ title: "Yıl Sonuna Doğru Maaşınız Neden Düşüyor? Vergi Dilimi Gerçeği"
 description: "Zam almadığınız hâlde maaşınız her yıl sonbaharda eriyor mu? Suçlu kümülatif vergi matrahı. Nasıl işlediğini örnekle anlattım."
 date: 2026-12-01T21:50:00Z
 tags: ["Maaş", "Vergi", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Ocak ayında maaşınız güzel. Temmuzda zam geliyor, seviniyorsunuz. Ama eylül, ekim, kasım geldiğinde net maaşınız aynı brüt tutara rağmen azalmaya başlıyor. Ve aralık ayında... bir de bakıyorsunuz ki Ocak ayındaki netinizin gerisindesiniz.

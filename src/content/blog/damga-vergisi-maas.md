@@ -3,6 +3,7 @@ title: "Maaşınızdaki Damga Vergisi: Küçük Kalem, Büyük Merak"
 description: "Bordrodaki damga vergisi nedir, nasıl hesaplanır, hangi ödemelerden kesilir? Asgari ücret istisnasının damga vergisine etkisi."
 date: 2026-12-01T15:00:00Z
 tags: ["Vergi", "Maaş", "Bordro"]
+category: "Maaş ve Bütçe"
 ---
 
 Bordronuzdaki kesintiler arasında küçük ama hiç eksik olmayan bir kalem vardır: **damga vergisi.** Gelir vergisi kadar büyük olmadığı için çoğu zaman gözden kaçar, ama "bu ne, neden kesiliyor?" sorusu da sıkça sorulur.

@@ -3,6 +3,7 @@ title: "Ek Ödeme Nedir? 666 Sayılı KHK'nın Maaşınızdaki İzi"
 description: "Memur bordrolarındaki 'ek ödeme' kalemi nereden geliyor? 666 sayılı KHK, oranların belirlenmesi, kesinti hâlleri ve sık sorulan sorular."
 date: 2026-12-01T15:20:00Z
 tags: ["Maaş", "Ek Ödemeler", "Mevzuat"]
+category: "Maaş ve Bütçe"
 ---
 
 Memur bordrolarında, özellikle 2011'den sonra önemi artan bir kalem vardır: **Ek ödeme.** Birçok memur için maaşın kayda değer bir kısmını oluşturur, ama nereden geldiği ve nasıl hesaplandığı genellikle bilinmez.

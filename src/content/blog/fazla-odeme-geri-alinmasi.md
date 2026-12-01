@@ -3,6 +3,7 @@ title: "Hesabınıza Fazla Para Yattıysa: Yersiz Ödemenin Geri Alınması"
 description: "Size fazladan maaş ödendiyse ne olur? Borç nasıl çıkarılır, faiz işler mi, taksitlendirme mümkün mü? Yersiz ödeme sürecinin tamamı."
 date: 2026-12-01T21:10:00Z
 tags: ["Maaş", "Borç", "Mevzuat"]
+category: "Maaş ve Bütçe"
 ---
 
 Bir gün mutemetten bir yazı gelir: *"Geçmiş aylarda size yersiz ödeme yapılmıştır, tutarın iadesi gerekmektedir."* Çoğu insanın ilk tepkisi şaşkınlık, ardından itirazdır: "Ben bir şey yapmadım ki!"

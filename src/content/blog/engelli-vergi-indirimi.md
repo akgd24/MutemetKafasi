@@ -3,6 +3,7 @@ title: "Engellilik Vergi İndirimi: Kimler, Nasıl Yararlanır?"
 description: "Kendisi veya bakmakla yükümlü olduğu kişi engelli olan çalışanlar için gelir vergisi indirimi: dereceler, başvuru, rapor ve maaşa etkisi."
 date: 2026-12-01T18:20:00Z
 tags: ["Vergi", "Maaş", "Haklar"]
+category: "Maaş ve Bütçe"
 ---
 
 Bilinmediği için kullanılmayan haklardan biri **engellilik vergi indirimidir.** Kendisi veya bakmakla yükümlü olduğu bir yakını engelli olan çalışanlar, her ay ödedikleri gelir vergisini önemli ölçüde azaltabilir. Ama bunun için başvuru yapmaları gerekir.

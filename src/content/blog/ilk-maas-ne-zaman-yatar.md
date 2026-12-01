@@ -3,6 +3,7 @@ title: "Memurluğa Yeni Başladınız: İlk Maaşınız Ne Zaman ve Nasıl Yatar
 description: "Göreve başladınız, tebrikler! Peki ilk maaş ne zaman gelir, neden eksik görünür, hangi belgeleri hemen teslim etmelisiniz? Yeni memurlar için rehber."
 date: 2026-12-01T20:30:00Z
 tags: ["Maaş", "Yeni Başlayanlar", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Atama sonuçları açıklandı, evraklar tamamlandı, göreve başladınız. İlk günlerin heyecanı arasında herkesin aklındaki soru aynıdır: **"İlk maaşım ne zaman yatacak?"**

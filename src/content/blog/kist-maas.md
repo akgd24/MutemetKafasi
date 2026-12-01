@@ -3,6 +3,7 @@ title: "Kıst Maaş Nedir? Göreve Başlama ve Ayrılışta Maaş Hesabı"
 description: "Göreve ayın ortasında başladınız ya da ücretsiz izne ayrıldınız: Kıst maaş nasıl hesaplanır, hangi günler sayılır, peşin ödenen maaş ne olur?"
 date: 2026-12-01T16:10:00Z
 tags: ["Maaş", "Bordro", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 "Kıst" kelimesi, mutemetlerin günlük dilinde çok sık geçer ama çalışanlar için genellikle yabancıdır. **Kıst maaş**, bir ayın tamamı için değil, sadece belirli günler için hesaplanan maaştır. Göreve başlama, ayrılma, ücretsiz izin gibi durumlarda devreye girer.

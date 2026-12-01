@@ -3,6 +3,7 @@ title: "Yüksek Lisans Bitirdim: Öğrenim Değişikliği Maaşa Nasıl Yansır?
 description: "Memuriyet sırasında lisans, yüksek lisans veya doktora tamamladınız. Derece-kademe, ek gösterge ve maaş üzerindeki etkisi ile başvuru süreci."
 date: 2026-12-01T18:30:00Z
 tags: ["Maaş", "Kariyer", "Eğitim"]
+category: "Maaş ve Bütçe"
 ---
 
 Mesai sonrası derslere gitmek, hafta sonları tez yazmak... Memuriyet sırasında eğitimine devam eden herkes bunun ne kadar zor olduğunu bilir. İyi haber şu ki, bu emeğin maaşınıza da bir karşılığı olabilir. Ama bu karşılığın gelmesi için **sizin harekete geçmeniz gerekir.**

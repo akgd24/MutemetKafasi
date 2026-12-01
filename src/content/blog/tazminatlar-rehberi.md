@@ -3,6 +3,7 @@ title: "Makam, Görev, Temsil ve Özel Hizmet Tazminatları"
 description: "Memur bordrosundaki tazminat kalemleri ne anlama gelir? Makam, görev, temsil ve özel hizmet tazminatlarının farkları, kimlere ödendiği ve emekliliğe etkisi."
 date: 2026-12-01T15:10:00Z
 tags: ["Maaş", "Tazminat", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Bordronuzda "tazminat" kelimesiyle biten birkaç kalem görebilirsiniz: **makam tazminatı, görev tazminatı, temsil tazminatı, özel hizmet tazminatı...** Adları birbirine benzese de her birinin dayanağı, kimlere ödendiği ve maaş üzerindeki etkisi farklıdır.

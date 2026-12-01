@@ -3,6 +3,7 @@ title: "Enflasyon Farkı Nedir, Maaşınıza Nasıl Yansır?"
 description: "Toplu sözleşmedeki zam enflasyonun altında kalırsa ne olur? Enflasyon farkının hesaplanması, ödenme zamanı ve sık yapılan yanlış anlamalar."
 date: 2026-12-01T21:20:00Z
 tags: ["Maaş", "Zam", "Toplu Sözleşme"]
+category: "Maaş ve Bütçe"
 ---
 
 Temmuz ve ocak aylarında memur maaş zammı konuşulurken mutlaka bir kavram öne çıkar: **enflasyon farkı.** Kimi zaman zammın en büyük kısmını oluşturan bu kalem, aslında maaşınızın enflasyon karşısında erimesini engellemek için tasarlanmış bir güvencedir.

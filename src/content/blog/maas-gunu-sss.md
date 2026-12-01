@@ -3,6 +3,7 @@ title: "Maaş Günü: Sık Sorulan 20 Soru ve Kısa Cevapları"
 description: "Mutemet masasına en çok gelen 20 soruyu kısa ve anlaşılır cevaplarla derledim. Maaş günü, kesintiler, vergi, izinler ve daha fazlası."
 date: 2026-12-01T13:20:00Z
 tags: ["Maaş", "Sık Sorulanlar", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Dört yılı aşkın mutemetlik deneyimimde bazı soruları o kadar çok duydum ki, cevaplarını ezbere biliyorum. Bu yazıda en sık sorulan 20 soruyu ve kısa cevaplarını derledim. Her sorunun ayrıntısı için ilgili yazıya bağlantı verdim.

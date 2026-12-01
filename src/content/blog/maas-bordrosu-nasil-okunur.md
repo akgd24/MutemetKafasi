@@ -3,6 +3,7 @@ title: "Maaş Bordronuzu 5 Dakikada Okuyun: Satır Satır Rehber"
 description: "Bordronuzdaki onlarca kalem ne anlama geliyor? Brütten nete giden yolu bir mutemetin gözünden, satır satır anlattım."
 date: 2026-12-01T22:10:00Z
 tags: ["Maaş", "Bordro", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Her ay maaşınız yattığında telefonunuza bir bildirim düşer ve çoğumuz sadece en alttaki rakama bakarız: **net ödenen.** Peki o rakamın üstündeki onlarca satır ne anlatıyor? Dört yıldır her ay yüzlerce bordro hazırlayan biri olarak şunu rahatlıkla söyleyebilirim: Bordrosunu okuyabilen bir çalışan, hem hatayı ilk fark eden kişi olur hem de "maaşım neden değişti?" sorusunun cevabını kendisi bulur.

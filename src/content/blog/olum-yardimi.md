@@ -3,6 +3,7 @@ title: "Ölüm Yardımı ve Vefat Hâlinde Maaş İşlemleri"
 description: "Memurun kendisinin veya bir aile ferdinin vefatı hâlinde ödenen ölüm yardımı, son maaşın durumu, cenaze giderleri ve ailenin yapması gereken işlemler."
 date: 2026-12-01T17:30:00Z
 tags: ["Maaş", "Aile", "Haklar"]
+category: "Maaş ve Bütçe"
 ---
 
 Bu yazıyı yazmak kolay olmadı. Çünkü mutemetliğin en zor anlarından biri, bir çalışma arkadaşının ya da onun bir yakınının vefatından sonra yapılması gereken işlemlerdir. Ama bu zor zamanlarda ailelerin haklarını bilmesi, en azından maddi konularda yüklerini hafifletir.

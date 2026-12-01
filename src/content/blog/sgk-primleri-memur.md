@@ -3,6 +3,7 @@ title: "Memur Maaşında SGK Primleri: Kim, Ne Kadar Öder?"
 description: "Bordronuzdaki sigorta primleri nasıl hesaplanır? Prime esas kazanç, sigortalı ve işveren payları, 5434 kesenekleri ve sık sorulan sorular."
 date: 2026-12-01T18:10:00Z
 tags: ["SGK", "Maaş", "Emeklilik"]
+category: "Maaş ve Bütçe"
 ---
 
 Bordronuzda kesintiler arasında en büyük kalemlerden biri **sosyal güvenlik primleridir.** Ama bu primlerin nasıl hesaplandığı, hangi kalemlerden kesildiği ve kurumun ne kadar ödediği genellikle bilinmez. Bu yazıda memur maaşındaki SGK primlerini sadeleştirerek anlatıyorum.

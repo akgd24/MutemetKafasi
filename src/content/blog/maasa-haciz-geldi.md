@@ -3,6 +3,7 @@ title: "Maaşınıza Haciz Geldi: İcra Kesintisi Nasıl İşler?"
 description: "Memur maaşının ne kadarı haczedilebilir? Birden fazla icra varsa sıra nasıl işler? Nafaka neden önce gelir? Maaş haczinin bilinmesi gerekenleri."
 date: 2026-12-01T21:00:00Z
 tags: ["Maaş", "İcra", "Hukuk"]
+category: "Maaş ve Bütçe"
 ---
 
 Mutemet masasının en hassas konularından biri **maaş haczidir.** Bir sabah kuruma icra dairesinden bir yazı gelir ve o andan itibaren mutemet, kanunen o çalışanın maaşından kesinti yapmak zorundadır. Çoğu zaman da borçlu kişi, durumu ilk kez bordrosunu görünce öğrenir.

@@ -3,6 +3,7 @@ title: "Kurum Değiştirdim: Maaş Nakil Bildirimi Nedir?"
 description: "Başka bir kuruma atanan memurun maaşının kesintisiz devam etmesini sağlayan belge: maaş nakil bildirimi. İçeriği, önemi ve sık yaşanan sorunlar."
 date: 2026-12-01T16:00:00Z
 tags: ["Maaş", "Tayin", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Başka bir kuruma ya da başka bir şehre atandınız. Yeni kurumunuzda göreve başladınız, ama maaşınız yatmadı. Mutemet size şunu söylüyor: *"Eski kurumunuzdan maaş nakil bildiriminiz gelmedi."*

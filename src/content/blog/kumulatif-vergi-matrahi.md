@@ -3,6 +3,7 @@ title: "Kümülatif Vergi Matrahı Nedir? Kurum Değişince Ne Olur?"
 description: "Bordrodaki en önemli ama en az bilinen rakam: kümülatif vergi matrahı. Nasıl oluşur, kurum değiştirince neden aktarılmalı, aktarılmazsa ne olur?"
 date: 2026-12-01T18:00:00Z
 tags: ["Vergi", "Maaş", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Bordronuzda dikkatinizi çekmeyen ama maaşınızı en çok etkileyen rakamlardan biri **kümülatif vergi matrahıdır.** Bu rakam yanlış olursa, her ay yanlış oranda vergi ödersiniz ve yıl sonunda ya fazla ödemiş ya da borçlu çıkmış olursunuz.

@@ -3,6 +3,7 @@ title: "Ödenek Yoksa Ödeme Yok: Bütçe ve Ödenek Mantığı"
 description: "Kamuda neden ödeneği olmayan bir harcama yapılamaz? Bütçe, ödenek, ödenek aktarması, ödenek üstü harcama yasağı ve mutemedin ödenek takibi."
 date: 2026-12-01T07:40:00Z
 tags: ["Mutemetlik", "Bütçe", "5018"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamuda çalışan her mutemetin bildiği, ama dışarıdan bakanlara şaşırtıcı gelen bir kural vardır: **Paranız olsa bile, ödeneğiniz yoksa harcama yapamazsınız.** Bu yazıda bu kuralın mantığını ve mutemedin günlük işine etkisini anlatıyorum.

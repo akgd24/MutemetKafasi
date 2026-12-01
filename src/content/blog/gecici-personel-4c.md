@@ -3,6 +3,7 @@ title: "Geçici Personel (4/C): Ücret ve Haklar"
 description: "657 sayılı Kanun'un 4/C maddesine göre çalışan geçici personelin ücreti, sosyal hakları, izinleri ve sosyal güvenlik durumu."
 date: 2026-12-01T14:10:00Z
 tags: ["Maaş", "Geçici Personel", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamuda memur ve sözleşmeli personelin yanında, sayıları daha az ama haklarıyla ilgili sorular sıkça gelen bir grup daha vardır: **4/C geçici personel.** Bu yazıda 4/C personelin ücretlerini ve haklarını özetliyorum.

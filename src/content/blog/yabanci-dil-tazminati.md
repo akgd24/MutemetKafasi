@@ -3,6 +3,7 @@ title: "Yabancı Dil Tazminatı: Sınav Puanınız Maaşınıza Nasıl Yansır?"
 description: "YDS veya eşdeğer sınavdan aldığınız puanla maaşınıza eklenen yabancı dil tazminatı: kimler alabilir, puan dereceleri, belge geçerlilik süresi ve başvuru."
 date: 2026-12-01T15:30:00Z
 tags: ["Maaş", "Tazminat", "Kariyer"]
+category: "Maaş ve Bütçe"
 ---
 
 Yabancı dil bilmek kariyer için her zaman bir avantajdır. Ama kamuda bu avantajın **doğrudan maaşa yansıyan** bir karşılığı da olabilir: **yabancı dil tazminatı.** Ne yazık ki birçok memur bu haktan ya habersiz ya da yanlış bilgiye sahip.

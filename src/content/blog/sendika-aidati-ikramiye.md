@@ -3,6 +3,7 @@ title: "Sendika Aidatı ve Toplu Sözleşme İkramiyesi"
 description: "Sendika üyeliğinin bordroya etkisi: aidat kesintisi, toplu sözleşme ikramiyesi (sendika ödeneği), üyelik ve sendika değiştirme süreçleri."
 date: 2026-12-01T16:40:00Z
 tags: ["Maaş", "Sendika", "Toplu Sözleşme"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamu görevlilerinin önemli bir kısmı bir sendikaya üyedir. Sendika üyeliği, bordroda iki kalemle kendini gösterir: Kesintiler tarafında **sendika aidatı**, ödemeler tarafında **toplu sözleşme ikramiyesi** (sendika ödeneği). Bu yazıda her ikisini de anlatıyorum.

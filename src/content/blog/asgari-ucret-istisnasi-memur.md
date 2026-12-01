@@ -3,6 +3,7 @@ title: "Asgari Ücret Vergi İstisnası Memur Maaşına Nasıl Yansır?"
 description: "2022'den beri tüm ücretlilere uygulanan asgari ücret gelir ve damga vergisi istisnası memur maaşında nasıl görünür, neden her ay farklı çıkar?"
 date: 2026-12-01T20:40:00Z
 tags: ["Maaş", "Vergi", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 2022 yılından itibaren Türkiye'de ücret vergilendirmesinde önemli bir değişiklik yapıldı: **Asgari ücrete isabet eden gelir vergisi ve damga vergisi, tüm ücretliler için istisna** kapsamına alındı. Bu düzenleme sadece asgari ücretlileri değil, memurlar dahil tüm ücretlileri ilgilendiriyor.

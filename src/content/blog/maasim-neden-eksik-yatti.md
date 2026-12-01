@@ -3,6 +3,7 @@ title: "Maaşım Neden Eksik Yattı? En Sık 12 Sebep"
 description: "Maaş günü beklediğinizden az para mı yattı? Panik yapmadan önce bu 12 sebebe göz atın; çoğunun basit bir açıklaması var."
 date: 2026-12-01T22:00:00Z
 tags: ["Maaş", "Bordro", "Sık Sorulanlar"]
+category: "Maaş ve Bütçe"
 ---
 
 Ayın 15'i. Telefon titriyor, banka bildirimi geliyor ve rakam... beklediğinizden az. Mutemet masasına en sık gelen soru budur: **"Maaşım neden eksik yattı?"**

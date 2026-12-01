@@ -3,6 +3,7 @@ title: "Vekâlet Aylığı: Kime, Ne Zaman Ödenir?"
 description: "Bir üst görevi vekâleten yürüten memura ödenen vekâlet aylığı: şartlar, süre, hesaplama ve vekâlet sona erdiğinde yapılacak işlemler."
 date: 2026-12-01T15:40:00Z
 tags: ["Maaş", "Ek Ödemeler", "Mevzuat"]
+category: "Maaş ve Bütçe"
 ---
 
 Müdürünüz emekli oldu, yerine henüz atama yapılmadı ve size **vekâleten** müdürlük görevi verildi. Daha fazla sorumluluk, daha fazla iş... Peki daha fazla maaş? Bu sorunun cevabı **vekâlet aylığı**dır.

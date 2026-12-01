@@ -3,6 +3,7 @@ title: "Lojman Kirası Maaştan Nasıl Kesilir?"
 description: "Kamu konutunda oturan memurlar için kira bedeli, yakıt ve yönetim giderleri, kesinti usulü, oturma süresi ve lojmandan çıkışta yapılacaklar."
 date: 2026-12-01T15:50:00Z
 tags: ["Maaş", "Lojman", "Kesintiler"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamu konutları, yani lojmanlar, özellikle büyük şehirlerde yüksek kira fiyatları karşısında memurlar için önemli bir imkân. Lojmanda oturmanın bir bedeli de var: **lojman kirası**, her ay maaştan kesilir. Bu yazıda bu kesintinin nasıl işlediğini anlatıyorum.

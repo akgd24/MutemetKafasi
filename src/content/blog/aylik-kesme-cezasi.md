@@ -3,6 +3,7 @@ title: "Aylıktan Kesme Cezası Nasıl Uygulanır?"
 description: "657 sayılı Kanun'daki aylıktan kesme cezası: hangi fiillere verilir, oranı nedir, maaştan nasıl kesilir, itiraz ve affın etkisi."
 date: 2026-12-01T17:50:00Z
 tags: ["Maaş", "Disiplin", "Mevzuat"]
+category: "Maaş ve Bütçe"
 ---
 
 Memurların disiplin cezaları arasında maaşı doğrudan etkileyen bir ceza vardır: **aylıktan kesme.** Bu yazıda bu cezanın ne olduğunu, maaştan nasıl kesildiğini ve hukuki süreçleri anlatıyorum. Amacım bir disiplin konusunu yargılamak değil, cezanın maaşa nasıl yansıdığını açıklamak.

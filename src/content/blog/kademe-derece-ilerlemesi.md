@@ -3,6 +3,7 @@ title: "Kademe ve Derece İlerlemesi Maaşınıza Ne Kazandırır?"
 description: "Her yıl bir kademe, her üç kademede bir derece... Memurların derece-kademe sistemi nasıl işler, maaşa etkisi ne kadar, nelere dikkat etmek gerekir?"
 date: 2026-12-01T18:40:00Z
 tags: ["Maaş", "Kariyer", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Memur bordrolarında gördüğünüz "8/3" gibi rakamlar, aslında maaşınızın iskeletidir. Bu rakamlar **derece** ve **kademenizi** gösterir. Her yıl bir adım ilerlemesi gereken bu sistem, bazen gözden kaçar ve maaşınızı yıllarca etkiler.

@@ -3,6 +3,7 @@ title: "Maaş Promosyonu: Bankalar Neden Para Veriyor, Hakkınızı Nasıl Alır
 description: "Kurumunuz maaş ödemelerini bir bankaya taşıdığında size neden para ödenir? Promosyon anlaşmalarının işleyişi, dağıtımı ve dikkat edilmesi gerekenler."
 date: 2026-12-01T21:40:00Z
 tags: ["Maaş", "Promosyon", "Sık Sorulanlar"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamuda çalışanların en çok konuştuğu konulardan biri, birkaç yılda bir gündeme gelen **maaş promosyonudur.** "Bu yıl hangi banka ne veriyor?", "Bizim kurum neden daha az aldı?", "Yeni başladım, ben de alabilecek miyim?" gibi sorular mutemet masasında sıkça duyulur.

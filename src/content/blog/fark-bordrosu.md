@@ -3,6 +3,7 @@ title: "Geriye Dönük Ödemeler ve Fark Bordroları"
 description: "Maaşınızda geçmişe dönük bir artış oldu: Fark bordrosu nasıl hazırlanır, vergi hangi aya göre hesaplanır, neden ayrı bir ödeme olarak yatar?"
 date: 2026-12-01T13:40:00Z
 tags: ["Maaş", "Bordro", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Hesabınıza maaş gününden farklı bir tarihte, açıklaması "fark" olan bir ödeme yattı. Ya da maaşınızla birlikte "fark bordrosu" diye ayrı bir döküm geldi. Bu ödeme nereden çıktı?

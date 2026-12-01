@@ -3,6 +3,7 @@ title: "Sözleşmeli Personel (4/B) Ücretleri: Memurdan Farkları"
 description: "657 sayılı Kanun'un 4/B maddesine göre çalışan sözleşmeli personelin ücreti nasıl belirlenir? Brüt sözleşme ücreti, ek ödeme, aile yardımı, izinler ve kadroya geçiş."
 date: 2026-12-01T14:30:00Z
 tags: ["Maaş", "Sözleşmeli Personel", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamuda çalışan herkes "memur" değildir. Önemli bir grup, **657 sayılı Devlet Memurları Kanunu'nun 4/B maddesine** göre çalışan **sözleşmeli personeldir.** Aynı kurumda, aynı odada, benzer işler yapan sözleşmeli personel ile memurun maaşları farklı mantıkla hesaplanır.

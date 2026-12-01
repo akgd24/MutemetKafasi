@@ -3,6 +3,7 @@ title: "Ayrıntılı Harcama Programı ve Ödenek Gönderme Belgesi"
 description: "Bütçe ödenekleri yıl içinde nasıl kullanılabilir hâle gelir? Ayrıntılı harcama programı, ayrıntılı finansman programı ve ödenek gönderme belgesinin mutemet için anlamı."
 date: 2026-12-01T07:20:00Z
 tags: ["Mutemetlik", "Bütçe", "5018"]
+category: "Maaş ve Bütçe"
 ---
 
 Yılın başında kurumunuzun bütçesi kabul edildi. Ama bu, ödeneğin tamamının ilk günden kullanılabileceği anlamına gelmez. Ödeneklerin yıl içinde nasıl ve ne zaman kullanılabileceğini belirleyen iki önemli belge vardır: **Ayrıntılı harcama programı** ve **ödenek gönderme belgesi.**

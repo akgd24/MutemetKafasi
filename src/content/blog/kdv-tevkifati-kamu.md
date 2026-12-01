@@ -3,6 +3,7 @@ title: "Kamuda KDV Tevkifatı: Mutemet İçin Temel Bilgiler"
 description: "Kamu kurumlarının belirlenmiş alıcı olarak yaptığı KDV tevkifatı nedir, hangi alımlarda uygulanır, nasıl hesaplanır ve beyan edilir?"
 date: 2026-12-01T10:20:00Z
 tags: ["Mutemetlik", "Vergi", "KDV"]
+category: "Maaş ve Bütçe"
 ---
 
 Kamu kurumlarında mal ve hizmet alımlarının ödemesinde mutemetlerin en çok zorlandığı konulardan biri **KDV tevkifatıdır.** Hangi alımda tevkifat yapılacak, oran ne olacak, fatura nasıl düzenlenmeli? Bu yazıda konunun temellerini anlatıyorum.
