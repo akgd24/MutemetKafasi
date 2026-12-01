@@ -1,0 +1,91 @@
+---
+title: "Memur Maaşında SGK Primleri: Kim, Ne Kadar Öder?"
+description: "Bordronuzdaki sigorta primleri nasıl hesaplanır? Prime esas kazanç, sigortalı ve işveren payları, 5434 kesenekleri ve sık sorulan sorular."
+date: 2026-12-01T18:10:00Z
+tags: ["SGK", "Maaş", "Emeklilik"]
+---
+
+Bordronuzda kesintiler arasında en büyük kalemlerden biri **sosyal güvenlik primleridir.** Ama bu primlerin nasıl hesaplandığı, hangi kalemlerden kesildiği ve kurumun ne kadar ödediği genellikle bilinmez. Bu yazıda memur maaşındaki SGK primlerini sadeleştirerek anlatıyorum.
+
+## Önce sistemi belirleyin: 5434 mü, 5510 mu?
+
+Memurların sosyal güvenlik kesintileri, tabi oldukları sisteme göre farklıdır:
+
+- **1 Ekim 2008'den önce** memur olanlar: Büyük ölçüde **5434 sayılı Emekli Sandığı Kanunu**,
+- **1 Ekim 2008'den sonra** memur olanlar: **5510 sayılı Kanun'un 4/1-c** bendi.
+
+Bu ayrımı [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu) yazısında ayrıntılı anlattım. Burada her iki sistemin bordrodaki yansımasına bakıyoruz.
+
+## 5510'a tabi memurlarda primler
+
+### Prime esas kazanç
+
+5510'a tabi memurlarda primler, **prime esas kazanç** üzerinden hesaplanır. Prime esas kazanç; aylık, ek gösterge, taban aylık, kıdem aylığı, yan ödeme, tazminatlar, ek ödeme gibi **kanunda sayılan** kalemlerden oluşur.
+
+Her ödeme prime esas kazanca dahil değildir. Örneğin bazı sosyal nitelikli ödemeler (aile yardımı gibi) prim hesabına girmeyebilir. Hangi kalemlerin dahil olduğu kanunda ve SGK düzenlemelerinde belirlenmiştir.
+
+### Prim oranları
+
+5510'a tabi memurlar için iki temel prim vardır:
+
+**1. Malullük, yaşlılık ve ölüm (MYÖ) sigortası primi**
+- Sigortalı payı: **%9**
+- İşveren payı: **%11**
+- Toplam: **%20**
+
+**2. Genel sağlık sigortası (GSS) primi**
+- Sigortalı payı: **%5**
+- İşveren payı: **%7,5**
+- Toplam: **%12,5**
+
+Sizin maaşınızdan kesilen, **sigortalı payları toplamı (%14)**'tür. İşveren payları (%18,5) ise kurum tarafından ödenir ve sizin netinizden düşmez, ama bordroda bilgi olarak gösterilir.
+
+> Oranlar mevzuat değişiklikleriyle güncellenebilir; güncel oranları bordronuzdan veya SGK'dan teyit edin.
+
+### Prime esas kazanç üst sınırı
+
+5510'da prime esas kazancın bir **üst sınırı** vardır. Bu sınır, asgari ücretin belirli bir katı olarak belirlenir. Kazancınız bu sınırı aşarsa, aşan kısım için prim kesilmez.
+
+## 5434'e tabi memurlarda kesenekler
+
+5434'e tabi memurlarda kesinti mantığı farklıdır:
+
+- **Emekli keseneği** (memur payı),
+- **Kurum karşılığı** (kurum payı),
+- Bazı ek kesenekler (örneğin artış farkı keseneği gibi),
+- **Genel sağlık sigortası primi.**
+
+Kesenekler, **emeklilik derece/kademesi** ve ek gösterge gibi unsurlardan oluşan **keseneğe esas aylık** üzerinden hesaplanır. Bu yüzden 5434'e tabi memurların kesenek tutarları, 5510'daki prim tutarlarından farklı bir mantıkla belirlenir.
+
+## Primler vergiyi nasıl etkiler?
+
+Sigortalı payı olarak ödediğiniz primler, **gelir vergisi matrahından düşülür.** Yani:
+
+1. Brüt maaş − Sigortalı prim payları = Vergi matrahı (diğer indirimlerden önce)
+2. Vergi matrahı üzerinden gelir vergisi hesaplanır.
+
+Bu nedenle prim kesintisi aynı zamanda vergiyi de azaltır.
+
+## İşsizlik sigortası primi var mı?
+
+**Memurlardan işsizlik sigortası primi kesilmez.** İşsizlik sigortası, 4/1-a kapsamındaki (hizmet akdiyle çalışan) sigortalılar için geçerlidir. Kamu işçilerinin bordrosunda bu prim bulunur. Bakınız: [Kamu işçisi bordrosu](/blog/kamu-iscisi-bordrosu).
+
+## Primler nereye gider?
+
+Kurumunuz her ay, memur primlerini SGK'ya bildirir ve öder. Bu bildirim, **Muhtasar ve Prim Hizmet Beyannamesi (MUHSGK)** aracılığıyla yapılır. Bakınız: [MUHSGK](/blog/muhsgk).
+
+Primlerinizin doğru yatırılıp yatırılmadığını **e-Devlet üzerinden SGK hizmet dökümünüzü** kontrol ederek görebilirsiniz.
+
+## Sık sorulan sorular
+
+**Ek ders ücretinden prim kesilir mi?** Kural olarak hayır. Bakınız: [Ek ders ücreti](/blog/ek-ders-ucreti-hesaplama).
+
+**Ücretsiz izindeyken prim yatar mı?** Hayır. Bakınız: [Ücretsiz izin](/blog/ucretsiz-izin-maas-emeklilik).
+
+**Raporluyken prim yatar mı?** Hastalık izni aylıklı izin olduğundan, prim ödenmeye devam eder.
+
+## Son söz
+
+SGK primleri, bugün maaşınızdan kesilen ama yarın emekli aylığınız ve sağlık güvenceniz olarak size dönen kalemlerdir. Primlerinizin doğru hesaplandığından ve eksiksiz yatırıldığından emin olmak, geleceğinizi güvence altına almanın bir parçasıdır.
+
+> *Bu yazı genel bilgilendirme amaçlıdır. Güncel oranlar ve sınırlar için SGK düzenlemelerini esas alın.*
