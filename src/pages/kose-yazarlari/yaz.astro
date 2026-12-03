@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+// Netlify Forms: gönderiler Netlify panelinde "Forms > kose-yazisi" altında toplanır.
+// E-posta bildirimi için Netlify'da: Site configuration > Notifications > Emails and webhooks >
+// Form submission notifications > "kose-yazisi" formu için e-posta adresi eklenir.
+---
+<Base title="Sen de yaz" description="MutemetKafası Köşe Yazarları bölümüne yazı gönder. Gönderilen yazılar onaydan sonra yayımlanır.">
+  <div class="narrow section">
+    <p class="eyebrow">Köşe Yazarları</p>
+    <h1>Sen de yaz</h1>
+    <p class="lede muted">Bu bölüm herkese açık. Kamu maliyesi, bordro, mevzuat, iş hayatı ya da gündem üzerine söylemek istediğin bir şey varsa yaz, gönder. Her yazı okunur; <strong>onaylanan yazılar adınla birlikte yayımlanır.</strong></p>
+
+    <div class="steps">
+      <div><span>1</span><strong>Yaz ve gönder</strong><small>Formu doldur, yazını gönder.</small></div>
+      <div><span>2</span><strong>İnceleme</strong><small>Yazın e-postayla bana ulaşır ve okunur.</small></div>
+      <div><span>3</span><strong>Yayın</strong><small>Onaylanırsa Köşe Yazarları'nda yayımlanır.</small></div>
+    </div>
+
+    <form name="kose-yazisi" method="POST" action="/kose-yazarlari/tesekkurler" data-netlify="true" netlify-honeypot="bot-field" class="form card">
+      <input type="hidden" name="form-name" value="kose-yazisi" />
+      <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
+
+      <div class="row">
+        <label>Ad Soyad (yazının altında görünür)<input name="ad_soyad" required maxlength="80" autocomplete="name" /></label>
+        <label>E-posta (yayımlanmaz)<input type="email" name="email" required autocomplete="email" /></label>
+      </div>
+      <label><span>Unvan / kısa tanıtım <span class="opt">(isteğe bağlı)</span></span><input name="unvan" maxlength="120" placeholder="Örn. Maaş mutemeti, emekli öğretmen, muhasebeci…" /></label>
+      <label>Yazının başlığı<input name="baslik" required maxlength="140" /></label>
+      <label><span>Kısa özet <span class="opt">(1–2 cümle)</span></span><textarea name="ozet" rows="2" required maxlength="300"></textarea></label>
+      <label>Yazı<textarea name="yazi" rows="16" required minlength="300" placeholder="Yazını buraya yaz. Paragraflar arasında bir satır boşluk bırakabilirsin."></textarea></label>
+
+      <label class="check"><input type="checkbox" name="kurallar" value="kabul" required /> Yazının bana ait olduğunu, aşağıdaki kurallara uyduğunu ve yayından önce incelenip gerektiğinde düzeltilebileceğini kabul ediyorum.</label>
+      <label class="check"><input type="checkbox" name="kvkk" value="kabul" required /> Ad soyadımın yazıyla birlikte yayımlanmasına ve e-posta adresimin yalnızca bu yazıyla ilgili iletişim için kullanılmasına izin veriyorum.</label>
+
+      <button class="btn" type="submit">Yazımı gönder</button>
+    </form>
+
+    <section class="rules">
+      <h2>Yazım kuralları</h2>
+      <ul>
+        <li>Hakaret, nefret söylemi, ayrımcılık ve kişilik haklarına saldırı içeren yazılar yayımlanmaz.</li>
+        <li>Başkalarının kişisel bilgilerini (ad, T.C. kimlik no, maaş, adres vb.) paylaşma.</li>
+        <li>Başka bir yerden kopyalanmış ya da telif hakkı başkasına ait metin gönderme; alıntı yapıyorsan kaynağını belirt.</li>
+        <li>Mevzuat bilgisi veriyorsan dayanağını (kanun, madde, tarih) yazmaya özen göster.</li>
+        <li>Reklam ve tanıtım amaçlı yazılar yayımlanmaz.</li>
+        <li>Yazıda yazım ve düzen düzeltmeleri yapılabilir; anlamı değiştirecek bir düzenleme gerekiyorsa sana sorulur.</li>
+        <li>Yayımlanan yazıların sorumluluğu yazarına aittir ve MutemetKafası'nın görüşlerini yansıtmayabilir.</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .eyebrow { color: var(--accent); }
+  .lede { font-size: 1.1rem; margin: 0 0 28px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .steps div { display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .steps span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
+  .steps small { color: var(--muted); }
+  .form { gap: 16px; }
+  .form:hover { transform: none; border-color: var(--border); }
+  .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  textarea { resize: vertical; line-height: 1.6; }
+  .check { flex-direction: row !important; align-items: flex-start; gap: 10px !important; font-weight: 400 !important; color: var(--muted); }
+  .check input { width: auto; margin-top: 4px; flex-shrink: 0; }
+  .form .btn { align-self: flex-start; }
+  .rules { margin-top: 36px; }
+  .rules h2 { font-size: 1.25rem; }
+  .rules li { margin: 6px 0; color: var(--muted); }
+  @media (max-width: 600px) { .steps, .row { grid-template-columns: 1fr; } }
+</style>

@@ -52,3 +52,39 @@ collections:
       - { label: Etiketler, name: tags, widget: list, default: [] }
       - { label: Taslak, name: draft, widget: boolean, default: false, required: false }
       - { label: Yorumun, name: body, widget: markdown }
+
+  # Köşe yazarları: Formdan gelen ve ONAYLADIĞIN yazıyı yayınlamak için önce yazarı (bir kez), sonra yazıyı ekle.
+  - name: yazarlar
+    label: Köşe Yazarları
+    label_singular: Yazar
+    folder: src/content/yazarlar
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}} — {{role}}"
+    fields:
+      - { label: Ad Soyad, name: name, widget: string }
+      - { label: Unvan / uzmanlık, name: role, widget: string, required: false }
+      - { label: Kısa tanıtım (1-2 cümle), name: bio, widget: text }
+      - { label: Fotoğraf, name: photo, widget: image, required: false }
+      - { label: Sıra (küçük olan önce), name: order, widget: number, default: 100, value_type: int }
+      - { label: Taslak (yayında gizli), name: draft, widget: boolean, default: false, required: false }
+      - { label: Hakkında (isteğe bağlı), name: body, widget: markdown, required: false }
+
+  - name: kose-yazilari
+    label: Köşe Yazıları
+    label_singular: Köşe Yazısı
+    folder: src/content/kose-yazilari
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{author}} — {{date | date('DD.MM.YYYY')}}"
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Kısa özet, name: description, widget: text }
+      - { label: Tarih, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Yazar, name: author, widget: relation, collection: yazarlar, value_field: "{{slug}}", search_fields: [name], display_fields: [name] }
+      - { label: Etiketler, name: tags, widget: list, default: [] }
+      - { label: Kapak görseli, name: cover, widget: image, required: false }
+      - { label: Taslak (yayında gizli), name: draft, widget: boolean, default: false, required: false }
+      - { label: Yazı, name: body, widget: markdown }

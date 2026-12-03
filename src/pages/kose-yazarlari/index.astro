@@ -14,14 +14,19 @@ const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2
   <div class="container section">
     <p class="eyebrow">Köşe Yazarları</p>
     <h1>Farklı kalemlerden, imzalı yazılar</h1>
-    <p class="muted lede">Kamu maliyesi, bordro, mevzuat ve gündem üzerine; alanında deneyimli yazarların kendi bakış açılarıyla kaleme aldığı köşe yazıları.</p>
+    <p class="muted lede">Kamu maliyesi, bordro, mevzuat ve gündem üzerine imzalı yazılar. Bu bölüm herkese açık: Sen de yazabilirsin, onaylanan yazılar adınla yayımlanır.</p>
+
+    <a class="write" href="/kose-yazarlari/yaz">
+      <span><strong>Sen de yaz</strong><small>Yazını gönder; incelendikten sonra adınla birlikte burada yayımlansın.</small></span>
+      <span class="btn">Yazı gönder →</span>
+    </a>
 
     {authors.length === 0 ? (
       <section class="soon" aria-labelledby="soon-title">
         <span class="badge">Hazırlanıyor</span>
         <h2 id="soon-title">Köşe yazarlarımız çok yakında burada</h2>
         <p>Bu bölüm yeni açılıyor. İlk köşe yazarlarımızla birlikte yazılar da burada yayımlanacak.</p>
-        <p>Bu bölümde yazmak ister misin? Kısa bir tanıtım ve yazmak istediğin konularla <a href="/iletisim">iletişim sayfasından</a> bana ulaşabilirsin.</p>
+        <p>İlk köşe yazısını sen yazmak ister misin? <a href="/kose-yazarlari/yaz">Yazını buradan gönderebilirsin.</a></p>
       </section>
     ) : (
       <>
@@ -70,6 +75,9 @@ const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2
 <style>
   .eyebrow { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   h1 { text-wrap: balance; }
+  .write { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px 24px; margin-bottom: 36px; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); text-decoration: none; }
+  .write strong { display: block; font-size: 1.15rem; }
+  .write small { color: var(--on-brand-muted); font-size: .92rem; }
   .lede { max-width: 62ch; margin-bottom: 32px; }
   .soon { max-width: 640px; padding: 28px; border: 1px dashed var(--border); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
   .soon h2 { margin: 0; font-size: 1.35rem; }
