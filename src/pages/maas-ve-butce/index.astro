@@ -14,11 +14,29 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
     <h1>{cat.name}</h1>
     <p class="muted lede">{cat.description} Hepsi 2026 parametreleriyle hazırlandı.</p>
 
+    <a class="tool" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
+      <div>
+        <span class="kicker">Yeni · Hesap aracı</span>
+        <h2>Ocak 2027 Zam Hesaplayıcı</h2>
+        <p class="muted">Kasım enflasyonuyla memur, memur emeklisi ve SSK/Bağ-Kur emeklisinin ocak zammı. Aralık tahminini girin, yeni maaşınızı görün.</p>
+      </div>
+      <span class="btn">Hesapla →</span>
+    </a>
+
     <a class="tool" href="/maas-ve-butce/hesaplayici">
       <div>
         <span class="kicker">Hesap aracı</span>
         <h2>Maaş ve Bütçe Hesaplayıcı</h2>
         <p class="muted">Brüt maaşını yaz, 12 ayın netini ve kesintilerin nereye gittiğini gör. Bütçe planlayıcıyla netini kalemlere böl, 50/30/20 kuralıyla karşılaştır.</p>
+      </div>
+      <span class="btn">Hesapla →</span>
+    </a>
+
+    <a class="tool" href="/maas-ve-butce/hesaplayici#netten-brute">
+      <div>
+        <span class="kicker">Hesap aracı</span>
+        <h2>Netten Brüte Hesaplama</h2>
+        <p class="muted">Eline geçmesini istediğin net ücreti yaz; bunu sağlayan brüt ücreti, SGK ve vergi kesintileriyle birlikte gör.</p>
       </div>
       <span class="btn">Hesapla →</span>
     </a>

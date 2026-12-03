@@ -380,6 +380,10 @@ h2{font-size:1.05rem;margin:0}
 
   $('amount').value = store.get('maas-amount', '50000');
   if (dir !== 'bn' && dir !== 'nb') dir = 'bn';
+  // #netten-brute / #brutten-nete bağlantılarıyla açılış yönü seçilebilir.
+  const yon = (location.hash || hostHash()).slice(1);
+  if (yon === 'netten-brute' && dir !== 'nb') { dir = 'nb'; $('amount').value = '40000'; }
+  if (yon === 'brutten-nete') dir = 'bn';
   renderMaas();
   loadBudget(); renderRows(); renderBudget();
   show((location.hash || hostHash()).slice(1));

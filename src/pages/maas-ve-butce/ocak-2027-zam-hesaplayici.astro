@@ -1,0 +1,188 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Ocak 2027 zam hesabı. Yeni ay verisi açıklandığında yalnızca AYLIK dizisini güncellemek yeterli.
+// Kaynak: TÜİK TÜFE aylık değişim oranları (Temmuz–Kasım 2026, 3 Aralık 2026 itibarıyla).
+const AYLIK = [
+  { ay: 'Temmuz', oran: 1.78 },
+  { ay: 'Ağustos', oran: 1.84 },
+  { ay: 'Eylül', oran: 1.84 },
+  { ay: 'Ekim', oran: 2.58 },
+  { ay: 'Kasım', oran: 1.11 },
+];
+const TEMMUZ_ZAMMI = 7;      // 2026 ikinci yarı toplu sözleşme zammı (%)
+const OCAK_TS_ZAMMI = 5;     // 2027 birinci yarı toplu sözleşme zammı (%)
+
+let k = 1;
+const satirlar = AYLIK.map((m) => { k *= 1 + m.oran / 100; return { ...m, kumulatif: (k - 1) * 100 }; });
+const bes = (k - 1) * 100;
+const fark = (k / (1 + TEMMUZ_ZAMMI / 100) - 1) * 100;
+const memur = (k / (1 + TEMMUZ_ZAMMI / 100) * (1 + OCAK_TS_ZAMMI / 100) - 1) * 100;
+const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+<Base title="Ocak 2027 Zam Hesaplayıcı" description="Kasım enflasyonuyla memur, memur emeklisi ve SSK/Bağ-Kur emeklisi için Ocak 2027 zam oranını hesaplayın; aralık enflasyonu senaryosunu kendiniz girin.">
+  <div class="container section">
+    <a href="/maas-ve-butce" class="back">← Maaş ve Bütçe</a>
+    <p class="eyebrow">Hesap aracı · 3 Aralık 2026 verisiyle</p>
+    <h1>Ocak 2027 zam hesaplayıcı</h1>
+    <p class="muted lede">Temmuz–Kasım enflasyonu açıklandı; aralık verisi 3 Ocak'ta gelecek. Aralık için bir tahmin girin, memur ve emekli zammını ve yeni maaşınızı anında görün.</p>
+
+    <div class="cards">
+      <div class="kpi"><span>Temmuz–Kasım enflasyonu</span><strong>%{f(bes)}</strong><small>5 aylık, bileşik</small></div>
+      <div class="kpi"><span>Enflasyon farkı (şimdilik)</span><strong>%{f(fark)}</strong><small>Temmuz zammı %{TEMMUZ_ZAMMI}'yi aşan kısım</small></div>
+      <div class="kpi hl"><span>Memur zammı (en az)</span><strong>%{f(memur)}</strong><small>%{OCAK_TS_ZAMMI} toplu sözleşme + enflasyon farkı</small></div>
+      <div class="kpi"><span>SSK / Bağ-Kur emeklisi (en az)</span><strong>%{f(bes)}</strong><small>6 aylık enflasyon kadar</small></div>
+    </div>
+
+    <div class="grid2">
+      <section class="panel" aria-labelledby="h-hesap">
+        <h2 id="h-hesap">Kendi hesabınızı yapın</h2>
+        <label>Aralık 2026 aylık enflasyon tahmini (%)
+          <input id="aralik" type="number" step="0.05" min="-2" max="10" value="1.00" inputmode="decimal" />
+        </label>
+        <div class="chips" role="group" aria-label="Hazır senaryolar">
+          <button type="button" data-v="0.80">%0,80</button>
+          <button type="button" data-v="1.00">%1,00</button>
+          <button type="button" data-v="1.20">%1,20</button>
+          <button type="button" data-v="1.50">%1,50</button>
+        </div>
+        <div class="seg" role="group" aria-label="Maaş türü">
+          <button type="button" id="tNet" aria-pressed="true">Net maaş</button>
+          <button type="button" id="tBrut" aria-pressed="false">Brüt maaş</button>
+        </div>
+        <label><span id="maasLbl">Şu anki net maaşınız (TL, isteğe bağlı)</span>
+          <input id="maas" type="number" min="0" step="100" placeholder="Örn. 55000" inputmode="numeric" />
+        </label>
+        <label>Grup
+          <select id="grup">
+            <option value="memur">Memur / memur emeklisi</option>
+            <option value="ssk">SSK / Bağ-Kur emeklisi</option>
+          </select>
+        </label>
+        <p class="note muted">Hesaplar tarayıcınızda yapılır, hiçbir veri gönderilmez.</p>
+      </section>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-sonuc">
+        <h2 id="h-sonuc">Sonuç</h2>
+        <dl>
+          <div><dt>Temmuz–Aralık enflasyonu</dt><dd id="o6">–</dd></div>
+          <div><dt>Enflasyon farkı</dt><dd id="ofark">–</dd></div>
+          <div class="big"><dt id="lzam">Ocak 2027 zammı</dt><dd id="ozam">–</dd></div>
+          <div id="satirMaas" hidden><dt id="lmaas">Yeni net maaş (yaklaşık)</dt><dd id="omaas">–</dd></div>
+          <div id="satirArtis" hidden><dt>Aylık artış</dt><dd id="oartis">–</dd></div>
+        </dl>
+        <p class="note muted" id="notNet">Net maaş tahmini, zammın netinize aynı oranda yansıdığı varsayımıyla yapılır. Vergi dilimi, sabit tutarlı ödemeler ve kesintiler nedeniyle gerçek net artış farklı olabilir. Ocak'ta vergi matrahı sıfırlandığı için net artış çoğu zaman bu tahminden yüksek görünür.</p>
+        <p class="note muted" id="notBrut" hidden>Brüt maaş tahmini, zam oranının katsayıya bağlı tüm kalemlere uygulandığı varsayımıyla yapılır; katsayıya bağlı olmayan sabit tutarlı ödemeler varsa gerçek brüt artış biraz daha düşük olur.</p>
+        <p class="note"><a href="/maas-ve-butce/hesaplayici#netten-brute">Netten brüte ayrıntılı hesap →</a></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="h-aylik">
+      <h2 id="h-aylik">Aylık enflasyon (TÜFE)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ay (2026)</th><th>Aylık</th><th>Temmuz'dan bu yana birikimli</th></tr></thead>
+          <tbody>
+            {satirlar.map((s) => <tr><td>{s.ay}</td><td>%{f(s.oran)}</td><td>%{f(s.kumulatif)}</td></tr>)}
+            <tr class="muted-row"><td>Aralık</td><td>3 Ocak 2027'de açıklanacak</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel how" aria-labelledby="h-nasil">
+      <h2 id="h-nasil">Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li><strong>6 aylık enflasyon:</strong> Temmuz–Aralık aylık oranları toplanmaz, çarpılır: (1 + temmuz) × (1 + ağustos) × … − 1.</li>
+        <li><strong>Enflasyon farkı:</strong> (1 + 6 aylık enflasyon) ÷ (1 + %{TEMMUZ_ZAMMI}) − 1. Temmuz zammını aşan kısım.</li>
+        <li><strong>Memur zammı:</strong> (1 + enflasyon farkı) × (1 + %{OCAK_TS_ZAMMI}) − 1. Toplu sözleşmedeki ocak zammına eklenir.</li>
+        <li><strong>SSK / Bağ-Kur emeklisi:</strong> 6 aylık enflasyon oranında artış.</li>
+      </ol>
+      <p class="muted">Ayrıntılı anlatım: <a href="/blog/enflasyon-farki-nedir">Enflasyon farkı nedir?</a> · <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı ve zammı nasıl hesaplanır?</a></p>
+    </section>
+
+    <p class="muted small">Rakamlar 3 Aralık 2026 itibarıyla TÜİK verilerine dayanır ve bilgi amaçlıdır. Kesin oranlar aralık enflasyonu açıklandıktan ve ilgili kararlar yayımlandıktan sonra belli olur.</p>
+  </div>
+</Base>
+
+<script define:vars={{ k, TEMMUZ_ZAMMI, OCAK_TS_ZAMMI }}>
+  const $ = (id) => document.getElementById(id);
+  const pct = (n) => '%' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tl = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' TL';
+  let tur = 'net';
+  function setTur(t) {
+    tur = t;
+    $('tNet').setAttribute('aria-pressed', String(t === 'net'));
+    $('tBrut').setAttribute('aria-pressed', String(t === 'brut'));
+    $('maasLbl').textContent = t === 'net' ? 'Şu anki net maaşınız (TL, isteğe bağlı)' : 'Şu anki brüt maaşınız (TL, isteğe bağlı)';
+    $('notNet').hidden = t !== 'net'; $('notBrut').hidden = t !== 'brut';
+    hesapla();
+  }
+  function hesapla() {
+    const a = parseFloat(String($('aralik').value).replace(',', '.')) || 0;
+    const k6 = k * (1 + a / 100);
+    const fark = k6 / (1 + TEMMUZ_ZAMMI / 100) - 1;
+    const memur = (1 + fark) * (1 + OCAK_TS_ZAMMI / 100) - 1;
+    const ssk = k6 - 1;
+    const grup = $('grup').value;
+    const zam = grup === 'ssk' ? ssk : memur;
+    $('o6').textContent = pct(ssk * 100);
+    $('ofark').textContent = grup === 'ssk' ? 'Uygulanmaz' : pct(Math.max(fark, 0) * 100);
+    $('lzam').textContent = grup === 'ssk' ? 'SSK / Bağ-Kur emekli zammı' : 'Memur zammı (Ocak 2027)';
+    $('ozam').textContent = pct(zam * 100);
+    const m = parseFloat($('maas').value);
+    const var_ = m > 0;
+    $('satirMaas').hidden = !var_; $('satirArtis').hidden = !var_;
+    $('lmaas').textContent = tur === 'net' ? 'Yeni net maaş (yaklaşık)' : 'Yeni brüt maaş (yaklaşık)';
+    if (var_) { $('omaas').textContent = tl(m * (1 + zam)); $('oartis').textContent = '+' + tl(m * zam); }
+    document.querySelectorAll('.chips button').forEach((b) => b.classList.toggle('on', Math.abs(parseFloat(b.dataset.v) - a) < 0.001));
+  }
+  $('tNet').addEventListener('click', () => setTur('net'));
+  $('tBrut').addEventListener('click', () => setTur('brut'));
+  ['aralik', 'maas', 'grup'].forEach((id) => $(id).addEventListener('input', hesapla));
+  document.querySelectorAll('.chips button').forEach((b) => b.addEventListener('click', () => { $('aralik').value = b.dataset.v; hesapla(); }));
+  hesapla();
+</script>
+
+<style>
+  .back { display: inline-block; margin-bottom: 16px; text-decoration: none; }
+  .lede { font-size: 1.1rem; max-width: 720px; margin: 0 0 28px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+  .kpi { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .kpi span { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .kpi strong { font-size: 2rem; letter-spacing: -0.02em; color: var(--brand-2); line-height: 1.15; }
+  :root[data-theme='dark'] .kpi strong { color: #93c5fd; }
+  .kpi small { color: var(--muted); font-size: .8rem; }
+  .kpi.hl { background: var(--brand); border-color: var(--brand); }
+  .kpi.hl span, .kpi.hl small { color: var(--on-brand-muted); }
+  .kpi.hl strong { color: #fb923c; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .panel { padding: 24px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 20px; }
+  .grid2 .panel { margin-bottom: 0; }
+  .panel h2 { margin: 0 0 16px; font-size: 1.2rem; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem; margin-bottom: 14px; }
+  select { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 12px; }
+  .seg button { font: inherit; font-size: .9rem; font-weight: 600; padding: 6px 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 16px; }
+  .chips button { font: inherit; font-size: .88rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .chips button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .result dl { margin: 0; }
+  .result dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .result dt { color: var(--muted); }
+  .result dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .result .big dt { color: var(--text); font-weight: 700; }
+  .result .big dd { font-size: 1.6rem; color: var(--accent); }
+  .note { font-size: .85rem; margin: 14px 0 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .muted-row td { color: var(--muted); font-style: italic; }
+  .how ol { margin: 0 0 12px; padding-left: 20px; }
+  .how li { margin: 6px 0; }
+  .small { font-size: .85rem; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
+</style>
