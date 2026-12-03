@@ -3,6 +3,7 @@ title: "Doğum Borçlanması: Emekliliği Öne Çekmenin Yolu"
 description: "Kadın memurlar için doğum borçlanması: kaç çocuk için, ne kadar süre, şartlar, maliyet hesabı ve borçlanmanın emekliliğe gerçek etkisi."
 date: 2026-12-01T16:20:00Z
 tags: ["Emeklilik", "Doğum", "SGK"]
+category: "Emeklilik ve SGK"
 ---
 
 Çocuk sahibi olduktan sonra bir süre çalışmaya ara veren kadınların aklındaki sorulardan biri şudur: "Bu süreler emekliliğimden mi gidecek?" Cevap: **Doğum borçlanması** ile bu sürelerin bir kısmını emekliliğinize ekleyebilirsiniz.

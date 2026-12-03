@@ -3,6 +3,7 @@ title: "Genel Sağlık Sigortası ve Bakmakla Yükümlü Olunan Kişiler"
 description: "Eşiniz, çocuklarınız ve anne-babanız sizin sağlık güvencenizden yararlanabilir mi? Bakmakla yükümlü olunan kişi şartları, yaş sınırları ve kayıt."
 date: 2026-12-01T14:50:00Z
 tags: ["SGK", "Sağlık", "Aile"]
+category: "Haklar ve İzinler"
 ---
 
 Memur olarak sağlık güvencesine sahipsiniz. Peki eşiniz, çocuklarınız, anne ve babanız? Onlar da sizin üzerinizden sağlık hizmetlerinden yararlanabilir mi? Cevap: **Evet, belirli şartlarla.** Bu kişilere **bakmakla yükümlü olunan kişiler** denir.

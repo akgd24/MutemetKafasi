@@ -3,7 +3,7 @@ title: "Aile Yardımı Ödeneği: Eş ve Çocuk Yardımının Kuralları"
 description: "Eşiniz çalışmıyorsa ve çocuklarınız varsa maaşınıza aile yardımı eklenir. Kimler alır, yaş sınırları ne, eşler aynı kurumda çalışıyorsa ne olur?"
 date: 2026-12-01T20:50:00Z
 tags: ["Maaş", "Aile Yardımı", "Rehber"]
-category: "Maaş ve Bütçe"
+category: "Haklar ve İzinler"
 ---
 
 Memur maaşının en "insani" kalemlerinden biri **aile yardımı ödeneğidir.** Çalışmayan eşi ve çocukları olan memura, ailesinin geçimine katkı olarak ödenir. Ancak bu kalem, aynı zamanda en çok **yersiz ödeme** çıkan kalemlerden biridir. Çünkü aile durumundaki değişiklikler çoğu zaman zamanında bildirilmez.

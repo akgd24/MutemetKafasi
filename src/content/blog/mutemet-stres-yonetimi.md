@@ -3,6 +3,7 @@ title: "Mutemet ve Stres: Maaş Gününe Sakin Girmek"
 description: "Sorumluluk, zaman baskısı ve sürekli sorular... Mutemetliğin stresini yönetmek için sahadan pratik öneriler."
 date: 2026-12-01T06:10:00Z
 tags: ["Mutemetlik", "Kişisel", "İş Hayatı"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlik, dışarıdan bakıldığında sakin bir masa işi gibi görünür. Ama içeriden bakınca durum farklıdır: Her ay sabit bir son tarih (maaş günü), yüzlerce kişinin parası, hata yapma korkusu, bitmeyen sorular ve sürekli değişen mevzuat.

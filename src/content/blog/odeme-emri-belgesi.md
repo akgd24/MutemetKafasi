@@ -3,6 +3,7 @@ title: "Ödeme Emri Belgesi ve Ekleri: Mutemetin Temel Belgesi"
 description: "Kamuda her ödemenin anahtarı olan ödeme emri belgesi: içeriği, imzalar, eklenmesi gereken belgeler ve muhasebe biriminden iade almamak için ipuçları."
 date: 2026-12-01T11:40:00Z
 tags: ["Mutemetlik", "Harcama Süreci", "Belgeler"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda bir maaş, bir fatura, bir yolluk ya da bir avans... Hangi ödeme olursa olsun, muhasebe biriminin kapısından geçmek için bir anahtar gerekir: **Ödeme emri belgesi.** Mutemetin hazırladığı belgelerin büyük çoğunluğu, sonunda bu belgeye bağlanır.

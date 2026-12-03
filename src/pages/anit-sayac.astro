@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsItem from '../components/NewsItem.astro';
+import HelpLines from '../components/HelpLines.astro';
+import { getNews, formatDate } from '../utils';
+
+// Bu sayfa, "Kadına Şiddet" kategorisindeki haberlerden kendiliğinden oluşur.
+// Yeni bir Anıt Sayaç verisi için haberler klasörüne etiketinde "Anıt Sayaç" olan bir haber eklemek yeterli.
+const news = (await getNews()).filter((n) => n.data.category === 'Kadına Şiddet');
+const latest = news.find((n) => n.data.tags.includes('Anıt Sayaç'));
+---
+<Base title="Anıt Sayaç" description="Türkiye'de erkek şiddeti sonucu hayatını kaybeden kadınları anan Anıt Sayaç verileri, kadın cinayetlerine ilişkin haberler ve yardım hatları.">
+  <section class="hero">
+    <div class="narrow">
+      <p class="eyebrow">Anıt Sayaç</p>
+      <h1>Unutmamak için sayıyoruz</h1>
+      <p class="lede">
+        <a href="https://anitsayac.com" target="_blank" rel="noopener">Anıt Sayaç</a>, Türkiye'de erkek şiddeti
+        sonucu hayatını kaybeden kadınları 2008'den bu yana tek tek kayıt altına alan dijital bir anıttır.
+        Her sayının arkasında bir isim, bir hayat ve yarım kalmış bir hikâye var. Bu sayfada Anıt Sayaç
+        verilerini ve kadına yönelik şiddete ilişkin haberleri bir arada tutuyorum.
+      </p>
+    </div>
+  </section>
+
+  <div class="narrow section">
+    {latest && (
+      <a class="latest" href={`/haberler/${latest.id}`}>
+        <span class="kicker">Son veri · {formatDate(latest.data.date)}</span>
+        <strong>{latest.data.title}</strong>
+        <span class="muted">{latest.data.summary}</span>
+        <span class="go">Haberin tamamı →</span>
+      </a>
+    )}
+    <p class="note muted">
+      Rakamlar, ilgili haberin yayımlandığı tarihteki verilere dayanır. Güncel sayı ve hayatını kaybeden
+      kadınların isimleri için <a href="https://anitsayac.com" target="_blank" rel="noopener">Anıt Sayaç'ın kendi sitesine</a> bakın.
+    </p>
+
+    <HelpLines />
+
+    <div class="section-head"><h2>Kadına şiddet haberleri</h2><a href="/haberler">Tüm haberler →</a></div>
+    {news.length
+      ? news.map((n) => <NewsItem item={n} />)
+      : <p class="muted">Henüz haber eklenmedi.</p>}
+  </div>
+</Base>
+<style>
+  .hero { background: var(--anit-soft); border-bottom: 1px solid var(--border); padding: 56px 0 40px; }
+  .eyebrow { color: var(--anit); font-weight: 700; margin: 0 0 8px; letter-spacing: .02em; }
+  .hero h1 { margin-bottom: 12px; }
+  .lede { font-size: 1.1rem; margin: 0; }
+  .lede a { color: var(--anit); }
+  .latest { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--anit);
+    text-decoration: none; color: var(--text); }
+  .latest:hover { border-color: var(--anit); }
+  .latest strong { font-size: 1.3rem; line-height: 1.3; }
+  .kicker { color: var(--anit); font-weight: 600; font-size: .85rem; }
+  .go { color: var(--anit); font-weight: 600; font-size: .95rem; margin-top: 4px; }
+  .note { font-size: .9rem; margin: 14px 0 0; }
+  .note a { color: var(--anit); }
+  .section-head { margin-top: 40px; }
+</style>

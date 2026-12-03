@@ -3,6 +3,7 @@ title: "Bir Önceki Ayla Karşılaştırma Tekniği: Hatayı Göndermeden Bulmak
 description: "Bordro kontrolünün en etkili yöntemi: bu ayı geçen ayla karşılaştırmak. Neye bakılır, hangi sapmalar normaldir, hangileri alarm işaretidir?"
 date: 2026-12-01T08:30:00Z
 tags: ["Mutemetlik", "Kontrol", "Bordro"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlikte bana en çok fayda sağlayan tek bir alışkanlık söylemem gerekirse, cevabım şu olurdu: **Bordroyu göndermeden önce bir önceki ayla karşılaştırmak.**

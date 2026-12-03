@@ -3,6 +3,7 @@ title: "Ek Ders Ücreti Nasıl Hesaplanır?"
 description: "Öğretmenler ve öğretim elemanları için ek ders ücretinin hesaplanması: gösterge, katsayı, artırımlı ücretler, vergi ve sık yapılan hatalar."
 date: 2026-12-01T19:50:00Z
 tags: ["Ek Ödemeler", "Ek Ders", "Rehber"]
+category: "Maaş ve Bütçe"
 ---
 
 Öğretmenlerin ve öğretim elemanlarının maaşının önemli bir bölümü **ek ders ücretinden** oluşur. Ama ek ders ücreti, maaştan farklı bir mantıkla hesaplanır, farklı zamanlarda ödenir ve farklı kesintilere tabidir. Bu yüzden "ek dersim neden az geldi?" sorusu mutemet masasının daimi sorularındandır.

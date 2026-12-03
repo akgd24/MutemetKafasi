@@ -3,6 +3,7 @@ title: "Doğum İzni, Süt İzni ve Yarım Gün Çalışma: Maaşa Etkileri"
 description: "Memur anneler ve babalar için doğum izni, babalık izni, süt izni ve yarım gün çalışma hakkı: süreler, maaşa etkisi ve başvuru süreci."
 date: 2026-12-01T19:20:00Z
 tags: ["İzin", "Doğum", "Aile"]
+category: "Haklar ve İzinler"
 ---
 
 Bir bebeğin dünyaya gelişi, hayatın en güzel olaylarından biri. Ama bu güzel olayın arkasında, memur anne ve babaların bilmesi gereken bir dizi izin hakkı ve maaş kuralı var. Bu yazıda bu hakları ve maaşınıza etkilerini derledim.

@@ -3,6 +3,7 @@ title: "İç Kontrol ve Mutemet: Hatayı Kaynağında Durdurmak"
 description: "5018 sayılı Kanun'daki iç kontrol sistemi, ön mali kontrol, kamu iç kontrol standartları ve mutemetin günlük işinde iç kontrolü nasıl uygulayacağı."
 date: 2026-12-01T09:10:00Z
 tags: ["Mutemetlik", "İç Kontrol", "Kontrol"]
+category: "Mutemet Rehberi"
 ---
 
 "İç kontrol" kavramı, ilk duyulduğunda soyut ve bürokratik gelebilir. Ama aslında her mutemetin her gün yaptığı bir şeydir: Bordroyu göndermeden önce kontrol etmek, faturayı ödemeye bağlamadan önce incelemek, bir değişikliği belgeye dayandırmak... Bunların hepsi iç kontrolün parçalarıdır.

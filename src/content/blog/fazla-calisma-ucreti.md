@@ -3,6 +3,7 @@ title: "Memura Fazla Mesai Ücreti Ödenir mi?"
 description: "İşçilerden farklı olarak memurlarda fazla çalışma ücreti istisnai bir durumdur. Hangi şartlarda ödenir, nasıl hesaplanır, fazla çalışma karşılığı izin."
 date: 2026-12-01T17:20:00Z
 tags: ["Ek Ödemeler", "Fazla Mesai", "Mevzuat"]
+category: "Maaş ve Bütçe"
 ---
 
 Özel sektörde çalışan bir arkadaşınız fazla mesai ücretinden bahsettiğinde, kamu çalışanlarının çoğu acı acı gülümser. Çünkü memurlar için fazla çalışma ücreti, **kural değil, istisnadır.** Ama bu "hiç ödenmez" anlamına da gelmez.

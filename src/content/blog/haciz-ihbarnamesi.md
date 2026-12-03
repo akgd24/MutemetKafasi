@@ -3,6 +3,7 @@ title: "Haciz İhbarnamesine Cevap Verme Rehberi"
 description: "İcra dairesinden gelen maaş haciz müzekkeresi ve İİK 89. madde haciz ihbarnameleri: farkları, cevap süreleri, cevabın içeriği ve süresinde cevap vermemenin riskleri."
 date: 2026-12-01T07:10:00Z
 tags: ["Mutemetlik", "İcra", "Hukuk"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetin masasına düşen resmî yazılar arasında en dikkatli ele alınması gerekenlerden biri, **icra dairelerinden gelen yazılardır.** Bunlara süresinde ve doğru cevap verilmemesi, kurum ve görevli açısından ciddi sonuçlar doğurabilir.

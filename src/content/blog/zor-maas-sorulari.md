@@ -3,6 +3,7 @@ title: "Zor Maaş Sorularına Nasıl Cevap Veriyorum?"
 description: "Öfkeli bir personel, anlaşılmayan bir kesinti, bilmediğiniz bir soru... Mutemetin iletişim becerileri ve zor konuşmalar için pratik yaklaşımlar."
 date: 2026-12-01T08:20:00Z
 tags: ["Mutemetlik", "İletişim", "Deneyim"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetliğin teknik kısmını öğrenmek zaman alır. Ama bence daha zor olan, **insanlarla konuşma** kısmıdır. Maaşı eksik yatan, borç yazısı alan ya da bir kesintiyi anlamayan biriyle konuşmak, hesap yapmaktan çok daha fazla beceri gerektirir.

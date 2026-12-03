@@ -3,6 +3,7 @@ title: "Mutemetlikte Dijitalleşme ve Gelecek"
 description: "Kâğıt bordrolardan KBS'ye, e-Faturadan otomatik kontrollere... Mutemetlik nasıl değişti, nereye gidiyor ve bu değişime nasıl hazırlanmalı?"
 date: 2026-12-01T05:50:00Z
 tags: ["Mutemetlik", "Dijital", "Gelecek"]
+category: "Mutemet Rehberi"
 ---
 
 Kıdemli meslektaşlarımın anlattıklarını dinlediğimde, mutemetliğin son yirmi yılda ne kadar değiştiğini görüyorum. Elle yazılan bordrolar, hesap makinesiyle yapılan vergi hesapları, kâğıt üzerinde taşınan ödeme belgeleri... Bugün bunların büyük kısmı ekranlarda, sistemlerde ve veri tabanlarında.

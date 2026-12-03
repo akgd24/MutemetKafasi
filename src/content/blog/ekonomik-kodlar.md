@@ -3,7 +3,7 @@ title: "Ekonomik Kodlar: Kamu Harcamalarının Adresi"
 description: "Analitik bütçe sınıflandırmasında ekonomik kodlar nedir, nasıl okunur, en sık kullanılan kodlar hangileridir ve yanlış kod seçiminin sonuçları."
 date: 2026-12-01T07:30:00Z
 tags: ["Mutemetlik", "Bütçe", "Harcama Süreci"]
-category: "Maaş ve Bütçe"
+category: "Mutemet Rehberi"
 ---
 
 Bir ödeme emri belgesine baktığınızda, rakamlardan oluşan uzun bir kod dizisi görürsünüz. Bu kodlar, harcamanın **kimin, hangi amaçla, hangi kaynaktan ve ne için** yapıldığını gösterir. Bunlardan mutemedin en çok ilgilendiği kısım **ekonomik kodlardır.**

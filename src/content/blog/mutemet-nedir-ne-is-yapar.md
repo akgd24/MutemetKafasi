@@ -3,6 +3,7 @@ title: "Mutemet Nedir, Ne İş Yapar? Kamuda Mutemetliğin Kısa Rehberi"
 description: "Mutemet kimdir, hangi işleri yürütür, iş akışı nasıl işler ve bu görevi yaparken nelere dikkat etmek gerekir? Sahadan bir mutemetin gözüyle anlattım."
 date: 2026-12-01
 tags: ["Mutemetlik", "Kamu Mali İşlemleri", "Rehber"]
+category: "Mutemet Rehberi"
 featured: true
 ---
 

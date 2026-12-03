@@ -3,6 +3,7 @@ title: "Bir Mutemetin Ay Takvimi: Ayın 1'inden 30'una"
 description: "Mutemetlik bir ritim işidir. Maaş hazırlığından SGK bildirimine, ek derslerden avans kapanışına kadar bir ayın gün gün nasıl geçtiğini anlattım."
 date: 2026-12-01T12:40:00Z
 tags: ["Mutemetlik", "Planlama", "Deneyim"]
+category: "Mutemet Rehberi"
 ---
 
 İnsanlar mutemetlerin sadece ayın 15'inden önce yoğun olduğunu düşünür. Gerçekte mutemetlik, her ayın her gününe yayılmış bir ritimdir. Bu yazıda kendi çalışma takvimimi paylaşıyorum. Kurumdan kuruma farklılık gösterse de genel akış benzerdir.

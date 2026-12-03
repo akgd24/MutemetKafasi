@@ -3,6 +3,7 @@ title: "Mal Bildirimi: Memurların Unuttuğu Yükümlülük"
 description: "Kamu görevlilerinin mal bildirimi yükümlülüğü: kimler verir, ne zaman verilir, nelerin bildirilmesi gerekir ve vermemenin sonuçları."
 date: 2026-12-01T14:00:00Z
 tags: ["Mevzuat", "Yükümlülükler", "Rehber"]
+category: "Haklar ve İzinler"
 ---
 
 Kamu görevlilerinin pek çoğu, göreve başlarken bir mal bildirimi formu doldurduğunu hatırlar. Ama sonrası? Çoğu kişi **mal bildiriminin periyodik olarak yenilenmesi** gerektiğini unutur. Bu yazıda bu yükümlülüğü hatırlatmak istiyorum.

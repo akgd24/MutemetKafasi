@@ -3,6 +3,7 @@ title: "Mutemetlikte En Sık Yapılan 15 Hata (ve Nasıl Önlenir)"
 description: "Yıllar içinde kendi masamda ve meslektaşlarımda gördüğüm en yaygın 15 mutemetlik hatası; her biri için basit bir önleme yöntemi."
 date: 2026-12-01T13:00:00Z
 tags: ["Mutemetlik", "Kontrol", "Deneyim"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlikte hata yapmamak mümkün değil. Ama aynı hatayı ikinci kez yapmamak mümkün. Bu yazıda yıllar içinde kendi masamda yaptığım, meslektaşlarımda gördüğüm ve denetim raporlarında sıkça karşılaştığım 15 hatayı ve bunları önlemek için kullandığım basit yöntemleri paylaşıyorum.

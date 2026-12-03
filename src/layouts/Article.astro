@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import { formatDate, slugify } from '../utils';
 import Comments from '../components/Comments.astro';
 import { categoryHref } from '../site.config';
+import HelpLines from '../components/HelpLines.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
@@ -31,15 +32,7 @@ const shareText = encodeURIComponent(p.title);
     {p.cover && <img src={p.cover} alt="" class="cover" />}
     <div class="prose"><slot /></div>
     {p.kind === 'haber' && p.category === 'Kadına Şiddet' && (
-      <aside class="help" aria-label="Şiddete uğruyorsan ya da tanık oluyorsan">
-        <strong>Şiddete uğruyorsan ya da tanık oluyorsan yalnız değilsin</strong>
-        <ul>
-          <li><b>112</b> Acil Çağrı · <b>155</b> Polis · <b>156</b> Jandarma</li>
-          <li><b>ALO 183</b> Aile, Kadın, Çocuk ve Engelli Sosyal Destek Hattı</li>
-          <li><b>KADES</b>: İçişleri Bakanlığının Kadın Destek Uygulaması; telefondaki uygulama mağazalarından ücretsiz indirilebilir.</li>
-          <li><a href="https://morcati.org.tr" target="_blank" rel="noopener">Mor Çatı Kadın Sığınağı Vakfı</a>: danışmanlık ve sığınak desteği</li>
-        </ul>
-      </aside>
+      <HelpLines />
     )}
     {p.source && (
       <p class="source">Kaynak: {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener" target="_blank">{p.source}</a> : p.source}</p>
@@ -72,10 +65,6 @@ const shareText = encodeURIComponent(p.title);
   header { margin: 20px 0 28px; }
   header h1 { margin-top: 10px; }
   .cover { margin-bottom: 24px; }
-  .help { margin: 28px 0; padding: 18px 20px; border-radius: var(--radius); background: var(--news-soft); border: 1px solid var(--border); font-size: .95rem; }
-  .help strong { display: block; margin-bottom: 6px; }
-  .help ul { margin: 0; padding-left: 18px; }
-  .help li { margin: 4px 0; }
   .source { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
   .share { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 28px 0; font-size: .9rem; }
   .copy { font: inherit; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; color: var(--text); cursor: pointer; }

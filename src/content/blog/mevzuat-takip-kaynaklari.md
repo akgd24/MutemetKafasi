@@ -3,6 +3,7 @@ title: "Mevzuat Takibi İçin Kaynaklar: Mutemetin Okuma Listesi"
 description: "Değişen mevzuatı kaçırmamak için mutemetin takip etmesi gereken resmî kaynaklar, temel mevzuat listesi ve pratik takip yöntemleri."
 date: 2026-12-01T07:00:00Z
 tags: ["Mutemetlik", "Mevzuat", "Kaynaklar"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlikte en sık duyduğum cümlelerden biri: "Bu kural değişmiş miydi?" Katsayılar, vergi dilimleri, gündelikler, limitler, oranlar... Her yıl, hatta yıl içinde defalarca değişir. Değişikliği kaçıran bir mutemet, farkında olmadan hatalı işlem yapabilir.

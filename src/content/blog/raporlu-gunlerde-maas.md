@@ -3,7 +3,7 @@ title: "Rapor Aldım, Maaşımdan Kesinti Olur mu?"
 description: "Hastalık raporu aldığınızda maaşınızın hangi kalemleri etkilenir? Ek ödeme kesintisi, istisnalar ve raporların maaşa ne zaman yansıdığı."
 date: 2026-12-01T19:40:00Z
 tags: ["Maaş", "İzin", "Rapor"]
-category: "Maaş ve Bütçe"
+category: "Haklar ve İzinler"
 ---
 
 "Hocam, rapor aldım, maaşımdan kesinti olacak mı?" Bu soruyu duymadığım hafta yok gibi. Cevap çoğu zaman şu: **Aylığınızdan değil, ama ek ödemenizden kesinti olabilir.** Gelin ayrıntısına bakalım.

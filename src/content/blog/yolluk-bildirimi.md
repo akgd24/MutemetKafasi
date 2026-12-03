@@ -3,6 +3,7 @@ title: "Yolluk Bildirimi Nasıl Doldurulur?"
 description: "Yurt içi geçici görev yolluğu bildirimi formunun alan alan doldurulması, eklenecek belgeler, sık yapılan hatalar ve mutemetin kontrol noktaları."
 date: 2026-12-01T06:30:00Z
 tags: ["Yolluk", "Harcırah", "Belgeler"]
+category: "Yolluk ve Harcırah"
 ---
 
 Görevden döndünüz ve elinizde bir form var: **Yurt içi geçici görev yolluğu bildirimi.** Bu form, harcırahınızın hesaplanmasının temelidir. Doğru doldurulmazsa ya ödemeniz gecikir ya da eksik alırsınız.

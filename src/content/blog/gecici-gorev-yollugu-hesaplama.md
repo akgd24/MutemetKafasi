@@ -3,6 +3,7 @@ title: "Geçici Görev Yolluğu Nasıl Hesaplanır? Örnekli Anlatım"
 description: "Görevlendirmeyle başka bir şehre gittiniz. Gündelik, yol gideri, konaklama ve yerel ulaşım nasıl hesaplanır? 6245 sayılı Harcırah Kanunu'na göre adım adım."
 date: 2026-12-01T20:10:00Z
 tags: ["Yolluk", "Harcırah", "Rehber"]
+category: "Yolluk ve Harcırah"
 ---
 
 Bir eğitim, toplantı, denetim ya da sınav görevi için başka bir şehre gönderildiniz. Döndükten sonra karşınıza bir form çıkar: **yurt içi geçici görev yolluğu bildirimi.** Bu formu doğru doldurmak ve hakkınız olan tutarı eksiksiz almak için geçici görev yolluğunun nasıl hesaplandığını bilmek gerekir.

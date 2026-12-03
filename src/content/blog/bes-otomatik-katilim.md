@@ -3,7 +3,7 @@ title: "BES Kesintisi ve Otomatik Katılım: Bilmeniz Gerekenler"
 description: "Maaşınızdan habersiz başlayan BES kesintisi nedir? Otomatik katılım sistemi, cayma hakkı, devlet katkısı ve sistemden çıkınca ne olur?"
 date: 2026-12-01T18:50:00Z
 tags: ["Maaş", "BES", "Birikim"]
-category: "Maaş ve Bütçe"
+category: "Emeklilik ve SGK"
 ---
 
 Bir ay bordronuzda yeni bir kesinti kalemi görürsünüz: **"BES katkı payı"**. Ne zaman başvurduğunuzu hatırlamazsınız, çünkü başvurmadınız. Bu kesinti, **otomatik katılım sistemi** kapsamında başlamıştır.

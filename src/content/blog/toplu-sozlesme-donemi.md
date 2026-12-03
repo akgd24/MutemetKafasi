@@ -3,6 +3,7 @@ title: "Toplu Sözleşme Dönemlerinde Mutemet"
 description: "Kamu görevlileri toplu sözleşmesi nasıl işler, hakem kurulu kararı ne zaman gelir, yeni hükümler bordroya nasıl yansır? Mutemet için pratik rehber."
 date: 2026-12-01T07:50:00Z
 tags: ["Mutemetlik", "Toplu Sözleşme", "Sendika"]
+category: "Mutemet Rehberi"
 ---
 
 İki yılda bir, kamu görevlileri için yeni bir **toplu sözleşme** dönemi başlar. Görüşmeler basında yakından takip edilir, zam oranları tartışılır. Mutemet içinse asıl iş, sözleşme imzalandıktan veya hakem kurulu kararı açıklandıktan sonra başlar: Yeni hükümleri bordroya yansıtmak.

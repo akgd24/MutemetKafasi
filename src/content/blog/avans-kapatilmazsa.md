@@ -3,6 +3,7 @@ title: "Avans Kapatılmazsa Ne Olur?"
 description: "Süresinde mahsup edilmeyen iş avansı ve kredilerin sonuçları: kişi borcu, faiz, maaştan kesinti ve mutemedin bu durumdan nasıl kaçınacağı."
 date: 2026-12-01T11:00:00Z
 tags: ["Mutemetlik", "Avans", "Sorumluluk"]
+category: "Mutemet Rehberi"
 ---
 
 Bir mutemet için en tatsız sürprizlerden biri, muhasebe biriminden gelen şu yazıdır: *"Adınıza verilen iş avansının süresinde kapatılmadığı tespit edilmiştir."* Bu yazıda süresinde kapatılmayan avans ve kredilerin sonuçlarını ve bu durumdan nasıl kaçınacağınızı anlatıyorum.

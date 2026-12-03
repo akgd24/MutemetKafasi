@@ -3,6 +3,7 @@ title: "Ocak ve Temmuz: Katsayı Değişim Aylarında Mutemet"
 description: "Yeni katsayılar açıklandığında mutemedi neler bekler? Katsayıların sisteme yansıması, fark bordroları, kontrol yöntemleri ve personel soruları."
 date: 2026-12-01T08:00:00Z
 tags: ["Mutemetlik", "Zam", "Planlama"]
+category: "Mutemet Rehberi"
 ---
 
 Memurlar için ocak ve temmuz, maaş artışlarının ayları. Mutemetler içinse yılın en yoğun, en dikkat gerektiren dönemleri. Bu yazıda katsayı değişim aylarında mutemedin yaptıklarını ve dikkat ettiği noktaları anlatıyorum.

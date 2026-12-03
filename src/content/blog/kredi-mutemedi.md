@@ -3,6 +3,7 @@ title: "Kredi Mutemedi: Adına Kredi Açılan Mutemedin Sorumlulukları"
 description: "Ön ödemenin ikinci türü olan kredi: kredi mutemedi kimdir, avanstan farkı nedir, kredi nasıl kullanılır ve kapatılır?"
 date: 2026-12-01T11:10:00Z
 tags: ["Mutemetlik", "Ön Ödeme", "Kredi"]
+category: "Mutemet Rehberi"
 ---
 
 "Kredi" kelimesi denince akla banka kredisi gelir. Ama kamu mali yönetiminde **kredi**, tamamen farklı bir anlama sahiptir: Belirli giderlerin yapılabilmesi için bir mutemet adına bankada açılan ve mutemedin harcama yapabileceği tutardır.

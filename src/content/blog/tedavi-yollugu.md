@@ -3,6 +3,7 @@ title: "Tedavi Yolluğu ve Refakatçi Harcırahı"
 description: "Sağlık nedeniyle başka bir şehre sevk edilen memur veya aile fertleri için tedavi yolluğu: şartlar, refakatçi hakkı, belgeler ve sık yapılan hatalar."
 date: 2026-12-01T16:50:00Z
 tags: ["Yolluk", "Harcırah", "Sağlık"]
+category: "Yolluk ve Harcırah"
 ---
 
 Tedavi için başka bir şehre gitmek zorunda kalmak, zaten zor olan bir sürecin üzerine bir de maddi yük ekler. Yol, konaklama, yemek... **Tedavi yolluğu**, bu yükün bir kısmını karşılamak için vardır. Ama çoğu kişi bu haktan habersizdir.

@@ -3,6 +3,7 @@ title: "Mutemetlikte Kariyer: Bu Deneyim Sizi Nereye Götürür?"
 description: "Mutemetlik deneyiminin kamudaki kariyer yollarına katkısı: görevde yükselme, unvan değişikliği, mali hizmetler, iç kontrol ve geliştirilebilecek beceriler."
 date: 2026-12-01T06:00:00Z
 tags: ["Mutemetlik", "Kariyer", "Kişisel"]
+category: "Mutemet Rehberi"
 ---
 
 Birçok kişi mutemetliği "geçici bir görev" ya da "birinin yapması gereken iş" olarak görür. Oysa mutemetlik, kamu mali yönetiminin tam merkezinde, çok değerli bir deneyim kazandırır. Bu yazıda bu deneyimin kariyerinize nasıl katkı sağlayabileceğini konuşmak istiyorum.

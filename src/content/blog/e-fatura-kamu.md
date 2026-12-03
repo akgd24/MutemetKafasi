@@ -3,6 +3,7 @@ title: "e-Fatura, e-Arşiv ve Kamu: Mutemetin Dijital Belgeleri"
 description: "Kamu kurumlarına kesilen e-Fatura ve e-Arşiv faturalar arasındaki fark, kontrol yöntemleri, iptal ve itiraz süreçleri ile ödeme belgesine eklenmesi."
 date: 2026-12-01T10:00:00Z
 tags: ["Mutemetlik", "Dijital", "Belgeler"]
+category: "Mutemet Rehberi"
 ---
 
 Birkaç yıl önce mutemetlerin masaları kâğıt faturalarla doluydu. Bugün faturaların büyük çoğunluğu **elektronik** olarak düzenleniyor. Bu yazıda kamu kurumlarının karşılaştığı **e-Fatura** ve **e-Arşiv Fatura** uygulamalarını mutemet gözüyle anlatıyorum.

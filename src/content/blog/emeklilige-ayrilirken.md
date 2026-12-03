@@ -3,7 +3,7 @@ title: "Emekliliğe Ayrılırken: Son Maaş ve Yapılacak İşlemler"
 description: "Emeklilik dilekçesini vermeden önce ve verdikten sonra: doğru tarih seçimi, son maaş, ikramiye, izinler, borçlar ve adım adım kontrol listesi."
 date: 2026-12-01T14:40:00Z
 tags: ["Emeklilik", "Maaş", "Rehber"]
-category: "Maaş ve Bütçe"
+category: "Emeklilik ve SGK"
 ---
 
 Yıllarca çalıştınız ve emeklilik kapıda. Bu yeni dönem heyecan verici, ama emekliliğe geçiş süreci bir dizi idari ve mali işlem gerektirir. Doğru planlama yaparsanız, hem haklarınızı eksiksiz alırsınız hem de gereksiz borçlarla karşılaşmazsınız.

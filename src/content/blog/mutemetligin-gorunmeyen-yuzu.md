@@ -3,6 +3,7 @@ title: "Mutemetliğin Görünmeyen Yüzü"
 description: "Rakamların arkasında insanlar var. Bir mutemetin masasına gelen hikâyeler, sessiz sorumluluklar ve bu işin kimsenin görmediği tarafı üzerine kişisel bir yazı."
 date: 2026-12-01T12:30:00Z
 tags: ["Mutemetlik", "Kişisel", "Deneyim"]
+category: "Mutemet Rehberi"
 ---
 
 Bu yazıda mevzuat yok, formül yok, tablo yok. Sadece dört yılı aşkın süredir oturduğum masadan gördüklerim var.

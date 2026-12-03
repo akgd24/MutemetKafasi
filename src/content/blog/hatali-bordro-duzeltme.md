@@ -3,6 +3,7 @@ title: "Hatalı Bordro Nasıl Düzeltilir?"
 description: "Bordroda hata fark edildiğinde mutemet ne yapmalı? Eksik ve fazla ödemelerin düzeltilmesi, fark bordroları, vergi ve SGK düzeltmeleri, personeli bilgilendirme."
 date: 2026-12-01T06:40:00Z
 tags: ["Mutemetlik", "Bordro", "Kontrol"]
+category: "Mutemet Rehberi"
 ---
 
 Ne kadar dikkatli olursanız olun, bir gün bir bordroda hata bulacaksınız. Önemli olan hatanın kendisi değil, **nasıl düzeltildiğidir.** Bu yazıda hatalı bordroların düzeltilmesine ilişkin adımları anlatıyorum.

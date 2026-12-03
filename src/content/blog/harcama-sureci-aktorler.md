@@ -3,6 +3,7 @@ title: "Harcama Yetkilisi, Gerçekleştirme Görevlisi, Muhasebe Yetkilisi: Kim 
 description: "Kamuda bir ödemenin arkasındaki dört imza. 5018 sayılı Kanun'a göre harcama sürecindeki aktörlerin görevleri, sorumlulukları ve mutemetin yeri."
 date: 2026-12-01T12:10:00Z
 tags: ["Mutemetlik", "Harcama Süreci", "5018"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda tek bir kişinin "ben ödedim" diyebileceği bir harcama yoktur. Her ödeme, farklı görevlilerin farklı aşamalarda kontrol ve onayından geçer. Bu sisteme **görevler ayrılığı ilkesi** denir ve **5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu** ile kurulmuştur.

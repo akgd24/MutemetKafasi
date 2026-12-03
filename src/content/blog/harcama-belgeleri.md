@@ -3,6 +3,7 @@ title: "Hangi Ödemeye Hangi Belge? Harcama Belgeleri Rehberi"
 description: "Merkezi Yönetim Harcama Belgeleri Yönetmeliği'ne göre en sık yapılan ödemelerde ödeme emri belgesine eklenmesi gereken belgeler için pratik kontrol listeleri."
 date: 2026-12-01T11:30:00Z
 tags: ["Mutemetlik", "Harcama Süreci", "Belgeler"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlikte en sık sorulan sorulardan biri şudur: "Bu ödeme için hangi belgeleri eklemem gerekiyor?" Cevabı **Merkezi Yönetim Harcama Belgeleri Yönetmeliği**'ndedir. Ama yönetmelik uzun ve detaylıdır.

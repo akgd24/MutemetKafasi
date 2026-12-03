@@ -3,6 +3,7 @@ title: "Piyasa Fiyat Araştırması Nasıl Yapılır?"
 description: "Doğrudan temin ve yaklaşık maliyet tespitinde piyasa fiyat araştırması: kim yapar, kaç teklif alınır, tutanak nasıl hazırlanır, nelere dikkat edilir?"
 date: 2026-12-01T10:40:00Z
 tags: ["Mutemetlik", "Satın Alma", "Belgeler"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda bir alım yapmadan önce sorulması gereken soru şudur: "Bu fiyat makul mü?" Bu sorunun belgeli cevabı **piyasa fiyat araştırmasıdır.** Doğrudan temin dosyalarının olmazsa olmazlarından biridir.

@@ -3,6 +3,7 @@ title: "Mali Belgelerin Arşivlenmesi: Düzenli Arşiv, Rahat Denetim"
 description: "Ödeme emri belgeleri, bordrolar ve ekleri nasıl arşivlenmeli? Saklama süreleri, fiziki ve elektronik arşiv, pratik arşiv düzeni önerileri."
 date: 2026-12-01T09:00:00Z
 tags: ["Mutemetlik", "Arşiv", "Belgeler"]
+category: "Mutemet Rehberi"
 ---
 
 Bir denetçi, üç yıl önceki bir ek ders ödemesinin puantajını istediğinde, onu bulmanız ne kadar sürer? Beş dakika mı, beş gün mü? Bu sorunun cevabı, **arşiv düzeninizi** gösterir.

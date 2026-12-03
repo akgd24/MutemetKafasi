@@ -3,6 +3,7 @@ title: "İş Avansı Nasıl Alınır, Nasıl Kapatılır?"
 description: "Küçük ve acil harcamalar için mutemede verilen iş avansı: kimlere verilir, sınırları, harcama kuralları ve süresinde kapatma."
 date: 2026-12-01T11:20:00Z
 tags: ["Mutemetlik", "Avans", "Ön Ödeme"]
+category: "Mutemet Rehberi"
 ---
 
 Kurumunuzda acil bir ihtiyaç doğdu: Bozulan bir kapının tamiri, küçük bir kırtasiye alımı, bir etkinlik için ufak giderler... Her biri için ayrı ayrı ödeme emri belgesi düzenlemek ve faturaların ödenmesini beklemek pratik değildir. İşte bu tür durumlar için **iş avansı** vardır.

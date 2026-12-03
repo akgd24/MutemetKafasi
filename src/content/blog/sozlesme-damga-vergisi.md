@@ -3,7 +3,7 @@ title: "Sözleşmelerde Damga Vergisi: Kamu Alımlarında Bilinmesi Gerekenler"
 description: "Kamu kurumlarının yaptığı sözleşmelerde damga vergisi nasıl hesaplanır, kim öder, ne zaman ödenir ve hangi belgeler istisnadır?"
 date: 2026-12-01T10:10:00Z
 tags: ["Mutemetlik", "Vergi", "Damga Vergisi"]
-category: "Maaş ve Bütçe"
+category: "Mutemet Rehberi"
 ---
 
 Maaş bordrolarındaki damga vergisinden [daha önce bahsetmiştim](/blog/damga-vergisi-maas). Ama damga vergisinin kamuda mutemetleri ilgilendiren önemli bir diğer alanı da **sözleşmelerdir.** Bir hizmet alımı, kiralama veya yapım işi sözleşmesi imzalandığında damga vergisi doğar.

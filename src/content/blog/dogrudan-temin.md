@@ -3,6 +3,7 @@ title: "Doğrudan Temin Nedir? Küçük Alımların Büyük Kuralları"
 description: "4734 sayılı Kamu İhale Kanunu'nun 22. maddesine göre ihalesiz alım: hangi hâllerde yapılır, parasal limitler, süreç, belgeler ve sık yapılan hatalar."
 date: 2026-12-01T10:50:00Z
 tags: ["Mutemetlik", "Satın Alma", "Kamu İhale"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda her alım ihaleyle yapılmaz. Bir kutu kâğıt, birkaç toner, küçük bir tamir işi için ihale yapmak hem zaman hem de kaynak israfı olurdu. Bu tür alımlar için **doğrudan temin** yöntemi kullanılır. Ama "ihalesiz" demek, "kuralsız" demek değildir.

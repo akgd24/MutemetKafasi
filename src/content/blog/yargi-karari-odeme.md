@@ -3,7 +3,7 @@ title: "Mahkeme Kararıyla Ödeme: Yargı Kararlarının Uygulanması"
 description: "Bir mali hakkınız için dava açtınız ve kazandınız. Karar nasıl uygulanır, faiz işler mi, kesinleşme neden önemli, karar bozulursa ne olur?"
 date: 2026-12-01T13:30:00Z
 tags: ["Maaş", "Hukuk", "Mevzuat"]
-category: "Maaş ve Bütçe"
+category: "Haklar ve İzinler"
 ---
 
 Bazı mali haklar ancak mahkeme kararıyla alınabilir. Bir tazminatın ödenmemesi, bir derece/kademe hatası, bir kesintinin hukuka aykırılığı... Davayı kazandığınızda, kararın maaşınıza nasıl yansıyacağı ayrı bir süreçtir.

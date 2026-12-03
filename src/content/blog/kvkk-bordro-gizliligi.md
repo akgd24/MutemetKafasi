@@ -3,6 +3,7 @@ title: "KVKK ve Bordro Gizliliği: Mutemetin Sessiz Sorumluluğu"
 description: "Mutemetin erişebildiği kişisel veriler, 6698 sayılı KVKK kapsamındaki yükümlülükler ve günlük işte veri gizliliğini korumak için pratik kurallar."
 date: 2026-12-01T08:50:00Z
 tags: ["Mutemetlik", "KVKK", "Gizlilik"]
+category: "Mutemet Rehberi"
 ---
 
 Bir mutemet, kurumdaki neredeyse herkesin maaşını, borçlarını, aile durumunu, sağlık raporlarını ve banka bilgilerini bilir. Bu, büyük bir güvenin ve aynı zamanda büyük bir sorumluluğun işaretidir. Bu yazıda bu sorumluluğu **6698 sayılı Kişisel Verilerin Korunması Kanunu** çerçevesinde ele alıyorum.

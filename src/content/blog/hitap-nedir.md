@@ -3,6 +3,7 @@ title: "HİTAP Nedir? Emekliliğinizin Dijital Dosyası"
 description: "SGK'nın Hizmet Takip Programı HİTAP: kamu görevlilerinin hizmet, derece-kademe ve borçlanma bilgileri nasıl tutulur, neden kontrol etmelisiniz?"
 date: 2026-12-01T09:30:00Z
 tags: ["Emeklilik", "SGK", "Dijital"]
+category: "Emeklilik ve SGK"
 ---
 
 Emekliliğe yaklaşan bir memurun karşılaşabileceği en kötü sürprizlerden biri şudur: Emeklilik başvurusunda, yıllar önceki bir hizmetin, bir kademe ilerlemesinin veya bir borçlanmanın sistemde **eksik ya da yanlış** kayıtlı olduğunun ortaya çıkması. Bu kayıtların tutulduğu sistemin adı **HİTAP**'tır.

@@ -3,6 +3,7 @@ title: "Sayıştay Denetimine Hazırlık: Mutemet Ne Yapmalı?"
 description: "Sayıştay denetçileri kuruma geldiğinde mutemedi neler bekler? Denetimin kapsamı, en çok incelenen konular, hazırlık ve sorgu süreçleri."
 date: 2026-12-01T09:20:00Z
 tags: ["Mutemetlik", "Denetim", "Sayıştay"]
+category: "Mutemet Rehberi"
 ---
 
 Kurumunuza Sayıştay denetçilerinin geleceği haberi, mutemetler arasında hafif bir gerginlik yaratır. Oysa iyi hazırlanmış bir mutemet için denetim, korkulacak bir şey değil, yapılan işin doğruluğunun teyit edildiği bir süreçtir.

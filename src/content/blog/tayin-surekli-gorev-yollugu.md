@@ -3,6 +3,7 @@ title: "Tayininiz Çıktı: Sürekli Görev Yolluğu Rehberi"
 description: "Başka bir şehre atandınız. Taşınma masraflarınızın karşılanması için hangi haklarınız var? Sürekli görev yolluğunun unsurları, hesaplanışı ve süreler."
 date: 2026-12-01T20:00:00Z
 tags: ["Yolluk", "Harcırah", "Tayin"]
+category: "Yolluk ve Harcırah"
 ---
 
 Tayin haberi geldiğinde akla ilk gelen sorular genellikle şunlardır: "Ev nasıl taşınacak?", "Çocukların okulu ne olacak?", "Bu kadar masrafı nasıl karşılayacağız?" Son sorunun bir kısmına cevap, **sürekli görev yolluğudur.**

@@ -3,6 +3,7 @@ title: "Mutemetlikte Devir Teslim Kontrol Listesi"
 description: "Mutemetlik görevini devrederken veya devralırken neler yapılmalı? Açık avanslar, icra dosyaları, sistem yetkileri, arşiv ve bekleyen işler için kapsamlı liste."
 date: 2026-12-01T06:50:00Z
 tags: ["Mutemetlik", "Devir Teslim", "Kontrol"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlik görevi bir kişiden diğerine geçerken yapılan en büyük hata, devrin **sözlü** ve **aceleyle** yapılmasıdır. "Masada her şey var, sorarsın" diye başlayan devirler, aylar sonra kapatılmamış bir avans, unutulmuş bir icra dosyası ya da kayıp bir belge olarak geri döner.

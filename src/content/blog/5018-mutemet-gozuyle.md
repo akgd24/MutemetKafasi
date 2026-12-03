@@ -3,6 +3,7 @@ title: "5018 Sayılı Kanun'u Mutemet Gözüyle Okumak"
 description: "Kamu Mali Yönetimi ve Kontrol Kanunu'nun mutemetin günlük işini doğrudan ilgilendiren maddeleri: bütçe ilkeleri, harcama süreci, ön ödeme ve kamu zararı."
 date: 2026-12-01T12:00:00Z
 tags: ["Mutemetlik", "5018", "Mevzuat"]
+category: "Mutemet Rehberi"
 ---
 
 **5018 sayılı Kamu Mali Yönetimi ve Kontrol Kanunu,** kamu maliyesinin anayasası gibidir. 2003 yılında kabul edilen bu kanun, kamu kaynaklarının nasıl planlanacağını, harcanacağını ve denetleneceğini belirler.

@@ -3,7 +3,7 @@ title: "Ücretsiz İzin Maaşı ve Emekliliği Nasıl Etkiler?"
 description: "Doğum sonrası, askerlik, eş durumu ya da başka sebeplerle ücretsiz izne ayrılmayı düşünüyorsanız: maaş, sağlık güvencesi, derece-kademe ve emeklilik üzerindeki etkileri."
 date: 2026-12-01T19:30:00Z
 tags: ["İzin", "Emeklilik", "Maaş"]
-category: "Maaş ve Bütçe"
+category: "Haklar ve İzinler"
 ---
 
 Ücretsiz izin, memurların hayatlarındaki önemli dönemlerde (doğum, eşin yurt dışı görevi, askerlik gibi) başvurdukları bir haktır. Ama "ücretsiz" kelimesi sadece maaşı değil, sağlık güvencesinden emekliliğe kadar pek çok konuyu etkiler. Karar vermeden önce bu etkileri bilmek önemlidir.

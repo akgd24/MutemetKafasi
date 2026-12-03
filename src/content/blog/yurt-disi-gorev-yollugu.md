@@ -3,6 +3,7 @@ title: "Yurt Dışı Geçici Görev Yolluğu: Döviz, Gündelik ve Belgeler"
 description: "Yurt dışına görevlendirilen kamu personelinin harcırahı nasıl hesaplanır? Döviz cinsinden gündelikler, konaklama, avans ve dönüşte kapanış."
 date: 2026-12-01T17:00:00Z
 tags: ["Yolluk", "Harcırah", "Yurt Dışı"]
+category: "Yolluk ve Harcırah"
 ---
 
 Bir uluslararası toplantı, eğitim programı ya da proje ziyareti için yurt dışına görevlendirildiniz. Yurt içi görevlerden farklı olarak, burada **döviz**, **farklı gündelik cetvelleri** ve **daha fazla belge** devreye girer. Bu yazıda yurt dışı geçici görev yolluğunun temel kurallarını anlatıyorum.

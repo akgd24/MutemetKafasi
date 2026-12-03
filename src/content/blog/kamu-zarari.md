@@ -3,6 +3,7 @@ title: "Kamu Zararı Nedir? Mutemet Ne Zaman Sorumlu Olur?"
 description: "5018 sayılı Kanun'un 71. maddesindeki kamu zararı kavramı, zararın tespiti, sorumluluğun paylaşımı ve mutemedin kendini nasıl koruyacağı."
 date: 2026-12-01T12:20:00Z
 tags: ["Mutemetlik", "Mevzuat", "Sorumluluk"]
+category: "Mutemet Rehberi"
 ---
 
 Mutemetlerin en çok endişelendiği kavramlardan biri **kamu zararıdır.** "Ya bir hata yaparsam ve parayı ben ödemek zorunda kalırsam?" sorusu, özellikle yeni mutemetlerin aklını meşgul eder. Bu yazıda kamu zararının ne olduğunu, kimin ne zaman sorumlu olduğunu ve kendinizi nasıl koruyacağınızı anlatıyorum.

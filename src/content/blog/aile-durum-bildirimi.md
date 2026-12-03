@@ -3,7 +3,7 @@ title: "Aile Durum Bildirimi: Neden Bu Kadar Önemli?"
 description: "Tek sayfalık bir form ama maaşınızı, vergi indiriminizi ve ailenizin sağlık güvencesini etkiliyor. Aile durum bildirimi ne zaman ve nasıl verilir?"
 date: 2026-12-01T13:50:00Z
 tags: ["Maaş", "Aile Yardımı", "Rehber"]
-category: "Maaş ve Bütçe"
+category: "Haklar ve İzinler"
 ---
 
 Mutemet olarak bana "hangi belge en önemli?" diye sorsanız, cevabım muhtemelen sizi şaşırtır: **Aile durum bildirimi.** Tek sayfalık, basit görünen bu form; aile yardımınızı, ailenizin sağlık güvencesini ve olası yersiz ödeme borçlarınızı doğrudan belirler.

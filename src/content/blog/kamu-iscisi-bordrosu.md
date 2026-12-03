@@ -3,7 +3,7 @@ title: "Kamu İşçisi Bordrosu Memurdan Nasıl Ayrılır?"
 description: "Aynı kurumda çalışan memur ve işçinin bordrosu neden farklı? Brüt ücret, işsizlik primi, ikramiye, fazla mesai ve kıdem tazminatı farkları."
 date: 2026-12-01T14:20:00Z
 tags: ["Maaş", "Kamu İşçisi", "Bordro"]
-category: "Maaş ve Bütçe"
+category: "Haklar ve İzinler"
 ---
 
 Kamu kurumlarında memurlarla yan yana çalışan önemli bir grup daha vardır: **kamu işçileri.** Aynı kurumda çalışsalar da memur ve işçinin bordroları, tabi oldukları kanunlar farklı olduğu için çok farklıdır.

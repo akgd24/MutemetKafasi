@@ -3,6 +3,7 @@ title: "Mutemet Olacaksanız: İşe Başlamadan Önce Bilmeniz Gereken 10 Şey"
 description: "Size mutemetlik görevi verildi. Korkmayın, ama hazırlıklı olun. Yeni mutemetler için sahadan 10 tavsiye."
 date: 2026-12-01T12:50:00Z
 tags: ["Mutemetlik", "Yeni Başlayanlar", "Deneyim"]
+category: "Mutemet Rehberi"
 ---
 
 Bir gün müdürünüz sizi odasına çağırır ve "Bundan sonra mutemetlik işlerine sen bakacaksın" der. Çoğu yeni mutemetin ilk hissi aynıdır: hafif bir panik. Ben de yaşadım.

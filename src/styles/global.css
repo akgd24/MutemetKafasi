@@ -8,6 +8,8 @@
   --accent-soft: #fdeee6;
   --news: #0f766e;
   --news-soft: #e3f4f1;
+  --anit: #7e22ce;
+  --anit-soft: #f3e8ff;
   --radius: 12px;
   --max: 760px;
   --wide: 1080px;
@@ -25,6 +27,8 @@
   --accent-soft: #3a2418;
   --news: #2dd4bf;
   --news-soft: #10302c;
+  --anit: #d8b4fe;
+  --anit-soft: #2e1a40;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }

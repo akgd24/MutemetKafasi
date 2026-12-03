@@ -3,6 +3,7 @@ title: "KBS Nedir? Mutemetin Günlük Aracı"
 description: "Kamu Harcama ve Muhasebe Bilişim Sistemi (KBS): maaş, harcama, taşınır ve diğer modüller; mutemetin bu sistemi verimli kullanması için ipuçları."
 date: 2026-12-01T11:50:00Z
 tags: ["Mutemetlik", "KBS", "Dijital"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda mutemet olarak çalışmaya başladığınızda karşılaşacağınız ilk sistemlerden biri **KBS**'dir. Maaş bordroları, ödeme emri belgeleri, taşınır işlemleri ve daha birçok iş bu sistem üzerinden yürür. KBS'yi iyi tanımak, mutemetliğin yarısıdır.

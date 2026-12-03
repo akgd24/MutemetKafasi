@@ -3,6 +3,7 @@ title: "Taşınır Mal Yönetimi: TİF, Zimmet ve Sayım"
 description: "Kamuda alınan her malzemenin kaydı: Taşınır Mal Yönetmeliği, taşınır işlem fişi, zimmet fişi, yıl sonu sayımı ve mutemetin bu süreçteki rolü."
 date: 2026-12-01T09:50:00Z
 tags: ["Mutemetlik", "Taşınır", "Belgeler"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda satın alınan bir kalem, bir bilgisayar veya bir masa, sadece "alınıp kullanılmaz." Her birinin bir **kaydı**, bir **sorumlusu** ve bir **hayat döngüsü** vardır. Bu kayıt sistemine **taşınır mal yönetimi** denir.

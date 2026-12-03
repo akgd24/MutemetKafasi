@@ -3,6 +3,7 @@ title: "Emekli İkramiyesi Nasıl Hesaplanır?"
 description: "Memur emekli ikramiyesinin mantığı, hizmet yılının etkisi, ek göstergenin önemi ve 30 yıl sınırı. Emekliliğe yaklaşanlar için anlaşılır bir rehber."
 date: 2026-12-01T19:10:00Z
 tags: ["Emeklilik", "İkramiye", "Rehber"]
+category: "Emeklilik ve SGK"
 ---
 
 Yıllarca çalışan bir memurun emeklilikte aldığı en büyük toplu ödeme **emekli ikramiyesidir.** Ev almak, borç kapatmak ya da emeklilik dönemine güvenle başlamak için önemli bir kaynaktır. Bu yüzden "ne kadar alacağım?" sorusu emekliliğe yaklaşan herkesin gündemindedir.

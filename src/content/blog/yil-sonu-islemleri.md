@@ -3,6 +3,7 @@ title: "Mutemet İçin Yıl Sonu İşlemleri: Aralık Ayı Kontrol Listesi"
 description: "Mali yılın kapanışında mutemedi bekleyen işler: avans ve kredilerin kapatılması, ödenek kontrolü, taşınır sayımı, emanetler ve yeni yıla hazırlık."
 date: 2026-12-01T08:10:00Z
 tags: ["Mutemetlik", "Yıl Sonu", "Planlama"]
+category: "Mutemet Rehberi"
 ---
 
 Aralık ayı, mutemetler için yılın en yoğun aylarından biridir. Mali yıl kapanıyor ve kapanmadan önce yapılması gereken işler bir hayli fazla. Bu yazıda, aralık ayında takip ettiğim kontrol listesini paylaşıyorum.

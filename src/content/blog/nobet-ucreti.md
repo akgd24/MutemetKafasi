@@ -3,6 +3,7 @@ title: "Nöbet ve İcap Nöbeti Ücreti: Sağlık Çalışanları İçin Rehber"
 description: "Sağlık kurumlarında tutulan nöbet ve icap nöbetlerinin ücretlendirilmesi, nöbet ertesi izin, saat sınırları ve bordroya yansıması."
 date: 2026-12-01T17:10:00Z
 tags: ["Ek Ödemeler", "Nöbet", "Sağlık"]
+category: "Maaş ve Bütçe"
 ---
 
 Gece yarısı acil serviste, bayram sabahı yoğun bakımda, hafta sonu ameliyathanede... Sağlık çalışanlarının nöbetleri, kamu hizmetinin en yorucu ama en vazgeçilmez parçalarından biridir. Bu emeğin karşılığı olan **nöbet ücreti**, diğer ödemelerden farklı kurallara tabidir.

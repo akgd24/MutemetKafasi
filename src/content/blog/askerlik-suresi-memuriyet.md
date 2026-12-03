@@ -3,6 +3,7 @@ title: "Askerlik Süresi Memuriyette Nasıl Değerlendirilir?"
 description: "Askerlikte geçen sürenin derece-kademe ilerlemesine, emekliliğe ve maaşa etkisi. Askerlik borçlanması, belge teslimi ve sık yapılan hatalar."
 date: 2026-12-01T16:30:00Z
 tags: ["Kariyer", "Emeklilik", "Rehber"]
+category: "Emeklilik ve SGK"
 ---
 
 Erkek memurların çoğu askerlik görevini memuriyetten önce ya da memuriyet sırasında tamamlar. Askerlikte geçen bu süre, memuriyette **iki önemli konuda** değerlendirilebilir: **derece/kademe ilerlemesi** ve **emeklilik.** Ama bu değerlendirme kendiliğinden olmaz.

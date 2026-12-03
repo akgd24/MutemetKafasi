@@ -3,6 +3,7 @@ title: "Ek Ders Puantajı Kontrolü: Mutemet Neye Bakar?"
 description: "Ek ders ücretinin temeli olan puantaj cetvelinin mutemet tarafından kontrolü: saat sınırları, rapor ve izin günleri, tatiller, artırımlı ücretler ve imzalar."
 date: 2026-12-01T06:20:00Z
 tags: ["Mutemetlik", "Ek Ders", "Kontrol"]
+category: "Mutemet Rehberi"
 ---
 
 Eğitim kurumlarında çalışan mutemetlerin her ay en çok zaman harcadığı işlerden biri **ek ders puantajlarını** kontrol etmektir. Puantaj, öğretmenlerin ek ders ücretlerinin temelidir; puantajdaki her hata, doğrudan ödemeye yansır.

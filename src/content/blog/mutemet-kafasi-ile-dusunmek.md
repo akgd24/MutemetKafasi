@@ -3,6 +3,7 @@ title: "\"MutemetKafası\" ile Düşünmek: Hesaplı Bir Hayat Üzerine"
 description: "Mutemetliğin bana öğrettiği düşünme biçimi: belgelemek, kontrol etmek, ayrıntıya dikkat etmek ve rakamların arkasındaki insanı unutmamak."
 date: 2026-12-01T05:40:00Z
 tags: ["Kişisel", "Mutemetlik", "Düşünceler"]
+category: "Mutemet Rehberi"
 ---
 
 Bu sitenin adını koyarken uzun süre düşündüm. Sonunda aklıma gelen isim, bu işi yapan herkesin tanıyacağı bir ifadeydi: **"Mutemet kafası."**

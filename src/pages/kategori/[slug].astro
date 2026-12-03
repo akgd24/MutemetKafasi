@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES } from '../../site.config';
+import { getPosts } from '../../utils';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return CATEGORIES.filter((c) => c.href.startsWith('/kategori/')).map((cat) => ({
+    params: { slug: cat.slug },
+    props: { cat, posts: posts.filter((p) => p.data.category === cat.name) },
+  }));
+}
+const { cat, posts } = Astro.props;
+---
+<Base title={cat.name} description={cat.description}>
+  <div class="container section">
+    <p class="eyebrow">Kategori</p>
+    <h1>{cat.name}</h1>
+    <p class="muted lede">{cat.description}</p>
+    <p class="count muted">{posts.length} yazı</p>
+    {posts.length
+      ? <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+      : <p class="muted">Bu kategoride henüz yazı yok.</p>}
+  </div>
+</Base>
+<style>
+  .eyebrow { color: var(--accent); font-weight: 600; margin: 0 0 6px; }
+  .lede { font-size: 1.1rem; max-width: 640px; margin: 0 0 8px; }
+  .count { font-size: .9rem; margin: 0 0 28px; }
+</style>

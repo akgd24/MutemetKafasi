@@ -3,6 +3,7 @@ title: "Fatura Kontrolü: Mutemetin 12 Maddelik Kontrol Listesi"
 description: "Ödemeye bağlanacak bir faturada nelere bakılmalı? Alıcı bilgileri, vergi numarası, tutarlar, KDV, tarih ve taşınır uyumu için pratik kontrol listesi."
 date: 2026-12-01T10:30:00Z
 tags: ["Mutemetlik", "Belgeler", "Kontrol"]
+category: "Mutemet Rehberi"
 ---
 
 Kamuda bir mal veya hizmet alımının ödemesi, büyük ölçüde **faturaya** dayanır. Hatalı bir fatura, ödemenin gecikmesine, muhasebe biriminden iadeye ve hatta denetimde sorun çıkmasına yol açabilir. Bu yazıda, bir faturayı ödemeye bağlamadan önce kontrol ettiğim 12 maddeyi paylaşıyorum.
