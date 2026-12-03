@@ -10,9 +10,14 @@
   --news-soft: #e3f4f1;
   --anit: #7e22ce;
   --anit-soft: #f3e8ff;
+  --brand: #0f2744;
+  --brand-2: #1d4373;
+  --on-brand: #ffffff;
+  --on-brand-muted: #c3cfdf;
+  --shadow: 0 1px 2px rgb(16 24 40 / .05), 0 4px 16px rgb(16 24 40 / .06);
   --radius: 12px;
   --max: 760px;
-  --wide: 1080px;
+  --wide: 1200px;
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Lora', Georgia, serif;
   color-scheme: light;
@@ -29,6 +34,11 @@
   --news-soft: #10302c;
   --anit: #d8b4fe;
   --anit-soft: #2e1a40;
+  --brand: #0d1a2c;
+  --brand-2: #16304f;
+  --on-brand: #f1f4f8;
+  --on-brand-muted: #9fb0c6;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -52,8 +62,8 @@ h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 22px; display: flex; flex-direction: column; gap: 8px;
-  transition: transform .15s, border-color .15s;
+  padding: 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
 }
 .card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .card h3 { margin: 0; font-size: 1.15rem; }
@@ -67,10 +77,14 @@ h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
 .tag.news { background: var(--news-soft); color: var(--news); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .btn {
-  display: inline-block; padding: 10px 18px; border-radius: 999px; font-weight: 600;
+  display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600;
   background: var(--accent); color: #fff; text-decoration: none; border: 0; cursor: pointer; font: inherit;
 }
 .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn:hover { filter: brightness(1.06); }
+.btn.light { background: #fff; color: var(--brand); }
+.btn.outline-light { background: transparent; color: var(--on-brand); border: 1px solid rgb(255 255 255 / .35); }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
 input, textarea {
   width: 100%; font: inherit; padding: 10px 14px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface); color: var(--text);

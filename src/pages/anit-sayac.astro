@@ -23,6 +23,18 @@ const latest = news.find((n) => n.data.tags.includes('Anıt Sayaç'));
     </div>
   </section>
 
+  <section class="narrow letter-wrap">
+    <article class="letter" aria-labelledby="neden">
+      <h2 id="neden">Bu sayfa neden burada?</h2>
+      <p>MutemetKafası; maaş, mevzuat ve kamu mali işlemleri üzerine bir site. Anıt Sayaç, kadın hakları ve kadın cinayetleri ise bu sitenin konularıyla doğrudan ilgili değil. Bunu biliyorum ve bu sayfayı bilerek burada tutuyorum.</p>
+      <p><strong>12 Aralık 2025'te kız kardeşimi bir cinayet sonucu kaybettik.</strong> O günden beri bu konu bizim için bir haber başlığı ya da bir istatistik değil; ailemizin ortasında açılmış, kapanmayan derin bir yara.</p>
+      <p>Bir mutemet olarak her gün rakamlarla çalışıyorum ve her rakamın arkasında bir insan olduğunu bilirim. Anıt Sayaç'taki her sayının arkasında da bir isim, bir aile, artık eksik kalan bir sofra var. O sayıların ne anlama geldiğini bugün çok daha derinden biliyoruz.</p>
+      <p>Bu yüzden susmak istemiyoruz. Kardeşimi unutmayacağız; yaşananların unutulmasına da izin vermeyeceğiz. Kadına yönelik şiddeti görünür kılan, hayatını kaybeden kadınların hatırasını yaşatan ve yeni acıların önüne geçmeye çalışan her çabanın içinde, elimizden geldiğince yer almak istiyoruz. <strong>Unutmayacağız, unutturmayacağız.</strong></p>
+      <p>Bu sayfa, o isteğin küçük ama kalıcı bir parçası. Burada Anıt Sayaç verilerini, kadına yönelik şiddete ilişkin haberleri ve yardım hatlarını bir arada tutacağım. Bu satırları okuyan biri şiddete uğruyor ya da buna tanık oluyorsa, aşağıdaki hatlardan birini aramasını isterim. Tek bir telefon bir hayatı değiştirebilir.</p>
+      <p class="sign">Kız kardeşimin ve hayatını kaybeden bütün kadınların anısına.<br /><span>Abdulkadir Değirmenci</span></p>
+    </article>
+  </section>
+
   <div class="narrow section">
     {latest && (
       <a class="latest" href={`/haberler/${latest.id}`}>
@@ -46,7 +58,14 @@ const latest = news.find((n) => n.data.tags.includes('Anıt Sayaç'));
   </div>
 </Base>
 <style>
-  .hero { background: var(--anit-soft); border-bottom: 1px solid var(--border); padding: 56px 0 40px; }
+  .letter-wrap { margin-top: -24px; position: relative; }
+  .letter { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--anit); border-radius: var(--radius); padding: 32px 36px; box-shadow: var(--shadow); font-family: var(--serif); font-size: 1.08rem; line-height: 1.75; }
+  .letter h2 { font-family: var(--font); margin: 0 0 16px; font-size: 1.45rem; color: var(--anit); }
+  .letter p { margin: 0 0 14px; }
+  .sign { margin-top: 22px !important; font-style: italic; color: var(--muted); }
+  .sign span { font-style: normal; font-family: var(--font); font-weight: 700; color: var(--text); }
+  @media (max-width: 600px) { .letter { padding: 24px 20px; } }
+  .hero { background: var(--anit-soft); border-bottom: 1px solid var(--border); padding: 56px 0 56px; }
   .eyebrow { color: var(--anit); font-weight: 700; margin: 0 0 8px; letter-spacing: .02em; }
   .hero h1 { margin-bottom: 12px; }
   .lede { font-size: 1.1rem; margin: 0; }

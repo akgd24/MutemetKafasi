@@ -2,67 +2,299 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
-import Newsletter from '../components/Newsletter.astro';
-import { SITE } from '../site.config';
-import { getPosts, getNews } from '../utils';
+import { CATEGORIES } from '../site.config';
+import { TEMPLATES } from '../data/maas-ve-butce';
+import { getPosts, getNews, formatDate } from '../utils';
+
 const posts = await getPosts();
-const featured = posts.filter((p) => p.data.featured).slice(0, 1)[0] ?? posts[0];
-const latest = posts.filter((p) => p !== featured).slice(0, 3);
-const news = (await getNews()).slice(0, 4);
+const news = await getNews();
+const latest = posts.slice(0, 6);
+const popular = ['maas-bordrosu-nasil-okunur', 'maasim-neden-eksik-yatti', 'yil-sonunda-maas-neden-dusuyor', 'emekli-ikramiyesi-hesaplama']
+  .map((id) => posts.find((p) => p.id === id)).filter(Boolean);
+const anit = news.find((n) => n.data.tags.includes('Anıt Sayaç'));
+const otherNews = news.filter((n) => n !== anit).slice(0, 3);
+const count = (name: string) => posts.filter((p) => p.data.category === name).length;
+
+const stats = [
+  [String(posts.length), 'rehber yazı'],
+  [String(CATEGORIES.length), 'kategori'],
+  ['2', 'hesap aracı'],
+  [String(TEMPLATES.length), 'ücretsiz Excel şablonu'],
+];
+
+// Kategori ikonları (24x24, çizgi)
+const icons: Record<string, string> = {
+  'maas-ve-butce': '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9v.01M17 15v.01"/>',
+  'haklar-ve-izinler': '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
+  'emeklilik-ve-sgk': '<circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
+  'yolluk-ve-harcirah': '<path d="M3 17h18M5 17l2-6h10l2 6"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M9 11V7h6v4"/>',
+  'mutemet-rehberi': '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
+};
 ---
-<Base>
+<Base description="Kamu maaşları, bordro, haklar, emeklilik, yolluk ve mutemetlik üzerine dayanaklı ve anlaşılır rehberler; hesap araçları ve ücretsiz şablonlar.">
+  <!-- Hero -->
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow">Merhaba 👋</p>
-      <h1>Mutemet<span class="accent">Kafası</span></h1>
-      <p class="lead muted">{SITE.tagline} Burada aklımdan geçenleri yazıyor, dikkatimi çeken gelişmeleri paylaşıyorum.</p>
-      <div class="cta">
-        <a class="btn" href="/blog">Yazıları oku</a>
-        <a class="btn ghost" href="/hakkimda">Hakkımda</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Kamu mali işlemleri için güvenilir rehber</p>
+        <h1>Maaşınızı, haklarınızı ve kamu mali işlemlerini <span>anlaşılır</span> kılıyoruz.</h1>
+        <p class="hero-lead">Bordrodan vergi dilimine, yolluktan emekliliğe kadar kamu çalışanlarının ve mutemetlerin en çok sorduğu soruların dayanaklı cevapları; hesap araçları ve ücretsiz şablonlarla bir arada.</p>
+        <div class="hero-cta">
+          <a class="btn" href="/blog">Rehberleri keşfet</a>
+          <a class="btn outline-light" href="/maas-ve-butce/hesaplayici">Maaşını hesapla</a>
+        </div>
+        <form class="hero-search" action="/arama" method="get" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input name="q" type="search" placeholder="Ne arıyorsunuz? Örn. aile yardımı, kıst maaş, yolluk…" aria-label="Sitede ara" />
+          <button type="submit">Ara</button>
+        </form>
+      </div>
+      <aside class="hero-panel" aria-label="En çok okunanlar">
+        <p class="panel-title">En çok merak edilenler</p>
+        <ol>
+          {popular.map((p, i) => (
+            <li><a href={`/blog/${p!.id}`}><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{p!.data.title}</span></a></li>
+          ))}
+        </ol>
+        <a class="panel-more" href="/blog/maas-gunu-sss">Maaş günü sık sorulan 20 soru →</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Rakamlar -->
+  <section class="stats" aria-label="Sitede neler var">
+    <div class="container stats-grid">
+      {stats.map(([n, l]) => <div class="stat"><strong>{n}</strong><span>{l}</span></div>)}
+      <div class="stat"><strong>4,5 yıl</strong><span>sahadan mutemetlik deneyimi</span></div>
+    </div>
+  </section>
+
+  <!-- Kategoriler -->
+  <section class="container section">
+    <div class="head">
+      <p class="eyebrow">Kategoriler</p>
+      <h2>Aradığınız konuya doğrudan ulaşın</h2>
+    </div>
+    <div class="cat-grid">
+      {CATEGORIES.map((c) => (
+        <a class="cat-card" href={c.href}>
+          <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[c.slug] ?? icons['mutemet-rehberi']} /></span>
+          <h3>{c.name}</h3>
+          <p>{c.description}</p>
+          <span class="cat-foot"><span>{count(c.name)} yazı</span><span class="arrow">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Araçlar -->
+  <section class="tools-band">
+    <div class="container section">
+      <div class="head">
+        <p class="eyebrow">Araçlar</p>
+        <h2>Hesaplayın, indirin, kullanın</h2>
+      </div>
+      <div class="tool-grid">
+        <a class="tool" href="/maas-ve-butce/hesaplayici">
+          <span class="tool-tag">Hesap aracı</span>
+          <h3>Maaş ve Bütçe Hesaplayıcı</h3>
+          <p>Brüt maaşınızı yazın; 12 ayın netini, kesintileri ve vergi dilimi geçişlerini görün.</p>
+          <span class="tool-go">Hesapla →</span>
+        </a>
+        <a class="tool" href="/maas-ve-butce/tazminat-hesaplayici">
+          <span class="tool-tag">Hesap aracı</span>
+          <h3>Tazminat ve İzin Hesaplayıcı</h3>
+          <p>Kıdem ve ihbar tazminatı, fazla mesai ve kullanılmayan izin ücreti; adım adım dökümüyle.</p>
+          <span class="tool-go">Hesapla →</span>
+        </a>
+        <a class="tool" href="/maas-ve-butce#sablonlar">
+          <span class="tool-tag">Ücretsiz</span>
+          <h3>Excel Şablonları</h3>
+          <p>Bordro hesaplama, aylık bütçe ve harcama takibi için hazır, formüllü şablonlar.</p>
+          <span class="tool-go">İndir →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  {featured && (
-    <section class="container">
-      <a class="featured" href={`/blog/${featured.id}`}>
-        <span class="tag">Öne çıkan</span>
-        <h2>{featured.data.title}</h2>
-        <p class="muted">{featured.data.description}</p>
-      </a>
-    </section>
-  )}
+  <!-- Son yazılar -->
+  <section class="container section">
+    <div class="head row">
+      <div>
+        <p class="eyebrow">Blog</p>
+        <h2>Son yazılar</h2>
+      </div>
+      <a class="all" href="/blog">Tüm yazılar →</a>
+    </div>
+    <div class="post-grid">{latest.map((p) => <PostCard post={p} />)}</div>
+  </section>
 
-  <div class="container two-col section">
-    <section>
-      <div class="section-head"><h2>Son yazılar</h2><a href="/blog">Tümü →</a></div>
-      {latest.length
-        ? <div class="stack">{latest.map((p) => <PostCard post={p} />)}</div>
-        : <p class="muted">Yeni yazılar çok yakında burada olacak.</p>}
-    </section>
-    <aside>
-      <div class="section-head"><h2>Güncel haberler</h2><a href="/haberler">Tümü →</a></div>
-      {news.length
-        ? news.map((n) => <NewsItem item={n} />)
-        : <p class="muted">Henüz haber eklenmedi.</p>}
+  <!-- Anıt Sayaç -->
+  <section class="anit-band" aria-label="Anıt Sayaç">
+    <div class="container anit-inner">
+      <div>
+        <p class="anit-kicker"><span class="dot" aria-hidden="true"></span>Anıt Sayaç</p>
+        <h2>Unutmamak için sayıyoruz</h2>
+        {anit
+          ? <p>{anit.data.summary} <span class="muted-on">({formatDate(anit.data.date)})</span></p>
+          : <p>Türkiye'de erkek şiddeti sonucu hayatını kaybeden kadınları anan Anıt Sayaç verileri ve ilgili haberler.</p>}
+      </div>
+      <a class="btn anit-btn" href="/anit-sayac">Anıt Sayaç sayfası →</a>
+    </div>
+  </section>
+
+  <!-- Haberler + yazar -->
+  <section class="container section two-col">
+    <div>
+      <div class="head row">
+        <div>
+          <p class="eyebrow">Haberler</p>
+          <h2>Güncel gelişmeler</h2>
+        </div>
+        <a class="all" href="/haberler">Tüm haberler →</a>
+      </div>
+      {otherNews.length ? otherNews.map((n) => <NewsItem item={n} />) : <p class="muted">Henüz haber eklenmedi.</p>}
+    </div>
+    <aside class="author card">
+      <div class="au-top">
+        <span class="au-avatar" aria-hidden="true">AD</span>
+        <div>
+          <strong>Abdulkadir Değirmenci</strong>
+          <span class="muted">Maaş mutemeti</span>
+        </div>
+      </div>
+      <p>Yaklaşık 4,5 yıldır kamuda maaş mutemeti olarak çalışıyorum. Tabip ödemeleri, denetim yolluğu ve iç denetçi ödemeleri gibi nadir işlemleri de yürütüyorum. Amacım kamu zararını gözeterek, mevzuatı takip ederek doğru bilgiyi paylaşmak.</p>
+      <a class="btn ghost" href="/hakkimda">Hakkımda</a>
     </aside>
-  </div>
+  </section>
 
+  <!-- Bülten -->
   <section class="container">
-    <Newsletter />
+    <div class="nl">
+      <div>
+        <h2>Mevzuat değiştiğinde ilk siz haberdar olun</h2>
+        <p>Yeni rehberler ve önemli değişiklikler e-postanıza gelsin. İsterseniz <a href="/rss.xml">RSS</a> ile de takip edebilirsiniz.</p>
+      </div>
+      <form name="bulten" method="POST" action="/tesekkurler" data-netlify="true" netlify-honeypot="bot-field" class="nl-form">
+        <input type="hidden" name="form-name" value="bulten" />
+        <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
+        <input type="email" name="email" placeholder="e-posta adresiniz" required aria-label="E-posta adresiniz" />
+        <button class="btn" type="submit">Abone ol</button>
+      </form>
+    </div>
   </section>
 </Base>
+
 <style>
-  .hero { padding: 72px 0 40px; }
-  .eyebrow { color: var(--accent); font-weight: 600; margin: 0 0 8px; }
-  .lead { font-size: 1.2rem; max-width: 620px; }
-  .cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-  .featured { display: block; padding: 32px; border-radius: 16px; text-decoration: none; color: var(--text);
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface)); border: 1px solid var(--border); }
-  .featured h2 { margin: 12px 0 6px; font-size: 1.7rem; }
-  .featured p { margin: 0; }
-  .two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; }
-  .stack { display: flex; flex-direction: column; gap: 16px; }
-  .accent { color: var(--accent); }
-  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } .hero { padding-top: 40px; } }
+  /* Hero */
+  .hero { background: radial-gradient(1200px 500px at 85% -10%, var(--brand-2), transparent 60%), var(--brand); color: var(--on-brand); }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-top: 80px; padding-bottom: 80px; }
+  .hero-kicker { color: #fdba74; font-weight: 600; font-size: .9rem; letter-spacing: .04em; margin: 0 0 14px; }
+  .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; }
+  .hero h1 span { color: #fb923c; }
+  .hero-lead { color: var(--on-brand-muted); font-size: 1.12rem; margin: 0 0 28px; max-width: 600px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-search { display: flex; align-items: center; gap: 10px; margin-top: 28px; max-width: 560px; padding: 6px 6px 6px 14px; border-radius: 12px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); color: var(--on-brand-muted); }
+  .hero-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--on-brand); padding: 8px 0; }
+  .hero-search input::placeholder { color: var(--on-brand-muted); }
+  .hero-search input:focus { outline: none; }
+  .hero-search:focus-within { border-color: rgb(255 255 255 / .45); }
+  .hero-search button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 8px 16px; background: #fff; color: var(--brand); cursor: pointer; }
+  .hero-panel { background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; padding: 24px; }
+  .panel-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-brand-muted); margin: 0 0 8px; }
+  .hero-panel ol { list-style: none; margin: 0; padding: 0; }
+  .hero-panel li a { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / .1); color: var(--on-brand); text-decoration: none; font-weight: 600; line-height: 1.4; }
+  .hero-panel li a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .num { color: #fb923c; font-variant-numeric: tabular-nums; }
+  .panel-more { display: inline-block; margin-top: 16px; color: #fdba74; font-weight: 600; text-decoration: none; }
+
+  /* Rakamlar */
+  .stats { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stat { padding: 26px 16px; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: 0; }
+  .stat strong { display: block; font-size: 1.9rem; color: var(--brand-2); letter-spacing: -0.02em; line-height: 1.1; }
+  :root[data-theme='dark'] .stat strong { color: #93c5fd; }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* Bölüm başlıkları */
+  .head { margin-bottom: 28px; }
+  .head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; letter-spacing: -0.015em; }
+  .head.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .all { font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  /* Kategoriler */
+  .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .cat-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
+  .cat-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px; }
+  .cat-card h3 { margin: 0; font-size: 1.05rem; }
+  .cat-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; flex: 1; }
+  .cat-foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+  .arrow { color: var(--accent); font-weight: 700; }
+
+  /* Araçlar */
+  .tools-band { background: color-mix(in srgb, var(--brand) 5%, var(--bg)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tool { display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
+  .tool:hover { transform: translateY(-3px); border-color: var(--brand-2); }
+  .tool-tag { align-self: flex-start; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-2); background: color-mix(in srgb, var(--brand-2) 10%, transparent); padding: 3px 10px; border-radius: 6px; }
+  :root[data-theme='dark'] .tool-tag { color: #93c5fd; }
+  .tool h3 { margin: 4px 0 0; font-size: 1.2rem; }
+  .tool p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+  .tool-go { font-weight: 700; color: var(--accent); margin-top: 6px; }
+
+  /* Yazılar */
+  .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  /* Anıt Sayaç */
+  .anit-band { background: linear-gradient(135deg, #3b0764, #6b21a8); color: #fff; }
+  .anit-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 44px; padding-bottom: 44px; }
+  .anit-kicker { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #e9d5ff; margin: 0 0 8px; }
+  .anit-kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: #e9d5ff; }
+  .anit-band h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+  .anit-band p { margin: 0; color: #f3e8ff; max-width: 720px; }
+  .muted-on { color: #d8b4fe; }
+  .anit-btn { background: #fff; color: #581c87; white-space: nowrap; flex-shrink: 0; }
+
+  /* Haberler + yazar */
+  .two-col { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; }
+  .author { gap: 14px; position: sticky; top: 140px; }
+  .au-top { display: flex; align-items: center; gap: 14px; }
+  .au-top div { display: flex; flex-direction: column; line-height: 1.35; }
+  .au-avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-family: var(--serif); font-size: 1.3rem; flex-shrink: 0; }
+  .author .btn { align-self: flex-start; }
+
+  /* Bülten */
+  .nl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding: 40px; border-radius: 18px; background: var(--brand); color: var(--on-brand); }
+  .nl h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+  .nl p { margin: 0; color: var(--on-brand-muted); }
+  .nl p a { color: #fdba74; }
+  .nl-form { display: flex; gap: 8px; }
+  .nl-form input[type=email] { flex: 1; min-width: 0; border-color: transparent; }
+
+  @media (max-width: 1100px) {
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .stat:nth-child(3) { border-right: 0; }
+    .stat:nth-child(n+4) { border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 900px) {
+    .hero-grid, .two-col, .nl { grid-template-columns: 1fr; }
+    .hero-grid { gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+    .tool-grid, .post-grid { grid-template-columns: 1fr 1fr; }
+    .anit-inner { flex-direction: column; align-items: flex-start; }
+    .author { position: static; }
+  }
+  @media (max-width: 600px) {
+    .cat-grid, .tool-grid, .post-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat { border-right: 0; border-top: 1px solid var(--border); }
+    .stat:nth-child(odd) { border-right: 1px solid var(--border); }
+    .stat:nth-child(-n+2) { border-top: 0; }
+    .stat:last-child { grid-column: 1 / -1; border-right: 0; }
+    .nl { padding: 28px 20px; }
+    .nl-form { flex-direction: column; }
+    .head.row { flex-direction: column; align-items: flex-start; }
+  }
 </style>
