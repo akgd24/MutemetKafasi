@@ -116,3 +116,9 @@ değerlerini al, `src/site.config.ts` → `COMMENTS` içine yaz.
 
 ## İstatistikler (GoatCounter — ücretsiz, çerezsiz)
 https://www.goatcounter.com → hesap aç (kod: `mutemetkafasi`) → `src/site.config.ts` → `ANALYTICS.goatcounter` alanına yaz.
+
+## Yayın kuralı (onaylı yayın)
+
+`main`'e gönderilen değişiklikler siteye **kendiliğinden yayınlanmaz**. Netlify yalnızca son commit
+mesajında `[yayinla]` geçen gönderimlerde siteyi derleyip günceller (`netlify.toml` → `ignore`).
+Değişiklikleri `main`'e işaretsiz gönderin; site sahibi onay verdiğinde son commit `[yayinla]` ile yapılır.

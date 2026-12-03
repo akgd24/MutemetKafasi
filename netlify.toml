@@ -1,6 +1,10 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # Onaylı yayın: main'e gelen her gönderim yayınlanmaz. Yalnızca son commit mesajında
+  # [yayinla] geçiyorsa derleme yapılır ve site güncellenir; diğerleri atlanır (kredi harcamaz).
+  # Netlify kuralı: çıkış kodu 0 = derlemeyi atla, 1 = derle.
+  ignore = "git log -1 --pretty=%B | grep -qi '\\[yayinla\\]' && exit 1 || exit 0"
 
 [build.environment]
   NODE_VERSION = "22"
