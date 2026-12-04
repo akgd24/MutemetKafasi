@@ -1,11 +1,12 @@
 ---
 import { NAV, CATEGORIES } from '../site.config';
+import LogoMark from './LogoMark.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const active = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="logo"><span class="mark" aria-hidden="true">MK</span><span>Mutemet<span class="acc">Kafası</span></span></a>
+    <a href="/" class="logo"><LogoMark size={34} /><span>Mutemet<span class="acc">Kafası</span></span></a>
     <nav id="nav" class="nav" aria-label="Ana menü">
       {NAV.map((n) => (
         <a href={n.href} class:list={[{ active: active(n.href), hl: n.highlight }]} aria-current={active(n.href) ? 'page' : undefined}>
@@ -55,7 +56,6 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   .bar { display: flex; align-items: center; gap: 20px; height: 64px; position: relative; }
   .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; flex-shrink: 0; }
   .logo .acc { color: var(--accent); }
-  .mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; font-size: .75rem; letter-spacing: .02em; }
   .nav { display: flex; gap: 2px; margin-left: auto; }
   .nav a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--muted); text-decoration: none; padding: 6px 11px; border-radius: 8px; font-size: .94rem; }
   .nav a:hover, .nav a.active { color: var(--text); background: var(--accent-soft); }
