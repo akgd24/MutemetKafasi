@@ -1,0 +1,160 @@
+// Memur maaşı parametreleri ve hesap motoru.
+// Hesaplayıcı, "Bordromu Anlat" sayfası ve güncellik etiketleri bu dosyayı kullanır.
+// Yeni dönem katsayıları açıklandığında yalnızca DONEMLER dizisine bir satır eklemek yeterli.
+
+export type Donem = {
+  ad: string;             // "Temmuz–Aralık 2026"
+  bas: string;            // ISO başlangıç
+  bit: string;            // ISO bitiş
+  aylik: number;          // Aylık katsayı
+  taban: number;          // Taban aylık katsayısı
+  yan: number;            // Yan ödeme katsayısı
+};
+
+// Kaynak: Hazine ve Maliye Bakanlığı mali ve sosyal haklar genelgeleri (2026).
+export const DONEMLER: Donem[] = [
+  { ad: 'Ocak–Haziran 2026', bas: '2026-01-01', bit: '2026-06-30', aylik: 1.387871, taban: 22.722793, yan: 0.440141 },
+  { ad: 'Temmuz–Aralık 2026', bas: '2026-07-01', bit: '2026-12-31', aylik: 1.575512, taban: 25.794915, yan: 0.499649 },
+];
+
+/** Hesaplayıcıların ve rakam içeren yazıların dayandığı güncel dönem. */
+export const GUNCEL = DONEMLER[DONEMLER.length - 1];
+
+// 2026 vergi parametreleri
+export const VERGI = {
+  yil: 2026,
+  asgariBrut: 33030,
+  damga: 0.00759,
+  dilim: [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.40]] as [number, number][],
+};
+
+// 657 sayılı Kanun md. 43 gösterge tablosu (derece → kademe 1, 2, 3). 4. değer bir üst derecenin 1. kademesidir.
+export const GOSTERGE: Record<number, number[]> = {
+  1: [1320, 1380, 1440], 2: [1155, 1210, 1265], 3: [1020, 1065, 1110], 4: [915, 950, 985],
+  5: [835, 865, 895], 6: [760, 785, 810], 7: [705, 720, 740], 8: [660, 675, 690],
+  9: [620, 630, 645], 10: [590, 600, 610], 11: [560, 570, 580], 12: [545, 550, 555],
+  13: [530, 535, 540], 14: [515, 520, 525], 15: [500, 505, 510],
+};
+
+// Aile yardımı göstergeleri (657 md. 202; tutar = gösterge × aylık katsayı)
+export const AILE = { es: 2273, cocuk06: 500, cocuk: 250, engelli06: 800, engelli: 400 };
+
+// Kişi payları
+export const PRIM = {
+  '5510': { emeklilik: 0.09, gss: 0.05 },
+  '5434': { emeklilik: 0.16, gss: 0.05 },
+} as const;
+
+export const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+
+export type Girdi = {
+  gosterge: number;       // derece-kademe göstergesi
+  ekGosterge: number;
+  yil: number;            // hizmet yılı (kıdem)
+  yanPuan: number;        // yan ödeme puanı
+  oht: number;            // özel hizmet tazminatı (TL, güncel dönem bordrosundan)
+  ekOdeme: number;        // 666 KHK ek ödeme (TL, güncel dönem bordrosundan)
+  diger: number;          // vergiye tabi diğer ödemeler (TL)
+  es: boolean;            // çalışmayan eş
+  c06: number; c6: number; // 0-6 yaş ve 6 yaş üstü çocuk
+  statu: '5510' | '5434';
+  sendika: number;        // sendika aidatı (TL)
+  ay: number;             // 0-11
+};
+
+export const ORNEK: Girdi = {
+  gosterge: 1110, ekGosterge: 2200, yil: 10, yanPuan: 800, oht: 0, ekOdeme: 0, diger: 0,
+  es: true, c06: 1, c6: 0, statu: '5510', sendika: 0, ay: 11,
+};
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
+export function donemOf(ay: number, yil = VERGI.yil): Donem {
+  const d = `${yil}-${String(ay + 1).padStart(2, '0')}-15`;
+  return DONEMLER.find((x) => x.bas <= d && d <= x.bit) ?? GUNCEL;
+}
+
+export function vergi(matrah: number) {
+  let t = 0, prev = 0;
+  for (const [lim, oran] of VERGI.dilim) { if (matrah > prev) t += (Math.min(matrah, lim) - prev) * oran; prev = lim; }
+  return t;
+}
+
+export type Kalem = { key: string; ad: string; tutar: number; formul: string };
+
+/** Bir ayın brüt kalemleri. */
+export function kalemler(g: Girdi, d: Donem): Kalem[] {
+  const f = (n: number) => n.toLocaleString('tr-TR');
+  const k = Math.min(Math.max(g.yil, 0), 25);
+  const aileG = (g.es ? AILE.es : 0) + g.c06 * AILE.cocuk06 + g.c6 * AILE.cocuk;
+  // ÖHT ve ek ödeme en yüksek devlet memuru aylığına bağlıdır; kullanıcı güncel dönem tutarını girer,
+  // diğer dönemler katsayı oranıyla ölçeklenir.
+  const olcek = d.aylik / GUNCEL.aylik;
+  const bordro = d === GUNCEL ? 'Bordronuzdan' : `Bordronuzdan, ${d.ad} katsayısına göre`;
+  const list: Kalem[] = [
+    { key: 'aylik', ad: 'Gösterge aylığı', tutar: r2(g.gosterge * d.aylik), formul: `${f(g.gosterge)} × ${d.aylik}` },
+    { key: 'ekgosterge', ad: 'Ek gösterge aylığı', tutar: r2(g.ekGosterge * d.aylik), formul: `${f(g.ekGosterge)} × ${d.aylik}` },
+    { key: 'taban', ad: 'Taban aylık', tutar: r2(1000 * d.taban), formul: `1.000 × ${d.taban}` },
+    { key: 'kidem', ad: 'Kıdem aylığı', tutar: r2(k * 20 * d.aylik), formul: `${k} yıl × 20 × ${d.aylik}` },
+    { key: 'yanodeme', ad: 'Yan ödeme', tutar: r2(g.yanPuan * d.yan), formul: `${f(g.yanPuan)} × ${d.yan}` },
+    { key: 'oht', ad: 'Özel hizmet tazminatı', tutar: r2(g.oht * olcek), formul: bordro },
+    { key: 'ekodeme', ad: 'Ek ödeme (666 KHK)', tutar: r2(g.ekOdeme * olcek), formul: bordro },
+    { key: 'diger', ad: 'Diğer ödemeler', tutar: r2(g.diger), formul: 'Bordronuzdan' },
+    { key: 'aile', ad: 'Aile yardımı', tutar: r2(aileG * d.aylik), formul: `${f(aileG)} × ${d.aylik}` },
+  ];
+  return list.filter((x) => x.tutar > 0 || ['aylik', 'taban'].includes(x.key));
+}
+
+export type AySonuc = {
+  ay: number; donem: Donem; kalemler: Kalem[]; brut: number;
+  emeklilik: number; gss: number; sendika: number; matrah: number; kumMatrah: number;
+  gv: number; dv: number; kesinti: number; net: number; dilim: number;
+};
+
+/** Ocak'tan Aralık'a 12 ayı kümülatif matrahla hesaplar. */
+export function yillik(g: Girdi): AySonuc[] {
+  const p = PRIM[g.statu];
+  const asgMatrah = VERGI.asgariBrut * (1 - 0.14 - 0.01);
+  const dvIst = r2(VERGI.asgariBrut * VERGI.damga);
+  let kum = 0;
+  const out: AySonuc[] = [];
+  for (let ay = 0; ay < 12; ay++) {
+    const d = donemOf(ay);
+    const ks = kalemler(g, d);
+    const t = (key: string) => ks.find((x) => x.key === key)?.tutar ?? 0;
+    const brut = r2(ks.reduce((s, x) => s + x.tutar, 0));
+    const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + t('yanodeme') + t('oht');
+    const emeklilik = r2(pek * p.emeklilik);
+    const gss = r2(pek * p.gss);
+    const vergiye = brut - t('aile') - t('ekodeme');
+    const matrah = Math.max(0, r2(vergiye - emeklilik - gss - g.sendika));
+    const onceki = kum; kum = r2(kum + matrah);
+    const ist = vergi(asgMatrah * (ay + 1)) - vergi(asgMatrah * ay);
+    const gv = Math.max(0, r2(vergi(kum) - vergi(onceki) - ist));
+    const dv = Math.max(0, r2((brut - t('aile')) * VERGI.damga - dvIst));
+    const kesinti = r2(emeklilik + gss + gv + dv + g.sendika);
+    let dilim = 0.15; for (const [lim, o] of VERGI.dilim) if (kum <= lim) { dilim = o; break; }
+    out.push({ ay, donem: d, kalemler: ks, brut, emeklilik, gss, sendika: g.sendika, matrah, kumMatrah: kum, gv, dv, kesinti, net: r2(brut - kesinti), dilim });
+  }
+  return out;
+}
+
+/** URL parametreleri ↔ girdi (hesap sonucunu bağlantıyla paylaşmak için). */
+const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'ay'];
+export function toQuery(g: Girdi) {
+  const q = new URLSearchParams();
+  for (const k of KEYS) { const v = g[k]; if (v !== ORNEK[k] || k === 'gosterge' || k === 'ay') q.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); }
+  return q.toString();
+}
+export function fromQuery(s: string, base: Girdi = ORNEK): Girdi {
+  const q = new URLSearchParams(s);
+  const g: any = { ...base };
+  for (const k of KEYS) {
+    const v = q.get(k); if (v == null) continue;
+    if (k === 'es') g.es = v === '1';
+    else if (k === 'statu') g.statu = v === '5434' ? '5434' : '5510';
+    else { const n = parseFloat(v); if (Number.isFinite(n) && n >= 0) g[k] = n; }
+  }
+  g.ay = Math.min(11, Math.round(g.ay));
+  return g;
+}

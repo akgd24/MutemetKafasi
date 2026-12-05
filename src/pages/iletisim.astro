@@ -14,6 +14,7 @@ import { SITE } from '../site.config';
       <label>E-posta <input name="email" type="email" required /></label>
       <label>Konu <input name="subject" /></label>
       <label>Mesajın <textarea name="message" rows="6" required></textarea></label>
+      <p class="kvkk muted">Gönderdiğiniz bilgiler yalnızca mesajınızı yanıtlamak için kullanılır. Ayrıntılar: <a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a>.</p>
       <button class="btn" type="submit">Gönder</button>
     </form>
     {SITE.social.email && <p class="muted" style="margin-top:32px">Veya doğrudan: <a href={`mailto:${SITE.social.email}`}>{SITE.social.email}</a></p>}
@@ -23,4 +24,5 @@ import { SITE } from '../site.config';
   .form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
   label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
   .form .btn { align-self: flex-start; }
+  .kvkk { font-size: .85rem; margin: 0; }
 </style>

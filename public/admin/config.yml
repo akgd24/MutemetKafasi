@@ -28,8 +28,11 @@ collections:
       - { label: Başlık, name: title, widget: string }
       - { label: Kısa açıklama, name: description, widget: text }
       - { label: Tarih, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: "Güncellenme tarihi (rakamları yeni döneme göre güncellediğinde doldur)", name: updated, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false }
+      - { label: Kategori, name: category, widget: select, options: [Maaş ve Bütçe, Haklar ve İzinler, Emeklilik ve SGK, Yolluk ve Harcırah, Mutemet Rehberi], required: false }
       - { label: Etiketler, name: tags, widget: list, default: [] }
       - { label: Kapak görseli, name: cover, widget: image, required: false }
+      - { label: "Dönem etiketi göster (rakam içermeyen yazılarda kapat)", name: guncellik, widget: boolean, default: true, required: false }
       - { label: Öne çıkar, name: featured, widget: boolean, default: false, required: false }
       - { label: Taslak (yayında gizli), name: draft, widget: boolean, default: false, required: false }
       - { label: İçerik, name: body, widget: markdown }
@@ -46,7 +49,7 @@ collections:
       - { label: Başlık, name: title, widget: string }
       - { label: Özet, name: summary, widget: text }
       - { label: Tarih, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
-      - { label: Kategori, name: category, widget: select, options: [Genel, Mevzuat, Maaş ve Ödemeler, Kamu Personeli, Gündem, Ekonomi, Teknoloji, Duyuru], default: Genel }
+      - { label: Kategori, name: category, widget: select, options: [Genel, Mevzuat, Maaş ve Ödemeler, Kamu Personeli, Kadına Şiddet, Gündem, Ekonomi, Teknoloji, Duyuru], default: Genel, hint: "Kadına Şiddet kategorisindeki haberler Anıt Sayaç sayfasında listelenir; son veri haberine 'Anıt Sayaç' etiketi ekle." }
       - { label: Kaynak adı, name: source, widget: string, required: false }
       - { label: Kaynak bağlantısı, name: sourceUrl, widget: string, required: false }
       - { label: Etiketler, name: tags, widget: list, default: [] }

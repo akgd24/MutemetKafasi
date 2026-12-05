@@ -103,3 +103,20 @@ input, textarea {
 .prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--brand) 4%, transparent); }
 .prose tbody tr:last-child td { border-bottom: 0; }
 .pagination { display: flex; justify-content: space-between; margin-top: 32px; }
+
+/* Yazdırma: hesap sonuçları ve yazılar kâğıtta temiz çıksın */
+@media print {
+  :root, :root[data-theme='dark'] { --bg: #fff; --surface: #fff; --text: #000; --muted: #444; --border: #ccc; --shadow: none; }
+  .site-header, .site-footer, .share, .pn, .related, .toc, .toc-inline, .actions, .newsletter, .giscus, .crumbs, dialog { display: none !important; }
+  body { font-size: 12pt; }
+  .section { padding-top: 0; padding-bottom: 0; }
+  a { color: #000; text-decoration: none; }
+  .panel { break-inside: avoid; box-shadow: none !important; }
+  .guncellik { border: 1px solid #ccc; }
+}
+
+/* Erişilebilirlik: klavye kullanıcıları için "İçeriğe geç" bağlantısı */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--brand); color: var(--on-brand); font-weight: 600; text-decoration: none; transition: top .15s; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

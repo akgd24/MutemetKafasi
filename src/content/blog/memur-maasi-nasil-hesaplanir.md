@@ -8,7 +8,7 @@ category: "Maaş ve Bütçe"
 
 Özel sektörde maaş genellikle tek bir brüt rakamla konuşulur. Memur maaşı ise onlarca kalemin toplamıdır ve bu kalemlerin çoğu **gösterge × katsayı** mantığıyla hesaplanır. Zam da çoğu zaman doğrudan maaşa değil, bu **katsayılara** yapılır. Açıklanan zam oranıyla maaşını çarpıp maaş günü farklı bir rakam görmenin sebebi budur. Mutemet olarak her ay hazırladığım bordroların arkasındaki mantığı, önce maaşın kalemleri sonra zammın işleyişi olarak iki bölümde anlatıyorum.
 
-> Özel sektör ücretlileri için brütten nete hesap farklıdır; onun için [Maaş hesaplayıcıyı](/maas-ve-butce/hesaplayici) kullanabilirsin.
+> Kendi maaşını kalem kalem görmek için [Memur Maaşı Hesaplayıcı](/maas-ve-butce/memur-maasi-hesaplayici)yı kullanabilirsin. Özel sektör ücretlileri için brütten nete hesap farklıdır; onun için [Maaş hesaplayıcıyı](/maas-ve-butce/hesaplayici) kullanabilirsin.
 
 ## Temel fikir: gösterge × katsayı
 

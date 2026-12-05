@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, ANALYTICS, COMMENTS } from '../site.config';
+const guncelleme = '5 Aralık 2026';
+const eposta = SITE.social.email;
+---
+<Base title="Gizlilik ve KVKK Aydınlatma Metni" description="MutemetKafası'nda hangi kişisel verilerin, hangi amaçla ve ne kadar süre işlendiği; 6698 sayılı KVKK kapsamındaki haklarınız.">
+  <article class="narrow section">
+    <p class="eyebrow">Yasal</p>
+    <h1>Gizlilik ve KVKK aydınlatma metni</h1>
+    <p class="muted">Son güncelleme: {guncelleme}</p>
+
+    <div class="prose">
+      <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca, MutemetKafası'nı ziyaret ettiğinizde ve formlarını kullandığınızda kişisel verilerinizin nasıl işlendiğini açıklar.</p>
+
+      <h2>Kısaca</h2>
+      <ul>
+        <li><strong>Hesap araçlarına girdiğiniz bilgiler hiçbir yere gönderilmez.</strong> Maaş, derece, aile durumu gibi bilgiler yalnızca tarayıcınızda işlenir. Bağlantıyla paylaştığınızda bu değerler yalnızca paylaştığınız bağlantının içinde yer alır.</li>
+        <li>Site reklam ya da takip çerezi kullanmaz.</li>
+        <li>Kişisel veri yalnızca bir formu kendiniz doldurduğunuzda toplanır.</li>
+      </ul>
+
+      <h2>Veri sorumlusu</h2>
+      <p>Abdulkadir Değirmenci (MutemetKafası).{eposta && <> İletişim: <a href={`mailto:${eposta}`}>{eposta}</a></>}</p>
+
+      <h2>Hangi verileri, hangi amaçla işliyoruz?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nerede?</th><th>Hangi veri?</th><th>Amaç</th><th>Hukuki sebep</th></tr></thead>
+          <tbody>
+            <tr><td>İletişim formu</td><td>Ad, e-posta, konu, mesaj</td><td>Mesajınızı yanıtlamak</td><td>Bir hakkın tesisi ve meşru menfaat (KVKK md. 5/2-e, f)</td></tr>
+            <tr><td>Bülten aboneliği</td><td>E-posta</td><td>Yeni yazılardan haberdar etmek</td><td>Açık rıza (md. 5/1); dilediğiniz an geri alabilirsiniz</td></tr>
+            <tr><td>Köşe yazısı gönderimi</td><td>Ad soyad, e-posta, unvan, yazı</td><td>Yazıyı değerlendirmek, yayımlamak ve sizinle iletişim kurmak</td><td>Açık rıza (formdaki onay kutusu)</td></tr>
+            <tr><td>Yazı geri bildirimi</td><td>"İşe yaradı mı?" yanıtı ve isteğe bağlı not</td><td>İçeriği düzeltmek ve geliştirmek</td><td>Meşru menfaat (md. 5/2-f)</td></tr>
+            <tr><td>Sunucu kayıtları</td><td>IP adresi, tarayıcı bilgisi, ziyaret zamanı</td><td>Siteyi güvenli ve çalışır tutmak</td><td>Meşru menfaat ve hukuki yükümlülük (md. 5/2-ç, f)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Verileriniz kimlere aktarılır?</h2>
+      <p>Site ve formlar <strong>Netlify, Inc.</strong> (ABD) altyapısında barındırılır; form yanıtları Netlify sunucularında saklanır. Bu nedenle form verileriniz yurt dışına aktarılmış olur. Aktarım, KVKK'nın 9. maddesine uygun olarak yapılır. Verileriniz bunun dışında hiçbir üçüncü kişiyle paylaşılmaz ve satılmaz; yalnızca yasal bir zorunluluk hâlinde yetkili kamu kurumlarına verilebilir.</p>
+      {ANALYTICS.goatcounter && <p>Ziyaret istatistikleri için çerez kullanmayan ve kişiyi tanımlamayan GoatCounter hizmeti kullanılır.</p>}
+      {COMMENTS.repoId && <p>Yorumlar GitHub Discussions (Giscus) üzerinden yapılır; yorum yazmak için GitHub hesabınızla giriş yaparsınız ve bu işlem GitHub'ın gizlilik koşullarına tabidir.</p>}
+
+      <h2>Ne kadar süre saklıyoruz?</h2>
+      <ul>
+        <li>İletişim mesajları: yanıtlandıktan sonra en çok 2 yıl.</li>
+        <li>Bülten e-postası: aboneliğiniz sürdükçe; abonelikten çıktığınızda silinir.</li>
+        <li>Yayımlanan köşe yazıları: yazı yayında kaldıkça; yayımlanmayanlar değerlendirmeden sonra en çok 6 ay.</li>
+        <li>Geri bildirimler: en çok 1 yıl.</li>
+      </ul>
+
+      <h2>Çerezler ve tarayıcı depolama</h2>
+      <p>Site çerez kullanmaz. Yalnızca seçtiğiniz açık/koyu tema tercihi tarayıcınızın yerel depolamasında (localStorage) tutulur; bu bilgi sunucuya gönderilmez. Yazı tipleri de sitenin kendi sunucusundan yüklenir, üçüncü taraf yazı tipi hizmetine bağlanılmaz.</p>
+
+      <h2>Haklarınız (KVKK md. 11)</h2>
+      <p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramışsanız tazminat talep etme haklarına sahipsiniz.</p>
+      <p>Başvurularınızı {eposta ? <a href={`mailto:${eposta}`}>{eposta}</a> : 'iletişim sayfasındaki'} adresine iletebilirsiniz; en geç 30 gün içinde ücretsiz olarak yanıtlanır.</p>
+
+      <h2>Sorumluluk reddi</h2>
+      <p>Sitedeki yazılar ve hesap araçları genel bilgilendirme amaçlıdır; hukuki, mali ya da resmî görüş yerine geçmez. Mevzuat sık değişir; işlem yapmadan önce güncel mevzuatı, kurumunuzun bordrosunu ve ilgili birimleri esas alın. Hesaplayıcıların sonuçları yaklaşıktır.</p>
+    </div>
+  </article>
+</Base>
+<style>
+  .table-wrap { overflow-x: auto; }
+</style>

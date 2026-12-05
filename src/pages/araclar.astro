@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { ARACLAR } from '../data/araclar';
+import { TEMPLATES } from '../data/maas-ve-butce';
+---
+<Base title="Araçlar" description="Memur maaşı hesaplayıcı, bordro açıklayıcı, zam hesaplayıcı, tazminat hesaplayıcı, maaş takvimi ve ücretsiz Excel şablonları tek sayfada.">
+  <div class="container section">
+    <p class="eyebrow">Araçlar</p>
+    <h1>Hesaplayın, anlayın, planlayın</h1>
+    <p class="muted lede">Tüm hesaplar tarayıcınızda yapılır, girdiğiniz hiçbir bilgi bir yere gönderilmez. Sonuçları bağlantıyla paylaşabilir ya da yazdırabilirsiniz.</p>
+
+    <div class="grid tools">
+      {ARACLAR.map((a) => (
+        <a class="card tool" href={a.href}>
+          <span class="top"><span class="tag">{a.tag}</span>{a.yeni && <span class="new">Yeni</span>}<span class="who">{a.kitle}</span></span>
+          <h2>{a.title}</h2>
+          <p>{a.desc}</p>
+          <span class="go">Aç →</span>
+        </a>
+      ))}
+    </div>
+
+    <section aria-labelledby="h-sablon" class="sablon">
+      <div class="section-head"><h2 id="h-sablon">Excel şablonları</h2><a href="/maas-ve-butce#sablonlar">Ayrıntılar →</a></div>
+      <ul>
+        {TEMPLATES.map((t) => <li><a href={t.href} download>{t.title}</a> <span class="muted">— {t.desc}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .lede { max-width: 62ch; margin-bottom: 28px; }
+  .tool { text-decoration: none; color: var(--text); }
+  .tool h2 { margin: 0; font-size: 1.2rem; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .new { font-size: .72rem; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; }
+  .who { margin-left: auto; font-size: .78rem; color: var(--muted); }
+  .go { margin-top: auto; font-weight: 600; color: var(--accent); }
+  .sablon { margin-top: 48px; }
+  .sablon ul { padding-left: 20px; }
+  .sablon li { margin: 8px 0; }
+</style>

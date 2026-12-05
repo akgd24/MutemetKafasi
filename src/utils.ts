@@ -47,3 +47,51 @@ export async function getColumns() {
     .filter((c) => authors.has(c.data.author.id))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
+
+/** Aynı kategori ve ortak etiketlere göre en ilgili yazılar. */
+export function relatedPosts<T extends { id: string; data: { tags: string[]; category?: string; date: Date } }>(post: T, all: T[], n = 3): T[] {
+  const tags = new Set(post.data.tags.map(slugify));
+  return all
+    .filter((p) => p.id !== post.id)
+    .map((p) => ({
+      p,
+      s: p.data.tags.filter((t) => tags.has(slugify(t))).length * 2
+        + (post.data.category && p.data.category === post.data.category ? 3 : 0),
+    }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || b.p.data.date.valueOf() - a.p.data.date.valueOf())
+    .slice(0, n).map((x) => x.p);
+}
+
+// Yazılarda açıklama balonu gösterilmeyecek kadar genel terimler
+const GLOSSARY_SKIP = new Set(['Net', 'Brüt', 'Mutemet', 'Bordro']);
+
+/** Maaş sözlüğündeki "**Terim:** açıklama [Ayrıntı](/blog/...)" satırlarından sözlük çıkarır. */
+export async function getGlossary() {
+  const entry = (await getCollection('blog')).find((p) => p.id === 'maas-sozlugu');
+  if (!entry?.body) return [];
+  const out: { term: string; def: string; href?: string }[] = [];
+  for (const line of entry.body.split('\n')) {
+    const m = line.match(/^\*\*(.+?):\*\*\s*(.+)$/);
+    if (!m) continue;
+    const term = m[1].replace(/\s*\(.*\)\s*$/, '').trim();
+    if (GLOSSARY_SKIP.has(term)) continue;
+    const link = m[2].match(/\[[^\]]*\]\(([^)]+)\)/);
+    const def = m[2].replace(/\s*\[[^\]]*\]\([^)]+\)\s*/g, ' ').replace(/\*\*/g, '').trim();
+    out.push({ term, def, href: link?.[1] });
+  }
+  return out.sort((a, b) => b.term.length - a.term.length);
+}
+
+/** "### 1. Soru?" başlığı ve ardından gelen paragraftan SSS listesi çıkarır (Google SSS işaretlemesi için). */
+export function extractFaq(body = '') {
+  const plain = (s: string) => s.replace(/\s*\[(?:Ayrıntı|Detay|Devamı)[^\]]*\]\([^)]+\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`>]/g, '').replace(/\s+/g, ' ').trim();
+  const out: { q: string; a: string }[] = [];
+  const re = /^###\s+(?:\d+\.\s*)?(.+\?)\s*\n+((?:(?!#)[^\n]+\n?)+)/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(body))) {
+    const a = plain(m[2]);
+    if (a.length > 20) out.push({ q: plain(m[1]), a });
+  }
+  return out.length >= 3 ? out : [];
+}

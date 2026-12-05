@@ -1,19 +1,22 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import { getPosts, readingTime } from '../../utils';
+import { getPosts, readingTime, relatedPosts, getGlossary, extractFaq } from '../../utils';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post, next: posts[i - 1], prev: posts[i + 1] },
+    props: { post, next: posts[i - 1], prev: posts[i + 1], related: relatedPosts(post, posts) },
   }));
 }
-const { post, next, prev } = Astro.props;
-const { Content } = await render(post);
+const { post, next, prev, related } = Astro.props;
+const { Content, headings } = await render(post);
+const glossary = await getGlossary();
 const link = (p: any) => p && { href: `/blog/${p.id}`, title: p.data.title };
+const rel = related.map((r: any) => ({ href: `/blog/${r.id}`, title: r.data.title, description: r.data.description, category: r.data.category }));
 ---
-<Article kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}>
+<Article kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}
+  headings={headings} related={rel} glossary={glossary} faq={extractFaq(post.body)}>
   <Content />
 </Article>

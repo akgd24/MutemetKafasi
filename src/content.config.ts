@@ -13,6 +13,7 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     category: z.string().optional(),   // Ör. "Maaş ve Bütçe" (site.config.ts → CATEGORIES)
+    guncellik: z.boolean().default(true), // false: rakam içermeyen yazıda "dönem" etiketini gizler
   }),
 });
 

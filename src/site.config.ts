@@ -30,14 +30,14 @@ export const ANALYTICS = {
   goatcounter: '',
 };
 
-// Üst menü (ilk sıra). `highlight: true` olan bağlantı menüde ayrı renkle öne çıkar.
+// Üst menü (ilk sıra). Oyun sayfası alt bilgide (Footer.astro) yer alır. `highlight: true` olan bağlantı menüde ayrı renkle öne çıkar.
 export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/', label: 'Ana Sayfa' },
   { href: '/blog', label: 'Blog' },
+  { href: '/araclar', label: 'Araçlar' },
   { href: '/haberler', label: 'Haberler' },
   { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
   { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
-  { href: '/oyun', label: 'Oyun' },
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/iletisim', label: 'İletişim' },
 ];

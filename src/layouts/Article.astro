@@ -2,23 +2,77 @@
 import Base from './Base.astro';
 import { formatDate, slugify } from '../utils';
 import Comments from '../components/Comments.astro';
-import { categoryHref } from '../site.config';
+import Guncellik from '../components/Guncellik.astro';
+import { categoryHref, SITE, CATEGORIES } from '../site.config';
+import { DONEMLER } from '../data/memur';
 import HelpLines from '../components/HelpLines.astro';
+import LogoMark from '../components/LogoMark.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
   category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
+  headings?: { depth: number; slug: string; text: string }[];
+  related?: { href: string; title: string; description: string; category?: string }[];
+  glossary?: { term: string; def: string; href?: string }[];
+  guncellik?: boolean;
+  faq?: { q: string; a: string }[];
 }
 const p = Astro.props;
 const catHref = p.kind === 'blog' ? categoryHref(p.category) : undefined;
-const shareUrl = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).toString());
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const shareUrl = encodeURIComponent(pageUrl);
 const shareText = encodeURIComponent(p.title);
+const toc = (p.headings ?? []).filter((h) => h.depth === 2);
+const showToc = toc.length >= 3;
+
+// Güncellik: rakam içeren kategorilerde yazının dayandığı katsayı dönemi gösterilir.
+const SAYISAL = ['Maaş ve Bütçe', 'Emeklilik ve SGK', 'Yolluk ve Harcırah'];
+const ref = (p.updated ?? p.date).toISOString().slice(0, 10);
+const donem = p.kind === 'blog' && p.guncellik !== false && SAYISAL.includes(p.category ?? '')
+  ? DONEMLER.find((d) => d.bas <= ref && ref <= d.bit) : undefined;
+
+// OG görseli: kapak yoksa otomatik üretilen paylaşım kartı
+const ogImage = p.cover ?? `/og${Astro.url.pathname.replace(/\/$/, '')}.png`;
+
+// Yapılandırılmış veri (Google zengin sonuçlar)
+const section = p.kind === 'blog' ? { name: 'Blog', href: '/blog' } : p.kind === 'haber' ? { name: 'Haberler', href: '/haberler' } : { name: 'Köşe Yazarları', href: '/kose-yazarlari' };
+const crumbs = [{ name: 'Ana Sayfa', href: '/' }, section];
+if (catHref && p.category) crumbs.push({ name: p.category, href: catHref });
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': p.kind === 'haber' ? 'NewsArticle' : 'BlogPosting',
+    headline: p.title,
+    description: p.description,
+    datePublished: p.date.toISOString(),
+    dateModified: (p.updated ?? p.date).toISOString(),
+    inLanguage: 'tr-TR',
+    mainEntityOfPage: pageUrl,
+    image: [new URL(ogImage, Astro.site).toString()],
+    author: p.author ? { '@type': 'Person', name: p.author.name, url: new URL(p.author.href, Astro.site).toString() } : { '@type': 'Person', name: 'Abdulkadir Değirmenci', url: new URL('/hakkimda', Astro.site).toString() },
+    publisher: { '@type': 'Organization', name: SITE.title, logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', Astro.site).toString() } },
+    keywords: p.tags.join(', '),
+    ...(p.category ? { articleSection: p.category } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [...crumbs, { name: p.title, href: Astro.url.pathname }].map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).toString(),
+    })),
+  },
+];
+if (p.faq?.length) jsonld.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+} as any);
 ---
-<Base title={p.title} description={p.description} image={p.cover} type="article">
-  <article class="narrow section">
-    {p.kind === 'kose'
-      ? <a href="/kose-yazarlari" class="back">← Köşe Yazarları</a>
-      : <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>}
+<Base title={p.title} description={p.description} image={ogImage} type="article" jsonld={jsonld}>
+  <div class:list={['art-wrap', { 'has-toc': showToc }]}>
+  <article class="art section">
+    <nav class="crumbs" aria-label="Konum">
+      {crumbs.map((c) => <><a href={c.href}>{c.name}</a><span aria-hidden="true">›</span></>)}
+    </nav>
     <header>
       {p.category && (catHref ? <a class="tag" href={catHref}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
       <h1>{p.title}</h1>
@@ -29,13 +83,43 @@ const shareText = encodeURIComponent(p.title);
         {p.minutes && <span>· {p.minutes} dk okuma</span>}
       </div>
     </header>
+    {donem && <Guncellik donem={donem.ad} until={donem.bit} konu="Bu yazıdaki rakamlar" />}
+    {showToc && (
+      <details class="toc-inline">
+        <summary>Bu yazıda ({toc.length} başlık)</summary>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    )}
     {p.cover && <img src={p.cover} alt="" class="cover" />}
-    <div class="prose"><slot /></div>
+    <div class="prose" data-glossary={p.glossary?.length ? 'on' : undefined}><slot /></div>
     {p.kind === 'haber' && p.category === 'Kadına Şiddet' && (
       <HelpLines />
     )}
     {p.source && (
       <p class="source">Kaynak: {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener" target="_blank">{p.source}</a> : p.source}</p>
+    )}
+    {p.kind === 'blog' && (
+      <form class="geri" name="geri-bildirim" method="POST" action="/tesekkurler" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="geri-bildirim" />
+        <input type="hidden" name="sayfa" value={Astro.url.pathname} />
+        <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
+        <div class="geri-soru">
+          <strong>Bu yazı işinize yaradı mı?</strong>
+          <span class="geri-btn">
+            <button type="button" data-v="evet">👍 Evet</button>
+            <button type="button" data-v="hayir">👎 Hayır</button>
+          </span>
+        </div>
+        <input type="hidden" name="yanit" />
+        <div class="geri-not" hidden>
+          <label>Eksik, yanlış ya da eskimiş bir bilgi mi var? Kısaca yazın (isteğe bağlı)
+            <textarea name="not" rows="3" maxlength="600" placeholder="Örn. 3. başlıktaki oran 2027'de değişti."></textarea>
+          </label>
+          <button class="btn" type="submit">Gönder</button>
+          <small class="muted">Kişisel bilgi istemiyoruz. <a href="/gizlilik">Gizlilik</a></small>
+        </div>
+        <p class="geri-ok" hidden>Teşekkürler! Geri bildiriminiz yazıyı geliştirmeme yardımcı olacak.</p>
+      </form>
     )}
     <div class="tags">{p.tags.map((t) => <a class={`tag ${p.kind === 'haber' ? 'news' : ''}`} href={`/etiketler/${slugify(t)}`}>{t}</a>)}</div>
     <div class="share">
@@ -43,8 +127,32 @@ const shareText = encodeURIComponent(p.title);
       <a href={`https://x.com/intent/post?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener">X</a>
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener">LinkedIn</a>
       <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a>
-      <button class="copy" data-url={decodeURIComponent(shareUrl)}>Bağlantıyı kopyala</button>
+      <button class="copy" data-url={pageUrl}>Bağlantıyı kopyala</button>
+      <button class="copy-print" onclick="print()">Yazdır</button>
     </div>
+    {p.kind === 'blog' && (
+      <aside class="yazar" aria-label="Yazar hakkında">
+        <LogoMark size={52} />
+        <div>
+          <p class="yazar-ad"><a href="/hakkimda">Abdulkadir Değirmenci</a></p>
+          <p class="muted">Kamuda maaş mutemeti, maaş tahakkuk bürosu. Muhasebe ve vergi uygulamaları eğitimli; yazıları her ay hazırladığı bordroların deneyimiyle yazıyor. Bilgiler genel bilgilendirme amaçlıdır; kesin işlem için güncel mevzuatı ve kurumunuzun mutemetliğini esas alın.</p>
+        </div>
+      </aside>
+    )}
+    {p.related && p.related.length > 0 && (
+      <section class="related" aria-labelledby="h-ilgili">
+        <h2 id="h-ilgili">Bunları da okuyun</h2>
+        <div class="rel-grid">
+          {p.related.map((r) => (
+            <a class="rel" href={r.href}>
+              {r.category && <span class="tag">{r.category}</span>}
+              <strong>{r.title}</strong>
+              <span class="muted">{r.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
     {(p.prev || p.next) && (
       <nav class="pn">
         {p.next ? <a href={p.next.href}><small>← Daha yeni</small>{p.next.title}</a> : <span />}
@@ -53,23 +161,175 @@ const shareText = encodeURIComponent(p.title);
     )}
     <Comments />
   </article>
+  {showToc && (
+    <aside class="toc" aria-label="İçindekiler">
+      <p class="toc-title">İçindekiler</p>
+      <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-slug={h.slug}>{h.text}</a></li>)}</ol>
+      <a href="#" class="toc-top">↑ Başa dön</a>
+    </aside>
+  )}
+  </div>
+  {p.glossary && p.glossary.length > 0 && <script type="application/json" id="glossary-data" set:html={JSON.stringify(p.glossary)} />}
 </Base>
 <script>
   document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'Kopyalandı ✓'; } catch {}
   }));
+
+  // Geri bildirim: Netlify Forms'a sayfadan ayrılmadan gönderilir
+  const geri = document.querySelector<HTMLFormElement>('form.geri');
+  if (geri) {
+    const yanit = geri.querySelector<HTMLInputElement>('input[name="yanit"]')!;
+    const gonder = () => fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(geri) as any).toString() }).catch(() => {});
+    const bitir = () => { geri.querySelector<HTMLElement>('.geri-soru')!.hidden = true; geri.querySelector<HTMLElement>('.geri-not')!.hidden = true; geri.querySelector<HTMLElement>('.geri-ok')!.hidden = false; };
+    geri.querySelectorAll<HTMLButtonElement>('.geri-btn button').forEach((b) => b.addEventListener('click', () => {
+      yanit.value = b.dataset.v!;
+      geri.querySelectorAll('.geri-btn button').forEach((x) => x.classList.toggle('on', x === b));
+      geri.querySelector<HTMLElement>('.geri-not')!.hidden = false;
+      if (b.dataset.v === 'evet') { gonder(); }
+    }));
+    geri.addEventListener('submit', (e) => { e.preventDefault(); gonder(); bitir(); });
+  }
+
+  // İçindekiler: okunan başlığı vurgula
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a[data-slug]')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const set = (slug: string) => links.forEach((a) => a.classList.toggle('on', a.dataset.slug === slug));
+    const io = new IntersectionObserver((es) => {
+      const vis = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (vis) set(vis.target.id);
+    }, { rootMargin: '-120px 0px -65% 0px' });
+    links.forEach((a) => { const h = document.getElementById(a.dataset.slug!); if (h) io.observe(h); });
+  }
+
+  // Sözlük balonları: maaş sözlüğündeki terimlerin yazıdaki ilk geçtiği yer açıklamalı gösterilir.
+  const dataEl = document.getElementById('glossary-data');
+  const prose = document.querySelector<HTMLElement>('.prose[data-glossary]');
+  if (dataEl && prose) {
+    type G = { term: string; def: string; href?: string };
+    const terms: G[] = JSON.parse(dataEl.textContent || '[]');
+    const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const first = (c: string) => `[${c.toLocaleUpperCase('tr-TR')}${c.toLocaleLowerCase('tr-TR')}]`;
+    const pattern = (t: string) => new RegExp(`(?<![\\p{L}\\p{N}])${first(t[0])}${esc(t.slice(1).toLocaleLowerCase('tr-TR'))}`, 'u');
+    const MAX = 12; let used = 0;
+    const skip = (n: Node) => !!(n.parentElement?.closest('a, h1, h2, h3, h4, code, pre, th, .gl'));
+    for (const [i, g] of terms.entries()) {
+      if (used >= MAX) break;
+      if (g.href && location.pathname.replace(/\/$/, '') === g.href) continue;
+      const re = pattern(g.term);
+      const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        if (skip(node)) continue;
+        const m = re.exec(node.nodeValue || '');
+        if (!m) continue;
+        const range = document.createRange();
+        range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+        const span = document.createElement('span');
+        span.className = 'gl'; span.tabIndex = 0; span.dataset.i = String(i);
+        span.setAttribute('role', 'button'); span.setAttribute('aria-label', `${m[0]}: sözlükteki açıklamayı göster`);
+        range.surroundContents(span);
+        used++; break;
+      }
+    }
+    const tip = document.createElement('div');
+    tip.className = 'gl-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
+    document.body.appendChild(tip);
+    let current: HTMLElement | null = null;
+    const show = (el: HTMLElement) => {
+      const g = terms[+el.dataset.i!];
+      tip.innerHTML = '';
+      const b = document.createElement('strong'); b.textContent = g.term;
+      const p = document.createElement('p'); p.textContent = g.def;
+      tip.append(b, p);
+      if (g.href) { const a = document.createElement('a'); a.href = g.href; a.textContent = 'Ayrıntılı yazı →'; tip.append(a); }
+      const s = document.createElement('a'); s.href = '/blog/maas-sozlugu'; s.className = 'gl-all'; s.textContent = 'Tüm sözlük'; tip.append(s);
+      tip.hidden = false; current = el;
+      const r = el.getBoundingClientRect();
+      const w = Math.min(320, innerWidth - 24);
+      tip.style.width = w + 'px';
+      tip.style.left = Math.max(12, Math.min(r.left + scrollX, scrollX + innerWidth - w - 12)) + 'px';
+      tip.style.top = r.bottom + scrollY + 8 + 'px';
+    };
+    const hide = () => { tip.hidden = true; current = null; };
+    prose.addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('.gl');
+      if (el) { e.stopPropagation(); current === el ? hide() : show(el); }
+    });
+    prose.addEventListener('keydown', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('.gl');
+      if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); current === el ? hide() : show(el); }
+    });
+    document.addEventListener('click', (e) => { if (!tip.contains(e.target as Node)) hide(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  }
 </script>
 <style>
-  .back { font-size: .9rem; text-decoration: none; }
+  .art-wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  .art-wrap.has-toc { max-width: calc(var(--max) + 300px); display: grid; grid-template-columns: minmax(0, var(--max)) 240px; gap: 60px; }
+  .crumbs { font-size: .85rem; display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted); }
+  .crumbs a { text-decoration: none; color: var(--muted); }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs span:last-child { display: none; }
   .byline { font-weight: 600; color: var(--text); text-decoration: none; }
-  header { margin: 20px 0 28px; }
+  header { margin: 16px 0 20px; }
   header h1 { margin-top: 10px; }
   .cover { margin-bottom: 24px; }
   .source { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
   .share { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 28px 0; font-size: .9rem; }
-  .copy { font: inherit; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; color: var(--text); cursor: pointer; }
+  .copy, .copy-print { font: inherit; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; color: var(--text); cursor: pointer; }
   .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--border); padding-top: 24px; }
   .pn a { text-decoration: none; color: var(--text); display: flex; flex-direction: column; font-weight: 600; }
   .pn small { color: var(--muted); font-weight: 400; }
   .pn .r { text-align: right; }
+
+  .toc { position: sticky; top: 140px; align-self: start; margin-top: 110px; max-height: calc(100vh - 170px); overflow-y: auto; font-size: .88rem; }
+  .toc-title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+  .toc li a { display: block; padding: 5px 0 5px 14px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.4; }
+  .toc li a:hover { color: var(--text); }
+  .toc li a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .toc-top { display: inline-block; margin-top: 14px; font-size: .82rem; text-decoration: none; }
+  .toc-inline { display: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 24px; background: var(--surface); }
+  .toc-inline summary { cursor: pointer; font-weight: 600; }
+  .toc-inline ol { margin: 10px 0 4px; padding-left: 20px; font-size: .95rem; }
+  .toc-inline li { margin: 4px 0; }
+  @media (max-width: 1100px) {
+    .art-wrap.has-toc { display: block; max-width: var(--max); }
+    .toc { display: none; }
+    .toc-inline { display: block; }
+  }
+
+  .geri { margin: 28px 0; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .geri-soru { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .geri-btn { display: flex; gap: 8px; }
+  .geri-btn button { font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .geri-btn button:hover, .geri-btn button.on { border-color: var(--accent); background: var(--accent-soft); }
+  .geri-not { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .geri-not label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 600; }
+  .geri-not .btn { align-self: flex-start; padding: 8px 16px; }
+  .geri-not small { font-size: .8rem; }
+  .geri-ok { margin: 0; font-weight: 600; color: var(--news); }
+  .geri [hidden] { display: none !important; }
+  .yazar { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; margin-bottom: 20px; border-top: 1px solid var(--border); }
+  .yazar p { margin: 0; font-size: .9rem; }
+  .yazar-ad { font-weight: 700; font-size: 1rem !important; margin-bottom: 4px !important; }
+  .yazar-ad a { color: var(--text); text-decoration: none; }
+  .related { border-top: 1px solid var(--border); padding-top: 24px; margin-bottom: 28px; }
+  .related h2 { font-size: 1.2rem; margin: 0 0 14px; }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .rel { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); transition: border-color .15s; }
+  .rel:hover { border-color: var(--accent); }
+  .rel .tag { align-self: flex-start; }
+  .rel strong { font-size: .95rem; line-height: 1.35; }
+  .rel .muted { font-size: .82rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 700px) { .rel-grid { grid-template-columns: 1fr; } }
+
+  :global(.gl) { text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: help; }
+  :global(.gl:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  :global(.gl-tip) { position: absolute; z-index: 50; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 30px rgb(0 0 0 / .18); font-family: var(--font); font-size: .9rem; line-height: 1.5; }
+  :global(.gl-tip p) { margin: 4px 0 8px; color: var(--text); }
+  :global(.gl-tip a) { font-size: .85rem; margin-right: 12px; }
+  :global(.gl-tip .gl-all) { color: var(--muted); }
 </style>

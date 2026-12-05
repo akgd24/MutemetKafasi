@@ -6,6 +6,8 @@ tags: ["Emeklilik", "İkramiye", "Rehber"]
 category: "Emeklilik ve SGK"
 ---
 
+> Kendi ikramiyenizi güncel katsayılarla hesaplamak için [Emekli İkramiyesi Hesaplayıcı](/maas-ve-butce/emekli-ikramiyesi-hesaplayici)yı kullanabilirsiniz.
+
 Yıllarca çalışan bir memurun emeklilikte aldığı en büyük toplu ödeme **emekli ikramiyesidir.** Ev almak, borç kapatmak ya da emeklilik dönemine güvenle başlamak için önemli bir kaynaktır. Bu yüzden "ne kadar alacağım?" sorusu emekliliğe yaklaşan herkesin gündemindedir.
 
 ## Emekli ikramiyesinin mantığı
