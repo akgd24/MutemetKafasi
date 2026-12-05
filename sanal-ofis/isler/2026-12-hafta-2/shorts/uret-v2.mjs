@@ -252,6 +252,7 @@ body{background:#fbfaf7;color:#1c1917;font:400 40px/1.35 Inter,sans-serif;positi
 .etiket{font:800 38px Inter;color:#c2410c;letter-spacing:.06em;text-transform:uppercase}
 .ust{font:700 92px/1.08 Lora,serif;letter-spacing:-.01em}
 .dev{font:700 210px/1 Lora,serif;letter-spacing:-.02em}
+.buyuk-etiket{font-size:64px;letter-spacing:.04em}
 .tur{color:#c2410c}.kirmizi{color:#dc2626}.yesil{color:#15803d}
 .row{display:flex;align-items:center}
 .islem{font-size:150px;display:flex;gap:34px;align-items:baseline;white-space:nowrap}
@@ -397,6 +398,8 @@ window.setT = (t, izgarasiz) => {
   });
 };
 window.denetle = () => {
+  // Yerleşim, animasyonlar bittikten sonraki (son) halde ölçülür; giriş ötelemeleri yanlış alarm vermesin
+  for (const a of anims) a.currentTime = Math.max(0, (a.effect.getComputedTiming().delay || 0) + (a.effect.getComputedTiming().activeDuration === Infinity ? 0 : a.effect.getComputedTiming().activeDuration));
   const sorun = [];
   document.querySelectorAll('.ana').forEach((e) => { if (e.scrollHeight > e.clientHeight + 2) sorun.push('dikey taşma: ' + e.parentElement.id); });
   document.querySelectorAll('.sahne *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < 30 || r.right > 1050)) sorun.push('yatay taşma: ' + (e.id || e.className.baseVal || e.className) + ' ' + Math.round(r.left) + '-' + Math.round(r.right)); });
