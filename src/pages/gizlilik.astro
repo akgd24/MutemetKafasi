@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, ANALYTICS, COMMENTS } from '../site.config';
+import { SITE, ANALYTICS, COMMENTS, FORUM } from '../site.config';
 const guncelleme = '5 Aralık 2026';
 const eposta = SITE.social.email;
 ---
@@ -32,6 +32,7 @@ const eposta = SITE.social.email;
             <tr><td>Bülten aboneliği</td><td>E-posta</td><td>Yeni yazılardan haberdar etmek</td><td>Açık rıza (md. 5/1); dilediğiniz an geri alabilirsiniz</td></tr>
             <tr><td>Köşe yazısı gönderimi</td><td>Ad soyad, e-posta, unvan, yazı</td><td>Yazıyı değerlendirmek, yayımlamak ve sizinle iletişim kurmak</td><td>Açık rıza (formdaki onay kutusu)</td></tr>
             <tr><td>Yazı geri bildirimi</td><td>"İşe yaradı mı?" yanıtı ve isteğe bağlı not</td><td>İçeriği düzeltmek ve geliştirmek</td><td>Meşru menfaat (md. 5/2-f)</td></tr>
+            <tr><td>Forum üyeliği</td><td>E-posta, rumuz, şifre (şifrelenmiş olarak), yazdığınız konu ve cevaplar, bildirimler</td><td>Üyelik hesabını yürütmek, forumu işletmek, kural ihlallerini önlemek</td><td>Sözleşmenin ifası ve meşru menfaat (md. 5/2-c, f); 5651 sayılı Kanun yükümlülükleri (md. 5/2-ç)</td></tr>
             <tr><td>Sunucu kayıtları</td><td>IP adresi, tarayıcı bilgisi, ziyaret zamanı</td><td>Siteyi güvenli ve çalışır tutmak</td><td>Meşru menfaat ve hukuki yükümlülük (md. 5/2-ç, f)</td></tr>
           </tbody>
         </table>
@@ -40,6 +41,7 @@ const eposta = SITE.social.email;
       <h2>Verileriniz kimlere aktarılır?</h2>
       <p>Site ve formlar <strong>Netlify, Inc.</strong> (ABD) altyapısında barındırılır; form yanıtları Netlify sunucularında saklanır. Bu nedenle form verileriniz yurt dışına aktarılmış olur. Aktarım, KVKK'nın 9. maddesine uygun olarak yapılır. Verileriniz bunun dışında hiçbir üçüncü kişiyle paylaşılmaz ve satılmaz; yalnızca yasal bir zorunluluk hâlinde yetkili kamu kurumlarına verilebilir.</p>
       {ANALYTICS.goatcounter && <p>Ziyaret istatistikleri için çerez kullanmayan ve kişiyi tanımlamayan GoatCounter hizmeti kullanılır. Ana sayfada şeffaflık için yalnızca toplam ziyaret sayısı ve son 30 günün toplamı herkese açık gösterilir; bu rakamlar kimin ziyaret ettiğine dair hiçbir bilgi içermez.</p>}
+      {FORUM.supabaseUrl && <p>Forum üyelikleri ve forum içerikleri <strong>Supabase, Inc.</strong> altyapısında saklanır. E-posta adresiniz diğer üyelere gösterilmez; konu ve cevaplarınız rumuzunuzla birlikte herkese açık yayımlanır. Giriş bilgileriniz oturumu açık tutmak için tarayıcınızın yerel deposunda tutulur.</p>}
       {COMMENTS.repoId && <p>Yorumlar GitHub Discussions (Giscus) üzerinden yapılır; yorum yazmak için GitHub hesabınızla giriş yaparsınız ve bu işlem GitHub'ın gizlilik koşullarına tabidir.</p>}
 
       <h2>Ne kadar süre saklıyoruz?</h2>
@@ -48,6 +50,7 @@ const eposta = SITE.social.email;
         <li>Bülten e-postası: aboneliğiniz sürdükçe; abonelikten çıktığınızda silinir.</li>
         <li>Yayımlanan köşe yazıları: yazı yayında kaldıkça; yayımlanmayanlar değerlendirmeden sonra en çok 6 ay.</li>
         <li>Geri bildirimler: en çok 1 yıl.</li>
+        <li>Forum hesabı ve içerikleri: hesabınız açık kaldıkça; silinmesini istediğinizde hesabınız ve içerikleriniz silinir. Yasal yükümlülük gereği tutulması gereken kayıtlar mevzuattaki süre boyunca saklanır.</li>
       </ul>
 
       <h2>Çerezler ve tarayıcı depolama</h2>

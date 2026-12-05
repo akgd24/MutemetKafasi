@@ -1,0 +1,41 @@
+---
+import ForumLayout from '../../components/ForumLayout.astro';
+import { SITE } from '../../site.config';
+---
+<ForumLayout title="Forum kuralları" aktif="kurallar" description="MutemetKafası Forum kuralları, içerik bildirimi ve kaldırma süreci.">
+  <div class="prose kurallar">
+    <h1>Forum kuralları</h1>
+    <p>Bu forum, kamu çalışanlarının maaş, özlük hakları, emeklilik ve mali işlemler hakkında birbirine yardım etmesi için var. Herkesin rahatça soru sorabilmesi için şu kurallara uyulmasını rica ediyoruz.</p>
+
+    <h2>Yazmadan önce</h2>
+    <ul>
+      <li><strong>Arayın.</strong> Aynı soru daha önce sorulmuş ve cevaplanmış olabilir.</li>
+      <li><strong>Açık başlık yazın.</strong> "Yardım!" yerine "Ücretsiz izindeyken aile yardımı kesilir mi?" gibi.</li>
+      <li><strong>Durumu anlatın.</strong> Kadro/unvan, hizmet yılı, ilgili ay gibi bilgiler doğru cevabı kolaylaştırır.</li>
+    </ul>
+
+    <h2>Yasak olanlar</h2>
+    <ul>
+      <li>Hakaret, küfür, tehdit, ayrımcılık ve kişilik haklarına saldırı.</li>
+      <li><strong>Kişisel veri paylaşımı:</strong> T.C. kimlik numarası, bordro/maaş belgesi görüntüsü, telefon, adres, sicil numarası; kendinize ya da başkasına ait olsun.</li>
+      <li>Kurum, amir ya da kişiler hakkında ispatlanmamış suçlamalar ve isim vererek karalama.</li>
+      <li>Reklam, spam, yönlendirme bağlantıları ve aynı içeriği tekrar tekrar göndermek.</li>
+      <li>Gizli ya da kurum içi olarak sınıflandırılmış belgelerin paylaşılması.</li>
+      <li>Yürürlükteki mevzuata aykırı her türlü içerik.</li>
+    </ul>
+
+    <h2>Cevapların niteliği</h2>
+    <p>Forumdaki cevaplar üyelerin <strong>kişisel görüşüdür</strong>; resmî görüş, hukuki ya da mali danışmanlık yerine geçmez. Mümkünse cevabınızın dayanağını (kanun, yönetmelik, genelge, madde) belirtin. Kesin işlem için güncel mevzuatı ve kurumunuzun mutemetliğini esas alın.</p>
+    <p>Sorunuz cevaplandıysa en doğru cevabı <strong>"Çözüm olarak işaretle"</strong> ile seçin; aynı soruyu arayan diğer meslektaşlarınız doğru cevabı hemen görür.</p>
+
+    <h2>Moderasyon</h2>
+    <p>Kurallara aykırı içerikler önceden haber verilmeden gizlenebilir. Kuralları tekrar tekrar ihlal eden hesaplar kısıtlanır. Her içeriğin altındaki <strong>"Bildir"</strong> bağlantısıyla uygunsuz içerikleri bize iletebilirsiniz; bildirimler en kısa sürede incelenir.</p>
+
+    <h2>İçerik kaldırma talebi</h2>
+    <p>Forumdaki içerikler üyeler tarafından yazılır; MutemetKafası bu içerikler bakımından <strong>5651 sayılı Kanun</strong> kapsamında yer sağlayıcı konumundadır ve içerikleri önceden kontrol etmekle yükümlü değildir. Kişilik haklarınızı ihlal ettiğini düşündüğünüz bir içerik için içeriğin bağlantısını ve gerekçenizi <a href={`mailto:${SITE.social.email}`}>{SITE.social.email}</a> adresine ya da <a href="/iletisim">iletişim sayfasına</a> gönderin. Hukuka aykırılığı açık içerikler bildirim üzerine kaldırılır.</p>
+
+    <h2>Üyelik ve kişisel veriler</h2>
+    <p>Üyelik için yalnızca e-posta adresi, rumuz ve şifre istenir. E-posta adresiniz diğer üyelere gösterilmez. Hesabınızı ve içeriklerinizi silmek için <a href="/iletisim">bize yazın</a>. Ayrıntılar: <a href="/gizlilik">Gizlilik ve KVKK</a>.</p>
+  </div>
+</ForumLayout>
+<style>.kurallar h1 { font-family: var(--font); margin-top: 0; }</style>
