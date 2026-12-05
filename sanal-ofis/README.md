@@ -40,7 +40,7 @@ Müdürün tuttuğu haftalık kayıtlar `sanal-ofis/kayitlar/` klasörüne yazı
 
 ## Güvenlik birimi sürekli çalışır
 
-Her sabah zamanlanmış bir görev güvenlik taramasını kendiliğinden başlatır (bağımlılık açıkları, gizli bilgi ve kişisel veri sızıntısı, yayın ayarları). Raporlar `sanal-ofis/guvenlik/` klasörüne yazılır.
+Her saat zamanlanmış bir görev güvenlik taramasını kendiliğinden başlatır (bağımlılık açıkları, gizli bilgi ve kişisel veri sızıntısı, yayın ayarları). Her günün taramaları `sanal-ofis/guvenlik/GGGG-AA-GG-gunluk.md` dosyasında toplanır.
 
 ## Notlar
 
