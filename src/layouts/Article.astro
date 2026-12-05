@@ -13,8 +13,11 @@ const p = Astro.props;
 const catHref = p.kind === 'blog' ? categoryHref(p.category) : undefined;
 const shareUrl = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).toString());
 const shareText = encodeURIComponent(p.title);
+// Otomatik paylaşım görselleri: /og/... (yatay) ve /kart/... (Instagram, kare)
+const cardPath = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const ogImage = p.cover ?? `/og/${cardPath}.png`;
 ---
-<Base title={p.title} description={p.description} image={p.cover} type="article">
+<Base title={p.title} description={p.description} image={ogImage} type="article">
   <article class="narrow section">
     {p.kind === 'kose'
       ? <a href="/kose-yazarlari" class="back">← Köşe Yazarları</a>
@@ -44,6 +47,7 @@ const shareText = encodeURIComponent(p.title);
       <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener">LinkedIn</a>
       <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a>
       <button class="copy" data-url={decodeURIComponent(shareUrl)}>Bağlantıyı kopyala</button>
+      <a class="dl" href={`/kart/${cardPath}.png`} download>Instagram görseli ↓</a>
     </div>
     {(p.prev || p.next) && (
       <nav class="pn">
@@ -67,6 +71,7 @@ const shareText = encodeURIComponent(p.title);
   .cover { margin-bottom: 24px; }
   .source { font-size: .95rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
   .share { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 28px 0; font-size: .9rem; }
+  .dl { text-decoration: none; }
   .copy { font: inherit; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; color: var(--text); cursor: pointer; }
   .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--border); padding-top: 24px; }
   .pn a { text-decoration: none; color: var(--text); display: flex; flex-direction: column; font-weight: 600; }

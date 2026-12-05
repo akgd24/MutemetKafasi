@@ -8,6 +8,8 @@ interface Props { title?: string; description?: string; image?: string; type?: s
 const { title, description = SITE.description, image, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Kapak görseli yoksa paylaşımda sitenin genel kartı görünür (src/pages/og)
+const ogImage = new URL(image ?? '/og/site.png', Astro.site);
 ---
 <!doctype html>
 <html lang={SITE.lang}>
@@ -25,7 +27,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
   <meta property="og:url" content={canonical} />
-  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  <meta property="og:image" content={ogImage} />
+  {(!image || image.startsWith('/og/')) && <meta property="og:image:width" content="1200" />}
+  {(!image || image.startsWith('/og/')) && <meta property="og:image:height" content="630" />}
+  <meta name="twitter:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet" />
