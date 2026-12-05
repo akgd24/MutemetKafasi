@@ -97,3 +97,9 @@ export const categoryStyle = (name?: string) => {
   const c = categoryOf(name);
   return c ? `--cc:${c.color};--cc-d:${c.colorDark}` : undefined;
 };
+
+// Resmî kaynak bağlantıları: üst menünün ikinci satırında ve alt bilgide görünür, yeni sekmede açılır.
+export const RESMI = {
+  gazete: { label: 'Resmî Gazete', href: 'https://www.resmigazete.gov.tr/', title: 'Resmî Gazete — günün sayısı (resmigazete.gov.tr)' },
+  kanun657: { label: '657 sayılı Kanun', href: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5', title: '657 sayılı Devlet Memurları Kanunu — güncel metin (mevzuat.gov.tr)' },
+};
