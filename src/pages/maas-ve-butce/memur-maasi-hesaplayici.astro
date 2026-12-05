@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Guncellik from '../../components/Guncellik.astro';
 import '../../styles/tool.css';
-import { GOSTERGE, GUNCEL, AYLAR, DONEMLER, AILE } from '../../data/memur';
+import { GOSTERGE, GUNCEL, AYLAR, DONEMLER, AILE, VERGI } from '../../data/memur';
 
 const ekGostergeler = [0, 1100, 1300, 1500, 1600, 2000, 2200, 2800, 3000, 3600, 4800, 5400, 6400, 7000, 7600, 8400];
 const buAy = new Date().getMonth();
@@ -77,7 +77,7 @@ const buAy = new Date().getMonth();
             <input id="sendika" type="number" min="0" step="10" inputmode="decimal" />
           </label>
           <label>Hangi ay?
-            <select id="ay">{AYLAR.map((a, i) => <option value={i} selected={i === buAy}>{a} 2026</option>)}</select>
+            <select id="ay">{AYLAR.map((a, i) => <option value={i} selected={i === buAy}>{a} {VERGI.yil}</option>)}</select>
           </label>
         </div>
       </form>
@@ -104,7 +104,7 @@ const buAy = new Date().getMonth();
     </div>
 
     <section class="panel" aria-labelledby="h-yil">
-      <h2 id="h-yil">2026 boyunca netiniz</h2>
+      <h2 id="h-yil">{VERGI.yil} boyunca netiniz</h2>
       <p class="muted small">Ocak–Haziran ayları {DONEMLER[0].ad}, Temmuz–Aralık ayları {GUNCEL.ad} katsayılarıyla hesaplanır. Ödemelerin yıl boyunca aynı kaldığı varsayılır. ↑ işaretli aylarda vergi diliminiz yükselir.</p>
       <div class="table-wrap">
         <table>
@@ -130,7 +130,7 @@ const buAy = new Date().getMonth();
 </Base>
 
 <script>
-  import { GOSTERGE, AYLAR, ORNEK, yillik, toQuery, fromQuery, type Girdi } from '../../data/memur';
+  import { GOSTERGE, AYLAR, ORNEK, VERGI, yillik, toQuery, fromQuery, type Girdi } from '../../data/memur';
   const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
   const eksi = (n: number) => (n > 0 ? '−' : '') + TL(n);
   const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
@@ -161,7 +161,7 @@ const buAy = new Date().getMonth();
     const g = oku();
     const yil = yillik(g);
     const m = yil[g.ay];
-    $('ayAd').textContent = `${AYLAR[g.ay]} 2026`;
+    $('ayAd').textContent = `${AYLAR[g.ay]} ${VERGI.yil}`;
     $('kalemler').innerHTML = m.kalemler.map((k) => `<div><dt>${esc(k.ad)}<small>${esc(k.formul)}</small></dt><dd>${TL(k.tutar)}</dd></div>`).join('');
     $('brut').textContent = TL(m.brut);
     $('emekLbl').textContent = g.statu === '5510' ? '%9 kişi payı' : 'yaklaşık %16 kesenek';

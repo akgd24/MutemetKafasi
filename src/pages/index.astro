@@ -181,6 +181,7 @@ const icons: Record<string, string> = {
         <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
         <input type="email" name="email" placeholder="e-posta adresiniz" required aria-label="E-posta adresiniz" />
         <button class="btn" type="submit">Abone ol</button>
+        <label class="nl-ok"><input type="checkbox" name="riza" value="evet" required /> E-posta adresimin yeni yazı duyuruları için kullanılmasına izin veriyorum. <a href="/gizlilik">Aydınlatma metni</a></label>
       </form>
     </div>
   </section>
@@ -281,7 +282,10 @@ const icons: Record<string, string> = {
   .nl h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
   .nl p { margin: 0; color: var(--on-brand-muted); }
   .nl p a { color: #fdba74; }
-  .nl-form { display: flex; gap: 8px; }
+  .nl-form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nl-ok { flex-basis: 100%; display: flex; gap: 8px; align-items: flex-start; font-size: .8rem; opacity: .85; }
+  .nl-ok input { width: auto; margin-top: 3px; }
+  .nl-ok a { color: inherit; }
   .nl-form input[type=email] { flex: 1; min-width: 0; border-color: transparent; }
 
   @media (max-width: 1100px) {

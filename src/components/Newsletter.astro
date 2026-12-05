@@ -9,11 +9,14 @@
     <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
     <input type="email" name="email" placeholder="e-posta adresin" required aria-label="E-posta adresin" />
     <button class="btn" type="submit">Abone ol</button>
+    <label class="nl-ok"><input type="checkbox" name="riza" value="evet" required /> E-posta adresimin yeni yazı duyuruları için kullanılmasına izin veriyorum. <a href="/gizlilik">Aydınlatma metni</a></label>
   </form>
 </div>
 <style>
   .newsletter { text-align: center; align-items: center; padding: 36px 20px; }
-  .nl-form { display: flex; gap: 8px; width: 100%; max-width: 440px; margin-top: 8px; }
+  .nl-form { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 440px; margin-top: 8px; }
+  .nl-ok { flex-basis: 100%; display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: .8rem; color: var(--muted); }
+  .nl-ok input { width: auto; margin-top: 3px; }
   .nl-form input[type=email] { flex: 1; min-width: 0; }
   @media (max-width: 480px) { .nl-form { flex-direction: column; } }
 </style>

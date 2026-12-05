@@ -6,6 +6,7 @@ import Guncellik from '../components/Guncellik.astro';
 import { categoryHref, SITE, CATEGORIES } from '../site.config';
 import { DONEMLER } from '../data/memur';
 import HelpLines from '../components/HelpLines.astro';
+import LogoMark from '../components/LogoMark.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
@@ -14,6 +15,7 @@ interface Props {
   related?: { href: string; title: string; description: string; category?: string }[];
   glossary?: { term: string; def: string; href?: string }[];
   guncellik?: boolean;
+  faq?: { q: string; a: string }[];
 }
 const p = Astro.props;
 const catHref = p.kind === 'blog' ? categoryHref(p.category) : undefined;
@@ -60,6 +62,10 @@ const jsonld = [
     })),
   },
 ];
+if (p.faq?.length) jsonld.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+} as any);
 ---
 <Base title={p.title} description={p.description} image={ogImage} type="article" jsonld={jsonld}>
   <div class:list={['art-wrap', { 'has-toc': showToc }]}>
@@ -92,6 +98,29 @@ const jsonld = [
     {p.source && (
       <p class="source">Kaynak: {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener" target="_blank">{p.source}</a> : p.source}</p>
     )}
+    {p.kind === 'blog' && (
+      <form class="geri" name="geri-bildirim" method="POST" action="/tesekkurler" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="geri-bildirim" />
+        <input type="hidden" name="sayfa" value={Astro.url.pathname} />
+        <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
+        <div class="geri-soru">
+          <strong>Bu yazı işinize yaradı mı?</strong>
+          <span class="geri-btn">
+            <button type="button" data-v="evet">👍 Evet</button>
+            <button type="button" data-v="hayir">👎 Hayır</button>
+          </span>
+        </div>
+        <input type="hidden" name="yanit" />
+        <div class="geri-not" hidden>
+          <label>Eksik, yanlış ya da eskimiş bir bilgi mi var? Kısaca yazın (isteğe bağlı)
+            <textarea name="not" rows="3" maxlength="600" placeholder="Örn. 3. başlıktaki oran 2027'de değişti."></textarea>
+          </label>
+          <button class="btn" type="submit">Gönder</button>
+          <small class="muted">Kişisel bilgi istemiyoruz. <a href="/gizlilik">Gizlilik</a></small>
+        </div>
+        <p class="geri-ok" hidden>Teşekkürler! Geri bildiriminiz yazıyı geliştirmeme yardımcı olacak.</p>
+      </form>
+    )}
     <div class="tags">{p.tags.map((t) => <a class={`tag ${p.kind === 'haber' ? 'news' : ''}`} href={`/etiketler/${slugify(t)}`}>{t}</a>)}</div>
     <div class="share">
       <span class="muted">Paylaş:</span>
@@ -101,6 +130,15 @@ const jsonld = [
       <button class="copy" data-url={pageUrl}>Bağlantıyı kopyala</button>
       <button class="copy-print" onclick="print()">Yazdır</button>
     </div>
+    {p.kind === 'blog' && (
+      <aside class="yazar" aria-label="Yazar hakkında">
+        <LogoMark size={52} />
+        <div>
+          <p class="yazar-ad"><a href="/hakkimda">Abdulkadir Değirmenci</a></p>
+          <p class="muted">Kamuda maaş mutemeti, maaş tahakkuk bürosu. Muhasebe ve vergi uygulamaları eğitimli; yazıları her ay hazırladığı bordroların deneyimiyle yazıyor. Bilgiler genel bilgilendirme amaçlıdır; kesin işlem için güncel mevzuatı ve kurumunuzun mutemetliğini esas alın.</p>
+        </div>
+      </aside>
+    )}
     {p.related && p.related.length > 0 && (
       <section class="related" aria-labelledby="h-ilgili">
         <h2 id="h-ilgili">Bunları da okuyun</h2>
@@ -137,6 +175,22 @@ const jsonld = [
   document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'Kopyalandı ✓'; } catch {}
   }));
+
+  // Geri bildirim: Netlify Forms'a sayfadan ayrılmadan gönderilir
+  const geri = document.querySelector<HTMLFormElement>('form.geri');
+  if (geri) {
+    const yanit = geri.querySelector<HTMLInputElement>('input[name="yanit"]')!;
+    const gonder = () => fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(geri) as any).toString() }).catch(() => {});
+    const bitir = () => { geri.querySelector<HTMLElement>('.geri-soru')!.hidden = true; geri.querySelector<HTMLElement>('.geri-not')!.hidden = true; geri.querySelector<HTMLElement>('.geri-ok')!.hidden = false; };
+    geri.querySelectorAll<HTMLButtonElement>('.geri-btn button').forEach((b) => b.addEventListener('click', () => {
+      yanit.value = b.dataset.v!;
+      geri.querySelectorAll('.geri-btn button').forEach((x) => x.classList.toggle('on', x === b));
+      geri.querySelector<HTMLElement>('.geri-not')!.hidden = false;
+      if (b.dataset.v === 'evet') { gonder(); }
+    }));
+    geri.addEventListener('submit', (e) => { e.preventDefault(); gonder(); bitir(); });
+  }
 
   // İçindekiler: okunan başlığı vurgula
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a[data-slug]')];
@@ -247,6 +301,21 @@ const jsonld = [
     .toc-inline { display: block; }
   }
 
+  .geri { margin: 28px 0; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .geri-soru { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .geri-btn { display: flex; gap: 8px; }
+  .geri-btn button { font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .geri-btn button:hover, .geri-btn button.on { border-color: var(--accent); background: var(--accent-soft); }
+  .geri-not { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .geri-not label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 600; }
+  .geri-not .btn { align-self: flex-start; padding: 8px 16px; }
+  .geri-not small { font-size: .8rem; }
+  .geri-ok { margin: 0; font-weight: 600; color: var(--news); }
+  .geri [hidden] { display: none !important; }
+  .yazar { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; margin-bottom: 20px; border-top: 1px solid var(--border); }
+  .yazar p { margin: 0; font-size: .9rem; }
+  .yazar-ad { font-weight: 700; font-size: 1rem !important; margin-bottom: 4px !important; }
+  .yazar-ad a { color: var(--text); text-decoration: none; }
   .related { border-top: 1px solid var(--border); padding-top: 24px; margin-bottom: 28px; }
   .related h2 { font-size: 1.2rem; margin: 0 0 14px; }
   .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }

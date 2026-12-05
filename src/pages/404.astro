@@ -1,10 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ARACLAR } from '../data/araclar';
+const oneri = ARACLAR.slice(0, 4);
 ---
 <Base title="Sayfa bulunamadı">
-  <div class="narrow section" style="text-align:center">
-    <h1>404</h1>
-    <p class="muted">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
-    <a class="btn" href="/">Ana sayfaya dön</a>
+  <div class="narrow section nf">
+    <p class="kod">404</p>
+    <h1>Bu sayfa bordroda yok</h1>
+    <p class="muted">Aradığınız sayfa taşınmış ya da adresi değişmiş olabilir. Aşağıdan arayabilir ya da en çok kullanılan araçlara geçebilirsiniz.</p>
+    <form action="/arama" method="get" role="search" class="ara">
+      <input id="q404" name="q" type="search" placeholder="Ne arıyordunuz? Örn. aile yardımı, kıst maaş" aria-label="Sitede ara" />
+      <button class="btn" type="submit">Ara</button>
+    </form>
+    <div class="grid oneri">
+      {oneri.map((a) => <a class="card" href={a.href}><span class="tag">{a.tag}</span><strong>{a.title}</strong></a>)}
+    </div>
+    <p><a href="/">Ana sayfa</a> · <a href="/rehber">Size uygun rehber</a> · <a href="/blog">Tüm yazılar</a></p>
   </div>
 </Base>
+<script>
+  // Adresteki kelimelerle aramayı önceden doldur (ör. /blog/aile-yardimi-xyz → "aile yardimi xyz")
+  const q = document.getElementById('q404') as HTMLInputElement;
+  const parca = location.pathname.split('/').filter(Boolean).pop();
+  if (parca) q.value = decodeURIComponent(parca).replace(/[-_]+/g, ' ').replace(/\.\w+$/, '');
+</script>
+<style>
+  .nf { text-align: center; }
+  .kod { font-size: 4rem; font-weight: 700; color: var(--accent); margin: 0; line-height: 1; }
+  .ara { display: flex; gap: 8px; max-width: 520px; margin: 24px auto; }
+  .oneri { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); text-align: left; margin: 8px 0 24px; }
+  .oneri .card { text-decoration: none; color: var(--text); padding: 16px; }
+  .oneri .tag { align-self: flex-start; }
+</style>

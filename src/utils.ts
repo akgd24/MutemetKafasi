@@ -82,3 +82,16 @@ export async function getGlossary() {
   }
   return out.sort((a, b) => b.term.length - a.term.length);
 }
+
+/** "### 1. Soru?" başlığı ve ardından gelen paragraftan SSS listesi çıkarır (Google SSS işaretlemesi için). */
+export function extractFaq(body = '') {
+  const plain = (s: string) => s.replace(/\s*\[(?:Ayrıntı|Detay|Devamı)[^\]]*\]\([^)]+\)/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`>]/g, '').replace(/\s+/g, ' ').trim();
+  const out: { q: string; a: string }[] = [];
+  const re = /^###\s+(?:\d+\.\s*)?(.+\?)\s*\n+((?:(?!#)[^\n]+\n?)+)/gm;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(body))) {
+    const a = plain(m[2]);
+    if (a.length > 20) out.push({ q: plain(m[1]), a });
+  }
+  return out.length >= 3 ? out : [];
+}

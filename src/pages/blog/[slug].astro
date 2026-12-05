@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import { getPosts, readingTime, relatedPosts, getGlossary } from '../../utils';
+import { getPosts, readingTime, relatedPosts, getGlossary, extractFaq } from '../../utils';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,6 +17,6 @@ const link = (p: any) => p && { href: `/blog/${p.id}`, title: p.data.title };
 const rel = related.map((r: any) => ({ href: `/blog/${r.id}`, title: r.data.title, description: r.data.description, category: r.data.category }));
 ---
 <Article kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}
-  headings={headings} related={rel} glossary={glossary}>
+  headings={headings} related={rel} glossary={glossary} faq={extractFaq(post.body)}>
   <Content />
 </Article>

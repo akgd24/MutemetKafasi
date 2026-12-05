@@ -31,7 +31,7 @@ export const REHBER: Record<(typeof PROFILLER)[number]['id'], Harita> = {
     maas: { yazilar: ['maas-bordrosu-nasil-okunur', 'memur-maasi-nasil-hesaplanir', 'maasim-neden-eksik-yatti', 'yil-sonunda-maas-neden-dusuyor', 'enflasyon-farki-nedir', 'ek-odeme-nedir', 'tazminatlar-rehberi', 'asgari-ucret-istisnasi-memur', 'damga-vergisi-maas'],
       araclar: ['/maas-ve-butce/memur-maasi-hesaplayici', '/maas-ve-butce/bordromu-anlat', '/maas-ve-butce/ocak-2027-zam-hesaplayici'] },
     haklar: { yazilar: ['raporlu-gunlerde-maas', 'aile-yardimi-odenegi', 'dogum-izni-sut-izni-maas', 'ucretsiz-izin-maas-emeklilik', 'dogum-yardimi', 'aile-durum-bildirimi', 'yabanci-dil-tazminati', 'olum-yardimi', 'mal-bildirimi'] },
-    emeklilik: { yazilar: ['5434-mu-5510-mu', 'emekli-ikramiyesi-hesaplama', 'emeklilige-ayrilirken', 'hitap-nedir', 'sgk-primleri-memur', 'askerlik-suresi-memuriyet', 'dogum-borclanmasi', 'bes-otomatik-katilim'] },
+    emeklilik: { yazilar: ['5434-mu-5510-mu', 'emekli-ikramiyesi-hesaplama', 'emeklilige-ayrilirken', 'hitap-nedir', 'sgk-primleri-memur', 'askerlik-suresi-memuriyet', 'dogum-borclanmasi', 'bes-otomatik-katilim'], araclar: ['/maas-ve-butce/emekli-ikramiyesi-hesaplayici'] },
     yolluk: ORTAK_YOLLUK,
     borc: ORTAK_BORC,
     degisiklik: { yazilar: ['ilk-maas-ne-zaman-yatar', 'kist-maas', 'maas-nakil-bildirimi', 'kumulatif-vergi-matrahi', 'ogrenim-degisikligi-maas', 'kademe-derece-ilerlemesi', 'vekalet-ayligi', 'maas-promosyonu'],
@@ -62,7 +62,7 @@ export const REHBER: Record<(typeof PROFILLER)[number]['id'], Harita> = {
   },
   emekli: {
     maas: { yazilar: ['emekli-maasi-nasil-hesaplanir', 'enflasyon-farki-nedir'], araclar: ['/maas-ve-butce/ocak-2027-zam-hesaplayici'] },
-    emeklilik: { yazilar: ['emeklilige-ayrilirken', 'emekli-ikramiyesi-hesaplama', '5434-mu-5510-mu', 'hitap-nedir', 'askerlik-suresi-memuriyet', 'dogum-borclanmasi', 'bes-otomatik-katilim'], araclar: ['/maas-ve-butce/ocak-2027-zam-hesaplayici'] },
+    emeklilik: { yazilar: ['emeklilige-ayrilirken', 'emekli-ikramiyesi-hesaplama', '5434-mu-5510-mu', 'hitap-nedir', 'askerlik-suresi-memuriyet', 'dogum-borclanmasi', 'bes-otomatik-katilim'], araclar: ['/maas-ve-butce/emekli-ikramiyesi-hesaplayici', '/maas-ve-butce/ocak-2027-zam-hesaplayici'] },
     haklar: { yazilar: ['olum-yardimi', 'gss-bakmakla-yukumlu'] },
     borc: { yazilar: ['maasa-haciz-geldi', 'fazla-odeme-geri-alinmasi'] },
   },

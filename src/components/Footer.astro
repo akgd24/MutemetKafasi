@@ -2,6 +2,8 @@
 import { SITE, NAV, CATEGORIES } from '../site.config';
 import LogoMark from './LogoMark.astro';
 import { ARACLAR } from '../data/araclar';
+// Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)
+const yazarVar = Object.keys(import.meta.glob('../content/yazarlar/*.md')).length > 0;
 const year = new Date().getFullYear();
 const s = SITE.social;
 const social = [
@@ -13,7 +15,11 @@ const tools = [
   ['Maaş Sözlüğü', '/blog/maas-sozlugu'],
   ['Sık Sorulan Sorular', '/blog/maas-gunu-sss'],
 ];
-const site = [...NAV.filter((n) => n.href !== '/' && n.href !== '/araclar'), { href: '/oyun', label: 'Oyun: Evrak Yağmuru' }];
+const site = [
+  ...NAV.filter((n) => n.href !== '/' && n.href !== '/araclar' && (n.href !== '/kose-yazarlari' || yazarVar)),
+  ...(yazarVar ? [] : [{ href: '/kose-yazarlari/yaz', label: 'Köşe yazarı olun' }]),
+  { href: '/oyun', label: 'Oyun: Evrak Yağmuru' },
+];
 ---
 <footer class="site-footer">
   <div class="container cols">
@@ -37,7 +43,7 @@ const site = [...NAV.filter((n) => n.href !== '/' && n.href !== '/araclar'), { h
   </div>
   <div class="bottom">
     <div class="container bottom-row">
-      <span>© {year} {SITE.title} · Abdulkadir Değirmenci</span>
+      <span>© {year} {SITE.title} · Abdulkadir Değirmenci · <a href="/gizlilik">Gizlilik ve KVKK</a></span>
       <span>Sitedeki içerikler genel bilgilendirme amaçlıdır; işlem yaparken güncel mevzuatı esas alın.</span>
     </div>
   </div>
@@ -56,6 +62,7 @@ const site = [...NAV.filter((n) => n.href !== '/' && n.href !== '/araclar'), { h
   .social a { padding: 5px 12px; border: 1px solid rgb(255 255 255 / .18); border-radius: 8px; font-size: .85rem; }
   .social a:hover { border-color: rgb(255 255 255 / .5); }
   .bottom { border-top: 1px solid rgb(255 255 255 / .12); }
+  .bottom-row a { color: inherit; }
   .bottom-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 18px; padding-bottom: 18px; font-size: .82rem; }
   @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } .brand-col { grid-column: 1 / -1; } }
   @media (max-width: 520px) { .cols { grid-template-columns: 1fr; gap: 28px; } }
