@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paylaşım Kartları · Ocak 2027 zammı (Instagram, 3 gönderi)</title>
+<!-- Kopya: araclar/paylasim-kartlari/kartlar.html. Yazı tipleri yerel fontsource dosyalarından (latin + latin-ext, Türkçe karakterler için). -->
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/inter/400.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/inter/700.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/lora/400.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/lora/600.css">
+<link rel="stylesheet" href="../../../../node_modules/@fontsource/lora/700.css">
+<style>
+/* Paylaşım kartları: 1080×1350 (4:5). kartlar.html ile aynı temel CSS. */
+:root{--bg:#fbfaf7;--surface:#fff;--text:#1f2328;--muted:#5f6672;--border:#e6e2da;--accent:#c2410c;--accent-soft:#fdeee6;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--navy:#0f2744;--amber:#a16207;--amber-soft:#fbf3e0;
+  --font:'Inter',system-ui,sans-serif;--serif:'Lora',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font)}
+.card{width:1080px;height:1350px;padding:84px 84px 64px;display:flex;flex-direction:column;gap:36px;position:relative;overflow:hidden}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center}
+h1{font-family:var(--serif);font-weight:700;font-size:76px;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1.m{font-size:64px}
+h1.s{font-size:56px}
+.lede{font-size:32px;line-height:1.4;color:var(--muted);margin:0;max-width:30ch}
+.big{font-family:var(--serif);font-weight:700;font-size:120px;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:56px}
+table{width:100%;border-collapse:collapse;font-size:34px;font-variant-numeric:tabular-nums}
+td,th{padding:18px 4px;border-bottom:2px solid var(--border);text-align:left}
+th{font-size:26px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.n{font-weight:700}
+.sw{display:inline-block;width:26px;height:26px;border-radius:6px;margin-right:18px;vertical-align:-3px;flex:none}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:24px;color:var(--muted);border-top:2px solid var(--border);padding-top:26px}
+.foot b{font-family:var(--serif);font-size:34px;color:var(--text)}
+.foot b span{color:var(--accent)}
+.rule{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.rule .name{font-size:32px;font-weight:700;display:flex;align-items:center;line-height:1.25}
+.rule .bar{height:110px;border-radius:0 10px 10px 0;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:44px;color:var(--text);font-variant-numeric:tabular-nums}
+.ex{font-size:26px;color:var(--muted);line-height:1.5;margin:0}
+.ex b{color:var(--text)}
+.chip{display:inline-flex;align-items:center;background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:999px;padding:8px 22px;font-size:26px}
+/* Yeni parçalar */
+.band{margin:0 -84px;padding:0 84px;height:96px;flex:none;background:var(--accent);color:#fff;font-size:34px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:16px}
+.band .pill{background:#fff;color:var(--accent);border-radius:6px;padding:4px 14px}
+.warn{background:var(--accent-soft);border-left:10px solid var(--accent);border-radius:12px;padding:32px}
+.warn .t{font-size:24px;font-weight:700;color:var(--accent);letter-spacing:.14em;margin-bottom:12px}
+.warn p{margin:0;font-size:30px;font-weight:500;line-height:1.4;color:var(--text)}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;font-size:34px;line-height:1.35}
+.pts li{position:relative;padding-left:36px}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--accent);transform:translateY(-2px)}
+.pts.sm{font-size:30px}
+.vs{display:grid;grid-template-columns:1fr 2px 1fr;gap:36px}
+.vs .div{background:var(--border)}
+.vs .lab{font-size:28px;display:flex;align-items:center;min-height:76px;line-height:1.3}
+.vs .ea{font-size:28px;font-weight:700;margin-top:18px}
+.vs .num{font-family:var(--serif);font-weight:700;font-size:110px;line-height:1.05;font-variant-numeric:tabular-nums}
+.vs .ln{height:8px;border-radius:4px;margin-top:20px}
+.steps{display:flex;flex-direction:column;gap:30px;position:relative}
+.step{display:grid;grid-template-columns:64px 1fr;gap:28px;align-items:start;position:relative}
+.step .no{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.step .tx{font-size:34px;line-height:1.35;padding-top:8px}
+.steps::before{content:"";position:absolute;left:31px;top:40px;bottom:120px;width:2px;background:var(--accent)}
+.formula{background:var(--navy);color:#fff;border-radius:14px;padding:26px 32px;font-family:var(--serif);font-size:44px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:20px;line-height:1.25}
+.formula b{font-weight:700}
+.formula .ez{font-family:var(--font);font-size:22px;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:6px 16px;letter-spacing:.08em;white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;height:120px}
+.months div{border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:700;letter-spacing:.04em}
+.months .q{border:4px dashed var(--accent);background:transparent;color:var(--accent);font-family:var(--serif);font-size:56px}
+.go{background:var(--navy);color:#fff;border-radius:16px;padding:32px 36px}
+.go .a{font-size:30px;line-height:1.4}
+.go .b{font-family:var(--serif);font-size:40px;font-weight:700;margin:8px 0}
+.go .c{font-size:26px;color:#c3cfdf}
+.row{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:600}
+.screen{background:var(--navy);color:#fff;border-radius:16px;min-height:220px;padding:28px 40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;position:relative;font-variant-numeric:tabular-nums}
+.screen .l{font-family:var(--serif);font-size:64px;font-weight:600;line-height:1.15;white-space:nowrap}
+.screen .l b{font-weight:700}
+.screen .u{font-size:32px;color:#c3cfdf;margin-bottom:6px}
+.screen .d{font-size:34px;color:#c3cfdf;margin-top:6px}
+.screen .tag{position:absolute;top:18px;left:24px;background:var(--s1);color:#fff;font-size:20px;font-weight:700;letter-spacing:.12em;border-radius:6px;padding:4px 12px}
+.stephead{display:flex;align-items:center;gap:28px}
+.stephead .no{width:96px;height:96px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:700;font-size:52px;display:flex;align-items:center;justify-content:center;flex:none}
+.note{background:var(--amber-soft);border-left:10px solid var(--amber);border-radius:12px;padding:26px 30px;font-size:28px;line-height:1.45}
+s.x{color:var(--muted);text-decoration-thickness:3px}
+.or{color:var(--accent);font-weight:700}
+.fill{flex:1;display:flex;align-items:flex-end;justify-content:flex-end;min-height:0}
+#err{font:700 40px/1.4 system-ui;color:#b00;padding:80px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ===== Rakamlar: tek kaynak (src/data/guncel.ts, GUNCELLEME = 3 Aralık 2026) =====
+const AYLIK=[1.78,1.84,1.84,2.58,1.11]; // Temmuz–Kasım 2026 aylık TÜFE (%)
+const TEM=7, OCAK=5;                     // toplu sözleşme: Temmuz 2026 %7, Ocak 2027 %5
+const SENARYO=[0.80,1.00,1.20,1.50];     // örnek aralık oranları (%)
+// guncel.ts zamHesabi() ile aynı mantık
+function zamHesabi(aylik){
+  const k=aylik.reduce((acc,o)=>acc*(1+o/100),1);
+  const fark=Math.max(0,k/(1+TEM/100)-1);
+  return {birikimli:(k-1)*100,fark:fark*100,memur:((1+fark)*(1+OCAK/100)-1)*100,ssk:(k-1)*100};
+}
+const NF=(d)=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const p2=x=>'%'+NF(2).format(x);           // %8,51
+const p0=x=>'%'+NF(0).format(x);           // %7
+const d2=x=>NF(2).format(x);               // 1,01
+const d4=x=>NF(4).format(x);               // 1,0949
+const r4=x=>Math.round(x*10000)/10000;
+
+const BUGUN=zamHesabi(AYLIK);
+const SEN=SENARYO.map(a=>({a,...zamHesabi([...AYLIK,a])}));
+const TOPLAM=AYLIK.reduce((s,x)=>s+x,0);
+// G3 elle hesap adımları (aralık %1,00 örneği, ara adımlar 4 haneye yuvarlanır)
+const ORN=SEN[1];
+const H1=r4(1+BUGUN.birikimli/100);           // 1,0949
+const HC=1+ORN.a/100;                         // 1,01
+const H2=r4(H1*HC);                           // 1,1058
+const H3=r4(H2/(1+TEM/100));                  // 1,0335
+const H4=r4(H3*(1+OCAK/100));                 // 1,0852
+
+// ===== Kontrol: Kerem tablosu / haber (kasim-2026-enflasyon-ocak-zammi.md) =====
+const BEKLENEN={birikimli:'%9,49',fark:'%2,32',memur:'%7,44',ssk:'%9,49',
+  sen:[['%10,36','%3,14','%8,30'],['%10,58','%3,35','%8,51'],['%10,80','%3,55','%8,73'],['%11,13','%3,86','%9,05']],
+  toplam:'%9,15',h:['1,0949','1,1058','1,0335','1,0852'],haftaFark:'%3,35'};
+const hatalar=[];
+function chk(ad,v,b){console.assert(v===b,ad,v,b);if(v!==b)hatalar.push(`${ad}: ${v} ≠ ${b}`);}
+chk('birikimli',p2(BUGUN.birikimli),BEKLENEN.birikimli);
+chk('fark',p2(BUGUN.fark),BEKLENEN.fark);
+chk('memur',p2(BUGUN.memur),BEKLENEN.memur);
+chk('ssk',p2(BUGUN.ssk),BEKLENEN.ssk);
+SEN.forEach((s,i)=>{chk(`sen${i} ssk`,p2(s.ssk),BEKLENEN.sen[i][0]);chk(`sen${i} fark`,p2(s.fark),BEKLENEN.sen[i][1]);chk(`sen${i} memur`,p2(s.memur),BEKLENEN.sen[i][2]);});
+chk('toplam',p2(TOPLAM),BEKLENEN.toplam);
+[H1,H2,H3,H4].forEach((h,i)=>chk('adım'+(i+1),d4(h),BEKLENEN.h[i]));
+chk('adım3 fark',p2((H3-1)*100),BEKLENEN.haftaFark);
+
+// ===== Sabit metinler (is2-instagram-metinleri.md, birebir) =====
+const UYARI="Bu rakamlar 3 Aralık 2026'da açıklanan kasım verisine göre alt sınırdır, kesin değildir. Aralık enflasyonu Ocak'ın ilk iş günü (beklenen) açıklanınca zam oranı kesinleşir.";
+const foot=(n,t)=>`<div class="foot"><b>Mutemet<span>Kafası</span></b><span>Kasım 2026 verisi · kesin değil · ${n}/${t}</span></div>`;
+const band=`<div class="band"><span class="pill">EN AZ</span><span>· Aralık verisiyle kesinleşir</span></div>`;
+const warn=`<div class="warn"><div class="t">UYARI</div><p>${UYARI}</p></div>`;
+const SW=c=>`<span class="sw" style="background:var(${c})"></span>`;
+const BLUE='--s1',GREEN='--s3';
+const months=c=>`<div class="months">${['Tem','Ağu','Eyl','Eki','Kas'].map(m=>`<div style="background:var(${c})">${m}</div>`).join('')}<div class="q">?</div></div>`;
+const pts=(a,cls='')=>`<ul class="pts ${cls}">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const scnTable=(baslik,key,sw)=>`<div><span class="chip">Örnek senaryolar, tahmin değildir</span></div>
+  <table style="font-size:40px"><tr><th>${SW(sw)}Aralık enflasyonu</th><th class="n">${baslik}</th></tr>
+  ${SEN.map(s=>`<tr><td>${p2(s.a)}</td><td class="n">${p2(s[key])}</td></tr>`).join('')}</table>`;
+// İkonlar (çizgi, tek renk)
+const ICON={
+ takvim:(w=240)=>`<svg width="${w}" height="${w}" viewBox="0 0 240 240" fill="none"><rect x="20" y="36" width="200" height="184" rx="18" stroke="#e6e2da" stroke-width="8"/><line x1="20" y1="88" x2="220" y2="88" stroke="#e6e2da" stroke-width="8"/><line x1="70" y1="16" x2="70" y2="56" stroke="#e6e2da" stroke-width="8" stroke-linecap="round"/><line x1="170" y1="16" x2="170" y2="56" stroke="#e6e2da" stroke-width="8" stroke-linecap="round"/><text x="120" y="76" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" letter-spacing="3" fill="#5f6672">ARALIK</text><text x="120" y="188" text-anchor="middle" font-family="Lora" font-weight="700" font-size="96" fill="#c2410c">?</text></svg>`,
+ takvimK:`<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="6" y="10" width="44" height="40" rx="6" stroke="#c2410c" stroke-width="4"/><line x1="6" y1="22" x2="50" y2="22" stroke="#c2410c" stroke-width="4"/><line x1="18" y1="4" x2="18" y2="14" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/><line x1="38" y1="4" x2="38" y2="14" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/></svg>`,
+ yerimi:`<svg width="56" height="56" viewBox="0 0 56 56" fill="none"><path d="M14 6h28v44L28 38 14 50z" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/></svg>`,
+ bayrak:`<svg width="30" height="30" viewBox="0 0 30 30" fill="none" style="margin-right:12px"><line x1="6" y1="3" x2="6" y2="28" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/><path d="M6 4h18l-4 6 4 6H6z" fill="#c2410c"/></svg>`,
+ hesapM:`<svg width="260" height="320" viewBox="0 0 260 320" fill="none"><rect x="10" y="10" width="240" height="300" rx="24" stroke="#1f2328" stroke-width="4"/><rect x="34" y="34" width="192" height="72" rx="10" stroke="#1f2328" stroke-width="4"/><text x="206" y="88" text-anchor="end" font-family="Lora" font-weight="700" font-size="52" fill="#c2410c">%</text>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${34+c*50}" y="${130+r*58}" width="36" height="40" rx="8" stroke="#1f2328" stroke-width="4"/>`).join('')).join('')}</svg>`,
+};
+const bordroSema=`<svg width="520" height="300" viewBox="0 0 520 300" fill="none"><rect x="4" y="4" width="360" height="292" rx="14" stroke="#1f2328" stroke-width="4" fill="#fff"/><rect x="28" y="28" width="200" height="22" rx="4" fill="#1f2328"/><rect x="28" y="64" width="130" height="14" rx="4" fill="#e6e2da"/>${[110,150,190,230].map((y,i)=>`<rect x="28" y="${y}" width="${i===1?220:180}" height="16" rx="4" fill="${i===1?'#5f6672':'#e6e2da'}"/><rect x="280" y="${y}" width="60" height="16" rx="4" fill="#e6e2da"/>`).join('')}<line x1="350" y1="158" x2="384" y2="158" stroke="#c2410c" stroke-width="3"/><rect x="384" y="134" width="132" height="48" rx="24" fill="#fdeee6"/><text x="450" y="166" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#c2410c">× katsayı</text></svg>`;
+
+const cards={
+// ================= GÖNDERİ 1 (7 kart) =================
+'g1-1':()=>`<div class="eyebrow">Memur ve memur emeklisi</div>
+  <h1>Aralık kaç gelirse ocak zammın ne olur?</h1>
+  <div><div style="font-size:32px;font-weight:700;margin-bottom:6px">Şimdilik</div>
+   <div class="big" style="font-size:140px"><small>EN AZ </small>${p2(BUGUN.memur)}</div></div>
+  ${band}
+  <div class="fill">${ICON.takvim()}</div>
+  ${foot(1,7)}`,
+'g1-2':()=>`<div class="eyebrow">Elimizde ne var?</div>
+  <h1 class="m">Ocak zammının 6 ayından 5'i belli.</h1>
+  ${months(BLUE)}
+  ${pts([`Temmuz–Kasım enflasyonu: <b>${p2(BUGUN.birikimli)}</b>`,`Kasımda aylık enflasyon: ${p2(AYLIK[4])}`,`Eksik tek parça: <b>aralık.</b>`])}
+  ${foot(2,7)}`,
+'g1-3':()=>`<div class="eyebrow">${p2(BUGUN.memur)} nereden çıkıyor?</div>
+  <div class="steps">
+   <div class="step"><div class="no">1</div><div class="tx">Temmuzda <b>${p0(TEM)}</b> zam aldın.</div></div>
+   <div class="step"><div class="no">2</div><div class="tx">Enflasyon ${p2(BUGUN.birikimli)}'a çıktı. ${p0(TEM)}'yi aşan kısım <b>enflasyon farkı: ${p2(BUGUN.fark)}</b></div></div>
+   <div class="step"><div class="no">3</div><div class="tx">Ocakta toplu sözleşmeden <b>${p0(OCAK)}</b> daha var.</div></div>
+   <div class="step"><div class="no">4</div><div class="tx">İkisi çarpılarak birleşir:</div></div>
+  </div>
+  <div class="formula"><span>en az <b>${p2(BUGUN.memur)}</b></span><span class="ez">EN AZ</span></div>
+  ${foot(3,7)}`,
+'g1-4':()=>`<div class="eyebrow">Aralık senaryoları</div>
+  ${scnTable('Ocak zammı','memur',BLUE)}
+  <p class="ex">Memur ve memur emeklisi için.</p>
+  ${foot(4,7)}`,
+'g1-5':()=>`<div class="eyebrow">Tablo nasıl okunur?</div>
+  ${pts([`Aralıkta fiyatlar düşmezse zam ${p2(BUGUN.memur)}'ün altına inmez.`,`Aralık yükseldikçe zam da yükselir: aralıktaki her 0,1 puan, zamma kabaca 0,1 puan ekler.`,`Aralık rakamı açıklanınca bu tablodan tek bir satır kalacak.`])}
+  <div class="fill" style="justify-content:center;align-items:center">
+   <svg width="912" height="200" viewBox="0 0 912 200" fill="none">
+    ${Array.from({length:19},(_,i)=>`<line x1="${40+i*46}" y1="132" x2="${40+i*46}" y2="${i%5===0?160:148}" stroke="#e6e2da" stroke-width="3"/>`).join('')}
+    <line x1="40" y1="110" x2="860" y2="110" stroke="#c2410c" stroke-width="4"/><path d="M860 96l26 14-26 14z" fill="#c2410c"/>
+    <circle cx="40" cy="110" r="10" fill="#c2410c"/>
+    <text x="30" y="74" font-family="Lora" font-weight="700" font-size="40" fill="#1f2328">${p2(BUGUN.memur)} <tspan font-family="Inter" font-weight="500" font-size="28" fill="#5f6672">(taban)</tspan></text>
+    <text x="880" y="74" text-anchor="end" font-family="Inter" font-weight="600" font-size="30" fill="#5f6672">aralık yükseldikçe ↑</text>
+   </svg></div>
+  ${foot(5,7)}`,
+'g1-6':()=>`<div class="eyebrow">Bir not daha</div>
+  <h1 class="m">Zam oranı, maaşının üstüne düz çarpılmaz.</h1>
+  ${pts([`Katsayılar üzerinden uygulanır.`,`Bu yüzden net maaşın tam bu oranda artmayabilir.`,`Kesin tutar, Ocak–Haziran 2027 katsayıları açıklanınca belli olur.`])}
+  <div class="fill" style="justify-content:center;align-items:center">${bordroSema}</div>
+  ${foot(6,7)}`,
+'g1-7':()=>`<h1 class="m">Kesin rakam için aralığı bekliyoruz</h1>
+  ${warn}
+  <div class="go"><div class="a">Kendi aralık tahminini gir, zammını gör:</div><div class="b">Ocak 2027 Zam Hesaplayıcı</div><div class="c">profildeki bağlantıda.</div></div>
+  <div class="row">${ICON.yerimi}${ICON.takvimK}<span>Kaydet, ocakta karşılaştır.</span></div>
+  ${foot(7,7)}`,
+
+// ================= GÖNDERİ 2 (8 kart) =================
+'g2-1':()=>`<div class="eyebrow">Ocak 2027 zammı</div>
+  <h1>Aynı enflasyon, iki farklı zam</h1>
+  <div class="vs">
+   <div><div class="lab">${SW(BLUE)}Memur ve memur emeklisi</div><div class="ea">en az</div><div class="num">${p2(BUGUN.memur)}</div><div class="ln" style="background:var(${BLUE})"></div></div>
+   <div class="div"></div>
+   <div><div class="lab">${SW(GREEN)}SSK/Bağ-Kur emeklisi</div><div class="ea">en az</div><div class="num">${p2(BUGUN.ssk)}</div><div class="ln" style="background:var(${GREEN})"></div></div>
+  </div>
+  ${band}
+  ${foot(1,8)}`,
+'g2-2':()=>`<div class="eyebrow">${SW(GREEN)}SSK/Bağ-Kur emeklisi</div>
+  <h1 class="m">Kuralı sade</h1>
+  <div class="formula" style="font-size:40px">Ocak zammı = Temmuz–Aralık <b>6 aylık enflasyon.</b></div>
+  ${months(GREEN)}
+  ${pts([`5 ay belli: <b>${p2(BUGUN.ssk)}</b>`,`Aralık eklenince bu oran büyüyecek.`])}
+  ${foot(2,8)}`,
+'g2-3':()=>`<div class="eyebrow">Aralık senaryoları, SSK/Bağ-Kur</div>
+  ${scnTable('SSK/Bağ-Kur zammı','ssk',GREEN)}
+  ${foot(3,8)}`,
+'g2-4':()=>`<div class="eyebrow">${SW(BLUE)}Memur</div>
+  <h1 class="m">Memurun zammı neden farklı hesaplanıyor?</h1>
+  ${pts([`Memurun zammı toplu sözleşmeye bağlı.`,`Temmuzda enflasyonu beklemeden <b>${p0(TEM)}</b> aldı.`,`Ocakta: ${p0(TEM)}'yi aşan enflasyon (<b>fark: ${p2(BUGUN.fark)}</b>) + yeni dönemin <b>${p0(OCAK)}</b>'i.`])}
+  <div class="fill" style="justify-content:center;align-items:center">
+   <svg width="840" height="150" viewBox="0 0 840 150" fill="none">
+    <line x1="60" y1="40" x2="780" y2="40" stroke="#257de0" stroke-width="4"/>
+    <circle cx="60" cy="40" r="20" fill="#257de0"/>
+    <circle cx="780" cy="40" r="18" fill="#fbfaf7" stroke="#257de0" stroke-width="5"/>
+    <text x="40" y="110" font-family="Inter" font-weight="700" font-size="28" fill="#1f2328">Temmuz 2026 · ${p0(TEM)} (alındı)</text>
+    <text x="800" y="110" text-anchor="end" font-family="Inter" font-weight="700" font-size="28" fill="#1f2328">Ocak 2027 · fark + ${p0(OCAK)}</text>
+   </svg></div>
+  ${foot(4,8)}`,
+'g2-5':()=>`<div class="eyebrow">Yan yana</div>
+  <table style="font-size:28px;table-layout:fixed">
+   <colgroup><col style="width:280px"><col style="width:316px"><col style="width:316px"></colgroup>
+   <tr><th style="padding:22px 4px"></th><th style="padding:22px 12px 22px 4px;text-transform:none;letter-spacing:0;font-size:26px;color:var(--text);line-height:1.3;vertical-align:top"><div style="display:flex">${SW(BLUE)}<span>Memur ve memur emeklisi</span></div></th><th style="padding:22px 4px;text-transform:none;letter-spacing:0;font-size:26px;color:var(--text);line-height:1.3;vertical-align:top"><div style="display:flex">${SW(GREEN)}<span>SSK/Bağ-Kur emeklisi</span></div></th></tr>
+   <tr><td style="padding:22px 12px 22px 4px;font-weight:700;vertical-align:top;line-height:1.35">Neye bağlı?</td><td style="padding:22px 12px 22px 4px;vertical-align:top;line-height:1.35">Toplu sözleşme + enflasyon farkı</td><td style="padding:22px 4px;vertical-align:top;line-height:1.35">Doğrudan 6 aylık enflasyon</td></tr>
+   <tr><td style="padding:22px 12px 22px 4px;font-weight:700;vertical-align:top;line-height:1.35">Temmuzda alınan zam hesaba girer mi?</td><td style="padding:22px 12px 22px 4px;vertical-align:top;line-height:1.35">Evet, ${p0(TEM)} düşülür</td><td style="padding:22px 4px;vertical-align:top;line-height:1.35">Hayır</td></tr>
+   <tr style="background:var(--accent-soft)"><td style="padding:22px 12px 22px 16px;font-weight:700;vertical-align:middle;line-height:1.35">Ocakta şimdilik</td><td style="padding:22px 12px 22px 4px;vertical-align:middle"><span style="font-weight:700">en az</span> <span style="font-family:var(--serif);font-weight:700;font-size:44px">${p2(BUGUN.memur)}</span></td><td style="padding:22px 4px;vertical-align:middle"><span style="font-weight:700">en az</span> <span style="font-family:var(--serif);font-weight:700;font-size:44px">${p2(BUGUN.ssk)}</span></td></tr>
+  </table>
+  ${foot(5,8)}`,
+'g2-6':()=>`<div style="position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--navy)"></div>
+  <div class="eyebrow">Önce şunu bil</div>
+  <h1 class="m">“Onunki benimkinden fazla” demeden önce</h1>
+  ${pts([`İki oran aynı şeyi ölçmüyor.`,`Memurun ocak zammının bir kısmı (${p0(OCAK)}) yeni dönem için toplu sözleşme zammı; temmuzdaki ${p0(TEM)}'yi de ayrıca almıştı.`,`SSK/Bağ-Kur emeklisi geçen 6 ayın enflasyonunu ocakta tek seferde alıyor.`,`O yüzden iki rakamı yan yana koyup “kim kazandı” demek yanıltıcı olur.`])}
+  ${foot(6,8)}`,
+'g2-7':()=>{const mx=Math.max(ORN.memur,ORN.ssk),W=600;
+  return `<div class="eyebrow">Örnek</div>
+  <h1 class="m">Aralık ${p2(ORN.a)} gelirse</h1>
+  <div style="display:flex;flex-direction:column;gap:40px">
+   <div class="rule"><div class="name">${SW(BLUE)}<span>Memur ve memur emeklisi</span></div><div class="bar" style="width:${Math.round(ORN.memur/mx*W)}px;background:var(${BLUE})">${p2(ORN.memur)}</div></div>
+   <div class="rule"><div class="name">${SW(GREEN)}<span>SSK/Bağ-Kur emeklisi</span></div><div class="bar" style="width:${Math.round(ORN.ssk/mx*W)}px;background:var(${GREEN})">${p2(ORN.ssk)}</div></div>
+  </div>
+  <div><span class="chip">Örnektir, kesin değil.</span></div>
+  ${foot(7,8)}`;},
+'g2-8':()=>`<h1 class="m">İkisi de aralık verisiyle kesinleşecek</h1>
+  ${warn}
+  <div class="row" style="font-weight:500;font-size:30px">${SW(BLUE)}<span>Memur emeklisi, memurla aynı oranda zam alır.</span></div>
+  <div class="go"><div class="a">Kendi senaryonu dene:</div><div class="b">Ocak 2027 Zam Hesaplayıcı,</div><div class="c">profildeki bağlantıda.</div></div>
+  ${foot(8,8)}`,
+
+// ================= GÖNDERİ 3 (8 kart) =================
+'g3-1':()=>`<div style="display:flex;justify-content:space-between;gap:32px">
+   <div style="display:flex;flex-direction:column;gap:36px;max-width:620px">
+    <div class="eyebrow">Ocak 2027 zammı</div>
+    <h1>Ocak zammını kendin hesapla</h1>
+    <p class="lede">4 adım, 1 hesap makinesi</p>
+   </div>${ICON.hesapM}</div>
+  <div style="display:flex;flex-direction:column;gap:18px;font-size:34px">
+   <div>${SW(BLUE)}Şimdilik memur <b>en az ${p2(BUGUN.memur)}</b></div>
+   <div>${SW(GREEN)}SSK/Bağ-Kur <b>en az ${p2(BUGUN.ssk)}</b></div>
+  </div>
+  ${band}
+  ${foot(1,8)}`,
+'g3-2':()=>`<div class="stephead"><div class="no">1</div><div class="eyebrow">Adım 1 / 4</div></div>
+  <h1 class="s">Başlangıç sayın: ${d4(H1)}</h1>
+  <div class="screen"><div class="l"><b>${d4(H1)}</b></div></div>
+  ${pts([`Bu, Temmuz–Kasım enflasyonu (${p2(BUGUN.birikimli)}) demek.`,`Aylık oranlar toplanmaz, çarpılır. Toplasan <s class="x">${p2(TOPLAM)}</s> bulurdun; doğrusu <span class="or">${p2(BUGUN.birikimli)}</span>.`])}
+  ${foot(2,8)}`,
+'g3-3':()=>`<div class="stephead"><div class="no">2</div><div class="eyebrow">Adım 2 / 4</div></div>
+  <h1 class="s">Aralık tahminini ekle</h1>
+  <div class="screen"><div class="u">${d4(H1)} × (1 + aralık ÷ 100)</div><div class="l">${d4(H1)} × ${d2(HC)} = <b>${d4(H2)}</b></div></div>
+  ${pts([`Örnek, aralık ${p2(ORN.a)}: <b>${d4(H2)} → ${p2((H2-1)*100)}</b>`])}
+  <div><span class="chip" style="color:var(--text);font-weight:600;font-size:28px;padding:12px 24px;border-radius:14px">${SW(GREEN)}${ICON.bayrak}<span>SSK/Bağ-Kur emeklisiysen hesap <b style="color:var(--accent)">burada biter</b>: zammın bu.</span></span></div>
+  ${foot(3,8)}`,
+'g3-4':()=>`<div class="stephead"><div class="no">3</div><div class="eyebrow">Adım 3 / 4 <span style="margin-left:22px;display:inline-flex;align-items:center;color:var(--text);text-transform:none;letter-spacing:0">${SW(BLUE)}(memur)</span></div></div>
+  <h1 class="s">Enflasyon farkını bul</h1>
+  ${pts([`Sonucu ${d2(1+TEM/100)}'ye böl, 1 çıkar. (${d2(1+TEM/100)} = temmuzdaki ${p0(TEM)} zam)`])}
+  <div class="screen"><span class="tag">MEMUR</span><div class="l">${d4(H2)} ÷ ${d2(1+TEM/100)} = <b>${d4(H3)}</b></div><div class="d">→ fark ${p2((H3-1)*100)}</div></div>
+  <p class="ex" style="font-size:30px">Sonuç eksi çıkarsa fark sıfırdır.</p>
+  ${foot(4,8)}`,
+'g3-5':()=>`<div class="stephead"><div class="no">4</div><div class="eyebrow">Adım 4 / 4 <span style="margin-left:22px;display:inline-flex;align-items:center;color:var(--text);text-transform:none;letter-spacing:0">${SW(BLUE)}(memur)</span></div></div>
+  <h1 class="s">${p0(OCAK)}'i ekle</h1>
+  ${pts([`Farkı ${d2(1+OCAK/100)} ile çarp, 1 çıkar. (${d2(1+OCAK/100)} = ocaktaki toplu sözleşme zammı)`])}
+  <div class="screen"><span class="tag">MEMUR</span><div class="l">${d4(H3)} × ${d2(1+OCAK/100)} = <b>${d4(H4)}</b></div><div class="d">→ yaklaşık %${NF(1).format((H4-1)*100)}</div></div>
+  <div class="note">Küçük not: Haberdeki ve hesaplayıcıdaki sonuç <b>${p2(ORN.memur)}</b>. Ara adımları yuvarladığın için son hanede 0,01'lik fark çıkabilir.</div>
+  ${foot(5,8)}`,
+'g3-6':()=>{const R=[['Aralık sonu','2027 vergi dilimleri ve 2027 asgari ücret',0],["Ocak'ın ilk iş günü",'Aralık enflasyonu: <b>zam oranı kesinleşir</b>',1],['Ondan sonraki birkaç gün','Ocak–Haziran 2027 memur katsayıları: <b>yeni maaşın tutarı</b> belli olur',0],['Ocak maaşı','İlk zamlı maaş',0]];
+  const dot=on=>`<span style="display:inline-block;width:18px;height:18px;border-radius:50%;${on?'background:var(--accent)':'border:3px solid #9aa0a8'};margin-right:16px;flex:none;margin-top:9px"></span>`;
+  return `<div class="eyebrow">Takvim</div>
+  <h1 class="m">Hangi rakam ne zaman belli olur?</h1>
+  <div><span class="chip">Tarihlerin hepsi beklenen</span></div>
+  <table style="font-size:30px;table-layout:fixed"><colgroup><col style="width:370px"><col></colgroup>
+   <tr><th>Ne zaman (beklenen)</th><th>Ne belli olur?</th></tr>
+   ${R.map(([a,b,on])=>`<tr><td style="vertical-align:top;font-weight:600;padding-right:16px"><div style="display:flex;line-height:1.35">${dot(on)}<span>${a}</span></div></td><td style="vertical-align:top;line-height:1.35">${b}</td></tr>`).join('')}
+  </table>
+  <p class="ex">Tarihler kesin değil, açıklayan kurumun takvimine göre değişebilir.</p>
+  ${foot(6,8)}`;},
+'g3-7':()=>`<div class="eyebrow">Ocak bordrosunda şaşırma</div>
+  ${pts([`Zam oranı maaşa katsayılar üzerinden biner; net maaş tam bu oranda artmayabilir.`,`Ocakta vergi matrahı sıfırlanır. Bu yüzden net artış çoğu zaman zam oranından yüksek görünür.`,`Yani “zam %8 civarıydı, maaşım daha çok arttı” dersen hata yok; bu, yıl başı etkisi.`])}
+  <div class="fill" style="justify-content:center;align-items:center">
+   <svg width="560" height="330" viewBox="0 0 560 330" fill="none">
+    <line x1="20" y1="270" x2="540" y2="270" stroke="#1f2328" stroke-width="3"/>
+    <rect x="70" y="50" width="140" height="220" rx="8" fill="#c9ccd1"/>
+    <rect x="350" y="230" width="140" height="40" rx="8" fill="none" stroke="#9aa0a8" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M220 90 C 330 40, 420 110, 420 210" stroke="#c2410c" stroke-width="5" fill="none"/>
+    <path d="M404 200 l16 26 l16 -26 z" fill="#c2410c"/>
+    <text x="140" y="312" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#5f6672">Aralık</text>
+    <text x="420" y="312" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="#5f6672">Ocak</text>
+   </svg></div>
+  ${foot(7,8)}`,
+'g3-8':()=>`<h1 class="m">Hesapla uğraşmak istemiyorsan</h1>
+  <div class="go"><div class="b" style="margin-top:0">Ocak 2027 Zam Hesaplayıcı:</div><div class="a">aralık tahminini gir, zam oranını ve yeni maaşını gör.</div><div class="c" style="margin-top:8px">Profildeki bağlantıda.</div></div>
+  ${warn}
+  <div class="row">${ICON.yerimi}<span>Kaydet, aralık açıklanınca 2. adıma kendi rakamını koy.</span></div>
+  ${foot(8,8)}`,
+};
+const k=new URLSearchParams(location.search).get('kart')||'g1-1';
+if(hatalar.length){document.getElementById('root').innerHTML=`<div id="err">RAKAM KONTROLÜ BAŞARISIZ, kart üretilmedi:<br>${hatalar.join('<br>')}</div>`;window.__RAKAM_OK=false;}
+else{document.getElementById('root').innerHTML=`<div class="card">${cards[k]()}</div>`;window.__RAKAM_OK=true;}
+window.__KONTROL={bugun:BUGUN,sen:SEN,adim:[H1,H2,H3,H4],hatalar};
+</script>
+</body>
+</html>
