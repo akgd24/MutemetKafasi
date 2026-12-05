@@ -2,6 +2,7 @@
 title: "Memur Maaşında SGK Primleri: Kim, Ne Kadar Öder?"
 description: "Bordronuzdaki sigorta primleri nasıl hesaplanır? Prime esas kazanç, sigortalı ve işveren payları, 5434 kesenekleri ve sık sorulan sorular."
 date: 2026-12-01T18:10:00Z
+updated: 2026-12-05
 tags: ["SGK", "Maaş", "Emeklilik"]
 category: "Emeklilik ve SGK"
 ---
@@ -21,9 +22,9 @@ Bu ayrımı [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu) yazısında ayrıntılı
 
 ### Prime esas kazanç
 
-5510'a tabi memurlarda primler, **prime esas kazanç** üzerinden hesaplanır. Prime esas kazanç; aylık, ek gösterge, taban aylık, kıdem aylığı, yan ödeme, tazminatlar, ek ödeme gibi **kanunda sayılan** kalemlerden oluşur.
+5510'a tabi memurlarda primler, **prime esas kazanç** üzerinden hesaplanır. Prime esas kazanç; gösterge aylığı, ek gösterge, taban aylık, kıdem aylığı ile makam, görev, temsil ve özel hizmet tazminatı gibi **5510 sayılı Kanun'un 80. maddesinde sayılan** kalemlerden oluşur.
 
-Her ödeme prime esas kazanca dahil değildir. Örneğin bazı sosyal nitelikli ödemeler (aile yardımı gibi) prim hesabına girmeyebilir. Hangi kalemlerin dahil olduğu kanunda ve SGK düzenlemelerinde belirlenmiştir.
+Her ödeme prime esas kazanca dahil değildir. **Yan ödeme** (iş güçlüğü, iş riski, temininde güçlük, mali sorumluluk zamları), **666 sayılı KHK ek ödemesi**, ilave ödemeler ve **aile yardımı** prime esas kazanca girmez; bu kalemlerden emeklilik ve GSS primi kesilmez.
 
 ### Prim oranları
 

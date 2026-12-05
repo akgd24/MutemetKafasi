@@ -123,7 +123,9 @@ export function yillik(g: Girdi): AySonuc[] {
     const ks = kalemler(g, d);
     const t = (key: string) => ks.find((x) => x.key === key)?.tutar ?? 0;
     const brut = r2(ks.reduce((s, x) => s + x.tutar, 0));
-    const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + t('yanodeme') + t('oht');
+    // Prime esas kazanç. 5510 (4/1-c): 5510 md. 80'de sayılan kalemler; yan ödeme ve 666 KHK ek ödemesi girmez.
+    // 5434: kesenek matrahı ayrıca denetleniyor (sanal-ofis/isler/2026-12-hafta-2/is3-veri-denetimi.md); şimdilik eski hesap korunuyor.
+    const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + t('oht') + (g.statu === '5434' ? t('yanodeme') : 0);
     const emeklilik = r2(pek * p.emeklilik);
     const gss = r2(pek * p.gss);
     const vergiye = brut - t('aile') - t('ekodeme');

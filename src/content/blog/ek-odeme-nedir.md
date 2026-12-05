@@ -2,6 +2,7 @@
 title: "Ek Ödeme Nedir? 666 Sayılı KHK'nın Maaşınızdaki İzi"
 description: "Memur bordrolarındaki 'ek ödeme' kalemi nereden geliyor? 666 sayılı KHK, oranların belirlenmesi, kesinti hâlleri ve sık sorulan sorular."
 date: 2026-12-01T15:20:00Z
+updated: 2026-12-05
 tags: ["Maaş", "Ek Ödemeler", "Mevzuat"]
 category: "Maaş ve Bütçe"
 ---
@@ -62,7 +63,7 @@ Görevden uzaklaştırma süresince ek ödeme genellikle ödenmez.
 
 - **Gelir vergisi:** Evet, vergiye tabidir.
 - **Damga vergisi:** Evet.
-- **SGK primi:** 5510'a tabi memurlarda, prime esas kazanç tanımına göre ek ödeme prim hesabına dahil edilebilir. 5434'e tabi olanlarda ise kesenek hesabına genellikle doğrudan dahil edilmez. Bakınız: [SGK primleri](/blog/sgk-primleri-memur).
+- **SGK primi:** 5510'a tabi memurlarda ek ödeme, 5510 sayılı Kanun'un 80. maddesinde sayılmadığı için prime esas kazanca girmez; emeklilik ve GSS primi kesilmez. 5434'e tabi olanlarda da kesenek hesabına dahil edilmez. Bakınız: [SGK primleri](/blog/sgk-primleri-memur).
 
 ## Ek ödeme emekli aylığına yansır mı?
 
