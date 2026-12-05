@@ -1,0 +1,51 @@
+{
+  "seri": "1/3",
+  "baslik": "Enflasyon toplanmaz, çarpılır: %9,49 nereden çıktı?",
+  "sahneler": [
+    {
+      "ses": "Enflasyonu topluyorsan, zammını yanlış hesaplıyorsun.",
+      "altyazi": "Enflasyonu topluyorsan, zammını yanlış hesaplıyorsun.",
+      "tip": "kanca",
+      "ust": "Zammını yanlış mı hesaplıyorsun?",
+      "buyuk": "%10 + %10"
+    },
+    {
+      "ses": "Ocak zammının ilk adımı şu. Aylık enflasyonlar toplanmaz, çarpılır.",
+      "altyazi": "Ocak zammının ilk adımı: aylık enflasyonlar toplanmaz, çarpılır.",
+      "tip": "isaret",
+      "etiket": "1. adım",
+      "ust": "Çarpılır, toplanmaz"
+    },
+    {
+      "ses": "Hayali bir örnek. Yüz liralık bir şey, ilk ay yüzde on artsın. Yüz on olur. İkinci ay yine yüzde on. Ama bu sefer, yüz onun yüzde onu eklenir. Yüz yirmi bir.",
+      "altyazi": "100 TL ilk ay %10 artar: 110. İkinci ay yine %10, ama 110'un %10'u eklenir: 121.",
+      "tip": "zincir",
+      "etiket": "Hayali örnek"
+    },
+    {
+      "ses": "Toplasan, yüzde yirmi derdin. Gerçekte, yüzde yirmi bir.",
+      "altyazi": "Toplasan %20 derdin. Gerçekte %21.",
+      "tip": "karsilastir",
+      "etiket": "Hayali örnek"
+    },
+    {
+      "ses": "Temmuzdan kasıma, beş ayı böyle üst üste çarpınca: yüzde dokuz virgül kırk dokuz. Bütün zam hesabının temel taşı, bu sayı.",
+      "altyazi": "Temmuz–kasım, 5 ay üst üste çarpılınca: %9,49. Zam hesabının temel taşı bu sayı.",
+      "tip": "aylar",
+      "etiket": "Temmuz–Kasım",
+      "buyuk": "%9,49"
+    },
+    {
+      "ses": "Aralık da eklenince bu sayı büyüyecek. Sonraki bölümde: yüzde yediyi aşan kısım.",
+      "altyazi": "Aralık eklenince bu sayı büyüyecek. Sonraki bölüm: %7'yi aşan kısım.",
+      "tip": "siradaki",
+      "etiket": "Sıradaki",
+      "ust": "%7'yi aşan kısım"
+    },
+    {
+      "ses": "",
+      "sure": 3,
+      "tip": "kapanis"
+    }
+  ]
+}
