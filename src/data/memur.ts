@@ -42,7 +42,8 @@ export const AILE = { es: 2273, cocuk06: 500, cocuk: 250, engelli06: 800, engell
 // Kişi payları
 export const PRIM = {
   '5510': { emeklilik: 0.09, gss: 0.05 },
-  '5434': { emeklilik: 0.16, gss: 0.05 },
+  // 5434: %16 kişi keseneği tek başına uygulanır; GSS kişi payı kesilmez (%12 GSS primi kurumca ödenir, 5510 geç. md. 4).
+  '5434': { emeklilik: 0.16, gss: 0 },
 } as const;
 
 export const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -123,9 +124,11 @@ export function yillik(g: Girdi): AySonuc[] {
     const ks = kalemler(g, d);
     const t = (key: string) => ks.find((x) => x.key === key)?.tutar ?? 0;
     const brut = r2(ks.reduce((s, x) => s + x.tutar, 0));
-    // Prime esas kazanç. 5510 (4/1-c): 5510 md. 80'de sayılan kalemler; yan ödeme ve 666 KHK ek ödemesi girmez.
-    // 5434: kesenek matrahı ayrıca denetleniyor (sanal-ofis/isler/2026-12-hafta-2/is3-veri-denetimi.md); şimdilik eski hesap korunuyor.
-    const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + t('oht') + (g.statu === '5434' ? t('yanodeme') : 0);
+    // Prime/keseneğe esas kazanç.
+    // 5510 (4/1-c): 5510 md. 80'de sayılan kalemler; yan ödeme ve 666 KHK ek ödemesi girmez.
+    // 5434: gösterge, ek gösterge, taban ve kıdem aylığı; yan ödeme ve özel hizmet tazminatı girmez.
+    //   Eksik: ek göstergeye bağlı kesenek katkı unsuru (en yüksek devlet memuru aylığı × ek gösterge oranı) henüz eklenmedi.
+    const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + (g.statu === '5510' ? t('oht') : 0);
     const emeklilik = r2(pek * p.emeklilik);
     const gss = r2(pek * p.gss);
     const vergiye = brut - t('aile') - t('ekodeme');

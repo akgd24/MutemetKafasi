@@ -16,7 +16,7 @@ const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, 
   diger: { baslik: 'Diğer ödemeler', metin: 'Ek ders, nöbet, fazla çalışma, vekâlet gibi o aya özgü ödemeler. Hangilerinin vergiye ve prime tabi olduğu türüne göre değişir.', yazi: ['/blog/yan-haklar-ve-ek-odemeler', 'Yan haklar ve ek ödemeler'] },
   aile: { baslik: 'Aile yardımı', metin: 'Çalışmayan eş ve çocuklar için ödenir. 0–6 yaş çocuk için tutar iki katıdır. Gelir vergisinden istisnadır ve prime esas kazanca girmez. Eşiniz işe başlarsa hemen bildirin; aksi hâlde geriye dönük borç çıkar.', yazi: ['/blog/aile-yardimi-odenegi', 'Aile yardımı ödeneği'] },
   emek: { baslik: 'Emeklilik kesintisi', metin: '5510 kapsamındaki memurlarda prime esas kazancın %9\'u malullük, yaşlılık ve ölüm sigortası kişi payı olarak kesilir; işveren payı ayrıca kurum tarafından ödenir. 2008 öncesi (5434) memurlarda kesenek sistemi farklıdır.', yazi: ['/blog/sgk-primleri-memur', 'Memur maaşında SGK primleri'] },
-  gss: { baslik: 'Genel sağlık sigortası', metin: 'Prime esas kazancın %5\'i kişi payı olarak kesilir. Bakmakla yükümlü olduğunuz eş ve çocuklarınız da bu sigortadan yararlanır.', yazi: ['/blog/gss-bakmakla-yukumlu', 'GSS ve bakmakla yükümlü olunan kişiler'] },
+  gss: { baslik: 'Genel sağlık sigortası', metin: '5510 kapsamındaki memurlarda prime esas kazancın %5\'i kişi payı olarak kesilir; 5434 kapsamındakilerde kişi payı kesilmez, primi kurum öder. Bakmakla yükümlü olduğunuz eş ve çocuklarınız da bu sigortadan yararlanır.', yazi: ['/blog/gss-bakmakla-yukumlu', 'GSS ve bakmakla yükümlü olunan kişiler'] },
   gv: { baslik: 'Gelir vergisi', metin: 'Vergiye tabi kazançtan SGK kesintileri düşülerek bulunan matrah, yılbaşından bu yana biriktirilir (kümülatif matrah). Biriken tutar üst dilime geçtikçe oran %15\'ten %20\'ye, %27\'ye çıkar; bu yüzden yıl sonuna doğru net düşer. Asgari ücrete isabet eden vergi düşülür.', yazi: ['/blog/kumulatif-vergi-matrahi', 'Kümülatif vergi matrahı'] },
   dv: { baslik: 'Damga vergisi', metin: 'Brüt ödemelerin binde 7,59\'u. Asgari ücrete isabet eden kısım istisnadır; aile yardımından alınmaz.', yazi: ['/blog/damga-vergisi-maas', 'Maaşınızdaki damga vergisi'] },
   sen: { baslik: 'Sendika aidatı', metin: 'Üye olduğunuz sendikanın aidatı. Gelir vergisi matrahından düşülür. Sendika üyelerine ayrıca toplu sözleşme ikramiyesi ödenir.', yazi: ['/blog/sendika-aidati-ikramiye', 'Sendika aidatı ve toplu sözleşme ikramiyesi'] },
@@ -83,7 +83,7 @@ const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, 
   m.kalemler.forEach((k) => (detay[k.key] = { tutar: k.tutar, formul: k.formul }));
   const kes: [string, string, number, string][] = [
     ['emek', g.statu === '5510' ? 'Emekli keseneği (%9)' : 'Emekli keseneği (5434)', m.emeklilik, 'Prime esas kazanç × oran'],
-    ['gss', 'GSS primi (%5)', m.gss, 'Prime esas kazanç × %5'],
+    ['gss', g.statu === '5510' ? 'GSS primi (%5)' : 'GSS primi (5434: kişi payı yok)', m.gss, g.statu === '5510' ? 'Prime esas kazanç × %5' : 'Kurum öder, bordrodan kesilmez'],
     ['gv', 'Gelir vergisi', m.gv, `Kümülatif matrah ${TL(m.kumMatrah)}, dilim %${Math.round(m.dilim * 100)}`],
     ['dv', 'Damga vergisi', m.dv, 'Brüt × binde 7,59 − istisna'],
   ];

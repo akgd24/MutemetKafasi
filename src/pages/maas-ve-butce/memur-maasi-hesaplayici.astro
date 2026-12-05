@@ -88,7 +88,7 @@ const buAy = new Date().getMonth();
         <dl>
           <div class="sum"><dt>Brüt toplam</dt><dd id="brut">–</dd></div>
           <div class="neg"><dt>Emeklilik kesintisi<small id="emekLbl"></small></dt><dd id="emek">–</dd></div>
-          <div class="neg"><dt>Genel sağlık sigortası<small>%5</small></dt><dd id="gss">–</dd></div>
+          <div class="neg"><dt>Genel sağlık sigortası<small id="gssLbl">%5</small></dt><dd id="gss">–</dd></div>
           <div class="neg"><dt>Gelir vergisi<small id="gvLbl"></small></dt><dd id="gv">–</dd></div>
           <div class="neg"><dt>Damga vergisi<small>binde 7,59, istisna sonrası</small></dt><dd id="dv">–</dd></div>
           <div class="neg" id="sendikaRow"><dt>Sendika aidatı</dt><dd id="sen">–</dd></div>
@@ -122,9 +122,9 @@ const buAy = new Date().getMonth();
         <li><strong>Yan ödeme:</strong> puan × yan ödeme katsayısı ({GUNCEL.yan}).</li>
         <li><strong>Aile yardımı:</strong> eş için {AILE.es.toLocaleString('tr-TR')}, 0–6 yaş çocuk için {AILE.cocuk06}, diğer çocuklar için {AILE.cocuk} gösterge × aylık katsayı. Vergiden ve damga vergisinden istisna tutulur.</li>
         <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. Ek ödemeden yalnızca damga vergisi kesilir.</li>
-        <li><strong>Kesintiler:</strong> emeklilik (5510'da %9, 5434'te %16 yaklaşık) ve GSS (%5) kişi payı prime esas kazançtan; gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek; damga vergisi binde 7,59.</li>
+        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; yan ödeme ve ek ödeme girmez); 5434'te yalnızca %16 kesenek, gösterge, ek gösterge, taban ve kıdem aylığından (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek; damga vergisi binde 7,59.</li>
       </ol>
-      <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; 5434 kesenek hesabı sadeleştirilmiştir. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
+      <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; 5434 kesenek hesabında ek göstergeye bağlı kesenek unsuru henüz yer almaz. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
     </section>
   </div>
 </Base>
@@ -164,7 +164,8 @@ const buAy = new Date().getMonth();
     $('ayAd').textContent = `${AYLAR[g.ay]} ${VERGI.yil}`;
     $('kalemler').innerHTML = m.kalemler.map((k) => `<div><dt>${esc(k.ad)}<small>${esc(k.formul)}</small></dt><dd>${TL(k.tutar)}</dd></div>`).join('');
     $('brut').textContent = TL(m.brut);
-    $('emekLbl').textContent = g.statu === '5510' ? '%9 kişi payı' : 'yaklaşık %16 kesenek';
+    $('emekLbl').textContent = g.statu === '5510' ? '%9 kişi payı' : '%16 kesenek';
+    $('gssLbl').textContent = g.statu === '5510' ? '%5' : '5434: kişi payı yok';
     $('emek').textContent = eksi(m.emeklilik);
     $('gss').textContent = eksi(m.gss);
     $('gvLbl').textContent = `dilim %${Math.round(m.dilim * 100)}, asgari ücret istisnası sonrası`;

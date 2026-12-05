@@ -55,7 +55,7 @@ Sizin maaşınızdan kesilen, **sigortalı payları toplamı (%14)**'tür. İşv
 - **Emekli keseneği** (memur payı),
 - **Kurum karşılığı** (kurum payı),
 - Bazı ek kesenekler (örneğin artış farkı keseneği gibi),
-- **Genel sağlık sigortası primi.**
+- **Genel sağlık sigortası primi:** %12'dir ve tamamını kurum öder; bordrodan ayrıca %5 kişi payı kesilmez. Memurun bordrosunda yalnızca %16 kişi keseneği görünür.
 
 Kesenekler, **emeklilik derece/kademesi** ve ek gösterge gibi unsurlardan oluşan **keseneğe esas aylık** üzerinden hesaplanır. Bu yüzden 5434'e tabi memurların kesenek tutarları, 5510'daki prim tutarlarından farklı bir mantıkla belirlenir.
 
