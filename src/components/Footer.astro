@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV, CATEGORIES } from '../site.config';
+import { SITE, NAV, CATEGORIES, RESMI } from '../site.config';
 import LogoMark from './LogoMark.astro';
 import { ARACLAR } from '../data/araclar';
 // Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)
@@ -34,7 +34,11 @@ const site = [
     </nav>
     <nav aria-label="Araçlar">
       <h4>Araçlar ve kaynaklar</h4>
-      <ul>{tools.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      <ul>
+        {tools.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
+        <li><a href={RESMI.gazete.href} target="_blank" rel="noopener">Resmî Gazete ↗</a></li>
+        <li><a href={RESMI.kanun657.href} target="_blank" rel="noopener">657 sayılı Devlet Memurları Kanunu ↗</a></li>
+      </ul>
     </nav>
     <nav aria-label="Site">
       <h4>Site</h4>

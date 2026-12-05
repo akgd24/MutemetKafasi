@@ -1,5 +1,5 @@
 ---
-import { NAV, CATEGORIES } from '../site.config';
+import { NAV, CATEGORIES, RESMI } from '../site.config';
 import LogoMark from './LogoMark.astro';
 // Köşe yazarları bölümü, ilk yazar eklenene kadar menüde gösterilmez (boş sayfaya yönlendirmemek için).
 // Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)
@@ -33,6 +33,16 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   <div class="cats">
     <nav class="container cat-row" aria-label="Kategoriler">
       <a href="/anit-sayac" class="cat cat-anit"><span class="dot" aria-hidden="true"></span>Anıt Sayaç</a>
+      <span class="resmi">
+        <a href={RESMI.gazete.href} class="cat rg" target="_blank" rel="noopener" title={RESMI.gazete.title}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>
+          {RESMI.gazete.label}<span class="ext" aria-hidden="true">↗</span><span class="sr">(yeni sekmede açılır)</span>
+        </a>
+        <a href={RESMI.kanun657.href} class="cat kn" target="_blank" rel="noopener" title={RESMI.kanun657.title}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>
+          {RESMI.kanun657.label}<span class="ext" aria-hidden="true">↗</span><span class="sr">(yeni sekmede açılır)</span>
+        </a>
+      </span>
       <span class="cat-label">Kategoriler</span>
       {CATEGORIES.map((c) => (
         <a href={c.href} class:list={['cat', 'cat-c', { active: active(c.href) }]} style={`--cc:${c.color};--cc-d:${c.colorDark}`} aria-current={active(c.href) ? 'page' : undefined}><span class="cdot" aria-hidden="true"></span>{c.name}</a>
@@ -83,8 +93,28 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   .cat-c .cdot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
   .cat-c:hover, .cat-c.active { border-color: var(--k); color: var(--k); }
   .cat-c.active { background: var(--k-soft); }
+  .resmi { order: 99; margin-left: auto; display: inline-flex; gap: 6px; padding-left: 10px; }
+  .resmi .cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .rg { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .rg:hover { background: #c2410c; border-color: #c2410c; color: #fff; }
+  :root[data-theme='dark'] .rg { background: #1d3a5f; border-color: #2c4c75; }
+  .kn { color: var(--text); }
+  .kn:hover { border-color: var(--brand); color: var(--brand); }
+  :root[data-theme='dark'] .kn:hover { border-color: #93c5fd; color: #93c5fd; }
+  .ext { font-size: .8em; opacity: .75; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cat-anit { display: none; align-items: center; gap: 6px; font-weight: 600; color: var(--anit); background: var(--anit-soft); border-color: var(--anit); }
 
+  /* İkinci satır, resmî kaynak butonlarıyla birlikte tek satıra sığsın */
+  .cat-label { display: none; }
+  .cat-row { gap: 5px; }
+  .cat { padding: 4px 10px; font-size: .86rem; }
+  .resmi { padding-left: 4px; gap: 5px; }
+  @media (max-width: 1240px) and (min-width: 1001px) {
+    .resmi svg, .resmi .ext { display: none; }
+    .cat-c .cdot { display: none; }
+  }
+  @media (max-width: 1080px) and (min-width: 1001px) { .cat-muted { display: none; } }
   @media (max-width: 1000px) {
     .menu-btn { display: grid; }
     .actions { margin-left: auto; }
@@ -92,6 +122,7 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
     .nav.open { display: flex; }
     .nav a { padding: 10px 12px; }
     .cat-label { display: none; }
-    .cat-anit { display: inline-flex; }
+    .cat-anit { display: inline-flex; order: -2; }
+    .resmi { order: -1; margin-left: 0; padding-left: 0; }
   }
 </style>
