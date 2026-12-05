@@ -1,0 +1,55 @@
+---
+// İçindekiler: geniş ekranda yazının sağında sabit liste, dar ekranda açılır kutu.
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const items = Astro.props.headings.filter((h) => h.depth === 2);
+---
+{items.length >= 3 && (
+  <>
+    <details class="toc-m">
+      <summary>İçindekiler <span class="muted">· {items.length} bölüm</span></summary>
+      <ol>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </details>
+    <aside class="toc" aria-label="İçindekiler">
+      <nav>
+        <p class="toc-t">İçindekiler</p>
+        <ol>{items.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
+        <a href="#top" class="toc-up">↑ Başa dön</a>
+      </nav>
+    </aside>
+  </>
+)}
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  if (links.length) {
+    const heads = links.map((a) => document.getElementById(a.dataset.toc!)).filter(Boolean) as HTMLElement[];
+    const update = () => {
+      let cur = heads[0];
+      for (const h of heads) if (h.getBoundingClientRect().top < 160) cur = h;
+      links.forEach((a) => a.classList.toggle('on', a.dataset.toc === cur?.id));
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>
+<style>
+  .toc-m { margin: 0 0 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 12px 18px; font-size: .95rem; }
+  .toc-m summary { cursor: pointer; font-weight: 600; }
+  .toc-m ol { margin: 10px 0 4px; padding-left: 22px; }
+  .toc-m li { margin: 5px 0; }
+  .toc-m a { color: var(--text); text-decoration: none; }
+  .toc-m a:hover { color: var(--k, var(--accent)); }
+  .toc { display: none; }
+  @media (min-width: 1320px) {
+    .toc-m { display: none; }
+    .toc { display: block; position: absolute; top: 0; bottom: 0; left: calc(100% + 24px); width: 250px; }
+    .toc nav { position: sticky; top: 140px; font-size: .86rem; line-height: 1.45; border-left: 1px solid var(--border); padding-left: 18px; }
+    .toc-t { font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0 0 9px; }
+    .toc a { color: var(--muted); text-decoration: none; display: block; position: relative; }
+    .toc a:hover { color: var(--text); }
+    .toc a.on { color: var(--k, var(--accent)); font-weight: 600; }
+    .toc a.on::before { content: ''; position: absolute; left: -20px; top: 2px; bottom: 2px; width: 3px; border-radius: 2px; background: var(--k, var(--accent)); }
+    .toc-up { display: inline-block; margin-top: 8px; font-size: .8rem; color: var(--muted) !important; }
+  }
+</style>

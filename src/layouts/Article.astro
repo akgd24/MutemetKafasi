@@ -4,9 +4,11 @@ import { formatDate, slugify } from '../utils';
 import Comments from '../components/Comments.astro';
 import { categoryHref, categoryStyle } from '../site.config';
 import HelpLines from '../components/HelpLines.astro';
+import Toc from '../components/Toc.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
+  headings?: { depth: number; slug: string; text: string }[];
   category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
 }
 const p = Astro.props;
@@ -18,7 +20,8 @@ const cardPath = Astro.url.pathname.replace(/^\/|\/$/g, '');
 const ogImage = p.cover ?? `/og/${cardPath}.png`;
 ---
 <Base title={p.title} description={p.description} image={ogImage} type="article">
-  <article class="narrow section">
+  <div class="progress" aria-hidden="true" style={categoryStyle(p.category)}><span id="progress-bar"></span></div>
+  <article class="narrow section art" id="top" style={categoryStyle(p.category)}>
     {p.kind === 'kose'
       ? <a href="/kose-yazarlari" class="back">← Köşe Yazarları</a>
       : <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>}
@@ -33,6 +36,7 @@ const ogImage = p.cover ?? `/og/${cardPath}.png`;
       </div>
     </header>
     {p.cover && <img src={p.cover} alt="" class="cover" />}
+    <Toc headings={p.headings ?? []} />
     <div class="prose"><slot /></div>
     {p.kind === 'haber' && p.category === 'Kadına Şiddet' && (
       <HelpLines />
@@ -59,11 +63,25 @@ const ogImage = p.cover ?? `/og/${cardPath}.png`;
   </article>
 </Base>
 <script>
+  // Okuma ilerleme çubuğu: yazı gövdesinin ne kadarının okunduğu
+  const bar = document.getElementById('progress-bar');
+  const body = document.querySelector<HTMLElement>('.art .prose');
+  if (bar && body) {
+    const upd = () => {
+      const r = body.getBoundingClientRect();
+      const done = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+      bar.style.transform = `scaleX(${done})`;
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
   document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'Kopyalandı ✓'; } catch {}
   }));
 </script>
 <style>
+  .art { position: relative; }
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20; pointer-events: none; }
+  .progress span { display: block; height: 100%; background: var(--k, var(--accent)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .1s linear; }
   .back { font-size: .9rem; text-decoration: none; }
   .byline { font-weight: 600; color: var(--text); text-decoration: none; }
   header { margin: 20px 0 28px; }

@@ -11,9 +11,9 @@ export async function getStaticPaths() {
   }));
 }
 const { post, next, prev } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const link = (p: any) => p && { href: `/blog/${p.id}`, title: p.data.title };
 ---
-<Article kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}>
+<Article headings={headings} kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}>
   <Content />
 </Article>
