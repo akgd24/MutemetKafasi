@@ -29,8 +29,11 @@ export function takvim(bas = new Date(), ay = 13): Olay[] {
     out.push({ tarih: iso(maas), tur: 'maas', baslik: 'Memur maaşları yatar', url: '/blog/maas-gunu-sss',
       aciklama: `${AY[m]} maaşı peşin ödenir. Ayın 15'i hafta sonu ya da resmî tatile denk geldiğinde ödeme genellikle bir önceki iş günü yapılır.` });
 
-    out.push({ tarih: iso(new Date(y, m, 3)), tur: 'enflasyon', baslik: `${once} enflasyonu açıklanır`, url: '/blog/enflasyon-farki-nedir',
-      aciklama: `TÜİK ${once} ayı TÜFE verisini saat 10.00'da açıklar.` + (m === 0 ? ' Aralık verisiyle memur ve emekli ocak zammı kesinleşir.' : m === 6 ? ' Haziran verisiyle memur ve emekli temmuz zammı kesinleşir.' : '') });
+    // TÜİK TÜFE'yi ayın 3'ünde açıklar; 3'ü hafta sonu ya da resmî tatilse bir sonraki iş gününe kayar
+    // (ör. 3 Ocak 2026 Cumartesi → 5 Ocak, 3 Ocak 2021 Pazar → 4 Ocak).
+    const enf = kaydir(new Date(y, m, 3), 1);
+    out.push({ tarih: iso(enf), tur: 'enflasyon', baslik: `${once} enflasyonu açıklanır`, url: '/blog/enflasyon-farki-nedir',
+      aciklama: `TÜİK ${once} ayı TÜFE verisini saat 10.00'da açıklar.` + (enf.getDate() !== 3 ? ' Ayın 3\'ü hafta sonu ya da resmî tatile denk geldiği için açıklama bir sonraki iş gününe kayar.' : '') + (m === 0 ? ' Aralık verisiyle memur ve emekli ocak zammı kesinleşir.' : m === 6 ? ' Haziran verisiyle memur ve emekli temmuz zammı kesinleşir.' : '') });
 
     const beyan = kaydir(new Date(y, m, 26), 1);
     out.push({ tarih: iso(beyan), tur: 'beyan', baslik: 'MUHSGK beyan ve ödeme son günü', url: '/blog/muhsgk',
