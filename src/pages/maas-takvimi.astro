@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { takvim } from '../data/takvim';
+
+const olaylar = takvim();
+const aylar = new Map<string, typeof olaylar>();
+for (const o of olaylar) {
+  const k = o.tarih.slice(0, 7);
+  aylar.set(k, [...(aylar.get(k) ?? []), o]);
+}
+const ayAdi = (k: string) => new Date(k + '-01T12:00:00').toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+const gun = (t: string) => new Date(t + 'T12:00:00');
+const TUR = { maas: 'Maaş', enflasyon: 'Enflasyon', katsayi: 'Katsayı', beyan: 'Beyanname' } as const;
+---
+<Base title="Maaş ve Mevzuat Takvimi" description="Memur maaş günleri, TÜİK enflasyon açıklamaları, katsayı dönemleri ve MUHSGK beyanname tarihleri. Tek tıkla telefon takviminize ekleyin.">
+  <div class="narrow section">
+    <p class="eyebrow">Takvim</p>
+    <h1>Maaş ve mevzuat takvimi</h1>
+    <p class="muted lede">Maaşın yattığı gün, zammı belirleyen enflasyon açıklamaları, yeni katsayı dönemleri ve mutemetlerin beyanname tarihleri bir arada.</p>
+
+    <div class="ekle">
+      <a class="btn" href="/maas-takvimi.ics" download>Takvimime ekle (.ics)</a>
+      <div class="muted small">Dosyayı açtığınızda telefonunuz ya da bilgisayarınız bu tarihleri takviminize ekler (Google Takvim, Apple Takvim, Outlook).</div>
+    </div>
+
+    <div class="filtre" role="group" aria-label="Göster">
+      {Object.entries(TUR).map(([k, v]) => <label><input type="checkbox" value={k} checked /> <span class={`dot ${k}`}></span>{v}</label>)}
+    </div>
+
+    {[...aylar].map(([k, list]) => (
+      <section class="ay">
+        <h2>{ayAdi(k)}</h2>
+        <ul>
+          {list.map((o) => (
+            <li class={`olay ${o.tur}`} data-tur={o.tur} data-tarih={o.tarih}>
+              <time datetime={o.tarih}><strong>{gun(o.tarih).getDate()}</strong><span>{gun(o.tarih).toLocaleDateString('tr-TR', { weekday: 'short' })}</span></time>
+              <div>
+                <span class={`etiket ${o.tur}`}>{TUR[o.tur]}</span>
+                <h3>{o.url ? <a href={o.url}>{o.baslik}</a> : o.baslik}</h3>
+                <p class="muted">{o.aciklama}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="muted small not">Tarihler genel kurallara göre hesaplanmıştır: hafta sonu ve sabit tarihli resmî tatiller dikkate alınır, dinî bayramlar ve idari izinler alınmaz. Ödeme ve beyan günleri ilgili kurumların duyurularıyla değişebilir.</p>
+  </div>
+</Base>
+
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  // Geçmiş olayları sönükleştir, sıradaki olayı vurgula
+  let next: HTMLElement | null = null;
+  document.querySelectorAll<HTMLElement>('.olay').forEach((li) => {
+    if (li.dataset.tarih! < today) li.classList.add('gecmis');
+    else if (!next) next = li;
+  });
+  (next as HTMLElement | null)?.classList.add('siradaki');
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.filtre input')];
+  const filtrele = () => {
+    const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
+    document.querySelectorAll<HTMLElement>('.olay').forEach((li) => (li.hidden = !on.has(li.dataset.tur!)));
+    document.querySelectorAll<HTMLElement>('.ay').forEach((s) => (s.hidden = !s.querySelector('.olay:not([hidden])')));
+  };
+  boxes.forEach((b) => b.addEventListener('change', filtrele));
+</script>
+
+<style>
+  .lede { margin-bottom: 20px; }
+  .ekle { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px; border-radius: 14px; background: var(--accent-soft); margin-bottom: 20px; }
+  .ekle .small { flex: 1 1 260px; }
+  .small { font-size: .88rem; }
+  .filtre { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 8px; font-size: .92rem; }
+  .filtre label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .filtre input { width: auto; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .maas { --c: #c2410c; } .enflasyon { --c: #0f766e; } .katsayi { --c: #7e22ce; } .beyan { --c: #1d4373; }
+  :root[data-theme='dark'] .beyan { --c: #93c5fd; } :root[data-theme='dark'] .maas { --c: #fb923c; } :root[data-theme='dark'] .enflasyon { --c: #2dd4bf; } :root[data-theme='dark'] .katsayi { --c: #d8b4fe; }
+  .dot { background: var(--c); }
+  .ay h2 { font-size: 1.1rem; text-transform: capitalize; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .ay ul { list-style: none; margin: 0; padding: 0; }
+  .olay { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .olay time { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--c); }
+  .olay time strong { font-size: 1.3rem; line-height: 1; }
+  .olay time span { font-size: .72rem; color: var(--muted); text-transform: uppercase; }
+  .olay h3 { margin: 2px 0; font-size: 1rem; }
+  .olay h3 a { color: var(--text); text-decoration: none; }
+  .olay h3 a:hover { color: var(--accent); }
+  .olay p { margin: 0; font-size: .9rem; }
+  .etiket { font-size: .72rem; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
+  .olay.gecmis { opacity: .5; }
+  .olay.siradaki time { background: var(--accent-soft); }
+  .olay.siradaki h3::after { content: 'Sıradaki'; margin-left: 8px; font-size: .7rem; font-weight: 700; color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+  .not { margin-top: 32px; }
+</style>

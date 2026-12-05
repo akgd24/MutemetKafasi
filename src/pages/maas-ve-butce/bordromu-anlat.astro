@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import Guncellik from '../../components/Guncellik.astro';
+import '../../styles/tool.css';
+import { GUNCEL } from '../../data/memur';
+
+// Her bordro satırının açıklaması. `yazi` sitedeki ayrıntılı yazının adresidir.
+const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, string] }> = {
+  aylik: { baslik: 'Gösterge aylığı', metin: 'Derece ve kademenizin göstergesinin aylık katsayıyla çarpımı. Her yıl kademe ilerlemesiyle, üç yılda bir derece ilerlemesiyle artar. Bordroda çoğu zaman "Aylık" ya da "Gösterge aylığı" diye geçer.', yazi: ['/blog/kademe-derece-ilerlemesi', 'Kademe ve derece ilerlemesi'] },
+  ekgosterge: { baslik: 'Ek gösterge aylığı', metin: 'Unvanınıza ve derecenize bağlı ek göstergenin aylık katsayıyla çarpımı. Kadrosunda ek gösterge olmayan memur bu satırı görmez. Emekli aylığını ve ikramiyesini de doğrudan etkiler.', yazi: ['/blog/emekli-ikramiyesi-hesaplama', 'Ek göstergenin emekliliğe etkisi'] },
+  taban: { baslik: 'Taban aylık', metin: '1.000 göstergenin taban aylık katsayısıyla çarpımı. Unvan ve dereceden bağımsız olarak her memura aynı tutarda ödenir ve maaşın en büyük kalemlerinden biridir.', yazi: ['/blog/memur-maasi-nasil-hesaplanir', 'Memur maaşı nasıl hesaplanır?'] },
+  kidem: { baslik: 'Kıdem aylığı', metin: 'Her hizmet yılı için 20 gösterge, en çok 25 yıla kadar. Askerlik ve bazı önceki hizmetler kıdeme eklenebilir.', yazi: ['/blog/askerlik-suresi-memuriyet', 'Askerlik süresi memuriyette'] },
+  yanodeme: { baslik: 'Yan ödeme', metin: 'İş güçlüğü, iş riski, temininde güçlük ve mali sorumluluk zamlarının puanı × yan ödeme katsayısı. Puanlar kadroya göre yan ödeme kararnamesinde belirlenir.', yazi: ['/blog/tazminatlar-rehberi', 'Tazminatlar rehberi'] },
+  oht: { baslik: 'Özel hizmet tazminatı', metin: 'Unvana göre belirlenen oranın en yüksek devlet memuru aylığıyla çarpımı. Prime esas kazanca ve gelir vergisine tabidir.', yazi: ['/blog/tazminatlar-rehberi', 'Makam, görev, temsil ve özel hizmet tazminatları'] },
+  ekodeme: { baslik: 'Ek ödeme (666 KHK)', metin: 'Kadroya göre belirlenen oranla hesaplanan ödeme. Gelir vergisine ve SGK primine tabi değildir; yalnızca damga vergisi kesilir. Bu yüzden bordroda ayrı izlenir.', yazi: ['/blog/ek-odeme-nedir', 'Ek ödeme nedir?'] },
+  diger: { baslik: 'Diğer ödemeler', metin: 'Ek ders, nöbet, fazla çalışma, vekâlet gibi o aya özgü ödemeler. Hangilerinin vergiye ve prime tabi olduğu türüne göre değişir.', yazi: ['/blog/yan-haklar-ve-ek-odemeler', 'Yan haklar ve ek ödemeler'] },
+  aile: { baslik: 'Aile yardımı', metin: 'Çalışmayan eş ve çocuklar için ödenir. 0–6 yaş çocuk için tutar iki katıdır. Gelir vergisinden istisnadır ve prime esas kazanca girmez. Eşiniz işe başlarsa hemen bildirin; aksi hâlde geriye dönük borç çıkar.', yazi: ['/blog/aile-yardimi-odenegi', 'Aile yardımı ödeneği'] },
+  emek: { baslik: 'Emeklilik kesintisi', metin: '5510 kapsamındaki memurlarda prime esas kazancın %9\'u malullük, yaşlılık ve ölüm sigortası kişi payı olarak kesilir; işveren payı ayrıca kurum tarafından ödenir. 2008 öncesi (5434) memurlarda kesenek sistemi farklıdır.', yazi: ['/blog/sgk-primleri-memur', 'Memur maaşında SGK primleri'] },
+  gss: { baslik: 'Genel sağlık sigortası', metin: 'Prime esas kazancın %5\'i kişi payı olarak kesilir. Bakmakla yükümlü olduğunuz eş ve çocuklarınız da bu sigortadan yararlanır.', yazi: ['/blog/gss-bakmakla-yukumlu', 'GSS ve bakmakla yükümlü olunan kişiler'] },
+  gv: { baslik: 'Gelir vergisi', metin: 'Vergiye tabi kazançtan SGK kesintileri düşülerek bulunan matrah, yılbaşından bu yana biriktirilir (kümülatif matrah). Biriken tutar üst dilime geçtikçe oran %15\'ten %20\'ye, %27\'ye çıkar; bu yüzden yıl sonuna doğru net düşer. Asgari ücrete isabet eden vergi düşülür.', yazi: ['/blog/kumulatif-vergi-matrahi', 'Kümülatif vergi matrahı'] },
+  dv: { baslik: 'Damga vergisi', metin: 'Brüt ödemelerin binde 7,59\'u. Asgari ücrete isabet eden kısım istisnadır; aile yardımından alınmaz.', yazi: ['/blog/damga-vergisi-maas', 'Maaşınızdaki damga vergisi'] },
+  sen: { baslik: 'Sendika aidatı', metin: 'Üye olduğunuz sendikanın aidatı. Gelir vergisi matrahından düşülür. Sendika üyelerine ayrıca toplu sözleşme ikramiyesi ödenir.', yazi: ['/blog/sendika-aidati-ikramiye', 'Sendika aidatı ve toplu sözleşme ikramiyesi'] },
+  net: { baslik: 'Net ödenen', metin: 'Brüt toplamdan tüm kesintiler düşüldükten sonra hesabınıza yatan tutar. Memur maaşları her ayın 15\'inde peşin ödenir. Beklediğinizden az geldiyse en sık 12 sebebi yazdım.', yazi: ['/blog/maasim-neden-eksik-yatti', 'Maaşım neden eksik yattı?'] },
+};
+---
+<Base title="Bordromu Anlat: Etkileşimli Memur Bordrosu" description="Memur maaş bordrosundaki her satıra tıklayın; ne olduğunu, nasıl hesaplandığını ve neden değiştiğini sade bir dille öğrenin.">
+  <div class="container section tool-page">
+    <a href="/maas-ve-butce" class="back">← Maaş ve Bütçe</a>
+    <p class="eyebrow">Etkileşimli rehber</p>
+    <h1>Bordromu anlat</h1>
+    <p class="muted lede">Aşağıda örnek bir memur bordrosu var. Merak ettiğiniz satıra tıklayın; ne olduğunu, nasıl hesaplandığını ve hangi durumda değiştiğini görün. Kendi bilgilerinizle görmek için <a id="hesapLink" href="/maas-ve-butce/memur-maasi-hesaplayici">memur maaşı hesaplayıcıyı</a> doldurup "Bu bordroyu satır satır anlat" bağlantısına tıklayın.</p>
+    <Guncellik donem={GUNCEL.ad} until={GUNCEL.bit} konu="Tutarlar" />
+    <p class="muted small" id="ornekNot">Örnek: 3/3 kademe, 2.200 ek gösterge, 10 yıl hizmet, çalışmayan eş ve bir küçük çocuk. Özel hizmet tazminatı ve ek ödeme tutarları <strong>temsilîdir</strong>.</p>
+
+    <div class="anlat">
+      <div class="panel bordro" role="list" aria-label="Örnek bordro">
+        <div class="b-head"><strong>MAAŞ BORDROSU</strong><span id="bAy"></span></div>
+        <div class="cols">
+          <div>
+            <h3>Ödemeler</h3>
+            <div id="odemeler"></div>
+            <button type="button" class="line sum" data-k="brut" disabled><span>Brüt toplam</span><b id="bBrut"></b></button>
+          </div>
+          <div>
+            <h3>Kesintiler</h3>
+            <div id="kesintiler"></div>
+            <button type="button" class="line sum" data-k="kesinti" disabled><span>Kesinti toplamı</span><b id="bKes"></b></button>
+          </div>
+        </div>
+        <button type="button" class="line netline" data-k="net"><span>NET ÖDENEN</span><b id="bNet"></b></button>
+      </div>
+
+      <aside class="panel aciklama" id="aciklama" aria-live="polite" tabindex="-1">
+        <p class="kicker">Satır açıklaması</p>
+        <h2 id="aBaslik">Bir satıra tıklayın</h2>
+        <p id="aTutar" class="tutar"></p>
+        <p id="aFormul" class="muted small"></p>
+        <p id="aMetin">Bordronun solunda maaşınızı oluşturan ödemeler, sağında kesintiler yer alır. Her satır seçildiğinde burada açıklaması görünür.</p>
+        <p id="aYazi"></p>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script define:vars={{ ACIKLAMA }}>
+  window.__ACIKLAMA = ACIKLAMA;
+</script>
+<script>
+  import { ORNEK, AYLAR, yillik, fromQuery } from '../../data/memur';
+  const A = (window as any).__ACIKLAMA as Record<string, { baslik: string; metin: string; yazi?: [string, string] }>;
+  const $ = (id: string) => document.getElementById(id)!;
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  const kendi = location.search.length > 1;
+  const g = fromQuery(location.search, { ...ORNEK, oht: 9000, ekOdeme: 9500, ay: new Date().getMonth() });
+  if (kendi) {
+    $('ornekNot').textContent = 'Bu bordro hesaplayıcıya girdiğiniz bilgilerle oluşturuldu.';
+    ($('hesapLink') as HTMLAnchorElement).href = '/maas-ve-butce/memur-maasi-hesaplayici' + location.search;
+  }
+  const m = yillik(g)[g.ay];
+  const detay: Record<string, { tutar: number; formul: string }> = {};
+  m.kalemler.forEach((k) => (detay[k.key] = { tutar: k.tutar, formul: k.formul }));
+  const kes: [string, string, number, string][] = [
+    ['emek', g.statu === '5510' ? 'Emekli keseneği (%9)' : 'Emekli keseneği (5434)', m.emeklilik, 'Prime esas kazanç × oran'],
+    ['gss', 'GSS primi (%5)', m.gss, 'Prime esas kazanç × %5'],
+    ['gv', 'Gelir vergisi', m.gv, `Kümülatif matrah ${TL(m.kumMatrah)}, dilim %${Math.round(m.dilim * 100)}`],
+    ['dv', 'Damga vergisi', m.dv, 'Brüt × binde 7,59 − istisna'],
+  ];
+  if (g.sendika) kes.push(['sen', 'Sendika aidatı', g.sendika, 'Üyelik']);
+  kes.forEach(([k, , t, f]) => (detay[k] = { tutar: t, formul: f }));
+  detay.net = { tutar: m.net, formul: `${TL(m.brut)} − ${TL(m.kesinti)}` };
+
+  const line = (k: string, ad: string, t: number) => `<button type="button" class="line" data-k="${k}" role="listitem"><span>${esc(ad)}</span><b>${TL(t)}</b></button>`;
+  $('bAy').textContent = `${AYLAR[g.ay]} 2026`;
+  $('odemeler').innerHTML = m.kalemler.map((k) => line(k.key, k.ad, k.tutar)).join('');
+  $('kesintiler').innerHTML = kes.map(([k, ad, t]) => line(k, ad, t)).join('');
+  $('bBrut').textContent = TL(m.brut);
+  $('bKes').textContent = TL(m.kesinti);
+  $('bNet').textContent = TL(m.net);
+
+  function sec(k: string, odak = false) {
+    const a = A[k]; if (!a) return;
+    document.querySelectorAll('.line').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.k === k));
+    $('aBaslik').textContent = a.baslik;
+    $('aTutar').textContent = detay[k] ? TL(detay[k].tutar) : '';
+    $('aFormul').textContent = detay[k] ? 'Hesap: ' + detay[k].formul : '';
+    $('aMetin').textContent = a.metin;
+    $('aYazi').innerHTML = a.yazi ? `<a href="${a.yazi[0]}">${esc(a.yazi[1])} →</a>` : '';
+    if (odak && matchMedia('(max-width: 900px)').matches) $('aciklama').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll<HTMLButtonElement>('.line:not([disabled])').forEach((b) => b.addEventListener('click', () => sec(b.dataset.k!, true)));
+</script>
+
+<style>
+  .anlat { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+  .bordro { font-variant-numeric: tabular-nums; }
+  .b-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--text); padding-bottom: 8px; margin-bottom: 8px; letter-spacing: .05em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .bordro h3 { margin: 10px 0 6px !important; }
+  :global(.line) { display: flex; justify-content: space-between; gap: 10px; width: 100%; font: inherit; font-size: .92rem; text-align: left; padding: 8px 10px; border: 0; border-bottom: 1px dashed var(--border); background: none; color: var(--text); cursor: pointer; border-radius: 6px; }
+  :global(.line:hover:not([disabled])) { background: var(--accent-soft); }
+  :global(.line.on) { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  :global(.line b) { white-space: nowrap; }
+  .line.sum { cursor: default; border-bottom: 0; border-top: 1px solid var(--text); font-weight: 700; margin-top: 4px; }
+  .netline { margin-top: 14px; padding: 14px 12px; background: var(--brand); color: var(--on-brand); font-weight: 700; border-radius: 10px; }
+  .netline:hover { background: var(--brand-2) !important; }
+  .aciklama { position: sticky; top: 130px; }
+  .aciklama h2 { margin: 4px 0 6px !important; }
+  .kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 700; margin: 0; }
+  .tutar { font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--accent); }
+  @media (max-width: 900px) { .anlat { grid-template-columns: 1fr; } .aciklama { position: static; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,202 @@
+---
+import Base from '../../layouts/Base.astro';
+import Guncellik from '../../components/Guncellik.astro';
+import '../../styles/tool.css';
+import { GOSTERGE, GUNCEL, AYLAR, DONEMLER, AILE } from '../../data/memur';
+
+const ekGostergeler = [0, 1100, 1300, 1500, 1600, 2000, 2200, 2800, 3000, 3600, 4800, 5400, 6400, 7000, 7600, 8400];
+const buAy = new Date().getMonth();
+---
+<Base title="Memur Maaşı Hesaplayıcı" description={`Derece, kademe, ek gösterge, kıdem ve aile durumunuzu girin; ${GUNCEL.ad} katsayılarıyla memur maaşınızı kalem kalem ve 12 aylık vergi etkisiyle görün.`}>
+  <div class="container section tool-page">
+    <a href="/maas-ve-butce" class="back">← Maaş ve Bütçe</a>
+    <p class="eyebrow">Hesap aracı · Memurlar için</p>
+    <h1>Memur maaşı hesaplayıcı</h1>
+    <p class="muted lede">Gösterge × katsayı mantığıyla maaşınızın her kalemini görün; kümülatif vergi matrahı sayesinde yıl içinde netinizin nasıl değiştiğini ay ay izleyin. Hesaplar tarayıcınızda yapılır, hiçbir veri gönderilmez.</p>
+    <Guncellik donem={GUNCEL.ad} until={GUNCEL.bit} konu="Katsayılar" />
+
+    <div class="grid2">
+      <form class="panel" id="form" aria-labelledby="h-bilgi" onsubmit="return false">
+        <h2 id="h-bilgi">Bilgileriniz</h2>
+
+        <h3>Kadro</h3>
+        <div class="row">
+          <label>Derece
+            <select id="derece">{Object.keys(GOSTERGE).map((d) => <option value={d} selected={d === '3'}>{d}. derece</option>)}</select>
+          </label>
+          <label>Kademe
+            <select id="kademe"><option value="0">1. kademe</option><option value="1">2. kademe</option><option value="2" selected>3. kademe</option></select>
+          </label>
+          <label>Gösterge <small>tablodan gelir, değiştirebilirsiniz</small>
+            <input id="gosterge" type="number" min="0" step="5" inputmode="numeric" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Ek gösterge
+            <input id="ekGosterge" type="number" min="0" step="100" list="ekg" inputmode="numeric" />
+            <datalist id="ekg">{ekGostergeler.map((e) => <option value={e} />)}</datalist>
+          </label>
+          <label>Hizmet yılı <small>kıdem, en çok 25</small>
+            <input id="yil" type="number" min="0" max="45" step="1" inputmode="numeric" />
+          </label>
+          <label>Yan ödeme puanı
+            <input id="yanPuan" type="number" min="0" step="50" inputmode="numeric" />
+          </label>
+        </div>
+
+        <h3>Bordronuzdaki tutarlar ({GUNCEL.ad})</h3>
+        <div class="row">
+          <label>Özel hizmet tazminatı (TL)
+            <input id="oht" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+          <label>Ek ödeme (TL)
+            <input id="ekOdeme" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+          <label>Diğer ödemeler (TL) <small>vergiye tabi</small>
+            <input id="diger" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+        </div>
+
+        <h3>Aile durumu</h3>
+        <label class="check"><input id="es" type="checkbox" /> Eşim çalışmıyor (eş yardımı alıyorum)</label>
+        <div class="row">
+          <label>0–6 yaş çocuk
+            <input id="c06" type="number" min="0" max="10" step="1" inputmode="numeric" />
+          </label>
+          <label>6 yaş üstü çocuk
+            <input id="c6" type="number" min="0" max="10" step="1" inputmode="numeric" />
+          </label>
+        </div>
+
+        <h3>Kesintiler</h3>
+        <div class="row">
+          <label>Emeklilik statüsü
+            <select id="statu"><option value="5510">5510 (2008 sonrası)</option><option value="5434">5434 (2008 öncesi)</option></select>
+          </label>
+          <label>Sendika aidatı (TL)
+            <input id="sendika" type="number" min="0" step="10" inputmode="decimal" />
+          </label>
+          <label>Hangi ay?
+            <select id="ay">{AYLAR.map((a, i) => <option value={i} selected={i === buAy}>{a} 2026</option>)}</select>
+          </label>
+        </div>
+      </form>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-sonuc">
+        <h2 id="h-sonuc">Sonuç · <span id="ayAd"></span></h2>
+        <dl id="kalemler"></dl>
+        <dl>
+          <div class="sum"><dt>Brüt toplam</dt><dd id="brut">–</dd></div>
+          <div class="neg"><dt>Emeklilik kesintisi<small id="emekLbl"></small></dt><dd id="emek">–</dd></div>
+          <div class="neg"><dt>Genel sağlık sigortası<small>%5</small></dt><dd id="gss">–</dd></div>
+          <div class="neg"><dt>Gelir vergisi<small id="gvLbl"></small></dt><dd id="gv">–</dd></div>
+          <div class="neg"><dt>Damga vergisi<small>binde 7,59, istisna sonrası</small></dt><dd id="dv">–</dd></div>
+          <div class="neg" id="sendikaRow"><dt>Sendika aidatı</dt><dd id="sen">–</dd></div>
+          <div class="big"><dt>Net maaş (yaklaşık)</dt><dd id="net">–</dd></div>
+        </dl>
+        <p class="warn" id="ohtUyari" hidden>Özel hizmet tazminatı ve ek ödeme çoğu memurun maaşında büyük yer tutar. Bordronuzdaki tutarları girmezseniz net maaşınız gerçeğinden düşük çıkar.</p>
+        <div class="actions">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" id="yazdir">Yazdır / PDF</button>
+          <a id="anlat" href="/maas-ve-butce/bordromu-anlat">Bu bordroyu satır satır anlat →</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="h-yil">
+      <h2 id="h-yil">2026 boyunca netiniz</h2>
+      <p class="muted small">Ocak–Haziran ayları {DONEMLER[0].ad}, Temmuz–Aralık ayları {GUNCEL.ad} katsayılarıyla hesaplanır. Ödemelerin yıl boyunca aynı kaldığı varsayılır. ↑ işaretli aylarda vergi diliminiz yükselir.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ay</th><th>Brüt</th><th>SGK kesintisi</th><th>Kümülatif matrah</th><th>Gelir vergisi</th><th>Damga</th><th>Net</th></tr></thead>
+          <tbody id="yilTablo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel how" aria-labelledby="h-nasil">
+      <h2 id="h-nasil">Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li><strong>Gösterge, ek gösterge ve kıdem aylığı:</strong> gösterge × aylık katsayı ({GUNCEL.aylik}). Kıdem için her hizmet yılı 20 gösterge, en çok 25 yıl.</li>
+        <li><strong>Taban aylık:</strong> 1.000 × taban aylık katsayısı ({GUNCEL.taban}); herkese aynı.</li>
+        <li><strong>Yan ödeme:</strong> puan × yan ödeme katsayısı ({GUNCEL.yan}).</li>
+        <li><strong>Aile yardımı:</strong> eş için {AILE.es.toLocaleString('tr-TR')}, 0–6 yaş çocuk için {AILE.cocuk06}, diğer çocuklar için {AILE.cocuk} gösterge × aylık katsayı. Vergiden ve damga vergisinden istisna tutulur.</li>
+        <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. Ek ödemeden yalnızca damga vergisi kesilir.</li>
+        <li><strong>Kesintiler:</strong> emeklilik (5510'da %9, 5434'te %16 yaklaşık) ve GSS (%5) kişi payı prime esas kazançtan; gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek; damga vergisi binde 7,59.</li>
+      </ol>
+      <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; 5434 kesenek hesabı sadeleştirilmiştir. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { GOSTERGE, AYLAR, ORNEK, yillik, toQuery, fromQuery, type Girdi } from '../../data/memur';
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const eksi = (n: number) => (n > 0 ? '−' : '') + TL(n);
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const NUM = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'diger', 'c06', 'c6', 'sendika'] as const;
+
+  function oku(): Girdi {
+    const g: any = {};
+    for (const k of NUM) g[k] = Math.max(0, parseFloat($(k).value.replace(',', '.')) || 0);
+    g.es = $('es').checked;
+    g.statu = $<HTMLSelectElement>('statu').value;
+    g.ay = +$<HTMLSelectElement>('ay').value;
+    return g;
+  }
+  function yaz(g: Girdi) {
+    for (const k of NUM) $(k).value = String(g[k]);
+    $('es').checked = g.es;
+    $<HTMLSelectElement>('statu').value = g.statu;
+    $<HTMLSelectElement>('ay').value = String(g.ay);
+    // Göstergeye uyan derece/kademe varsa seç
+    for (const [d, ks] of Object.entries(GOSTERGE)) {
+      const i = ks.indexOf(g.gosterge);
+      if (i >= 0) { $<HTMLSelectElement>('derece').value = d; $<HTMLSelectElement>('kademe').value = String(i); break; }
+    }
+  }
+
+  function hesapla() {
+    const g = oku();
+    const yil = yillik(g);
+    const m = yil[g.ay];
+    $('ayAd').textContent = `${AYLAR[g.ay]} 2026`;
+    $('kalemler').innerHTML = m.kalemler.map((k) => `<div><dt>${esc(k.ad)}<small>${esc(k.formul)}</small></dt><dd>${TL(k.tutar)}</dd></div>`).join('');
+    $('brut').textContent = TL(m.brut);
+    $('emekLbl').textContent = g.statu === '5510' ? '%9 kişi payı' : 'yaklaşık %16 kesenek';
+    $('emek').textContent = eksi(m.emeklilik);
+    $('gss').textContent = eksi(m.gss);
+    $('gvLbl').textContent = `dilim %${Math.round(m.dilim * 100)}, asgari ücret istisnası sonrası`;
+    $('gv').textContent = eksi(m.gv);
+    $('dv').textContent = eksi(m.dv);
+    $('sendikaRow').hidden = !g.sendika;
+    $('sen').textContent = eksi(g.sendika);
+    $('net').textContent = TL(m.net);
+    $('ohtUyari').hidden = g.oht > 0 || g.ekOdeme > 0;
+    let prev = 0.15;
+    $('yilTablo').innerHTML = yil.map((r) => {
+      const jump = r.dilim > prev; prev = r.dilim;
+      return `<tr class="${r.ay === g.ay ? 'cur' : ''} ${jump ? 'jump' : ''}"><td>${AYLAR[r.ay]}</td><td>${TL(r.brut)}</td><td>${TL(r.emeklilik + r.gss)}</td><td>${TL(r.kumMatrah)}</td><td>${TL(r.gv)}</td><td>${TL(r.dv)}</td><td><b>${TL(r.net)}</b></td></tr>`;
+    }).join('');
+    const q = toQuery(g);
+    history.replaceState(null, '', q ? '?' + q : location.pathname);
+    $<HTMLAnchorElement>('anlat').href = '/maas-ve-butce/bordromu-anlat' + (q ? '?' + q : '');
+  }
+
+  function tablodan() {
+    const d = +$<HTMLSelectElement>('derece').value, k = +$<HTMLSelectElement>('kademe').value;
+    $('gosterge').value = String(GOSTERGE[d][k]);
+  }
+
+  yaz(fromQuery(location.search, { ...ORNEK, ay: new Date().getMonth() }));
+  $('derece').addEventListener('change', () => { tablodan(); hesapla(); });
+  $('kademe').addEventListener('change', () => { tablodan(); hesapla(); });
+  $('form').addEventListener('input', hesapla);
+  $('form').addEventListener('change', hesapla);
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
+  $('yazdir').addEventListener('click', () => print());
+  hesapla();
+</script>

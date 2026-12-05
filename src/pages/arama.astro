@@ -1,27 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Ara">
+<Base title="Ara" description="Yazılarda, haberlerde ve hesap araçlarında arayın.">
   <div class="narrow section">
     <h1>Ara</h1>
-    <input id="q" type="search" placeholder="Yazı veya haber ara…" autofocus />
-    <div id="results" style="margin-top:20px"></div>
+    <form id="f" role="search" action="/arama">
+      <input id="q" name="q" type="search" placeholder="Yazı, haber veya araç ara… (ör. aile yardımı, kıdem)" autofocus autocomplete="off" />
+    </form>
+    <p class="muted hint">İpucu: Herhangi bir sayfada <kbd>Ctrl</kbd> + <kbd>K</kbd> (Mac'te <kbd>⌘</kbd> + <kbd>K</kbd>) ya da <kbd>/</kbd> tuşuyla aramayı açabilirsiniz. Yazım hatalarını tolere eder.</p>
+    <div id="results" aria-live="polite"></div>
   </div>
 </Base>
 <script>
+  import { load, search, highlight } from '../scripts/search';
   const q = document.getElementById('q') as HTMLInputElement;
   const out = document.getElementById('results')!;
-  const norm = (s: string) => s.toLocaleLowerCase('tr-TR');
-  let data: any[] = [];
-  fetch('/search.json').then((r) => r.json()).then((d) => { data = d; if (q.value) run(); });
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-  function run() {
-    const term = norm(q.value.trim());
+  document.getElementById('f')!.addEventListener('submit', (e) => e.preventDefault());
+  q.value = new URLSearchParams(location.search).get('q') ?? '';
+  async function run() {
+    const data = await load();
+    const term = q.value.trim();
+    history.replaceState(null, '', term ? '?q=' + encodeURIComponent(term) : location.pathname);
     if (!term) { out.innerHTML = ''; return; }
-    const hits = data.filter((d) => norm(d.title + ' ' + d.text + ' ' + d.tags.join(' ')).includes(term));
+    const hits = search(data, term);
     out.innerHTML = hits.length
-      ? hits.map((h) => `<div class="card" style="margin-bottom:12px"><div class="meta"><span class="tag ${h.kind === 'Haber' ? 'news' : ''}">${h.kind}</span></div><h3><a href="${h.url}">${esc(h.title)}</a></h3><p>${esc(h.text)}</p></div>`).join('')
-      : '<p class="muted">Sonuç bulunamadı.</p>';
+      ? `<p class="muted">${hits.length} sonuç</p>` + hits.map((h) => `<div class="card" style="margin-bottom:12px"><div class="meta"><span class="tag ${h.kind === 'Haber' ? 'news' : ''}">${h.kind}</span></div><h3><a href="${h.url}">${highlight(h.title, term)}</a></h3>${h.text ? `<p>${highlight(h.text.slice(0, 220), term)}</p>` : ''}</div>`).join('')
+      : `<p class="muted">Sonuç bulunamadı. Daha kısa bir ifade deneyin ya da <a href="/rehber">size uygun rehberden</a> başlayın.</p>`;
   }
   q.addEventListener('input', run);
+  if (q.value) run();
 </script>
+<style>
+  .hint { font-size: .85rem; margin: 10px 0 20px; }
+  kbd { font-family: inherit; font-size: .8rem; padding: 1px 6px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); }
+  :global(#results mark) { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+</style>

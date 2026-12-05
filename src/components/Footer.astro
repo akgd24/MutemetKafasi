@@ -1,6 +1,7 @@
 ---
 import { SITE, NAV, CATEGORIES } from '../site.config';
 import LogoMark from './LogoMark.astro';
+import { ARACLAR } from '../data/araclar';
 const year = new Date().getFullYear();
 const s = SITE.social;
 const social = [
@@ -8,13 +9,11 @@ const social = [
   ['E-posta', s.email && `mailto:${s.email}`], ['RSS', '/rss.xml'],
 ].filter(([, href]) => href);
 const tools = [
-  ['Maaş Hesaplayıcı', '/maas-ve-butce/hesaplayici'],
-  ['Tazminat ve İzin Hesaplayıcı', '/maas-ve-butce/tazminat-hesaplayici'],
-  ['Ücretsiz Excel Şablonları', '/maas-ve-butce#sablonlar'],
+  ...ARACLAR.map((a) => [a.title, a.href]),
   ['Maaş Sözlüğü', '/blog/maas-sozlugu'],
   ['Sık Sorulan Sorular', '/blog/maas-gunu-sss'],
 ];
-const site = NAV.filter((n) => n.href !== '/');
+const site = [...NAV.filter((n) => n.href !== '/' && n.href !== '/araclar'), { href: '/oyun', label: 'Oyun: Evrak Yağmuru' }];
 ---
 <footer class="site-footer">
   <div class="container cols">

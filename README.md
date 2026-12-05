@@ -122,3 +122,17 @@ https://www.goatcounter.com → hesap aç (kod: `mutemetkafasi`) → `src/site.c
 `main`'e gönderilen değişiklikler siteye **kendiliğinden yayınlanmaz**. Netlify yalnızca son commit
 mesajında `[yayinla]` geçen gönderimlerde siteyi derleyip günceller (`netlify.toml` → `ignore`).
 Değişiklikleri `main`'e işaretsiz gönderin; site sahibi onay verdiğinde son commit `[yayinla]` ile yapılır.
+
+## Araçlar ve otomatik özellikler
+
+| Ne?                                   | Nereden yönetilir?                 |
+|---------------------------------------|------------------------------------|
+| Memur katsayıları, gösterge tablosu, vergi dilimleri | `src/data/memur.ts` (yeni dönem: `DONEMLER` dizisine bir satır) |
+| Araç listesi (Araçlar sayfası, arama, ana sayfa, alt bilgi) | `src/data/araclar.ts` |
+| "Size uygun rehber" önerileri          | `src/data/rehber.ts`               |
+| Maaş ve mevzuat takvimi (.ics dahil)   | `src/data/takvim.ts`               |
+| Yazılardaki sözlük balonları           | `maas-sozlugu.md` içindeki `**Terim:** açıklama` satırları |
+
+- **Güncellik etiketi:** "Maaş ve Bütçe", "Emeklilik ve SGK" ve "Yolluk ve Harcırah" yazılarında, yazının (`updated` yoksa `date`) tarihine göre katsayı dönemi gösterilir. Dönem bitince etiket ziyaretçinin tarayıcısında kendiliğinden uyarıya döner. Yazıyı güncelleyince `updated:` tarihini değiştirmen yeterli; rakam içermeyen yazıda `guncellik: false` yaz.
+- **Paylaşım görselleri:** Kapak görseli olmayan her yazı ve haber için `/og/...png` derleme sırasında otomatik üretilir.
+- **Hızlı arama:** Her sayfada `Ctrl+K` / `⌘+K` ya da `/`.

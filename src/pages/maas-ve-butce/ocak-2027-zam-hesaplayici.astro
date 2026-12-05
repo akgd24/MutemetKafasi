@@ -73,7 +73,11 @@ const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, m
         </dl>
         <p class="note muted" id="notNet">Net maaş tahmini, zammın netinize aynı oranda yansıdığı varsayımıyla yapılır. Vergi dilimi, sabit tutarlı ödemeler ve kesintiler nedeniyle gerçek net artış farklı olabilir. Ocak'ta vergi matrahı sıfırlandığı için net artış çoğu zaman bu tahminden yüksek görünür.</p>
         <p class="note muted" id="notBrut" hidden>Brüt maaş tahmini, zam oranının katsayıya bağlı tüm kalemlere uygulandığı varsayımıyla yapılır; katsayıya bağlı olmayan sabit tutarlı ödemeler varsa gerçek brüt artış biraz daha düşük olur.</p>
-        <p class="note"><a href="/maas-ve-butce/hesaplayici#netten-brute">Netten brüte ayrıntılı hesap →</a></p>
+        <p class="note"><a href="/maas-ve-butce/hesaplayici#netten-brute">Netten brüte ayrıntılı hesap →</a> · <a href="/maas-ve-butce/memur-maasi-hesaplayici">Memur maaşını kalem kalem hesapla →</a></p>
+        <div class="share-row">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" onclick="print()">Yazdır / PDF</button>
+        </div>
       </section>
     </div>
 
@@ -136,12 +140,24 @@ const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, m
     $('lmaas').textContent = tur === 'net' ? 'Yeni net maaş (yaklaşık)' : 'Yeni brüt maaş (yaklaşık)';
     if (var_) { $('omaas').textContent = tl(m * (1 + zam)); $('oartis').textContent = '+' + tl(m * zam); }
     document.querySelectorAll('.chips button').forEach((b) => b.classList.toggle('on', Math.abs(parseFloat(b.dataset.v) - a) < 0.001));
+    const q = new URLSearchParams({ aralik: String(a), grup, tur });
+    if (m > 0) q.set('maas', String(m));
+    history.replaceState(null, '', '?' + q);
   }
+  // Paylaşılan bağlantıdaki değerleri yükle
+  const ilk = new URLSearchParams(location.search);
+  if (ilk.has('aralik')) $('aralik').value = ilk.get('aralik');
+  if (ilk.has('maas')) $('maas').value = ilk.get('maas');
+  if (ilk.get('grup') === 'ssk') $('grup').value = 'ssk';
+  if (ilk.get('tur') === 'brut') tur = 'brut';
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
   $('tNet').addEventListener('click', () => setTur('net'));
   $('tBrut').addEventListener('click', () => setTur('brut'));
   ['aralik', 'maas', 'grup'].forEach((id) => $(id).addEventListener('input', hesapla));
   document.querySelectorAll('.chips button').forEach((b) => b.addEventListener('click', () => { $('aralik').value = b.dataset.v; hesapla(); }));
-  hesapla();
+  setTur(tur);
 </script>
 
 <style>
@@ -183,6 +199,9 @@ const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, m
   .how ol { margin: 0 0 12px; padding-left: 20px; }
   .how li { margin: 6px 0; }
   .small { font-size: .85rem; }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .share-row button { font: inherit; font-size: .88rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+  .share-row button:hover { border-color: var(--accent); color: var(--accent); }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
 </style>

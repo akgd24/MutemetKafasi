@@ -1,0 +1,27 @@
+---
+// Güncellik etiketi: rakamların hangi döneme ait olduğunu gösterir.
+// `until` tarihi geçince (ziyaretçinin tarayıcısında, yeniden derleme gerekmeden) uyarıya dönüşür.
+interface Props { donem: string; until: string; konu?: string }
+const { donem, until, konu = 'Bu sayfadaki rakamlar' } = Astro.props;
+---
+<p class="guncellik" data-until={until}>
+  <span class="ok"><span class="dot" aria-hidden="true"></span>{konu} <strong>{donem}</strong> dönemine göredir.</span>
+  <span class="old" hidden><span class="dot" aria-hidden="true"></span>{konu} <strong>{donem}</strong> dönemine aittir; yeni dönem parametreleri yürürlüğe girdi. Güncelleme yakında yapılacak, kesin rakam için bordronuzu esas alın.</span>
+</p>
+<script>
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('.guncellik').forEach((el) => {
+    if (el.dataset.until && today > el.dataset.until) {
+      el.classList.add('is-old');
+      (el.querySelector('.ok') as HTMLElement).hidden = true;
+      (el.querySelector('.old') as HTMLElement).hidden = false;
+    }
+  });
+</script>
+<style>
+  .guncellik { display: inline-flex; font-size: .85rem; padding: 6px 12px; border-radius: 999px; background: var(--news-soft); color: var(--news); margin: 0 0 18px; }
+  .guncellik > span { display: block; }
+  .guncellik > span[hidden] { display: none; }
+  .guncellik.is-old { background: var(--accent-soft); color: var(--accent); border-radius: 12px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: middle; }
+</style>

@@ -14,9 +14,27 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
     <h1>{cat.name}</h1>
     <p class="muted lede">{cat.description} Hepsi 2026 parametreleriyle hazırlandı.</p>
 
-    <a class="tool" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
+    <a class="tool" href="/maas-ve-butce/memur-maasi-hesaplayici">
       <div>
         <span class="kicker">Yeni · Hesap aracı</span>
+        <h2>Memur Maaşı Hesaplayıcı</h2>
+        <p class="muted">Derece, kademe, ek gösterge, kıdem ve aile durumunuzla maaşınızı kalem kalem görün; kümülatif vergi matrahıyla 12 ayın netini izleyin. Sonucu bağlantıyla paylaşın.</p>
+      </div>
+      <span class="btn">Hesapla →</span>
+    </a>
+
+    <a class="tool" href="/maas-ve-butce/bordromu-anlat">
+      <div>
+        <span class="kicker">Yeni · Etkileşimli rehber</span>
+        <h2>Bordromu Anlat</h2>
+        <p class="muted">Örnek bir memur bordrosunda her satıra tıklayın; ne olduğunu, nasıl hesaplandığını ve neden değiştiğini öğrenin.</p>
+      </div>
+      <span class="btn">Aç →</span>
+    </a>
+
+    <a class="tool" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
+      <div>
+        <span class="kicker">Hesap aracı</span>
         <h2>Ocak 2027 Zam Hesaplayıcı</h2>
         <p class="muted">Kasım enflasyonuyla memur, memur emeklisi ve SSK/Bağ-Kur emeklisinin ocak zammı. Aralık tahminini girin, yeni maaşınızı görün.</p>
       </div>
@@ -85,7 +103,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
         : <p class="muted">Yakında burada yazılar olacak.</p>}
     </section>
 
-    <p class="muted small">Bordro hesapları özel sektör ücretlileri içindir; memur maaşları gösterge ve katsayı sistemiyle ayrıca hesaplanır. Rakamlar bilgi amaçlıdır.</p>
+    <p class="muted small">Maaş ve Bütçe Hesaplayıcı ile Excel bordro şablonu özel sektör ücretlileri içindir; memurlar için <a href="/maas-ve-butce/memur-maasi-hesaplayici">Memur Maaşı Hesaplayıcı</a>yı kullanın. Rakamlar bilgi amaçlıdır.</p>
   </div>
 </Base>
 
