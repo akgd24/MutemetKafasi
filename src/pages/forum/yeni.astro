@@ -1,0 +1,60 @@
+---
+import ForumLayout from '../../components/ForumLayout.astro';
+import { KATEGORILER } from '../../lib/forum';
+---
+<ForumLayout title="Soru sor" aktif="yeni" noindex>
+  <h1>Soru sor</h1>
+  <div id="kapi"><p class="f-yukleniyor">Yükleniyor…</p></div>
+  <form id="yeni" class="f-form f-kart" hidden>
+    <label>Kategori
+      <select name="kategori" required>
+        <option value="" disabled selected>Seçin</option>
+        {KATEGORILER.map((k) => <option value={k}>{k}</option>)}
+      </select>
+    </label>
+    <label>Başlık <small>Sorunuzu tek cümleyle özetleyin (10-150 karakter). Ör. "Ücretsiz izindeyken aile yardımı kesilir mi?"</small>
+      <input name="baslik" minlength="10" maxlength="150" required />
+    </label>
+    <label>Ayrıntı <small>Durumunuzu anlatın: kadro/unvan, hizmet yılı, hangi ay, ne denediniz (20-5000 karakter).</small>
+      <textarea name="icerik" rows="9" minlength="20" maxlength="5000" required></textarea>
+    </label>
+    <p class="muted f-uyari">Önce <a href="/forum" target="_blank">konularda arayın</a>; aynı soru sorulmuş olabilir. T.C. kimlik no, bordro görüntüsü, telefon, adres gibi kişisel verileri paylaşmayın.</p>
+    <label class="onay"><input type="checkbox" name="onay" required /> <span><a href="/forum/kurallar" target="_blank">Forum kurallarını</a> okudum; yazdıklarımın sorumluluğunun bana ait olduğunu kabul ediyorum.</span></label>
+    <p class="f-hata" hidden></p>
+    <div><button class="btn" type="submit">Soruyu yayımla</button></div>
+  </form>
+</ForumLayout>
+
+<script>
+  import { forumHazir, sb, ben, hata, girisAdresi } from '../../lib/forum';
+  function kur() {
+  const kapi = document.getElementById('kapi')!;
+  const f = document.getElementById('yeni') as HTMLFormElement;
+  async function basla() {
+    const u = await ben();
+    if (!u) { kapi.innerHTML = `<div class="f-kart"><p style="margin:0">Soru sormak için <a href="${girisAdresi()}">giriş yapın ya da ücretsiz üye olun</a>. Üyelik bir dakika sürer; yalnızca e-posta ve bir rumuz istenir.</p></div>`; return; }
+    if (u.banned) { kapi.innerHTML = '<p class="f-hata">Hesabınız kuralları ihlal ettiği için kısıtlandı; yeni konu açamazsınız.</p>'; return; }
+    kapi.remove(); f.hidden = false;
+    const k = new URLSearchParams(location.search).get('kategori');
+    if (k) (f.kategori as HTMLSelectElement).value = k;
+  }
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = f.querySelector('button')!; const err = f.querySelector('.f-hata') as HTMLElement;
+    btn.disabled = true; err.hidden = true;
+    const { data, error } = await sb().from('topics').insert({
+      kategori: (f.kategori as HTMLSelectElement).value,
+      baslik: (f.baslik as HTMLInputElement).value.trim(),
+      icerik: (f.icerik as HTMLTextAreaElement).value.trim(),
+    }).select('id').single();
+    btn.disabled = false;
+    if (error) { err.textContent = hata(error); err.hidden = false; return; }
+    location.href = `/forum/konu?id=${data.id}`;
+  });
+  basla();
+  }
+  if (forumHazir) kur();
+</script>
+<style>
+  h1 { margin-top: 0; }
+</style>

@@ -28,7 +28,7 @@ const bar = (x: number, h: number) => `M${x},${plotH} V${plotH - h + r} Q${x},${
       );
     })}
   </svg>
-  <table class="sr-only"><caption>{caption}</caption><tbody>{data.map((d) => <tr><th>{d.label}</th><td>{fmt(d.value)}</td></tr>)}</tbody></table>
+  <div class="sr-only"><table><caption>{caption}</caption><tbody>{data.map((d) => <tr><th>{d.label}</th><td>{fmt(d.value)}</td></tr>)}</tbody></table></div>
 </figure>
 <style>
   .minibars { margin: 0; }
@@ -39,5 +39,5 @@ const bar = (x: number, h: number) => `M${x},${plotH} V${plotH - h + r} Q${x},${
   .mb-g:hover .mb-bar, .mb-g:focus .mb-bar { fill: var(--text); }
   .mb-g:focus { outline: none; }
   .mb-l { font-size: 9.5px; fill: var(--muted); font-family: var(--font); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sr-only { position: absolute; top: 0; left: 0; margin: -1px; padding: 0; border: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>

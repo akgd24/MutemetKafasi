@@ -155,3 +155,23 @@ Değişiklikleri `main`'e işaretsiz gönderin; site sahibi onay verdiğinde son
 - **Güncellik etiketi:** "Maaş ve Bütçe", "Emeklilik ve SGK" ve "Yolluk ve Harcırah" yazılarında, yazının (`updated` yoksa `date`) tarihine göre katsayı dönemi gösterilir. Dönem bitince etiket ziyaretçinin tarayıcısında kendiliğinden uyarıya döner. Yazıyı güncelleyince `updated:` tarihini değiştirmen yeterli; rakam içermeyen yazıda `guncellik: false` yaz.
 - **Paylaşım görselleri:** Kapak görseli olmayan her yazı ve haber için `/og/...png` derleme sırasında otomatik üretilir.
 - **Hızlı arama:** Her sayfada `Ctrl+K` / `⌘+K` ya da `/`.
+
+## Kişisel Alanım
+
+Kişisel yazılar `src/content/kisisel/` klasörüne konur ve `/kisisel-alanim` adresinde listelenir. Yeni yazı için `ornek-yazi.md` dosyasını kopyalayın, adını değiştirin (dosya adı yazının adresi olur), başlık/özet/tarihi doldurun ve `draft: true` satırını silin. Kişisel yazılar ana sayfadaki rehber akışına girmez; aramada "Kişisel", RSS'te "[Kişisel]" etiketiyle görünür.
+
+## Forum kurulumu (Supabase)
+
+Forum, üyelik ve veritabanı için ücretsiz **Supabase** hizmetini kullanır. Ayarlar boş kaldıkça `/forum` sayfası "Hazırlanıyor" olarak görünür.
+
+1. https://supabase.com adresinde ücretsiz hesap açın → **New project** (bölge olarak **Frankfurt / eu-central-1** seçin).
+2. Sol menü **SQL Editor** → **New query** → `supabase/forum.sql` dosyasının tamamını yapıştırıp **Run**.
+3. **Authentication → URL Configuration**: *Site URL* = `https://mutemetkafasi.netlify.app`; *Redirect URLs*'e `https://mutemetkafasi.netlify.app/forum/giris*` ekleyin.
+4. **Authentication → Sign In / Providers → Email**: "Confirm email" açık kalsın. Doğrulama e-postalarının Türkçe olması için **Authentication → Emails** şablonlarını düzenleyebilirsiniz.
+5. Supabase'in kendi e-posta servisi saatte birkaç e-postayla sınırlıdır; üye sayısı artınca **Authentication → Emails → SMTP Settings**'ten kendi e-posta servisinizi (ör. Brevo, Resend) bağlayın.
+6. **Project Settings → API** sayfasındaki *Project URL* ve *anon public* anahtarını `src/site.config.ts` → `FORUM` alanına yazın.
+7. Siteye kendi rumuzunuzla üye olun, ardından SQL Editor'da: `update public.profiles set is_admin = true where rumuz = 'RUMUZUNUZ';` — artık konu/cevap gizleyebilir, üye engelleyebilir ve `/forum/yonetim` sayfasında bildirimleri görebilirsiniz.
+
+Aynı kurulum **Evrak Yağmuru** oyununun herkese açık genel sıralamasını da açar: oyuncular hafta sonunda adlarını yazar, ilk 10 oyunun başında ve sonunda görünür; kendi sırası (ör. "42 oyuncu arasında 7.") ayrıca yazılır. Uygunsuz adları `/forum/yonetim` sayfasından gizleyebilirsiniz. Supabase ayarı yokken oyun eskisi gibi yalnızca o tarayıcıdaki rekorları gösterir.
+
+Güvenlik: anon anahtar herkese açık olacak şekilde tasarlanmıştır; kimin neyi okuyup yazabileceğini `forum.sql`'deki erişim kuralları (RLS) belirler. **service_role** anahtarını asla siteye yazmayın.

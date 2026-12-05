@@ -9,7 +9,7 @@ import HelpLines from '../components/HelpLines.astro';
 import LogoMark from '../components/LogoMark.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
-  minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
+  minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose' | 'kisisel'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
   category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
   headings?: { depth: number; slug: string; text: string }[];
   related?: { href: string; title: string; description: string; category?: string }[];
@@ -38,7 +38,7 @@ const ogImage = p.cover ?? `/og/${cardPath}.png`;
 const squareCard = `/kart/${cardPath}.png`;
 
 // Yapılandırılmış veri (Google zengin sonuçlar)
-const section = p.kind === 'blog' ? { name: 'Blog', href: '/blog' } : p.kind === 'haber' ? { name: 'Haberler', href: '/haberler' } : { name: 'Köşe Yazarları', href: '/kose-yazarlari' };
+const section = p.kind === 'blog' ? { name: 'Blog', href: '/blog' } : p.kind === 'haber' ? { name: 'Haberler', href: '/haberler' } : p.kind === 'kisisel' ? { name: 'Kişisel Alanım', href: '/kisisel-alanim' } : { name: 'Köşe Yazarları', href: '/kose-yazarlari' };
 const crumbs = [{ name: 'Ana Sayfa', href: '/' }, section];
 if (catHref && p.category) crumbs.push({ name: p.category, href: catHref });
 const jsonld = [
@@ -136,12 +136,17 @@ if (p.faq?.length) jsonld.push({
       <button class="copy-print" onclick="print()">Yazdır</button>
       <a class="dl" href={squareCard} download>Instagram görseli ↓</a>
     </div>
-    {p.kind === 'blog' && (
+    {p.kind === 'kisisel' && (
+      <p class="kisisel-not muted">Bu yazı <a href="/kisisel-alanim">Kişisel Alanım</a>'dan: mesleki rehber değil, kişisel görüş ve deneyimdir.</p>
+    )}
+    {(p.kind === 'blog' || p.kind === 'kisisel') && (
       <aside class="yazar" aria-label="Yazar hakkında">
         <LogoMark size={52} />
         <div>
           <p class="yazar-ad"><a href="/hakkimda">Abdulkadir Değirmenci</a></p>
-          <p class="muted">Kamuda maaş mutemeti, maaş tahakkuk bürosu. Muhasebe ve vergi uygulamaları eğitimli; yazıları her ay hazırladığı bordroların deneyimiyle yazıyor. Bilgiler genel bilgilendirme amaçlıdır; kesin işlem için güncel mevzuatı ve kurumunuzun mutemetliğini esas alın.</p>
+          {p.kind === 'kisisel'
+            ? <p class="muted">Kamuda maaş mutemeti ve MutemetKafası'nın yazarı. Bu bölümde mesleğin dışında kalan düşüncelerini ve deneyimlerini paylaşıyor. <a href="/hakkimda">Hakkımda →</a></p>
+            : <p class="muted">Kamuda maaş mutemeti, maaş tahakkuk bürosu. Muhasebe ve vergi uygulamaları eğitimli; yazıları her ay hazırladığı bordroların deneyimiyle yazıyor. Bilgiler genel bilgilendirme amaçlıdır; kesin işlem için güncel mevzuatı ve kurumunuzun mutemetliğini esas alın.</p>}
         </div>
       </aside>
     )}
@@ -337,6 +342,7 @@ if (p.faq?.length) jsonld.push({
   .geri-not small { font-size: .8rem; }
   .geri-ok { margin: 0; font-weight: 600; color: var(--news); }
   .geri [hidden] { display: none !important; }
+  .kisisel-not { font-size: .88rem; border-left: 3px solid var(--border); padding: 4px 0 4px 12px; margin: 24px 0 8px; }
   .yazar { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; margin-bottom: 20px; border-top: 1px solid var(--border); }
   .yazar p { margin: 0; font-size: .9rem; }
   .yazar-ad { font-weight: 700; font-size: 1rem !important; margin-bottom: 4px !important; }
