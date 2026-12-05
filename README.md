@@ -155,3 +155,7 @@ Değişiklikleri `main`'e işaretsiz gönderin; site sahibi onay verdiğinde son
 - **Güncellik etiketi:** "Maaş ve Bütçe", "Emeklilik ve SGK" ve "Yolluk ve Harcırah" yazılarında, yazının (`updated` yoksa `date`) tarihine göre katsayı dönemi gösterilir. Dönem bitince etiket ziyaretçinin tarayıcısında kendiliğinden uyarıya döner. Yazıyı güncelleyince `updated:` tarihini değiştirmen yeterli; rakam içermeyen yazıda `guncellik: false` yaz.
 - **Paylaşım görselleri:** Kapak görseli olmayan her yazı ve haber için `/og/...png` derleme sırasında otomatik üretilir.
 - **Hızlı arama:** Her sayfada `Ctrl+K` / `⌘+K` ya da `/`.
+
+## Kişisel Alanım
+
+Kişisel yazılar `src/content/kisisel/` klasörüne konur ve `/kisisel-alanim` adresinde listelenir. Yeni yazı için `ornek-yazi.md` dosyasını kopyalayın, adını değiştirin (dosya adı yazının adresi olur), başlık/özet/tarihi doldurun ve `draft: true` satırını silin. Kişisel yazılar ana sayfadaki rehber akışına girmez; aramada "Kişisel", RSS'te "[Kişisel]" etiketiyle görünür.

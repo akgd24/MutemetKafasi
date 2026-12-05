@@ -20,6 +20,11 @@ export async function getPosts() {
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+export async function getPersonal() {
+  return (await getCollection('kisisel', visible)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
 export async function getNews() {
   return (await getCollection('haberler', visible)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf());

@@ -58,4 +58,18 @@ const koseYazilari = defineCollection({
   }),
 });
 
-export const collections = { blog, haberler, yazarlar, koseYazilari };
+// Kişisel Alanım: src/content/kisisel/<yazi-adi>.md — yazarın meslek dışı, kişisel yazıları.
+const kisisel = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/kisisel' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    cover: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, haberler, yazarlar, koseYazilari, kisisel };

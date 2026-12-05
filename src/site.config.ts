@@ -42,6 +42,7 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
   { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
   { href: '/hakkimda', label: 'Hakkımda' },
+  { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
   { href: '/iletisim', label: 'İletişim' },
 ];
 
