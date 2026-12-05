@@ -219,7 +219,7 @@ const cards={
   ${foot(1,8)}`,
 'g2-2':()=>`<div class="eyebrow">${SW(GREEN)}SSK/Bağ-Kur emeklisi</div>
   <h1 class="m">Kuralı sade</h1>
-  <div class="formula" style="font-size:40px">Ocak zammı = Temmuz–Aralık <b>6 aylık enflasyon.</b></div>
+  <div class="formula" style="font-size:40px;display:block">Ocak zammı = Temmuz–Aralık <b>6 aylık enflasyon.</b></div>
   ${months(GREEN)}
   ${pts([`5 ay belli: <b>${p2(BUGUN.ssk)}</b>`,`Aralık eklenince bu oran büyüyecek.`])}
   ${foot(2,8)}`,
@@ -252,7 +252,7 @@ const cards={
   <h1 class="m">“Onunki benimkinden fazla” demeden önce</h1>
   ${pts([`İki oran aynı şeyi ölçmüyor.`,`Memurun ocak zammının bir kısmı (${p0(OCAK)}) yeni dönem için toplu sözleşme zammı; temmuzdaki ${p0(TEM)}'yi de ayrıca almıştı.`,`SSK/Bağ-Kur emeklisi geçen 6 ayın enflasyonunu ocakta tek seferde alıyor.`,`O yüzden iki rakamı yan yana koyup “kim kazandı” demek yanıltıcı olur.`])}
   ${foot(6,8)}`,
-'g2-7':()=>{const mx=Math.max(ORN.memur,ORN.ssk),W=600;
+'g2-7':()=>{const mx=Math.max(ORN.memur,ORN.ssk),W=584; // 912 − 300 − 28
   return `<div class="eyebrow">Örnek</div>
   <h1 class="m">Aralık ${p2(ORN.a)} gelirse</h1>
   <div style="display:flex;flex-direction:column;gap:40px">
@@ -289,7 +289,7 @@ const cards={
   <h1 class="s">Aralık tahminini ekle</h1>
   <div class="screen"><div class="u">${d4(H1)} × (1 + aralık ÷ 100)</div><div class="l">${d4(H1)} × ${d2(HC)} = <b>${d4(H2)}</b></div></div>
   ${pts([`Örnek, aralık ${p2(ORN.a)}: <b>${d4(H2)} → ${p2((H2-1)*100)}</b>`])}
-  <div><span class="chip" style="color:var(--text);font-weight:600;font-size:28px;padding:12px 24px;border-radius:14px">${SW(GREEN)}${ICON.bayrak}<span>SSK/Bağ-Kur emeklisiysen hesap <b style="color:var(--accent)">burada biter</b>: zammın bu.</span></span></div>
+  <div class="chip" style="display:flex;color:var(--text);font-weight:600;font-size:30px;padding:20px 26px;border-radius:14px;line-height:1.35">${SW(GREEN)}${ICON.bayrak}<span style="text-wrap:balance">SSK/Bağ-Kur emeklisiysen hesap <b style="color:var(--accent)">burada biter</b>: zammın bu.</span></div>
   ${foot(3,8)}`,
 'g3-4':()=>`<div class="stephead"><div class="no">3</div><div class="eyebrow">Adım 3 / 4 <span style="margin-left:22px;display:inline-flex;align-items:center;color:var(--text);text-transform:none;letter-spacing:0">${SW(BLUE)}(memur)</span></div></div>
   <h1 class="s">Enflasyon farkını bul</h1>
