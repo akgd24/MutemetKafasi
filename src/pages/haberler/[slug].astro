@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 import { getNews } from '../../utils';
+import TufeGrafik from '../../components/TufeGrafik.astro';
 
 export async function getStaticPaths() {
   const items = await getNews();
@@ -12,5 +13,6 @@ const { Content, headings } = await render(item);
 const link = (p: any) => p && { href: `/haberler/${p.id}`, title: p.data.title };
 ---
 <Article headings={headings} kind="haber" {...item.data} description={item.data.summary} next={link(next)} prev={link(prev)}>
+  {item.data.tags.includes('Enflasyon') && <TufeGrafik slot="ust" />}
   <Content />
 </Article>

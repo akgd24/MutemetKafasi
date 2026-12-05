@@ -36,6 +36,7 @@ const ogImage = p.cover ?? `/og/${cardPath}.png`;
       </div>
     </header>
     {p.cover && <img src={p.cover} alt="" class="cover" />}
+    <slot name="ust" />
     <Toc headings={p.headings ?? []} />
     <div class="prose"><slot /></div>
     {p.kind === 'haber' && p.category === 'Kadına Şiddet' && (

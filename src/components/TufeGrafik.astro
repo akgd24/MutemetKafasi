@@ -1,0 +1,64 @@
+---
+// Enflasyon haberlerinde görünen grafik: Temmuz'dan bu yana aylık TÜFE (src/data/guncel.ts).
+import { AYLIK_TUFE, TEMMUZ_ZAMMI, zamHesabi } from '../data/guncel';
+const z = zamHesabi();
+const W = 680, H = 230, top = 28, bottom = 52, left = 8;
+const plotH = H - top - bottom;
+const max = Math.ceil(Math.max(...AYLIK_TUFE.map((m) => m.oran)) + 0.5);
+const slot = (W - left * 2) / AYLIK_TUFE.length;
+const bw = Math.min(56, slot * 0.55);
+const y = (v: number) => top + plotH - (v / max) * plotH;
+const r = 4;
+const pct = (n: number) => '%' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let k = 1;
+const rows = AYLIK_TUFE.map((m) => { k *= 1 + m.oran / 100; return { ...m, kum: (k - 1) * 100 }; });
+const ticks = Array.from({ length: max + 1 }, (_, i) => i);
+---
+<figure class="tufe">
+  <figcaption>
+    <strong>Aylık enflasyon, Temmuz 2026'dan bu yana</strong>
+    <span class="muted">Birikimli: <b>{pct(z.birikimli)}</b> · Temmuz zammı %{TEMMUZ_ZAMMI}'yi aşan kısım (enflasyon farkı): <b>{pct(z.fark)}</b></span>
+  </figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Aylık TÜFE: ${rows.map((m) => `${m.ay} ${pct(m.oran)}`).join(', ')}`}>
+    {ticks.map((t) => (
+      <g>
+        <line x1={left} x2={W - left} y1={y(t) + .5} y2={y(t) + .5} class:list={['grid', { base: t === 0 }]} />
+        {t > 0 && <text x={W - left} y={y(t) - 4} text-anchor="end" class="tick">%{t}</text>}
+      </g>
+    ))}
+    {rows.map((m, i) => {
+      const cx = left + slot * i + slot / 2, x = cx - bw / 2, yt = y(m.oran), b = y(0);
+      const last = i === rows.length - 1;
+      return (
+        <g class="col" tabindex="0">
+          <title>{m.ay} 2026: aylık {pct(m.oran)} · Temmuz'dan bu yana birikimli {pct(m.kum)}</title>
+          <rect x={left + slot * i} y={top} width={slot} height={plotH} fill="transparent" />
+          <path class:list={['bar', { last }]} d={`M${x},${b} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${b} Z`} />
+          <text x={cx} y={yt - 7} text-anchor="middle" class="val">{pct(m.oran)}</text>
+          <text x={cx} y={H - bottom + 20} text-anchor="middle" class="lab">{m.ay}</text>
+          <text x={cx} y={H - bottom + 38} text-anchor="middle" class="sub">birikimli {pct(m.kum)}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <p class="note muted">Kaynak: TÜİK. Aralık verisi 3 Ocak 2027'de açıklanacak. Sütunun üzerine gelince ayrıntı görünür.</p>
+</figure>
+<style>
+  .tufe { margin: 0 0 32px; padding: 20px 22px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-family: var(--font); }
+  figcaption { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  figcaption span { font-size: .88rem; }
+  figcaption b { color: var(--text); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .grid.base { stroke: var(--muted); stroke-opacity: .5; }
+  .tick { font-size: 11px; fill: var(--muted); }
+  .bar { fill: color-mix(in srgb, var(--news) 55%, var(--surface)); transition: fill .15s; }
+  .bar.last { fill: var(--news); }
+  .col:hover .bar, .col:focus .bar { fill: var(--text); }
+  .col:focus { outline: none; }
+  .val { font-size: 13px; font-weight: 700; fill: var(--text); }
+  .lab { font-size: 13px; fill: var(--text); }
+  .sub { font-size: 11px; fill: var(--muted); }
+  .note { font-size: .8rem; margin: 8px 0 0; }
+  @media (max-width: 560px) { .sub { display: none; } }
+</style>
