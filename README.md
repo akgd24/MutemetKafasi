@@ -132,6 +132,10 @@ değerlerini al, `src/site.config.ts` → `COMMENTS` içine yaz.
 ## İstatistikler (GoatCounter — ücretsiz, çerezsiz)
 https://www.goatcounter.com → hesap aç (kod: `mutemetkafasi`) → `src/site.config.ts` → `ANALYTICS.goatcounter` alanına yaz.
 
+**Ana sayfadaki herkese açık ziyaret sayacı:** GoatCounter panelinde **Settings → "Allow adding visitor counts on your website"**
+ayarını aç. Ana sayfada toplam ziyaret ve son 30 günün toplamı görünür (`src/components/ZiyaretSayaci.astro`).
+Ayar kapalıysa ya da kod boşsa sayaç alanı hiç görünmez. GoatCounter rakamları birkaç saat önbellekte tutar.
+
 ## Yayın kuralı (onaylı yayın)
 
 `main`'e gönderilen değişiklikler siteye **kendiliğinden yayınlanmaz**. Netlify yalnızca son commit

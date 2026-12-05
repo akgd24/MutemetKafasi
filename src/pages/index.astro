@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
+import ZiyaretSayaci from '../components/ZiyaretSayaci.astro';
 import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES } from '../site.config';
 import { TEMPLATES } from '../data/maas-ve-butce';
@@ -64,6 +65,9 @@ const stats = [
       <div class="stat"><strong>4,5 yıl</strong><span>sahadan mutemetlik deneyimi</span></div>
     </div>
   </section>
+
+  <!-- Herkese açık ziyaret sayacı (GoatCounter) -->
+  <ZiyaretSayaci />
 
   <!-- Yönlendirici -->
   <section class="container yon" aria-labelledby="h-yon">
