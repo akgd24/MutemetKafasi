@@ -40,7 +40,7 @@ Müdürün tuttuğu haftalık kayıtlar `sanal-ofis/kayitlar/` klasörüne yazı
 
 ## Güvenlik birimi sürekli çalışır
 
-Her saat zamanlanmış bir görev güvenlik taramasını kendiliğinden başlatır (bağımlılık açıkları, gizli bilgi ve kişisel veri sızıntısı, yayın ayarları). Her günün taramaları `sanal-ofis/guvenlik/GGGG-AA-GG-gunluk.md` dosyasında toplanır.
+**Durum: patronun isteğiyle durduruldu (5 Aralık 2026); "devam" denene kadar çalışmaz.** Açıldığında her saat zamanlanmış bir görev güvenlik taramasını kendiliğinden başlatır (bağımlılık açıkları, gizli bilgi ve kişisel veri sızıntısı, yayın ayarları). Her günün taramaları `sanal-ofis/guvenlik/GGGG-AA-GG-gunluk.md` dosyasında toplanır.
 
 ## Notlar
 
