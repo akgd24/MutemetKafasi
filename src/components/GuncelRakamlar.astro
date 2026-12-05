@@ -1,0 +1,97 @@
+---
+// Ana sayfadaki "Güncel rakamlar" paneli. Rakamlar src/data/guncel.ts dosyasından gelir.
+import MiniBars from './MiniBars.astro';
+import { GUNCELLEME, AYLIK_TUFE, YILLIK_TUFE, KATSAYI, ASGARI_UCRET, zamHesabi } from '../data/guncel';
+const z = zamHesabi();
+const yuzde = (n: number) => '%' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+---
+<section class="container section guncel" aria-labelledby="guncel-h">
+  <div class="g-head">
+    <div>
+      <p class="eyebrow">Güncel rakamlar</p>
+      <h2 id="guncel-h">Maaşınızı belirleyen sayılar</h2>
+    </div>
+    <p class="muted g-date">Son güncelleme: {GUNCELLEME}</p>
+  </div>
+  <div class="g-grid">
+    <div class="g-tile g-pay">
+      <span class="g-l">Sonraki memur maaş günü</span>
+      <strong class="g-v" id="payday-n">—</strong>
+      <span class="g-s" id="payday-d">Her ayın 15'i, peşin</span>
+      <div class="g-meter" aria-hidden="true"><span id="payday-bar"></span></div>
+    </div>
+    <div class="g-tile g-wide">
+      <span class="g-l">Yıllık enflasyon (TÜFE, {YILLIK_TUFE.ay})</span>
+      <div class="g-row">
+        <strong class="g-v">{yuzde(YILLIK_TUFE.oran)}</strong>
+        <MiniBars data={AYLIK_TUFE.map((m) => ({ label: m.ay, value: m.oran }))} caption="Aylık enflasyon, Temmuz–Kasım 2026" />
+      </div>
+      <span class="g-s">Sütunlar: Temmuz–Kasım aylık oranları</span>
+    </div>
+    <a class="g-tile g-link" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
+      <span class="g-l">Ocak 2027 memur zammı (şimdilik)</span>
+      <strong class="g-v">{yuzde(z.memur)}</strong>
+      <span class="g-s">SSK/Bağ-Kur emeklisi: {yuzde(z.ssk)} · Hesapla →</span>
+    </a>
+    <div class="g-tile">
+      <span class="g-l">Memur aylık katsayısı</span>
+      <strong class="g-v">{KATSAYI.aylik.toLocaleString('tr-TR', { minimumFractionDigits: 6 })}</strong>
+      <span class="g-s">Taban aylık: {KATSAYI.taban.toLocaleString('tr-TR', { minimumFractionDigits: 6 })} · {KATSAYI.donem}</span>
+    </div>
+    <div class="g-tile">
+      <span class="g-l">Net asgari ücret (2026)</span>
+      <strong class="g-v">{tl(ASGARI_UCRET.net)}</strong>
+      <span class="g-s">Brüt: {tl(ASGARI_UCRET.brut)}</span>
+    </div>
+  </div>
+</section>
+<script>
+  // Memur maaşı ayın 15'inde yatar; 15'i hafta sonuna denk gelirse genellikle önceki cuma.
+  const payday = (y: number, m: number) => {
+    const d = new Date(y, m, 15);
+    const wd = d.getDay();
+    if (wd === 6) d.setDate(14); else if (wd === 0) d.setDate(13);
+    return d;
+  };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let next = payday(today.getFullYear(), today.getMonth());
+  let prev = payday(today.getFullYear(), today.getMonth() - 1);
+  if (next < today) { prev = next; next = payday(today.getFullYear(), today.getMonth() + 1); }
+  const days = Math.round((next.getTime() - today.getTime()) / 864e5);
+  const n = document.getElementById('payday-n')!;
+  n.textContent = days === 0 ? 'Bugün' : `${days} gün`;
+  document.getElementById('payday-d')!.textContent =
+    next.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }) + ' · peşin';
+  const total = (next.getTime() - prev.getTime()) / 864e5;
+  document.getElementById('payday-bar')!.style.width = `${Math.min(100, ((total - days) / total) * 100)}%`;
+</script>
+<style>
+  .g-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .g-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  .g-date { margin: 0; font-size: .85rem; }
+  .g-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .g-tile { grid-column: span 2; display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text); text-decoration: none; min-width: 0; }
+  .g-wide { grid-column: span 2; }
+  .g-l { font-size: .84rem; color: var(--muted); }
+  .g-v { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .g-s { font-size: .82rem; color: var(--muted); }
+  .g-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .g-link:hover { border-color: var(--accent); }
+  .g-link:hover .g-s { color: var(--accent); }
+  .g-pay { background: var(--brand); border-color: color-mix(in srgb, var(--on-brand) 12%, var(--brand)); color: var(--on-brand); }
+  .g-pay .g-l, .g-pay .g-s { color: var(--on-brand-muted); }
+  .g-meter { margin-top: 8px; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--on-brand) 18%, transparent); overflow: hidden; }
+  .g-meter span { display: block; height: 100%; width: 0; border-radius: 6px; background: #fb923c; }
+  .g-grid > :nth-child(4), .g-grid > :nth-child(5) { grid-column: span 3; }
+  @media (max-width: 900px) {
+    .g-grid { grid-template-columns: 1fr 1fr; }
+    .g-tile, .g-grid > :nth-child(4), .g-grid > :nth-child(5) { grid-column: span 1; }
+    .g-wide { grid-column: span 2; }
+  }
+  @media (max-width: 520px) {
+    .g-grid { grid-template-columns: 1fr; }
+    .g-tile, .g-wide, .g-grid > :nth-child(4), .g-grid > :nth-child(5) { grid-column: auto; }
+  }
+</style>
