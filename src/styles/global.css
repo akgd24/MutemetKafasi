@@ -103,3 +103,8 @@ input, textarea {
 .prose tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--brand) 4%, transparent); }
 .prose tbody tr:last-child td { border-bottom: 0; }
 .pagination { display: flex; justify-content: space-between; margin-top: 32px; }
+
+/* Kategori renkleri: style="--cc:..;--cc-d:.." taşıyan öğelerde --k o kategorinin rengidir. */
+[style*="--cc"] { --k: var(--cc); --k-soft: color-mix(in srgb, var(--cc) 11%, transparent); }
+[data-theme='dark'] [style*="--cc"] { --k: var(--cc-d); --k-soft: color-mix(in srgb, var(--cc-d) 16%, transparent); }
+.tag[style*="--cc"] { background: var(--k-soft); color: var(--k); }

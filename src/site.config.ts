@@ -42,39 +42,55 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/iletisim', label: 'İletişim' },
 ];
 
-// Blog kategorileri: yazının başına `category: "Maaş ve Bütçe"` yazınca o kategoriye girer.
+// Blog kategorileri (renk ve simgeleriyle): yazının başına `category: "Maaş ve Bütçe"` yazınca o kategoriye girer.
 // Üst menünün ikinci sırasında tek tek listelenir. Yeni kategori eklemek için buraya bir satır ekle;
 // /kategori/<slug> sayfası kendiliğinden oluşur (Maaş ve Bütçe'nin kendi sayfası var).
 export const CATEGORIES = [
   {
     name: 'Maaş ve Bütçe',
     slug: 'maas-ve-butce',
+    color: '#c2410c', colorDark: '#fb923c',   // açık / koyu tema rengi
+    icon: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9v.01M17 15v.01"/>',
     href: '/maas-ve-butce',
     description: 'Bordro, maaş hesabı, bütçe ve harcama takibi üzerine pratik içerikler, hesap araçları ve ücretsiz Excel şablonları.',
   },
   {
     name: 'Haklar ve İzinler',
     slug: 'haklar-ve-izinler',
+    color: '#15803d', colorDark: '#4ade80',   // açık / koyu tema rengi
+    icon: '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
     href: '/kategori/haklar-ve-izinler',
     description: 'Rapor, ücretsiz izin, doğum izni, aile yardımı ve kamu personelinin diğer hakları.',
   },
   {
     name: 'Emeklilik ve SGK',
     slug: 'emeklilik-ve-sgk',
+    color: '#1d4ed8', colorDark: '#93c5fd',   // açık / koyu tema rengi
+    icon: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
     href: '/kategori/emeklilik-ve-sgk',
     description: 'Emekli ikramiyesi, 5434 ve 5510, borçlanmalar, SGK primleri ve emekliliğe hazırlık.',
   },
   {
     name: 'Yolluk ve Harcırah',
     slug: 'yolluk-ve-harcirah',
+    color: '#be185d', colorDark: '#f9a8d4',   // açık / koyu tema rengi
+    icon: '<path d="M3 17h18M5 17l2-6h10l2 6"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M9 11V7h6v4"/>',
     href: '/kategori/yolluk-ve-harcirah',
     description: 'Geçici ve sürekli görev yolluğu, yurt dışı görev, tedavi yolluğu ve yolluk bildirimi.',
   },
   {
     name: 'Mutemet Rehberi',
     slug: 'mutemet-rehberi',
+    color: '#a16207', colorDark: '#fcd34d',   // açık / koyu tema rengi
+    icon: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
     href: '/kategori/mutemet-rehberi',
     description: 'Mutemetler için harcama süreci, avans, belgeler, denetim, kontrol ve meslek üzerine rehber yazılar.',
   },
 ];
-export const categoryHref = (name?: string) => CATEGORIES.find((c) => c.name === name)?.href;
+export const categoryOf = (name?: string) => CATEGORIES.find((c) => c.name === name);
+export const categoryHref = (name?: string) => categoryOf(name)?.href;
+// Bir öğeyi kategori rengine boyamak için style="" değeri (global.css → [data-cat-color]).
+export const categoryStyle = (name?: string) => {
+  const c = categoryOf(name);
+  return c ? `--cc:${c.color};--cc-d:${c.colorDark}` : undefined;
+};

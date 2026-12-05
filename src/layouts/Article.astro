@@ -2,7 +2,7 @@
 import Base from './Base.astro';
 import { formatDate, slugify } from '../utils';
 import Comments from '../components/Comments.astro';
-import { categoryHref } from '../site.config';
+import { categoryHref, categoryStyle } from '../site.config';
 import HelpLines from '../components/HelpLines.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
@@ -20,7 +20,7 @@ const shareText = encodeURIComponent(p.title);
       ? <a href="/kose-yazarlari" class="back">← Köşe Yazarları</a>
       : <a href={p.kind === 'blog' ? '/blog' : '/haberler'} class="back">← {p.kind === 'blog' ? 'Blog' : 'Haberler'}</a>}
     <header>
-      {p.category && (catHref ? <a class="tag" href={catHref}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
+      {p.category && (catHref ? <a class="tag" href={catHref} style={categoryStyle(p.category)}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
       <h1>{p.title}</h1>
       <div class="meta">
         {p.author && <a href={p.author.href} class="byline">{p.author.name}</a>}

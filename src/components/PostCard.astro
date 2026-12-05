@@ -1,13 +1,19 @@
 ---
 import { formatDate, readingTime } from '../utils';
-import { categoryHref } from '../site.config';
+import { categoryHref, categoryStyle } from '../site.config';
+import CategoryIcon from './CategoryIcon.astro';
 const { post } = Astro.props;
 const catHref = categoryHref(post.data.category);
 ---
-<article class="card post-card">
-  {post.data.category && (catHref
-    ? <a class="pc-cat" href={catHref}>{post.data.category}</a>
-    : <span class="pc-cat">{post.data.category}</span>)}
+<article class="card post-card" style={categoryStyle(post.data.category)}>
+  {post.data.category && (
+    <div class="pc-top">
+      <CategoryIcon name={post.data.category} size={30} />
+      {catHref
+        ? <a class="pc-cat" href={catHref}>{post.data.category}</a>
+        : <span class="pc-cat">{post.data.category}</span>}
+    </div>
+  )}
   <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
   <p>{post.data.description}</p>
   <div class="meta pc-meta">
@@ -17,12 +23,15 @@ const catHref = categoryHref(post.data.category);
   </div>
 </article>
 <style>
-  .post-card { gap: 10px; }
-  .pc-cat { align-self: flex-start; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+  .post-card { gap: 10px; position: relative; overflow: hidden; }
+  .post-card[style] { border-top: 3px solid var(--k); }
+  .post-card[style]:hover { border-color: var(--k); }
+  .pc-top { display: flex; align-items: center; gap: 10px; }
+  .pc-cat { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--k, var(--accent)); text-decoration: none; }
   .pc-cat:hover { text-decoration: underline; }
   .post-card h3 { line-height: 1.35; }
-  .post-card h3 a:hover { color: var(--accent); }
+  .post-card h3 a:hover { color: var(--k, var(--accent)); }
   .post-card p { flex: 1; }
   .pc-meta { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border); align-items: center; }
-  .pc-go { margin-left: auto; font-weight: 600; text-decoration: none; }
+  .pc-go { margin-left: auto; font-weight: 600; text-decoration: none; color: var(--k, var(--accent)); }
 </style>

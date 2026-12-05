@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { CATEGORIES } from '../../site.config';
+import CategoryIcon from '../../components/CategoryIcon.astro';
 import { getPosts } from '../../utils';
 import { TEMPLATES, CARDS } from '../../data/maas-ve-butce';
 
@@ -9,9 +10,9 @@ const cat = CATEGORIES.find((c) => c.href === '/maas-ve-butce')!;
 const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
 ---
 <Base title={cat.name} description={cat.description}>
-  <div class="container section">
+  <div class="container section" style={`--cc:${cat.color};--cc-d:${cat.colorDark}`}>
     <p class="eyebrow">Kategori</p>
-    <h1>{cat.name}</h1>
+    <h1 class="cat-h1"><CategoryIcon name={cat.name} size={52} />{cat.name}</h1>
     <p class="muted lede">{cat.description} Hepsi 2026 parametreleriyle hazırlandı.</p>
 
     <a class="tool" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
@@ -90,6 +91,8 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
 </Base>
 
 <style>
+  .cat-h1 { display: flex; align-items: center; gap: 14px; }
+  .eyebrow { color: var(--k) !important; }
   .eyebrow { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   .lede { max-width: 62ch; margin-bottom: 28px; }
   section { margin-top: 44px; display: flex; flex-direction: column; gap: 12px; }
