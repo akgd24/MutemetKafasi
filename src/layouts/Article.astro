@@ -3,7 +3,7 @@ import Base from './Base.astro';
 import { formatDate, slugify } from '../utils';
 import Comments from '../components/Comments.astro';
 import Guncellik from '../components/Guncellik.astro';
-import { categoryHref, SITE, CATEGORIES } from '../site.config';
+import { categoryHref, categoryStyle, SITE, CATEGORIES } from '../site.config';
 import { DONEMLER } from '../data/memur';
 import HelpLines from '../components/HelpLines.astro';
 import LogoMark from '../components/LogoMark.astro';
@@ -32,7 +32,10 @@ const donem = p.kind === 'blog' && p.guncellik !== false && SAYISAL.includes(p.c
   ? DONEMLER.find((d) => d.bas <= ref && ref <= d.bit) : undefined;
 
 // OG görseli: kapak yoksa otomatik üretilen paylaşım kartı
-const ogImage = p.cover ?? `/og${Astro.url.pathname.replace(/\/$/, '')}.png`;
+const cardPath = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const ogImage = p.cover ?? `/og/${cardPath}.png`;
+// Instagram için kare kart (src/pages/kart)
+const squareCard = `/kart/${cardPath}.png`;
 
 // Yapılandırılmış veri (Google zengin sonuçlar)
 const section = p.kind === 'blog' ? { name: 'Blog', href: '/blog' } : p.kind === 'haber' ? { name: 'Haberler', href: '/haberler' } : { name: 'Köşe Yazarları', href: '/kose-yazarlari' };
@@ -68,13 +71,14 @@ if (p.faq?.length) jsonld.push({
 } as any);
 ---
 <Base title={p.title} description={p.description} image={ogImage} type="article" jsonld={jsonld}>
-  <div class:list={['art-wrap', { 'has-toc': showToc }]}>
+  <div class="progress" aria-hidden="true" style={categoryStyle(p.category)}><span id="progress-bar"></span></div>
+  <div class:list={['art-wrap', { 'has-toc': showToc }]} style={categoryStyle(p.category)}>
   <article class="art section">
     <nav class="crumbs" aria-label="Konum">
       {crumbs.map((c) => <><a href={c.href}>{c.name}</a><span aria-hidden="true">›</span></>)}
     </nav>
     <header>
-      {p.category && (catHref ? <a class="tag" href={catHref}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
+      {p.category && (catHref ? <a class="tag" href={catHref} style={categoryStyle(p.category)}>{p.category}</a> : <span class="tag news">{p.category}</span>)}
       <h1>{p.title}</h1>
       <div class="meta">
         {p.author && <a href={p.author.href} class="byline">{p.author.name}</a>}
@@ -90,6 +94,7 @@ if (p.faq?.length) jsonld.push({
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
       </details>
     )}
+    <slot name="ust" />
     {p.cover && <img src={p.cover} alt="" class="cover" />}
     <div class="prose" data-glossary={p.glossary?.length ? 'on' : undefined}><slot /></div>
     {p.kind === 'haber' && p.category === 'Kadına Şiddet' && (
@@ -129,6 +134,7 @@ if (p.faq?.length) jsonld.push({
       <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">WhatsApp</a>
       <button class="copy" data-url={pageUrl}>Bağlantıyı kopyala</button>
       <button class="copy-print" onclick="print()">Yazdır</button>
+      <a class="dl" href={squareCard} download>Instagram görseli ↓</a>
     </div>
     {p.kind === 'blog' && (
       <aside class="yazar" aria-label="Yazar hakkında">
@@ -172,6 +178,22 @@ if (p.faq?.length) jsonld.push({
   {p.glossary && p.glossary.length > 0 && <script type="application/json" id="glossary-data" set:html={JSON.stringify(p.glossary)} />}
 </Base>
 <script>
+  // Okuma ilerleme çubuğu: yazı gövdesinin ne kadarının okunduğu
+  const bar = document.getElementById('progress-bar');
+  const body = document.querySelector<HTMLElement>('.art .prose');
+  if (bar && body) {
+    const upd = () => {
+      const r = body.getBoundingClientRect();
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height))})`;
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+  // Yazı içi şemalar: tıklayınca tam boyutta açılır (mobilde küçük kalmasın)
+  document.querySelectorAll<HTMLImageElement>('.prose img[src*="/gorseller/"]').forEach((img) => {
+    img.title = 'Büyütmek için tıklayın';
+    img.addEventListener('click', () => open(img.src, '_blank'));
+  });
+
   document.querySelectorAll<HTMLButtonElement>('.copy').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.url!); b.textContent = 'Kopyalandı ✓'; } catch {}
   }));
@@ -266,6 +288,9 @@ if (p.faq?.length) jsonld.push({
   }
 </script>
 <style>
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20; pointer-events: none; }
+  .progress span { display: block; height: 100%; background: var(--k, var(--accent)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .1s linear; }
+  .dl { text-decoration: none; }
   .art-wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
   .art-wrap.has-toc { max-width: calc(var(--max) + 300px); display: grid; grid-template-columns: minmax(0, var(--max)) 240px; gap: 60px; }
   .crumbs { font-size: .85rem; display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted); }
@@ -289,7 +314,7 @@ if (p.faq?.length) jsonld.push({
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
   .toc li a { display: block; padding: 5px 0 5px 14px; margin-left: -2px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.4; }
   .toc li a:hover { color: var(--text); }
-  .toc li a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .toc li a.on { color: var(--k, var(--accent)); border-left-color: var(--k, var(--accent)); font-weight: 600; }
   .toc-top { display: inline-block; margin-top: 14px; font-size: .82rem; text-decoration: none; }
   .toc-inline { display: none; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 24px; background: var(--surface); }
   .toc-inline summary { cursor: pointer; font-weight: 600; }

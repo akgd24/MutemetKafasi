@@ -1,17 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-// Ocak 2027 zam hesabı. Yeni ay verisi açıklandığında yalnızca AYLIK dizisini güncellemek yeterli.
-// Kaynak: TÜİK TÜFE aylık değişim oranları (Temmuz–Kasım 2026, 3 Aralık 2026 itibarıyla).
-const AYLIK = [
-  { ay: 'Temmuz', oran: 1.78 },
-  { ay: 'Ağustos', oran: 1.84 },
-  { ay: 'Eylül', oran: 1.84 },
-  { ay: 'Ekim', oran: 2.58 },
-  { ay: 'Kasım', oran: 1.11 },
-];
-const TEMMUZ_ZAMMI = 7;      // 2026 ikinci yarı toplu sözleşme zammı (%)
-const OCAK_TS_ZAMMI = 5;     // 2027 birinci yarı toplu sözleşme zammı (%)
+// Ocak 2027 zam hesabı. Yeni ay verisi açıklandığında src/data/guncel.ts içindeki AYLIK_TUFE dizisini güncellemek yeterli.
+import { AYLIK_TUFE as AYLIK, TEMMUZ_ZAMMI, OCAK_TS_ZAMMI } from '../../data/guncel';
 
 let k = 1;
 const satirlar = AYLIK.map((m) => { k *= 1 + m.oran / 100; return { ...m, kumulatif: (k - 1) * 100 }; });

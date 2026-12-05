@@ -35,7 +35,7 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
       <a href="/anit-sayac" class="cat cat-anit"><span class="dot" aria-hidden="true"></span>Anıt Sayaç</a>
       <span class="cat-label">Kategoriler</span>
       {CATEGORIES.map((c) => (
-        <a href={c.href} class:list={['cat', { active: active(c.href) }]} aria-current={active(c.href) ? 'page' : undefined}>{c.name}</a>
+        <a href={c.href} class:list={['cat', 'cat-c', { active: active(c.href) }]} style={`--cc:${c.color};--cc-d:${c.colorDark}`} aria-current={active(c.href) ? 'page' : undefined}><span class="cdot" aria-hidden="true"></span>{c.name}</a>
       ))}
       <a href="/etiketler" class:list={['cat', 'cat-muted', { active: active('/etiketler') }]}>Etiketler</a>
     </nav>
@@ -79,6 +79,10 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   .cat:hover, .cat.active { border-color: var(--accent); color: var(--accent); }
   .cat.active { background: var(--accent-soft); }
   .cat-muted { color: var(--muted); }
+  .cat-c { display: inline-flex; align-items: center; gap: 7px; }
+  .cat-c .cdot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
+  .cat-c:hover, .cat-c.active { border-color: var(--k); color: var(--k); }
+  .cat-c.active { background: var(--k-soft); }
   .cat-anit { display: none; align-items: center; gap: 6px; font-weight: 600; color: var(--anit); background: var(--anit-soft); border-color: var(--anit); }
 
   @media (max-width: 1000px) {

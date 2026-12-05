@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
+import GuncelRakamlar from '../components/GuncelRakamlar.astro';
+import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES } from '../site.config';
 import { TEMPLATES } from '../data/maas-ve-butce';
 import { ARACLAR } from '../data/araclar';
@@ -24,14 +26,6 @@ const stats = [
   [String(TEMPLATES.length), 'ücretsiz Excel şablonu'],
 ];
 
-// Kategori ikonları (24x24, çizgi)
-const icons: Record<string, string> = {
-  'maas-ve-butce': '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9v.01M17 15v.01"/>',
-  'haklar-ve-izinler': '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
-  'emeklilik-ve-sgk': '<circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/>',
-  'yolluk-ve-harcirah': '<path d="M3 17h18M5 17l2-6h10l2 6"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M9 11V7h6v4"/>',
-  'mutemet-rehberi': '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
-};
 ---
 <Base description="Kamu maaşları, bordro, haklar, emeklilik, yolluk ve mutemetlik üzerine dayanaklı ve anlaşılır rehberler; hesap araçları ve ücretsiz şablonlar.">
   <!-- Hero -->
@@ -79,6 +73,9 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
+  <!-- Güncel rakamlar -->
+  <GuncelRakamlar />
+
   <!-- Kategoriler -->
   <section class="container section">
     <div class="head">
@@ -87,8 +84,8 @@ const icons: Record<string, string> = {
     </div>
     <div class="cat-grid">
       {CATEGORIES.map((c) => (
-        <a class="cat-card" href={c.href}>
-          <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[c.slug] ?? icons['mutemet-rehberi']} /></span>
+        <a class="cat-card" href={c.href} style={`--cc:${c.color};--cc-d:${c.colorDark}`}>
+          <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} /></span>
           <h3>{c.name}</h3>
           <p>{c.description}</p>
           <span class="cat-foot"><span>{count(c.name)} yazı</span><span class="arrow">→</span></span>
@@ -158,7 +155,7 @@ const icons: Record<string, string> = {
     </div>
     <aside class="author card">
       <div class="au-top">
-        <span class="au-avatar" aria-hidden="true">AD</span>
+        <AuthorAvatar size={56} />
         <div>
           <strong>Abdulkadir Değirmenci</strong>
           <span class="muted">Maaş mutemeti</span>
@@ -228,12 +225,12 @@ const icons: Record<string, string> = {
   /* Kategoriler */
   .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .cat-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
-  .cat-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px; }
+  .cat-card:hover { transform: translateY(-3px); border-color: var(--k); }
+  .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--k-soft); color: var(--k); margin-bottom: 6px; }
   .cat-card h3 { margin: 0; font-size: 1.05rem; }
   .cat-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; flex: 1; }
   .cat-foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
-  .arrow { color: var(--accent); font-weight: 700; }
+  .arrow { color: var(--k); font-weight: 700; }
 
   /* Araçlar */
   .tools-band { background: color-mix(in srgb, var(--brand) 5%, var(--bg)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }

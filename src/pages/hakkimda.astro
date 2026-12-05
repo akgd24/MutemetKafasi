@@ -1,10 +1,11 @@
 ---
+import AuthorAvatar from '../components/AuthorAvatar.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Hakkımda" description="Abdulkadir Değirmenci: yaklaşık 4,5 yıldır kamuda maaş mutemeti, MutemetKafası'nın yazarı.">
   <div class="narrow section">
     <div class="intro">
-      <div class="avatar" aria-hidden="true">AD</div>
+      <AuthorAvatar size={88} class="avatar" />
       <div>
         <h1>Abdulkadir Değirmenci</h1>
         <p class="muted">Maaş mutemeti · MutemetKafası'nın yazarı</p>
@@ -54,11 +55,10 @@ import Base from '../layouts/Base.astro';
 </Base>
 <style>
   .intro { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
-  .avatar { width: 88px; height: 88px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 2rem; font-weight: 700; font-family: var(--serif); color: #fff; background: var(--accent); }
   .intro h1 { margin: 0; }
   .intro p { margin: 4px 0 0; }
   .timeline { list-style: none; padding: 0; margin: 0 0 8px; border-left: 2px solid var(--border); }
   .timeline li { padding: 0 0 18px 20px; position: relative; display: flex; flex-direction: column; }
   .timeline li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-  @media (max-width: 480px) { .intro { gap: 14px; } .avatar { width: 64px; height: 64px; font-size: 1.5rem; } }
+  @media (max-width: 480px) { .intro { gap: 14px; } :global(.avatar) { --s: 64px !important; } }
 </style>

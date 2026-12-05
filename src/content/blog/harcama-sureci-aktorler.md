@@ -76,6 +76,8 @@ Bakanlıklarda müsteşar (veya karşılığı), diğer kurumlarda kurumun en ü
 
 ## Bir ödemenin yolculuğu
 
+![Bir ödemenin yedi adımı ve her adımı yürüten görevli: harcama yetkilisi, gerçekleştirme görevlisi, muhasebe yetkilisi](/images/gorseller/odeme-yolculugu.svg)
+
 1. **Talep:** Bir ihtiyaç ortaya çıkar (maaş, malzeme, hizmet).
 2. **Harcama talimatı:** Harcama yetkilisi talimat verir.
 3. **Gerçekleştirme:** Mal alınır, iş yapılır veya hizmet alınır; belgeler hazırlanır (mutemet burada devrededir).

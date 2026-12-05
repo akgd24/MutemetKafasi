@@ -1,0 +1,43 @@
+---
+// Küçük sütun grafik (tek seri). Son değer vurgu renginde, öncekiler soluk; her sütunun üzerine
+// gelince ay ve değer görünür. Ekran okuyucular için aynı veri gizli bir tabloda da var.
+interface Props { data: { label: string; value: number }[]; unit?: string; caption: string; width?: number; height?: number }
+const { data, unit = '%', caption, width = 180, height = 56 } = Astro.props;
+const max = Math.max(...data.map((d) => d.value));
+const gap = 6, bw = Math.min(24, (width - gap * (data.length - 1)) / data.length), labelH = 14;
+const plotH = height - labelH;
+const fmt = (v: number) => (unit === '%' ? '%' : '') + v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (unit !== '%' ? ` ${unit}` : '');
+const r = 3;
+// üstü yuvarlatılmış, tabanı düz sütun
+const bar = (x: number, h: number) => `M${x},${plotH} V${plotH - h + r} Q${x},${plotH - h} ${x + r},${plotH - h} H${x + bw - r} Q${x + bw},${plotH - h} ${x + bw},${plotH - h + r} V${plotH} Z`;
+---
+<figure class="minibars">
+  <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={caption}>
+    <line x1="0" x2={width} y1={plotH + .5} y2={plotH + .5} class="mb-base" />
+    {data.map((d, i) => {
+      const x = i * (bw + gap);
+      const h = Math.max(2, (d.value / max) * (plotH - 4));
+      const last = i === data.length - 1;
+      return (
+        <g class="mb-g" tabindex="0" aria-label={`${d.label}: ${fmt(d.value)}`}>
+          <title>{d.label}: {fmt(d.value)}</title>
+          <rect x={x - gap / 2} y="0" width={bw + gap} height={plotH} fill="transparent" />
+          <path d={bar(x, h)} class:list={['mb-bar', { last }]} />
+          <text x={x + bw / 2} y={height - 2} text-anchor="middle" class="mb-l">{d.label.slice(0, 3)}</text>
+        </g>
+      );
+    })}
+  </svg>
+  <table class="sr-only"><caption>{caption}</caption><tbody>{data.map((d) => <tr><th>{d.label}</th><td>{fmt(d.value)}</td></tr>)}</tbody></table>
+</figure>
+<style>
+  .minibars { margin: 0; }
+  .minibars svg { display: block; overflow: visible; }
+  .mb-base { stroke: var(--border); stroke-width: 1; }
+  .mb-bar { fill: color-mix(in srgb, var(--muted) 45%, transparent); transition: fill .15s; }
+  .mb-bar.last { fill: var(--accent); }
+  .mb-g:hover .mb-bar, .mb-g:focus .mb-bar { fill: var(--text); }
+  .mb-g:focus { outline: none; }
+  .mb-l { font-size: 9.5px; fill: var(--muted); font-family: var(--font); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

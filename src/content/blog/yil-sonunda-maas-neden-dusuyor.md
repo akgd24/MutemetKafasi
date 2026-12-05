@@ -44,6 +44,8 @@ Gördüğünüz gibi brüt maaşınız hiç değişmese bile:
 
 Yani yıl sonuna doğru netiniz, yıl başına göre ayda **3.600 TL** daha az olur. Gerçek hayatta bir de temmuz zammı devreye girer ve matrah artışı bu geçişi hızlandırır.
 
+![Hayalî örnekte ay ay gelir vergisi: Ocak–Mayıs 4.500 TL, Haziran–Ekim 6.000 TL, Kasım–Aralık 8.100 TL](/images/gorseller/vergi-dilimi-gecisi.svg)
+
 ## Asgari ücret istisnası durumu biraz yumuşatır
 
 2022'den beri tüm ücretlilere, **asgari ücrete isabet eden gelir vergisi ve damga vergisi kadar istisna** uygulanıyor. Bu istisna da her ay, asgari ücretlinin o ay girdiği dilim dikkate alınarak hesaplanır. Dolayısıyla istisna tutarı da yıl içinde değişebilir. Ayrıntıları [asgari ücret istisnası yazısında](/blog/asgari-ucret-istisnasi-memur) anlattım.

@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   });
 }
 const { column, author, next, prev } = Astro.props;
-const { Content } = await render(column);
+const { Content, headings } = await render(column);
 const link = (c: any) => c && { href: `/kose-yazarlari/${author.id}/${c.id}`, title: c.data.title };
 ---
 <Article
