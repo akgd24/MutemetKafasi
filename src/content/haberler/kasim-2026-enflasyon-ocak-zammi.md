@@ -10,7 +10,7 @@ tags: ["Enflasyon", "Memur Zammı", "Emekli Zammı", "Ocak 2027"]
 
 Türkiye İstatistik Kurumu (TÜİK) kasım ayı enflasyon rakamlarını bugün açıkladı. Tüketici fiyatları kasımda **aylık %1,11**, **yıllık %30,08** arttı. Ekonomistlerin beklentisi aylık %1,13 civarındaydı.
 
-Bu veriyle birlikte memur, memur emeklisi ve SSK/Bağ-Kur emeklilerinin **Ocak 2027 zammının beş ayı** belli oldu. Geriye yalnızca 3 Ocak 2027'de açıklanacak aralık verisi kaldı.
+Bu veriyle birlikte memur, memur emeklisi ve SSK/Bağ-Kur emeklilerinin **Ocak 2027 zammının beş ayı** belli oldu. Geriye yalnızca 4 Ocak 2027'de açıklanması beklenen aralık verisi kaldı.
 
 > **Kendi hesabınızı yapın:** Aralık için bir tahmin girip zam oranını ve yeni maaşınızı görmek için [Ocak 2027 Zam Hesaplayıcı](/maas-ve-butce/ocak-2027-zam-hesaplayici)'yı kullanın.
 
@@ -34,7 +34,7 @@ Bu veriyle birlikte memur, memur emeklisi ve SSK/Bağ-Kur emeklilerinin **Ocak 2
 | Eylül | %1,84 | %5,56 |
 | Ekim | %2,58 | %8,28 |
 | Kasım | %1,11 | %9,49 |
-| Aralık | 3 Ocak'ta açıklanacak | – |
+| Aralık | 4 Ocak'ta açıklanacak | – |
 
 Aylık oranlar toplanmaz, çarpılır. Bu yüzden beş ayın toplamı %9,15 değil, **%9,49**'dur.
 

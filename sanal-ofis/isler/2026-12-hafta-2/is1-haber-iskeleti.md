@@ -5,6 +5,7 @@
 - Bütün [AÇIKLANACAK] alanları yalnızca birincil kaynaktan (TÜİK bülteni, HMB genelgesi, SGK, Resmî Gazete) doldurulur.
 - Format: src/content/haberler/kasim-2026-enflasyon-ocak-zammi.md ile aynı (şema: src/content.config.ts → haberler).
 - Hesap formülleri 3 Aralık haberiyle aynı: enflasyon farkı = (1 + 6 aylık enf.) ÷ 1,07 − 1; memur zammı = (1 + fark) × 1,05 − 1.
+- Beklenen açıklama günü: 4 Ocak 2027 Pazartesi, 10.00 (3 Ocak Pazar'a denk geliyor; TÜİK takviminden teyit edilmeli).
 - Taşıma sırasında bu yorum bloğu silinir; draft: true yalnız patron onayıyla kaldırılır.
 -->
 ---

@@ -11,7 +11,7 @@ Dayanak: `GUNCELLEME-OCAK-2027.md` + depo taraması (`grep`, 5 Aralık 2026, son
 | **VD** | 2027 gelir vergisi tarifesi (dilimler) | Aralık sonu (kontrol edilmeli) | GVK Genel Tebliği, Resmî Gazete |
 | **AÜ** | 2027 asgari ücret (brüt/net) | Aralık sonu; komisyon ilk toplantısı 9 Aralık (basın, teyit edilmeli) | Asgari Ücret Tespit Komisyonu kararı, Resmî Gazete |
 | **SGK** | 2027 SGK tavanı (asgari ücret × 9 kuralı, kontrol edilmeli) | AÜ ile birlikte / Ocak başı | SGK genelgesi |
-| **AE** | Aralık 2026 TÜFE (aylık) | 3 Ocak 2027, 10.00 | TÜİK |
+| **AE** | Aralık 2026 TÜFE (aylık) | 4 Ocak 2027 Pazartesi, 10.00 (3 Ocak Pazar; TÜİK takviminden teyit edilmeli) | TÜİK |
 | **KAT** | Ocak–Haziran 2027 aylık / taban / yan ödeme katsayıları | AE'den sonraki günler | Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgesi |
 | **KT** | 1 Ocak–30 Haziran 2027 kıdem tazminatı tavanı | KAT ile birlikte | HMB genelgesi (emekli ikramiyesi tavanı) |
 | **EM** | SSK/Bağ-Kur emekli zammı ve en düşük emekli aylığı | AE'den sonra (oran AE ile kesinleşir; en düşük aylık ayrı yasal düzenleme gerektirebilir) | SGK, Resmî Gazete |
@@ -41,9 +41,9 @@ Dayanak: `GUNCELLEME-OCAK-2027.md` + depo taraması (`grep`, 5 Aralık 2026, son
 | A16 | `araclar/tazminat-araclari/index.html` | 179 (`tavan`) | 2026/1: 64.948,77 · 2026/2: 73.729,87 | Diziye `{ from: '2027-01-01', to: '2027-06-30', v: [AÇIKLANACAK] }` ekle (eskiler kalsın) | KT |
 | A17 | `araclar/tazminat-araclari/index.html` | 180 (`dilim`) | 2026 dilimleri (listede yazmıyor ama ihbar/izin/fazla mesai neti bunu kullanıyor) | 2027 dilimleri | VD |
 | A18 | `araclar/tazminat-araclari/index.html` | 217–218 | "2026 tavanı otomatik dolduruldu", "Çıkış tarihi 2026 dışında" | Metni yıl bağımsız yap ya da "2026–2027" | KT |
-| A19 | `src/pages/maas-ve-butce/ocak-2027-zam-hesaplayici.astro` | 14, 17, 19 | Açıklama "Kasım enflasyonuyla…", eyebrow "3 Aralık 2026 verisiyle", lede "aralık verisi 3 Ocak'ta gelecek" | "Kesinleşti" dili; aralık tahmin alanı kaldırılır | AE, KAT |
+| A19 | `src/pages/maas-ve-butce/ocak-2027-zam-hesaplayici.astro` | 14, 17, 19 | Açıklama "Kasım enflasyonuyla…", eyebrow "3 Aralık 2026 verisiyle", lede "aralık verisi 3 Ocak'ta gelecek" (5 Aralık'ta 4 Ocak olarak düzeltildi) | "Kesinleşti" dili; aralık tahmin alanı kaldırılır | AE, KAT |
 | A20 | aynı dosya | 31 | "Aralık 2026 aylık enflasyon tahmini (%)" giriş alanı | Kaldır ya da gerçek değeri sabitle | AE |
-| A21 | aynı dosya | 82 | Tablo satırı "Aralık / 3 Ocak 2027'de açıklanacak" | Satırı kaldır (Aralık artık `AYLIK_TUFE`'den gelir) | AE |
+| A21 | aynı dosya | 82 | Tablo satırı "Aralık / 4 Ocak 2027'de açıklanacak" (5 Aralık'ta 3 Ocak'tan düzeltildi) | Satırı kaldır (Aralık artık `AYLIK_TUFE`'den gelir) | AE |
 | A22 | aynı dosya | 99 | "Rakamlar 3 Aralık 2026 itibarıyla…" | Yeni tarih | AE |
 | A23 | aynı dosya | (yeni sayfa) | — | Temmuz 2027 zam hesaplayıcı kopyası (Ocak–Haziran 2027 enflasyonu) | AE sonrası |
 | A24 | `public/indirmeler/*.xlsx` | (ikili dosya) | `bordro-hesaplama-2026.xlsx`, `aylik-butce-2026.xlsx`, `harcama-takip-2026.xlsx` | Parametre sayfası 2027 değerleri; 2027 adlarıyla yeniden üret. **xlsx içi bu taramada açılmadı, kontrol edilmeli.** | AÜ, SGK, VD |
@@ -152,7 +152,7 @@ Not: `gecici-gorev-yollugu`, `tayin-surekli-gorev-yollugu`, `yurt-disi-gorev-yol
 ## E. Uygulama sırası önerisi (rakamlar geldiğinde)
 
 1. **AÜ + SGK + VD açıklanınca (Aralık sonu):** A3–A6, A8–A12, A17, A24–A31, A36–A37, A40–A43; B6, B9–B16, B23; C1 vergi satırları.
-2. **AE (3 Ocak):** A19–A22, A32–A35, A38–A39; B3, B33; haber iskeletinin enflasyon kısmı.
+2. **AE (4 Ocak, teyit edilmeli):** A19–A22, A32–A35, A38–A39; B3, B33; haber iskeletinin enflasyon kısmı.
 3. **KAT + KT (genelge):** A1–A2, A7, A16, A44; B1–B8, B24–B27; haberin katsayı tablosu.
 4. **EM:** B32; haberin emekli bölümü.
 5. Hepsinde `updated:` + `npm run build`; commit ve `[yayinla]` yalnız patron onayıyla.

@@ -10,7 +10,7 @@ Memurlar için ocak ve temmuz, maaş artışlarının ayları. Mutemetler içins
 
 ## Neden ocak ve temmuz?
 
-Memur maaşlarını belirleyen **aylık katsayı, taban aylık katsayısı ve yan ödeme katsayısı**, yılda iki kez, **ocak–haziran** ve **temmuz–aralık** dönemleri için belirlenir. Bu katsayılar, toplu sözleşme hükümleri ve enflasyon farkı dikkate alınarak **Cumhurbaşkanı kararıyla** açıklanır.
+Memur maaşlarını belirleyen **aylık katsayı, taban aylık katsayısı ve yan ödeme katsayısı**, yılda iki kez, **ocak–haziran** ve **temmuz–aralık** dönemleri için belirlenir. Katsayılar 657 sayılı Kanun'un 154. maddesi gereği **merkezi yönetim bütçe kanunu** ile belirlenir; bütçe kanunundaki artış oranları, toplu sözleşme zammı ve enflasyon farkı uygulanarak bulunan yeni değerler **Hazine ve Maliye Bakanlığının mali ve sosyal haklara ilişkin genelgesiyle** duyurulur.
 
 Bakınız: [Memur maaşı ve zammı nasıl hesaplanır?](/blog/memur-maasi-nasil-hesaplanir), [Enflasyon farkı](/blog/enflasyon-farki-nedir).
 
@@ -103,4 +103,4 @@ Katsayı değişiklikleri, emekli ikramiyesini doğrudan etkiler. Emekliliğe ha
 
 Ocak ve temmuz ayları, mutemetin hem teknik hem de iletişim becerilerinin en çok sınandığı dönemlerdir. Hazırlıklı olmak, kontrolleri sistemli yapmak ve personeli önceden bilgilendirmek, bu yoğun dönemleri sorunsuz geçirmenin anahtarıdır.
 
-> *Bu yazı genel bilgilendirme amaçlıdır. Güncel katsayılar için ilgili Cumhurbaşkanı kararlarını esas alın.*
+> *Bu yazı genel bilgilendirme amaçlıdır. Güncel katsayılar için Hazine ve Maliye Bakanlığının mali ve sosyal haklara ilişkin genelgesini esas alın.*

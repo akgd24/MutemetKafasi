@@ -16,7 +16,7 @@ const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, m
     <a href="/maas-ve-butce" class="back">← Maaş ve Bütçe</a>
     <p class="eyebrow">Hesap aracı · 3 Aralık 2026 verisiyle</p>
     <h1>Ocak 2027 zam hesaplayıcı</h1>
-    <p class="muted lede">Temmuz–Kasım enflasyonu açıklandı; aralık verisi 3 Ocak'ta gelecek. Aralık için bir tahmin girin, memur ve emekli zammını ve yeni maaşınızı anında görün.</p>
+    <p class="muted lede">Temmuz–Kasım enflasyonu açıklandı; aralık verisi 4 Ocak'ta gelecek. Aralık için bir tahmin girin, memur ve emekli zammını ve yeni maaşınızı anında görün.</p>
 
     <div class="cards">
       <div class="kpi"><span>Temmuz–Kasım enflasyonu</span><strong>%{f(bes)}</strong><small>5 aylık, bileşik</small></div>
@@ -79,7 +79,7 @@ const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, m
           <thead><tr><th>Ay (2026)</th><th>Aylık</th><th>Temmuz'dan bu yana birikimli</th></tr></thead>
           <tbody>
             {satirlar.map((s) => <tr><td>{s.ay}</td><td>%{f(s.oran)}</td><td>%{f(s.kumulatif)}</td></tr>)}
-            <tr class="muted-row"><td>Aralık</td><td>3 Ocak 2027'de açıklanacak</td><td>–</td></tr>
+            <tr class="muted-row"><td>Aralık</td><td>4 Ocak 2027'de açıklanacak</td><td>–</td></tr>
           </tbody>
         </table>
       </div>

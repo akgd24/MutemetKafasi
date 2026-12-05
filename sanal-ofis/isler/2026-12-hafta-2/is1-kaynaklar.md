@@ -28,8 +28,8 @@ Hazırlayan: Emre Yıldız (web-sorumlusu) · Tarih: 5 Aralık 2026 · Durum: **
 | **15 Aralık 2026 (Sal)** | Memur maaş günü | `src/data/takvim.ts` ile teyit edilmeli |
 | Aralık sonu | 2027 gelir vergisi tarifesi (GVK Genel Tebliği) | **Kontrol edilmeli**, kesin tarih yok |
 | Aralık sonu | 2027 Bütçe Kanunu RG'de | **Kontrol edilmeli** |
-| **3 Ocak 2027, 10.00** | TÜİK Aralık 2026 TÜFE | `GUNCELLEME-OCAK-2027.md`'de yazan tarih. 3 Ocak 2027 Pazar'a denk geliyor; TÜİK'in yayın takviminden **kontrol edilmeli** |
-| 3 Ocak'tan sonraki günler | HMB Ocak 2027 Mali ve Sosyal Haklar Genelgesi (katsayılar, kıdem tavanı) | **Kontrol edilmeli** |
+| **4 Ocak 2027 (Pzt), 10.00** | TÜİK Aralık 2026 TÜFE | Eskiden 3 Ocak yazıyordu; 3 Ocak 2027 Pazar. 2027 takvimine ulaşılamadı (turkiye.gov.tr takvim sayfası boş döndü, tuik.gov.tr yanıt vermedi, 5 Aralık 2026). Geçmiş örnek: 3 Ocak 2021 Pazar → Aralık 2020 TÜFE 4 Ocak 2021 Pzt açıklandı ([Medyascope](https://medyascope.tv/2021/01/04/turkiye-2020-yilini-tuketici-fiyatlarinda-yuzde-1460-enflasyon-ile-kapadi/)); 3 Ocak 2026 Cmt → Aralık 2025 TÜFE 5 Ocak 2026 Pzt ([Habertürk](https://www.haberturk.com/tuik-2025-aralik-enflasyonunu-ne-zaman-aciklayacak-enflasyon-beklentisi-ne-yonde-tefe-tufe-ne-olur-3848927)). **TÜİK takviminden teyit edilmeli** |
+| Aralık TÜFE'den sonraki günler | HMB Ocak 2027 Mali ve Sosyal Haklar Genelgesi (katsayılar, kıdem tavanı) | **Kontrol edilmeli** |
 | Ocak başı | SGK tavan/taban genelgesi, emekli aylık artışları | **Kontrol edilmeli** |
 | 15 Ocak 2027 | Ocak maaşı (yeni katsayılarla) | Takvimden teyit |
 

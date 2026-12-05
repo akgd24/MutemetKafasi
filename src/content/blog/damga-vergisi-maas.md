@@ -2,6 +2,7 @@
 title: "Maaşınızdaki Damga Vergisi: Küçük Kalem, Büyük Merak"
 description: "Bordrodaki damga vergisi nedir, nasıl hesaplanır, hangi ödemelerden kesilir? Asgari ücret istisnasının damga vergisine etkisi."
 date: 2026-12-01T15:00:00Z
+updated: 2026-12-05
 tags: ["Vergi", "Maaş", "Bordro"]
 category: "Maaş ve Bütçe"
 ---
@@ -36,8 +37,8 @@ Maaş, ücret ve benzeri ödemelerde damga vergisi, **brüt ödeme tutarı** üz
 ### Örnek
 
 - Brüt maaş: 40.000 TL → Damga vergisi: 303,60 TL
-- Asgari ücret (brüt, örnek): 25.000 TL → İstisna: 25.000 × 0,00759 = 189,75 TL
-- **Kesilecek damga vergisi:** 303,60 − 189,75 = **113,85 TL**
+- Asgari ücret (brüt, 2026): 33.030 TL → İstisna: 33.030 × 0,00759 = 250,70 TL
+- **Kesilecek damga vergisi:** 303,60 − 250,70 = **52,90 TL**
 
 Bu konuyu [asgari ücret istisnası yazısında](/blog/asgari-ucret-istisnasi-memur) ayrıntılı anlattım.
 
