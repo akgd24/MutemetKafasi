@@ -77,12 +77,27 @@ Hiç yazar yokken Köşe Yazarları sayfası "yakında" durumunda görünür; il
 
 > Not: Dosya adı yalnızca sayıdan oluşmasın (`2.md` gibi) — blog sayfalama adresleriyle çakışır.
 
+## Görseller ve güncel rakamlar
+
+| Ne? | Nerede? |
+|---|---|
+| Güncel rakamlar (katsayılar, enflasyon, asgari ücret) | `src/data/guncel.ts` — ana sayfa paneli, zam hesaplayıcı ve enflasyon grafikleri buradan okur |
+| Kategori renkleri ve simgeleri | `src/site.config.ts` → `CATEGORIES` (`color`, `colorDark`, `icon`) |
+| Yazar fotoğrafı | `public/images/` altına kare bir fotoğraf koy, `src/site.config.ts` → `authorPhoto` alanına yolunu yaz |
+| Logo dosyaları | `public/logo/` |
+| Yazı içi şemalar | `node scripts/gorseller.mjs` → `public/images/gorseller/` |
+
+**Paylaşım görselleri** kendiliğinden üretilir: her yazı ve haber için `/og/...png` (WhatsApp, X, LinkedIn önizlemesi)
+ve `/kart/...png` (Instagram için kare). Yazı sayfasındaki "Instagram görseli ↓" bağlantısıyla indirilebilir.
+Bir yazıya `cover:` verilirse önizlemede o kullanılır.
+
 ## Özellikler
 - Blog (sayfalama, okuma süresi, önceki/sonraki yazı, paylaşım butonları)
 - Haberler (kategori filtresi, kaynak bağlantısı)
 - Etiketler, site içi arama, RSS, sitemap, SEO/Open Graph etiketleri
 - Açık/koyu tema, mobil uyumlu menü
 - Taslak (draft) desteği, iletişim formu
+- Uzun yazılarda içindekiler listesi ve okuma ilerleme çubuğu
 
 ## Yayına alma (Netlify — ücretsiz)
 1. https://app.netlify.com → GitHub ile giriş yap.

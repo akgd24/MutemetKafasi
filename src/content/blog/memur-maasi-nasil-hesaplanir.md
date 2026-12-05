@@ -27,6 +27,8 @@ Memur maaşındaki kalemlerin çoğu iki sayının çarpımıdır:
 
 Temmuz 2026'daki artış **%13,52**. Bu oran, %7'lik toplu sözleşme zammı ile %6,09'luk enflasyon farkının birleşiminden geliyor (1,07 × 1,0609 ≈ 1,1352). Üç katsayının da aynı oranda arttığını tablodan kontrol edebilirsin.
 
+![Hangi maaş kaleminin hangi katsayıyla çarpıldığını gösteren şema: aylık katsayı 1,575512; taban aylık katsayısı 25,794915; yan ödeme katsayısı 0,499649](/images/gorseller/maas-katsayilari.svg)
+
 ## Maaşı oluşturan kalemler
 
 ### 1. Gösterge aylığı

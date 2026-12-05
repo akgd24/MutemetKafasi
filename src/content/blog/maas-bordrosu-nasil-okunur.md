@@ -10,6 +10,8 @@ Her ay maaşınız yattığında telefonunuza bir bildirim düşer ve çoğumuz 
 
 Bu yazıda bir memur maaş bordrosunu üç bölüme ayırarak okuyacağız: **kimlik bilgileri, ödemeler ve kesintiler.**
 
+![Memur maaş bordrosunun dört bölümü: kimlik ve kadro bilgileri, ödemeler, kesintiler ve net ödenen](/images/gorseller/bordro-bolumleri.svg)
+
 ## 1. Bordronun üst kısmı: Kimlik ve kadro bilgileri
 
 Bordronun en üstünde genellikle şunlar yer alır:

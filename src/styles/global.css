@@ -109,3 +109,5 @@ input, textarea {
 [data-theme='dark'] [style*="--cc"] { --k: var(--cc-d); --k-soft: color-mix(in srgb, var(--cc-d) 16%, transparent); }
 .tag[style*="--cc"] { background: var(--k-soft); color: var(--k); }
 .prose h2, .prose h3 { scroll-margin-top: 130px; }
+.prose img[src*="/gorseller/"] { display: block; width: 100%; margin: 1.8em 0; border-radius: 14px; }
+.prose img[src*="/gorseller/"] { cursor: zoom-in; }

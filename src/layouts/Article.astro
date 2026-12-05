@@ -64,6 +64,11 @@ const ogImage = p.cover ?? `/og/${cardPath}.png`;
   </article>
 </Base>
 <script>
+  // Yazı içi şemalar: dokununca/tıklayınca tam boyutta açılır (mobilde küçük kalmasın)
+  document.querySelectorAll<HTMLImageElement>('.prose img[src*="/gorseller/"]').forEach((img) => {
+    img.title = 'Büyütmek için tıklayın';
+    img.addEventListener('click', () => open(img.src, '_blank'));
+  });
   // Okuma ilerleme çubuğu: yazı gövdesinin ne kadarının okunduğu
   const bar = document.getElementById('progress-bar');
   const body = document.querySelector<HTMLElement>('.art .prose');
