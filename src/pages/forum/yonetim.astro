@@ -4,6 +4,9 @@ import ForumLayout from '../../components/ForumLayout.astro';
 <ForumLayout title="Forum yönetimi" aktif="yonetim" noindex>
   <h1>Bildirimler</h1>
   <div id="yonetim"><p class="f-yukleniyor">Yükleniyor…</p></div>
+  <h2 class="y-h2">Evrak Yağmuru skorları</h2>
+  <p class="muted">Son 50 skor. Uygunsuz adları gizleyebilirsiniz; gizlenen skor genel sıralamadan çıkar.</p>
+  <div id="skorlar"></div>
 </ForumLayout>
 
 <script>
@@ -13,6 +16,7 @@ import ForumLayout from '../../components/ForumLayout.astro';
   async function ciz() {
     const u = await ben();
     if (!u?.is_admin) { kok.innerHTML = '<p class="f-hata">Bu sayfa yalnızca yöneticiler içindir.</p>'; return; }
+    skorlar();
     const { data, error } = await sb().from('reports')
       .select('id,sebep,created_at,topic_id,reply_id,profiles(rumuz),topics(baslik,hidden),replies(icerik,topic_id,hidden)')
       .eq('cozuldu', false).order('created_at', { ascending: false }).limit(100);
@@ -32,6 +36,21 @@ import ForumLayout from '../../components/ForumLayout.astro';
         </div></li>`;
     }).join('')}</ol>`;
   }
+  const sk = document.getElementById('skorlar')!;
+  async function skorlar() {
+    const { data, error } = await sb().from('evrak_skorlar').select('id,ad,puan,mod,created_at,hidden').order('created_at', { ascending: false }).limit(50);
+    if (error) { sk.innerHTML = `<p class="f-hata">${esc(hata(error))}</p>`; return; }
+    if (!data?.length) { sk.innerHTML = '<p class="muted">Henüz skor yok.</p>'; return; }
+    sk.innerHTML = `<table class="y-tablo"><tbody>${data.map((r: any) => `<tr class="${r.hidden ? 'gizli' : ''}"><td>${esc(r.ad)}</td><td>${r.puan}</td><td>${esc(r.mod)}</td><td>${zaman(r.created_at)}</td>
+      <td><button class="f-link" data-skor="${r.id}" data-gizli="${!r.hidden}">${r.hidden ? 'Göster' : 'Gizle'}</button></td></tr>`).join('')}</tbody></table>`;
+  }
+  sk.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-skor]');
+    if (!b) return;
+    const r = await sb().rpc('yonet_skor_gizle', { kayit: Number(b.dataset.skor), gizli: b.dataset.gizli === 'true' });
+    if (r.error) return alert(hata(r.error));
+    skorlar();
+  });
   kok.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
     if (!b) return;
@@ -49,5 +68,8 @@ import ForumLayout from '../../components/ForumLayout.astro';
 </script>
 <style is:global>
   .y-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .y-h2 { margin-top: 36px; }
+  .y-tablo { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .y-tablo td { padding: 8px 6px; border-bottom: 1px solid var(--border); }
   .y-liste p { margin: 6px 0; overflow-wrap: anywhere; }
 </style>

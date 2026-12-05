@@ -172,4 +172,6 @@ Forum, üyelik ve veritabanı için ücretsiz **Supabase** hizmetini kullanır. 
 6. **Project Settings → API** sayfasındaki *Project URL* ve *anon public* anahtarını `src/site.config.ts` → `FORUM` alanına yazın.
 7. Siteye kendi rumuzunuzla üye olun, ardından SQL Editor'da: `update public.profiles set is_admin = true where rumuz = 'RUMUZUNUZ';` — artık konu/cevap gizleyebilir, üye engelleyebilir ve `/forum/yonetim` sayfasında bildirimleri görebilirsiniz.
 
+Aynı kurulum **Evrak Yağmuru** oyununun herkese açık genel sıralamasını da açar: oyuncular hafta sonunda adlarını yazar, ilk 10 oyunun başında ve sonunda görünür; kendi sırası (ör. "42 oyuncu arasında 7.") ayrıca yazılır. Uygunsuz adları `/forum/yonetim` sayfasından gizleyebilirsiniz. Supabase ayarı yokken oyun eskisi gibi yalnızca o tarayıcıdaki rekorları gösterir.
+
 Güvenlik: anon anahtar herkese açık olacak şekilde tasarlanmıştır; kimin neyi okuyup yazabileceğini `forum.sql`'deki erişim kuralları (RLS) belirler. **service_role** anahtarını asla siteye yazmayın.

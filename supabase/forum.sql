@@ -207,6 +207,62 @@ revoke update on public.profiles, public.topics, public.replies, public.reports 
 revoke execute on function public.yonet_gizle(text, bigint, boolean), public.yonet_engelle(uuid, boolean),
   public.yonet_bildirim_kapat(bigint), public.cozum_isaretle(bigint, bigint) from anon;
 
+-- ───────────────────────── Evrak Yağmuru: genel skor tablosu ─────────────────────────
+-- Oyuncular üye olmadan adlarını yazar; skorlar herkese açık listelenir.
+create table if not exists public.evrak_skorlar (
+  id bigint generated always as identity primary key,
+  ad text not null check (char_length(ad) between 2 and 14 and ad ~ '^[A-Za-z0-9ÇĞİÖŞÜçğıöşü _.-]+$'),
+  puan integer not null check (puan between 1 and 30000),
+  mod text not null check (mod in ('normal', 'zor', 'ikramiye')),
+  gunler integer[] not null,
+  created_at timestamptz not null default now(),
+  ip_hash text,
+  hidden boolean not null default false
+);
+create index if not exists evrak_puan_idx on public.evrak_skorlar (puan desc) where not hidden;
+alter table public.evrak_skorlar enable row level security;
+drop policy if exists "skorlar herkese açık" on public.evrak_skorlar;
+create policy "skorlar herkese açık" on public.evrak_skorlar for select using (not hidden or public.is_admin());
+-- Kimlik izi (ip_hash) dışarıya kapalı; kayıt yalnızca aşağıdaki fonksiyonla yapılır.
+revoke all on public.evrak_skorlar from anon, authenticated;
+grant select (id, ad, puan, mod, created_at, hidden) on public.evrak_skorlar to anon, authenticated;
+
+create or replace function public.evrak_skor_kaydet(p_ad text, p_puan integer, p_mod text, p_gunler integer[])
+returns json language plpgsql security definer set search_path = public as $$
+declare
+  limitler integer[] := array[70, 80, 85, 90, 110];   -- günlerin saniye cinsinden süresi
+  h json; ip text; iz text; yeni bigint; i integer;
+begin
+  p_ad := btrim(regexp_replace(coalesce(p_ad, ''), '\s+', ' ', 'g'));
+  if p_gunler is null or array_length(p_gunler, 1) is null or array_length(p_gunler, 1) > 5 then raise exception 'Geçersiz skor.'; end if;
+  if (select sum(x) from unnest(p_gunler) x) <> p_puan then raise exception 'Geçersiz skor.'; end if;
+  for i in 1 .. array_length(p_gunler, 1) loop
+    if p_gunler[i] < 0 or p_gunler[i] > limitler[i] * 45 then raise exception 'Geçersiz skor.'; end if;
+  end loop;
+  begin h := current_setting('request.headers', true)::json; exception when others then h := null; end;
+  ip := coalesce(h ->> 'cf-connecting-ip', split_part(h ->> 'x-forwarded-for', ',', 1));
+  if ip is not null and ip <> '' then
+    iz := md5('evrak-yagmuru:' || btrim(ip));
+    if (select count(*) from public.evrak_skorlar where ip_hash = iz and created_at > now() - interval '1 hour') >= 10 then
+      raise exception 'Çok fazla skor gönderildi, biraz sonra tekrar deneyin.';
+    end if;
+  end if;
+  insert into public.evrak_skorlar (ad, puan, mod, gunler, ip_hash) values (p_ad, p_puan, p_mod, p_gunler, iz) returning id into yeni;
+  return json_build_object('id', yeni,
+    'sira', (select count(*) + 1 from public.evrak_skorlar where not hidden and puan > p_puan),
+    'toplam', (select count(*) from public.evrak_skorlar where not hidden));
+end $$;
+grant execute on function public.evrak_skor_kaydet(text, integer, text, integer[]) to anon, authenticated;
+
+-- Yönetici: uygunsuz adlı skoru gizle
+create or replace function public.yonet_skor_gizle(kayit bigint, gizli boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Yetkiniz yok.'; end if;
+  update public.evrak_skorlar set hidden = gizli where id = kayit;
+end $$;
+revoke execute on function public.yonet_skor_gizle(bigint, boolean) from anon;
+
 -- ───────────────────────── Kendinizi yönetici yapın ─────────────────────────
 -- Siteye kendi rumuzunuzla üye olduktan sonra şunu bir kez çalıştırın (RUMUZUNUZ yerine kendi rumuzunuz):
 --   update public.profiles set is_admin = true where rumuz = 'RUMUZUNUZ';
