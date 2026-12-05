@@ -15,7 +15,7 @@ Kapsam önceliği (patronun yürüttüğü işler): 1) memur aylık bordrosu ve 
 
 ## 2. Kilometre taşları
 
-Takvim mantığı: Ocak'ta rakamlar parça parça açıklanır (vergi dilimleri ve asgari ücret Aralık sonu, Aralık enflasyonu 3 Ocak 2027, katsayı genelgesi 3 Ocak sonrası; tarihler `GUNCELLEME-OCAK-2027.md` kaynaklı, **kontrol edilmeli**). Bu yüzden ilk taş "rakam gelince sadece veri girilsin, kod değişmesin" ilkesi üzerine kurulu.
+Takvim mantığı: Ocak'ta rakamlar parça parça açıklanır (vergi dilimleri ve asgari ücret Aralık sonu, Aralık enflasyonu 4 Ocak 2027, katsayı genelgesi 4 Ocak sonrası; tarihler `GUNCELLEME-OCAK-2027.md` kaynaklı, **kontrol edilmeli**). Bu yüzden ilk taş "rakam gelince sadece veri girilsin, kod değişmesin" ilkesi üzerine kurulu.
 
 > Ön koşul: Kod deposu en geç **18 Aralık 2026**'ya kadar birime açılmazsa M1'in kod kısmı Ocak'ın ilk haftasına sıkışır. Depo gelmezse M1 "parametre tablosu + test seti + elle hesap çizelgesi" olarak teslim edilir.
 
@@ -160,7 +160,7 @@ Bunlar dil ve platformdan bağımsızdır; teknoloji kararı ne olursa olsun uyg
 
 ## 7. Kontrol edilmesi gerekenler
 
-- Açıklanma tarihleri (vergi dilimleri, asgari ücret, Aralık enflasyonu 3 Ocak 2027, katsayı genelgesi): `GUNCELLEME-OCAK-2027.md` kaynaklı beklenen tarihler; Resmî Gazete, TÜİK ve Hazine ve Maliye Bakanlığı duyurularından teyit edilmeli.
+- Açıklanma tarihleri (vergi dilimleri, asgari ücret, Aralık enflasyonu 4 Ocak 2027, katsayı genelgesi): `GUNCELLEME-OCAK-2027.md` kaynaklı beklenen tarihler; Resmî Gazete, TÜİK ve Hazine ve Maliye Bakanlığı duyurularından teyit edilmeli.
 - `src/data/memur.ts` içindeki 2026 parametreleri (katsayılar, vergi dilimleri, asgari ücret 33.030 TL, aile yardımı göstergeleri, prim oranları): Can'ın test beklenen sonuçlarında kullanılmadan önce ilgili genelge ve tebliğle teyit edilmeli.
 - Denetim yolluğu ve iç denetçi ödemeleri dayanakları (6245, 5018 ve ilgili düzenlemeler): bu belgede yalnızca olası dayanak olarak anıldı, doğrulanmadı.
 - Yuvarlama kuralı (kalem bazında mı toplamda mı, kuruş yuvarlaması) mevzuata ve fiilî bordro uygulamasına göre teyit edilmeli.

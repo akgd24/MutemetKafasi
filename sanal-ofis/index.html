@@ -69,9 +69,9 @@ button:focus-visible{outline:3px solid #2f5bff;outline-offset:2px}
 <header class="band top">
   <div>
     <h1>MutemetKafası Sanal Ofis</h1>
-    <p>Altı birim, on beş sanal çalışan. Ofisi sürükleyip çevir, bir çalışana tıkla: ne iş yaptığını ve ona nasıl görev vereceğini gör.</p>
+    <p>Sekiz birim, on dokuz sanal çalışan. Ofisi sürükleyip çevir, bir çalışana tıkla: ne iş yaptığını ve ona nasıl görev vereceğini gör.</p>
   </div>
-  <div class="stats"><div><b>15</b><span>çalışan</span></div><div><b>6</b><span>birim</span></div><div><b>1</b><span>patron: sen</span></div></div>
+  <div class="stats"><div><b>19</b><span>çalışan</span></div><div><b>8</b><span>birim</span></div><div><b>1</b><span>patron: sen</span></div></div>
 </header>
 
 <section class="band main">
@@ -96,7 +96,7 @@ button:focus-visible{outline:3px solid #2f5bff;outline-offset:2px}
   <h2>Ofis nasıl çalışır</h2>
   <div class="how">
     <div><h3>1. Sen patronsun</h3><p>İşi bana yazarsın: "Derya'ya söyle, bu haftanın planını çıkarsın." Kimin yapacağını sen seçebilirsin ya da müdüre bırakırsın.</p></div>
-    <div><h3>2. Müdür dağıtır</h3><p>Derya işi birimlere böler, kimin ne zaman teslim edeceğini yazar. CEO Selim öncelikleri ve yönü belirler.</p></div>
+    <div><h3>2. Müdür dağıtır</h3><p>Derya işi birimlere böler, kimin ne zaman teslim edeceğini yazar. CEO Selim öncelikleri ve yönü belirler. Güvenlik birimi her sabah kendiliğinden tarama yapar.</p></div>
     <div><h3>3. Çalışan üretir</h3><p>Her çalışan depoda tanımlı bir Claude ajanıdır. Taslak, metin, kod, ses işi hazırlar; teslimi sana gelir.</p></div>
     <div><h3>4. Son söz sende</h3><p>Hiçbir şey sen onaylamadan yayına girmez, paylaşılmaz ya da gönderilmez.</p></div>
   </div>
@@ -112,7 +112,9 @@ const B={
   v2:{ad:'MutemetV2 birimi',c:'#2f5bff',x:12,z:-8,w:12,d:8,t:'Mutemetlerin programı MutemetV2.'},
   ice:{ad:'İçerik stüdyosu',c:'#ff2e7e',x:-13,z:6,w:10,d:10,t:'Instagram, Shorts ve uzun video.'},
   fik:{ad:'Yaratıcı masa',c:'#f2b400',x:0,z:6,w:8,d:10,t:'Metin, fikir ve senaryo.'},
-  ses:{ad:'Ses stüdyosu',c:'#7a3cff',x:12,z:6,w:12,d:10,t:'Rap sözü, kayıt, mix ve mastering.'}
+  ses:{ad:'Ses stüdyosu',c:'#7a3cff',x:12,z:6,w:12,d:10,t:'Rap sözü, kayıt, mix ve mastering.'},
+  pz:{ad:'Reklam ve pazarlama',c:'#00a3c4',x:-9,z:18.5,w:16,d:8,t:'Site ve MutemetV2 için tanıtım, reklam ve büyüme.'},
+  gv:{ad:'Güvenlik birimi',c:'#56636f',x:10,z:18.5,w:14,d:8,t:'Her gün tarama: kod, site ve kişisel veri güvenliği.'}
 };
 const P=[
   {id:'ceo',ad:'Selim Aksoy',rol:'CEO',b:'yon',a:'ceo',s:[-2.5,-1.5,0],is:['Ofisin yönünü ve 3 aylık hedefleri belirler','Hangi işin önce yapılacağına karar verir','Birimlerin sonuçlarını değerlendirir, sana özet sunar'],o:"Selim'e söyle: Önümüzdeki 3 ay için ofisin öncelik listesini çıkarsın."},
@@ -129,7 +131,11 @@ const P=[
   {id:'sn',ad:'Onur Polat',rol:'Senarist ve hikâye anlatıcı',b:'fik',a:'senarist',ang:4.19,is:['Fikirleri hikâyeye ve senaryoya döker','Karakter ve örnek olay kurgular','Video ekibine çekim metni verir'],o:"Onur'a söyle: Bir mutemetin ay sonu telaşını anlatan kısa bir hikâye yazsın."},
   {id:'rap',ad:'Baran Tekin',rol:'Rap söz yazarı',b:'ses',a:'rap-soz-yazari',s:[-3.5,1.6,Math.PI/2],is:['Rap sözü, nakarat ve kafiye düzeni yazar','Ritme göre hece ve vurgu ayarlar','Konuya göre ton ve akış önerir'],o:"Baran'a söyle: Maaş günü temalı 16 barlık bir verse ve nakarat yazsın."},
   {id:'mix',ad:'Deniz Kurt',rol:'Mix ve mastering mühendisi',b:'ses',a:'mix-mastering',s:[1,-1.8,0],is:['Kayıtların mix zincirini kurar ve önerir','Ses seviyesi ve tını ayarlarını yapar','Platforma uygun mastering hedefi belirler'],o:"Deniz'e söyle: Yüklediğim parçayı -14 LUFS hedefiyle masterlasın."},
-  {id:'sd',ad:'Ece Güneş',rol:'Ses kaydı düzenleme',b:'ses',a:'ses-duzenleme',s:[4.2,-1.8,0],is:['Kayıtları keser, birleştirir, temizler','Gürültü, nefes ve boşlukları ayıklar','Dosyaları doğru biçime çevirir'],o:"Ece'ye söyle: Bu ses kaydındaki boşlukları kesip gürültüyü azaltsın."}
+  {id:'sd',ad:'Ece Güneş',rol:'Ses kaydı düzenleme',b:'ses',a:'ses-duzenleme',s:[4.2,-1.8,0],is:['Kayıtları keser, birleştirir, temizler','Gürültü, nefes ve boşlukları ayıklar','Dosyaları doğru biçime çevirir'],o:"Ece'ye söyle: Bu ses kaydındaki boşlukları kesip gürültüyü azaltsın."},
+  {id:'pzs',ad:'Tolga Ateş',rol:'Pazarlama stratejisti',b:'pz',a:'pazarlama-stratejisti',s:[-3,-1,0],is:['Site ve MutemetV2 için hedef kitle ve konumlandırma','Arama motoru görünürlüğü ve büyüme planı','MutemetV2 tanıtım ve lansman stratejisi'],o:"Tolga'ya söyle: MutemetKafası için 3 aylık büyüme planı çıkarsın."},
+  {id:'pzr',ad:'Gizem Yalçın',rol:'Reklam ve kampanya uzmanı',b:'pz',a:'reklam-kampanya',s:[3,-1,0],is:['Kampanya planı ve bütçe önerisi','Google, Instagram ve YouTube reklam taslakları','MutemetV2 tanıtım metni ve e-posta bülteni'],o:"Gizem'e söyle: Ocak zammı içeriği için bir reklam kampanyası taslağı hazırlasın."},
+  {id:'gvs',ad:'Kaan Yılmaz',rol:'Siber güvenlik uzmanı',b:'gv',a:'siber-guvenlik',s:[-2.5,-1,0],is:['Bağımlılık açıklarını ve gizli bilgi sızıntısını tarar','Site yayın ayarlarını ve güvenlik başlıklarını denetler','Bulguları önem sırasıyla raporlar'],o:"Kaan'a söyle: Sitenin güvenlik taramasını şimdi yapsın."},
+  {id:'gvv',ad:'Seda Yurt',rol:'Veri koruma ve KVKK uzmanı',b:'gv',a:'veri-koruma',s:[2.5,-1,0],is:['Sitede ve dosyalarda kişisel veri olmadığını denetler','KVKK aydınlatma ve çerez metinlerini hazırlar','MutemetV2 için veri güvenliği kuralları önerir'],o:"Seda'ya söyle: MutemetV2 için veri güvenliği politikası taslağı hazırlasın."}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -174,10 +180,10 @@ const M=c=>new T.MeshStandardMaterial({color:c,roughness:.75});
 const box=(w,h,d,m,x,y,z,g)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(g||scene).add(o);return o};
 const cyl=(r1,r2,h,m,x,y,z,g,n)=>{const o=new T.Mesh(new T.CylinderGeometry(r1,r2,h,n||20),m);o.position.set(x,y,z);o.castShadow=true;(g||scene).add(o);return o};
 const mFloor=M('#eef1f4'),mWall=M('#ffffff'),mWood=M('#d9c3a0'),mDark=M('#2b2f36'),mChair=M('#3b414a');
-const floor=box(42,.4,30,mFloor,0,-.2,-1);floor.castShadow=false;
+const floor=box(42,.4,40,mFloor,0,-.2,4);floor.castShadow=false;
 const glass=new T.MeshStandardMaterial({color:0xbfe3ff,transparent:true,opacity:.28,roughness:.1});
 /* outer walls */
-box(42,3.2,.3,mWall,0,1.6,-16);box(.3,3.2,30,mWall,-21,1.6,-1);
+box(42,3.2,.3,mWall,0,1.6,-16);box(.3,3.2,40,mWall,-21,1.6,4);
 /* department rugs, partitions */
 const deptMat={};
 for(const [k,b] of Object.entries(B)){
@@ -186,7 +192,7 @@ for(const [k,b] of Object.entries(B)){
   const r=box(b.w-.6,.04,b.d-.6,rug,b.x,.02,b.z);r.castShadow=false;
   box(b.w-.6,.12,.12,deptMat[k],b.x,.06,b.z-b.d/2+.36);
 }
-box(.15,1.4,7.4,glass,-8,.7,-8);box(.15,1.4,7.4,glass,4.2,.7,-8);box(.15,1.4,9,glass,-8,.7,6);box(.15,1.4,9,glass,4.2,.7,6);
+box(.15,1.4,7.4,glass,-8,.7,-8);box(.15,1.4,7.4,glass,4.2,.7,-8);box(.15,1.4,9,glass,-8,.7,6);box(.15,1.4,9,glass,4.2,.7,6);box(.15,1.4,7.4,glass,1.5,.7,18.5);
 /* plants */
 const mLeaf=M('#2e9d57'),mPot=M('#c9ced6');
 [[-20,-15],[20,-15],[-20,10.5],[5.5,-1.2],[-6.5,-1.2]].forEach(([x,z])=>{cyl(.45,.35,.7,mPot,x,.35,z);const l=new T.Mesh(new T.IcosahedronGeometry(.8,0),mLeaf);l.position.set(x,1.3,z);l.castShadow=true;scene.add(l)});
@@ -229,6 +235,8 @@ box(3.4,2,.1,mWall,B.fik.x,1.6,B.fik.z-4.4);[['#ff2e7e',-1],['#f2b400',0],['#2f5
 box(3,3,3,glass,B.ses.x-3.5,1.5,B.ses.z+1.6).castShadow=false;
 cyl(.02,.02,1.5,mDark,B.ses.x-2.7,.75,B.ses.z+1.6,null,6);cyl(.1,.1,.25,mDark,B.ses.x-2.7,1.6,B.ses.z+1.6,null,10);
 box(1.4,1.2,.9,mDark,B.ses.x+5.3,.6,B.ses.z+3.4);box(1.4,1.2,.9,mDark,B.ses.x-.3,.6,B.ses.z+3.4);
+[0,1].forEach(i=>{const x=B.gv.x+5.2+i*1.1,z=B.gv.z+2.4;box(.9,2.4,.8,mDark,x,1.2,z);for(let k=0;k<4;k++)box(.5,.06,.02,new T.MeshStandardMaterial({color:'#3cff8f',emissive:'#3cff8f',emissiveIntensity:.8}),x,.5+k*.5,z+.41)});
+box(3.6,2.1,.1,mWall,B.pz.x+4.6,1.6,B.pz.z+3.4);[.5,.9,.7,1.3,1.6].forEach((h,i)=>box(.4,h,.04,deptMat.pz,B.pz.x+3.2+i*.7,.7+h/2,B.pz.z+3.33));
 /* selection ring */
 const ring=new T.Mesh(new T.RingGeometry(.95,1.15,40),new T.MeshBasicMaterial({color:'#ff4a1c',side:T.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.position.y=.06;scene.add(ring);
 
@@ -237,10 +245,10 @@ const zoneTags=Object.entries(B).map(([k,b])=>{const d=document.createElement('d
 const who=document.createElement('div');who.className='tag who';labels.appendChild(who);
 
 /* camera */
-let ang=Math.PI/4,zoom=1,tgt=new T.Vector3(0,0,-1),goal=tgt.clone(),W=1,H=1;
+let ang=Math.PI/4,zoom=1,tgt=new T.Vector3(0,0,3),goal=tgt.clone(),W=1,H=1;
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function place(){
-  const asp=W/H,f=Math.max(24,40/asp)*zoom;
+  const asp=W/H,f=Math.max(30,46/asp)*zoom;
   cam.left=-f*asp/2;cam.right=f*asp/2;cam.top=f/2;cam.bottom=-f/2;cam.updateProjectionMatrix();
   cam.position.set(tgt.x+Math.cos(ang)*40,tgt.y+34,tgt.z+Math.sin(ang)*40);cam.lookAt(tgt);
 }
@@ -267,7 +275,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(1.6,Math.max(.4
 function hitAt(e){const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(pt,cam);const i=rc.intersectObjects(hits)[0];return i&&i.object.userData.id}
 document.getElementById('zin').addEventListener('click',()=>zoom=Math.max(.4,zoom*.8));
 document.getElementById('zout').addEventListener('click',()=>zoom=Math.min(1.6,zoom*1.25));
-document.getElementById('home').addEventListener('click',()=>{zoom=1;ang=Math.PI/4;goal.set(0,0,-1)});
+document.getElementById('home').addEventListener('click',()=>{zoom=1;ang=Math.PI/4;goal.set(0,0,3)});
 
 /* theme */
 const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);

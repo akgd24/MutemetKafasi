@@ -1,6 +1,6 @@
 # MutemetKafası Sanal Ofis
 
-15 hayali çalışandan oluşan sanal ofis. Her çalışan `.claude/agents/` klasöründe tanımlı bir Claude Code ajanıdır.
+19 hayali çalışandan oluşan sanal ofis. Her çalışan `.claude/agents/` klasöründe tanımlı bir Claude Code ajanıdır.
 `index.html` ofisin tıklanabilir 3B görselidir. Tarayıcıda açılır, internet bağlantısı gerekir (Three.js).
 
 ## Kadro
@@ -22,6 +22,10 @@
 | Ses stüdyosu | Baran Tekin, rap söz yazarı | `rap-soz-yazari` |
 | Ses stüdyosu | Deniz Kurt, mix ve mastering | `mix-mastering` |
 | Ses stüdyosu | Ece Güneş, ses kaydı düzenleme | `ses-duzenleme` |
+| Reklam ve pazarlama | Tolga Ateş, pazarlama stratejisti (site ve MutemetV2) | `pazarlama-stratejisti` |
+| Reklam ve pazarlama | Gizem Yalçın, reklam ve kampanya uzmanı | `reklam-kampanya` |
+| Güvenlik birimi | Kaan Yılmaz, siber güvenlik uzmanı | `siber-guvenlik` |
+| Güvenlik birimi | Seda Yurt, veri koruma ve KVKK uzmanı | `veri-koruma` |
 
 ## Nasıl iş verilir
 
@@ -33,6 +37,10 @@ Claude'a doğal dille yaz:
 
 Claude işi ilgili ajana verir ve teslimi sana getirir. Hiçbir şey sen onaylamadan yayınlanmaz ya da paylaşılmaz.
 Müdürün tuttuğu haftalık kayıtlar `sanal-ofis/kayitlar/` klasörüne yazılır.
+
+## Güvenlik birimi sürekli çalışır
+
+Her sabah zamanlanmış bir görev güvenlik taramasını kendiliğinden başlatır (bağımlılık açıkları, gizli bilgi ve kişisel veri sızıntısı, yayın ayarları). Raporlar `sanal-ofis/guvenlik/` klasörüne yazılır.
 
 ## Notlar
 
