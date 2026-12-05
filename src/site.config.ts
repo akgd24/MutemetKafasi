@@ -6,6 +6,9 @@ export const SITE = {
   description: 'MutemetKafası — yazılar, düşünceler ve güncel haberler.',
   lang: 'tr',
   postsPerPage: 6,
+  // Yazar fotoğrafı: kare bir fotoğrafı public/images/ altına koyup yolunu yaz (ör. '/images/abdulkadir.jpg').
+  // Boş kaldıkça Hakkımda sayfasında ve ana sayfada baş harfler (AD) görünür.
+  authorPhoto: '',
   social: {
     github: '',     // Boş bırakılanlar sitede görünmez
     x: '',

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
+import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES } from '../site.config';
 import { TEMPLATES } from '../data/maas-ve-butce';
 import { getPosts, getNews, formatDate } from '../utils';
@@ -153,7 +154,7 @@ const stats = [
     </div>
     <aside class="author card">
       <div class="au-top">
-        <span class="au-avatar" aria-hidden="true">AD</span>
+        <AuthorAvatar size={56} />
         <div>
           <strong>Abdulkadir Değirmenci</strong>
           <span class="muted">Maaş mutemeti</span>
