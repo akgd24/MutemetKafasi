@@ -1,13 +1,12 @@
 {
  "seri": "1/3",
  "baslik": "Enflasyon toplanmaz, çarpılır: %9,49 nereden çıktı?",
- "not": "v2.1: sayaç (say) yok; sayılar son değeriyle ölçek/vurgu ile girer. vuruş (beat) tabanlı. 'ses' seslendirilir (sayılar yazıyla), 'alt' altyazıdır (rakamla). Her vuruşun ilk olayı gecikmesiz (sesle aynı karede) başlar. Olaylardaki 'kelime' = altyazıdaki kelime sırası (0'dan), tahmini kelime zamanına bağlar.",
+ "not": "v2.2: Chatterbox B sesi. Çok kısa vuruşlar (çarpılır / 100 liralık bir şey / 121) bir önceki vuruşla birleştirildi: Chatterbox tek kelimelik metinlerde kararsız. Olaylar kelime indeksleriyle aynı anlara bağlı. Sayaç yok.",
  "rakamlar": [
   "1,10",
   "2/3"
  ],
  "basla": 0.12,
- "bosluk": 0.2,
  "damga": {
   "metin": "EN AZ<br>KESİN DEĞİL"
  },
@@ -24,9 +23,8 @@
   {
    "id": "b1",
    "sahne": "kanca",
-   "ses": "Enflasyonu topluyorsan,",
-   "alt": "Enflasyonu topluyorsan,",
-   "bosluk": 0.12,
+   "ses": "Enflasyonu topluyorsan, zammını yanlış hesaplıyorsun.",
+   "alt": "Enflasyonu topluyorsan, zammını yanlış hesaplıyorsun.",
    "olaylar": [
     {
      "oge": "k-ust",
@@ -51,33 +49,26 @@
      "oge": "k-arti",
      "anim": "parla",
      "gecikme": 0.75
-    }
-   ]
-  },
-  {
-   "id": "b2",
-   "sahne": "kanca",
-   "ses": "zammını yanlış hesaplıyorsun.",
-   "alt": "zammını yanlış hesaplıyorsun.",
-   "olaylar": [
+    },
     {
      "oge": "k-esit",
-     "anim": "olcek"
+     "anim": "olcek",
+     "kelime": 2
     },
     {
      "anim": "damga",
-     "kelime": 1
+     "kelime": 3
     },
     {
      "oge": "k-islem",
      "anim": "soluk",
-     "kelime": 1
+     "kelime": 3
     }
    ],
    "sfx": [
     {
      "tip": "kut",
-     "kelime": 1
+     "kelime": 3
     }
    ]
   },
@@ -86,7 +77,6 @@
    "sahne": "isaret",
    "ses": "Ocak zammının ilk adımı şu:",
    "alt": "Ocak zammının ilk adımı şu:",
-   "bosluk": 0.25,
    "olaylar": [
     {
      "anim": "damga-kose"
@@ -106,9 +96,8 @@
   {
    "id": "b4",
    "sahne": "isaret",
-   "ses": "aylık enflasyonlar toplanmaz,",
-   "alt": "aylık enflasyonlar toplanmaz,",
-   "bosluk": 0.15,
+   "ses": "aylık enflasyonlar toplanmaz, çarpılır.",
+   "alt": "aylık enflasyonlar toplanmaz, çarpılır.",
    "olaylar": [
     {
      "oge": "i-arti",
@@ -123,40 +112,33 @@
      "oge": "i-arti",
      "anim": "soluk",
      "kelime": 2
+    },
+    {
+     "oge": "i-ok",
+     "anim": "gir-sol",
+     "kelime": 3
+    },
+    {
+     "oge": "i-carpi",
+     "anim": "olcek",
+     "kelime": 3,
+     "gecikme": 0.12
+    },
+    {
+     "oge": "i-ust",
+     "anim": "gir",
+     "kelime": 3,
+     "gecikme": 0.2
     }
    ],
    "sfx": [
     {
      "tip": "cizik",
      "kelime": 2
-    }
-   ]
-  },
-  {
-   "id": "b5",
-   "sahne": "isaret",
-   "ses": "çarpılır.",
-   "alt": "çarpılır.",
-   "bosluk": 0.3,
-   "olaylar": [
-    {
-     "oge": "i-ok",
-     "anim": "gir-sol"
     },
-    {
-     "oge": "i-carpi",
-     "anim": "olcek",
-     "gecikme": 0.12
-    },
-    {
-     "oge": "i-ust",
-     "anim": "gir",
-     "gecikme": 0.2
-    }
-   ],
-   "sfx": [
     {
      "tip": "tik",
+     "kelime": 3,
      "gecikme": 0.12
     }
    ]
@@ -164,25 +146,17 @@
   {
    "id": "b6",
    "sahne": "zincir",
-   "ses": "Hayali bir örnek:",
-   "alt": "Hayali bir örnek:",
+   "ses": "Hayali bir örnek: yüz liralık bir şey,",
+   "alt": "Hayali bir örnek: 100 liralık bir şey,",
    "olaylar": [
     {
      "oge": "z-et",
      "anim": "gir"
-    }
-   ]
-  },
-  {
-   "id": "b7",
-   "sahne": "zincir",
-   "ses": "yüz liralık bir şey,",
-   "alt": "100 liralık bir şey,",
-   "bosluk": 0.15,
-   "olaylar": [
+    },
     {
      "oge": "z-100",
-     "anim": "olcek"
+     "anim": "olcek",
+     "kelime": 3
     }
    ]
   },
@@ -213,7 +187,6 @@
    "sahne": "zincir",
    "ses": "İkinci ay yine yüzde on.",
    "alt": "İkinci ay yine %10.",
-   "bosluk": 0.15,
    "olaylar": [
     {
      "oge": "z-ok2",
@@ -229,9 +202,8 @@
   {
    "id": "b10",
    "sahne": "zincir",
-   "ses": "Ama bu sefer, yüz onun yüzde onu eklenir:",
-   "alt": "Ama bu sefer 110'un %10'u eklenir:",
-   "bosluk": 0.15,
+   "ses": "Ama bu sefer, yüz onun yüzde onu eklenir: yüz yirmi bir.",
+   "alt": "Ama bu sefer, 110'un %10'u eklenir: 121.",
    "olaylar": [
     {
      "oge": "z-110",
@@ -241,24 +213,17 @@
      "oge": "z-not",
      "anim": "gir-sol",
      "kelime": 3
-    }
-   ]
-  },
-  {
-   "id": "b11",
-   "sahne": "zincir",
-   "ses": "yüz yirmi bir.",
-   "alt": "121.",
-   "bosluk": 0.3,
-   "olaylar": [
+    },
     {
      "oge": "z-121",
-     "anim": "olcek"
+     "anim": "olcek",
+     "kelime": 6
     }
    ],
    "sfx": [
     {
-     "tip": "tik"
+     "tip": "tik",
+     "kelime": 6
     }
    ]
   },
@@ -300,7 +265,6 @@
    "sahne": "karsilastir",
    "ses": "Gerçekte, yüzde yirmi bir.",
    "alt": "Gerçekte %21.",
-   "bosluk": 0.3,
    "olaylar": [
     {
      "oge": "c-s2",
@@ -334,7 +298,6 @@
    "sahne": "aylar",
    "ses": "Temmuzdan kasıma, beş ayı",
    "alt": "Temmuzdan kasıma 5 ayı",
-   "bosluk": 0.12,
    "olaylar": [
     {
      "oge": "a-et",
@@ -372,7 +335,6 @@
    "sahne": "aylar",
    "ses": "böyle üst üste çarpınca:",
    "alt": "böyle üst üste çarpınca:",
-   "bosluk": 0.15,
    "olaylar": [
     {
      "oge": "a-x1",
@@ -400,7 +362,6 @@
    "sahne": "aylar",
    "ses": "yüzde dokuz virgül kırk dokuz.",
    "alt": "%9,49.",
-   "bosluk": 0.25,
    "olaylar": [
     {
      "oge": "a-949",
@@ -418,7 +379,6 @@
    "sahne": "aylar",
    "ses": "Bütün zam hesabının temel taşı bu sayı.",
    "alt": "Bütün zam hesabının temel taşı bu sayı.",
-   "bosluk": 0.25,
    "olaylar": [
     {
      "oge": "a-cz",
@@ -436,7 +396,6 @@
    "sahne": "aylar",
    "ses": "Aralık da eklenince, bu sayı büyüyecek.",
    "alt": "Aralık da eklenince bu sayı büyüyecek.",
-   "bosluk": 0.3,
    "olaylar": [
     {
      "oge": "a-6",
@@ -459,7 +418,6 @@
    "sahne": "siradaki",
    "ses": "Sonraki bölümde: yüzde yediyi aşan kısım.",
    "alt": "Sonraki bölümde: %7'yi aşan kısım.",
-   "bosluk": 0.35,
    "olaylar": [
     {
      "oge": "s-et",

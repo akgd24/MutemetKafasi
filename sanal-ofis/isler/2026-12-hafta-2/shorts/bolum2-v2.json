@@ -9,7 +9,6 @@
   "3/3"
  ],
  "basla": 0.12,
- "bosluk": 0.2,
  "damga": {
   "metin": "EN AZ<br>KESİN DEĞİL",
   "y": 1160
@@ -54,8 +53,7 @@
      "anim": "olcek",
      "kelime": 3
     }
-   ],
-   "bosluk": 0.15
+   ]
   },
   {
    "id": "b2",
@@ -92,8 +90,7 @@
      "tip": "kut",
      "kelime": 3
     }
-   ],
-   "bosluk": 0.25
+   ]
   },
   {
    "id": "b3",
@@ -130,8 +127,7 @@
      "tip": "tik",
      "kelime": 4
     }
-   ],
-   "bosluk": 0.15
+   ]
   },
   {
    "id": "b4",
@@ -159,8 +155,7 @@
      "tip": "tik",
      "kelime": 4
     }
-   ],
-   "bosluk": 0.2
+   ]
   },
   {
    "id": "b5",
@@ -187,8 +182,7 @@
     {
      "tip": "tik"
     }
-   ],
-   "bosluk": 0.25
+   ]
   },
   {
    "id": "b6",
@@ -235,8 +229,7 @@
      "tip": "tik",
      "kelime": 4
     }
-   ],
-   "bosluk": 0.2
+   ]
   },
   {
    "id": "b7",
@@ -263,8 +256,7 @@
      "anim": "gir",
      "kelime": 5
     }
-   ],
-   "bosluk": 0.15
+   ]
   },
   {
    "id": "b8",
@@ -287,8 +279,7 @@
      "tip": "ding",
      "kelime": 1
     }
-   ],
-   "bosluk": 0.3
+   ]
   },
   {
    "id": "b9",
@@ -336,8 +327,7 @@
      "tip": "tik",
      "kelime": 3
     }
-   ],
-   "bosluk": 0.15
+   ]
   },
   {
    "id": "b10",
@@ -371,8 +361,7 @@
      "tip": "tik",
      "kelime": 6
     }
-   ],
-   "bosluk": 0.2
+   ]
   },
   {
    "id": "b11",
@@ -394,8 +383,7 @@
      "anim": "buyu",
      "kelime": 5
     }
-   ],
-   "bosluk": 0.3
+   ]
   },
   {
    "id": "b12",
@@ -422,8 +410,7 @@
      "anim": "gir",
      "kelime": 5
     }
-   ],
-   "bosluk": 0.35
+   ]
   },
   {
    "id": "kapanis",

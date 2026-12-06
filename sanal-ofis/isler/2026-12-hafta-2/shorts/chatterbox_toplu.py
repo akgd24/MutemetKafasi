@@ -8,10 +8,11 @@
 #
 # Kalite denetimi (Chatterbox bazen kelime atlar, tekrar eder, sona anlamsız ses ya da nefes ekler):
 #   - STT: faster-whisper (small, CPU, int8) ile vuruş yazıya dökülür, metinle karşılaştırılır
-#     (rakamlar yazıya çevrilir, noktalama atılır). Harf benzerliği < 0,88 ya da kelime hatası > %25 ise şüpheli.
-#   - Konuşma süresi / hece oranı: partinin medyanına göre %75–%128 dışındaysa şüpheli.
+#     (rakamlar yazıya çevrilir, kesme işareti ve noktalama atılır). Harf benzerliği < 0,90 ya da kelime hatası > %50 ise
+#     şüpheli (Whisper'ın Türkçe ek/boşluk hataları yüzünden asıl ölçü harf benzerliğidir).
+#   - Konuşma süresi / hece oranı: STT'si temiz adayların medyanına göre %72–%132 (8 heceden kısa metinde %150) dışındaysa şüpheli.
 #   - Kuyruk: sonda >= 0,35 sn boşluktan sonra gelen kısa (< 0,5 sn) parça. Seçilen adayda varsa kırpılır.
-#   - Chatterbox'ın hizalama denetçisi tekrar (repetition) bildirirse şüpheli.
+#   - Chatterbox'ın hizalama denetçisi tekrar (repetition) bildirirse ve STT benzerliği 0,95'in altındaysa şüpheli.
 #   Şüpheli vuruş seed 2, 3, 4 ile yeniden üretilir (en fazla 4 aday); ilk temiz aday, yoksa en iyi puanlı seçilir.
 #   Seçilen adayın baş/son sessizliği kırpılır, 18 ms fade-in/out uygulanır. Ölçümler <cikti>.json'a yazılır.
 import os, sys, json, math, logging, hashlib, re, difflib
@@ -113,7 +114,7 @@ def ondalik(d):
     return " ".join("sıfır" if c == "0" else BIR[int(c)] for c in d) if d.startswith("0") else sayi(d)
 def norm(s):
     s = s.replace("İ", "i").replace("I", "ı").lower()
-    s = s.replace("%", " yüzde ")
+    s = re.sub(r"['’`]", "", s).replace("%", " yüzde ")
     s = re.sub(r"(\d+)[,.](\d+)", lambda m: f"{sayi(m.group(1))} virgül {ondalik(m.group(2))}", s)
     s = re.sub(r"\d+", lambda m: sayi(m.group(0)), s)
     s = re.sub(r"[^\wçğıöşü ]+", " ", s)
@@ -139,13 +140,18 @@ def dinle(x, metin):
     return {"yazi": yazi, "benzerlik": round(difflib.SequenceMatcher(None, a.replace(" ", ""), b.replace(" ", "")).ratio(), 3), "wer": round(wer(a, b), 3)}
 
 
+HECE = {}
+
+
 def aday(it, seed):
     x, uyari = ham(it["metin"], seed)
     o = olc(x, it["hece"])
     tekrar = any("alignment_repetition=tensor(True)" in k or "token_repetition=True" in k for k in uyari)
     # STT, kuyruk kırpılmış hal üzerinde (seçilirse yayınlanacak olan bu)
     st = dinle(x[o["bas"]: o["son"]], it["metin"])
-    return {"seed": seed, "x": x, "uyari": uyari, "tekrar": tekrar, "stt": st, **o}
+    a = {"seed": seed, "x": x, "uyari": uyari, "tekrar": tekrar, "stt": st, **o}
+    HECE[id(a)] = it["hece"]
+    return a
 
 
 adaylar = [[aday(it, 1)] for it in isler]
@@ -153,7 +159,12 @@ for i, it in enumerate(isler):
     a = adaylar[i][0]
     print(f"[{i+1}/{len(isler)}] seed1 oran={a['oran']} kuyruk={a['kuyruk']} tekrar={a['tekrar']} stt={a['stt'] and (a['stt']['benzerlik'], a['stt']['wer'], a['stt']['yazi'])}", flush=True)
 
-oranlar = [a[0]["oran"] for a in adaylar if not a[0]["kuyruk"] and not a[0]["tekrar"] and a[0]["oran"] > 0]
+# Medyan: STT'si temiz (benzerlik >= 0,93), kuyruksuz tüm adaylardan (önbellekteki ek seed'ler de sayılır)
+for i, it in enumerate(isler):
+    for seed in SEEDLER[1:]:
+        h = hashlib.sha1(f"{EX}|{CFG}|{TEMP}|{seed}|{it['metin']}".encode()).hexdigest()[:14]
+        if os.path.exists(os.path.join(HAM, h + ".json")): adaylar[i].append(aday(it, seed))
+oranlar = [a["oran"] for ad in adaylar for a in ad if not a["kuyruk"] and a["oran"] > 0 and (a["stt"] is None or a["stt"]["benzerlik"] >= 0.93)]
 MED = float(np.median(oranlar)) if len(oranlar) >= 5 else 0.25
 print(f"medyan oran (sn/hece): {MED:.4f}", flush=True)
 
@@ -161,16 +172,17 @@ print(f"medyan oran (sn/hece): {MED:.4f}", flush=True)
 def sorunlar(a):
     s = []
     r = a["oran"] / MED
-    if not 0.75 <= r <= 1.28: s.append(f"oran {r:.2f}")
+    ust = 1.5 if HECE.get(id(a), 99) < 8 else 1.32
+    if not 0.72 <= r <= ust: s.append(f"oran {r:.2f}")
     if a["kuyruk"]: s.append("kuyruk")
-    if a["tekrar"]: s.append("tekrar")
-    if a["stt"] and (a["stt"]["benzerlik"] < 0.88 or a["stt"]["wer"] > 0.25): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['wer']}")
+    if a["tekrar"] and not (a["stt"] and a["stt"]["benzerlik"] >= 0.95): s.append("tekrar")
+    if a["stt"] and (a["stt"]["benzerlik"] < 0.90 or a["stt"]["wer"] > 0.5): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['wer']}")
     return s
 
 
 def puan(a):
     p = abs(math.log(max(a["oran"], 1e-3) / MED)) + (0.4 if a["kuyruk"] else 0) + (0.6 if a["tekrar"] else 0)
-    if a["stt"]: p += 2 * (1 - a["stt"]["benzerlik"]) + a["stt"]["wer"]
+    if a["stt"]: p += 3 * (1 - a["stt"]["benzerlik"]) + 0.3 * a["stt"]["wer"]
     return p
 
 
@@ -178,13 +190,15 @@ for i, it in enumerate(isler):
     for seed in SEEDLER[1:]:
         if any(not sorunlar(a) for a in adaylar[i]):
             break
+        if any(a["seed"] == seed for a in adaylar[i]):
+            continue
         a = aday(it, seed); adaylar[i].append(a)
         print(f"[{i+1}] yeniden seed{seed}: {sorunlar(a) or 'temiz'} oran={a['oran']} stt={a['stt'] and a['stt']['yazi']}", flush=True)
 
 F = int(SR * 0.018)
 for i, it in enumerate(isler):
     temizler = [a for a in adaylar[i] if not sorunlar(a)]
-    sec = temizler[0] if temizler else min(adaylar[i], key=puan)
+    sec = min(temizler or adaylar[i], key=puan)
     y = sec["x"][sec["bas"]: sec["son"]].copy()
     if len(y) > 2 * F:
         y[:F] *= np.linspace(0, 1, F, dtype=np.float32); y[-F:] *= np.linspace(1, 0, F, dtype=np.float32)
