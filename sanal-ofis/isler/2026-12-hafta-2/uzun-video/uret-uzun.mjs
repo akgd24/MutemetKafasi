@@ -418,11 +418,13 @@ function kur() {
       const acik = VERI.meta[s] === tur;
       if (acik && bas === null) bas = girisi(s);
       const sonrakiAcik = VERI.sahneler[i + 1] && VERI.meta[VERI.sahneler[i + 1]] === tur;
-      if (acik && !sonrakiAcik) { araliklar.push([bas, VERI.sahneler[i + 1] ? girisi(VERI.sahneler[i + 1]) : null]); bas = null; }
+      // Sonraki sahnede diğer etiket açılıyorsa devir aynı anda yapılır (iki etiket üst üste görünmesin); değilse sahne çıktıktan sonra
+      const devir = VERI.sahneler[i + 1] && ['kasim', 'hayali'].includes(VERI.meta[VERI.sahneler[i + 1]]);
+      if (acik && !sonrakiAcik) { araliklar.push([bas, VERI.sahneler[i + 1] ? girisi(VERI.sahneler[i + 1]) : null, devir]); bas = null; }
     });
-    for (const [a, b] of araliklar) {
+    for (const [a, b, devir] of araliklar) {
       ekle(el, [{ opacity: 0 }, { opacity: 1 }], { delay: ms(Math.max(0, a - 0.15)), duration: a <= 0.15 ? 1 : 180, easing: 'linear', fill: 'forwards' });
-      if (b != null) ekle(el, [{ opacity: 1 }, { opacity: 0 }], { delay: ms(b + 0.24), duration: 160, easing: 'linear', fill: 'forwards' });
+      if (b != null) ekle(el, [{ opacity: 1 }, { opacity: 0 }], { delay: ms(devir ? b - 0.15 : b + 0.24), duration: devir ? 180 : 160, easing: 'linear', fill: 'forwards' });
     }
   }
   const sirali = [...VERI.olaylar].sort((a, b) => a.t - b.t);
