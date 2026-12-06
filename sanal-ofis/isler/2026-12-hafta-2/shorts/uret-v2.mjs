@@ -14,6 +14,10 @@
 //       4) Playwright ile deterministik kare üretimi (30 fps, 1080x1920, JPEG 92), ffmpeg ile video
 //       5) ses: konuşma + kısa efektler + çok düşük altyapı (JS ile sentez), iki geçişli loudnorm I=-14 TP=-1
 //       6) kalite kontrolü: ses başlangıcı / görsel değişiklik eşleşmesi (±3 kare), taşma denetimi, kontrol sayfası
+//       7) rakam denetimi: ekrandaki metin hiçbir karede değişmez (sayaç yok; sayılar ölçek/solma/vurgu ile
+//          doğrudan son değeriyle girer) ve ekrandaki her rakam senaryoda (altyazı ya da B.rakamlar) bulunmalıdır.
+//          'say' animasyonu kaldırıldı: kullanılırsa üretim hata ile durur.
+// Bölüme özel CSS: JSON'da "css" alanı (motor CSS'inin sonuna eklenir).
 // Ara dosyalar: ./cikti/<bolum>/ (git'e girmez).
 import { readFileSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -110,14 +114,20 @@ function wavYaz(f, x) {
 // Türkçe hece tahmini (altyazı kelime zamanlaması için). Rakamlar okunuşa çevrilir.
 const BIR = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
 const ON = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
-const sayiOku = (n) => {
-  n = parseInt(n, 10); if (!n) return 'sıfır';
+const yuzluk = (n) => {
   const y = Math.floor(n / 100), o = Math.floor((n % 100) / 10), b = n % 10;
   return [(y ? (y > 1 ? BIR[y] + ' ' : '') + 'yüz' : ''), ON[o], BIR[b]].filter(Boolean).join(' ');
 };
+const sayiOku = (n) => {
+  n = parseInt(n, 10); if (!n) return 'sıfır';
+  const b = Math.floor(n / 1000), k = n % 1000;
+  return [b ? (b > 1 ? yuzluk(b) + ' ' : '') + 'bin' : '', yuzluk(k)].filter(Boolean).join(' ');
+};
+// Ondalık kısım: başında sıfır varsa rakam rakam okunur (1,0232 -> bir virgül sıfır iki üç iki)
+const ondalikOku = (d) => (d.startsWith('0') ? [...d].map((c) => (c === '0' ? 'sıfır' : BIR[+c])).join(' ') : sayiOku(d));
 function hece(k) {
   let s = trKucuk(k);
-  if (/\d/.test(s)) s = s.replace(/%/g, 'yüzde ').replace(/(\d+),(\d+)/g, (_, a, b) => `${sayiOku(a)} virgül ${sayiOku(b)}`).replace(/\d+/g, (m) => sayiOku(m));
+  if (/\d/.test(s)) s = s.replace(/%/g, 'yüzde ').replace(/(\d+),(\d+)/g, (_, a, b) => `${sayiOku(a)} virgül ${ondalikOku(b)}`).replace(/\d+/g, (m) => sayiOku(m));
   return Math.max(1, (s.match(/[aeıioöuü]/g) || []).length);
 }
 
@@ -168,10 +178,15 @@ for (const v of V) {
 const TOPLAM = +t.toFixed(3);
 const KARE = Math.ceil(TOPLAM * FPS);
 const olayZamani = (v, o) => +(v.bas + (o.kelime != null ? v.z[o.kelime][0] : 0) + (o.gecikme || 0)).toFixed(3);
+for (const v of V) for (const o of v.olaylar || []) {
+  if (o.anim === 'say') throw new Error(`'say' (sayaç) animasyonu kaldırıldı (vuruş ${v.id}, öğe ${o.oge}): sayılar ara değerlerden geçmez, 'vurgu' / 'olcek' / 'gir' kullan`);
+  if (o.kelime != null && !v.z?.[o.kelime]) throw new Error(`vuruş ${v.id}: kelime ${o.kelime} yok (${v.kel?.length} kelime)`);
+}
 const olaylar = V.flatMap((v) => (v.olaylar || []).map((o) => ({ ...o, vurus: v.id, t: olayZamani(v, o) })));
 const sfx = V.flatMap((v) => (v.sfx || []).map((o) => ({ ...o, vurus: v.id, t: olayZamani(v, o) })));
 console.log(`Zaman çizelgesi: ${V.length} vuruş, toplam ${TOPLAM.toFixed(2)} sn, ${KARE} kare`);
-if (TOPLAM > 45) console.warn('UYARI: süre 45 saniyeyi aşıyor, metni kısalt');
+if (TOPLAM > 50) console.warn('UYARI: süre 50 saniyeyi aşıyor, metni kısalt');
+if (TOPLAM < 35) console.warn('UYARI: süre 35 saniyenin altında');
 
 // ---------- Ses miksi (konuşma + efekt + altyapı), JS ile sentez ----------
 const N = Math.ceil(TOPLAM * SR) + SR / 2;
@@ -286,6 +301,7 @@ svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #alt{position:absolute;left:50px;right:50px;bottom:400px;text-align:center;z-index:30}
 .altsatir{display:none;background:rgba(15,39,68,.95);color:#fff;border-radius:24px;padding:20px 30px;font:700 54px/1.25 Inter;max-width:100%}
 .altsatir .k{color:rgba(255,255,255,.5)}.altsatir .k.gecti{color:#fff}.altsatir .k.simdi{color:#fbbf24}
+${B.css || ''}
 `;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sahneSirasi = [...new Set(V.map((v) => v.sahne))];
@@ -304,7 +320,7 @@ ${sahneSirasi.map((s) => `<div class="sahne" id="sc-${s}">${B.sahneler[s]}</div>
 const VERI = ${JSON.stringify(VERI)};
 const ms = (s) => s * 1000;
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
-const anims = [], sayaclar = [], kayit = [];
+const anims = [], kayit = [];
 const ilk = new Set();
 function ekle(el, kf, o, vurus) {
   // Bir öğenin ilk animasyonu 'both' (başlamadan önce gizli), sonrakiler 'forwards' (öncekini ezmesin)
@@ -328,6 +344,12 @@ const ANIM = {
   doldur: (el, s) => [[{ backgroundColor: 'rgba(15,39,68,0)', color: '#0f2744' }, { backgroundColor: 'rgba(15,39,68,1)', color: '#ffffff' }], { delay: ms(s), duration: 260 }],
   titre: (el, s) => [[{ transform: 'none' }, { transform: 'translateX(-12px) rotate(-3deg)' }, { transform: 'translateX(12px) rotate(3deg)' }, { transform: 'translateX(-8px) rotate(-2deg)' }, { transform: 'translateX(8px) rotate(2deg)' }, { transform: 'none' }], { delay: ms(s), duration: 600, iterations: 2, easing: 'ease-in-out' }],
   buyu: (el, s) => [[{ transform: 'scale(1)' }, { transform: 'scale(1.1)', color: '#c2410c' }], { delay: ms(s), duration: 500, fill: 'forwards' }],
+  // Sayılar için: son değeriyle doğrudan, büyükten oturarak girer (ara değer yok)
+  vurgu: (el, s) => [[{ opacity: 0, transform: 'scale(1.6)', filter: 'blur(6px)' }, { opacity: 1, transform: 'scale(.94)', filter: 'blur(0)', offset: .65 }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], { delay: ms(s), duration: 420 }],
+  dus: (el, s) => [[{ opacity: 0, transform: 'translateY(-160px)' }, { opacity: 1, transform: 'translateY(0)', offset: .6, easing: 'cubic-bezier(.5,0,1,.5)' }, { opacity: 1, transform: 'translateY(-14px)', offset: .8 }, { opacity: 1, transform: 'none' }], { delay: ms(s), duration: 520, easing: 'ease-out' }],
+  // Çubuk büyümesi (alttan): yalnızca yükseklik ölçeği, içindeki etiket ayrı girer
+  yuksel: (el, s) => [[{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { delay: ms(s), duration: 520 }],
+  vurgula: (el, s) => [[{ boxShadow: '0 0 0 0 rgba(251,191,36,0)' }, { boxShadow: '0 0 0 14px rgba(251,191,36,.55)', offset: .5 }, { boxShadow: '0 0 0 0 rgba(251,191,36,0)' }], { delay: ms(s), duration: 700, fill: 'none' }],
   'yesil-yak': (el, s) => [[{ backgroundColor: 'rgba(21,128,61,0)' }, { backgroundColor: 'rgba(21,128,61,.12)' }], { delay: ms(s), duration: 300 }],
 };
 function kur() {
@@ -360,13 +382,7 @@ function kur() {
     }
     const el = document.getElementById(o.oge);
     if (!el) throw new Error('öğe yok: ' + o.oge);
-    if (o.anim === 'say') {
-      const m = el.textContent.match(/^([^\\d]*)([\\d.,]+)(.*)$/);
-      const ondalik = o.ondalik ?? ((m[2].split(',')[1] || '').length);
-      sayaclar.push({ el, t: o.t, sure: o.sure || 0.6, den: o.den, e: o.e, on: m[1], son: m[3], ondalik });
-      kayit.push({ vurus: o.vurus, t: o.t });
-      continue;
-    }
+    if (!ANIM[o.anim]) throw new Error('bilinmeyen animasyon: ' + o.anim + ' (' + o.oge + ')');
     if (o.anim === 'kay') {
       ekle(el, ANIM['gir-sol'](el, o.t)[0], ANIM['gir-sol'](el, o.t)[1], o.vurus);
       ekle(el, [{ transform: 'translateX(0)' }, { transform: 'translateX(46px)' }, { transform: 'translateX(0)' }], { delay: ms(o.t + 0.35), duration: 1100, iterations: Infinity, easing: 'ease-in-out', fill: 'forwards' });
@@ -376,14 +392,9 @@ function kur() {
     ekle(el, kf, op, o.vurus);
   }
 }
-const say = (x, d) => x.toFixed(d).replace('.', ',');
 window.setT = (t, izgarasiz) => {
   for (const a of anims) a.currentTime = t * 1000;
   document.getElementById('izgara').style.visibility = izgarasiz ? 'hidden' : 'visible';
-  for (const c of sayaclar) {
-    const p = Math.max(0, Math.min(1, (t - c.t) / c.sure)), e = 1 - Math.pow(1 - p, 3);
-    c.el.textContent = c.on + say(c.den + (c.e - c.den) * e, c.ondalik) + c.son;
-  }
   // Altyazı: o anki vuruşun ifadesi, kelime kelime vurgulanır
   let aktif = -1;
   VERI.vuruslar.forEach((v, i) => { if (t >= v.bas - 0.001) aktif = i; });
@@ -405,6 +416,22 @@ window.denetle = () => {
   document.querySelectorAll('.sahne *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < 30 || r.right > 1050)) sorun.push('yatay taşma: ' + (e.id || e.className.baseVal || e.className) + ' ' + Math.round(r.left) + '-' + Math.round(r.right)); });
   document.querySelectorAll('.altsatir').forEach((e) => { e.style.display = 'inline-block'; const h = e.getBoundingClientRect().height; if (h > 190) sorun.push('altyazı 2 satırı aşıyor: ' + e.id); e.style.display = 'none'; });
   return sorun;
+};
+// Rakam denetimi için: ekrandaki (altyazı dahil) tüm metin; hiçbir karede değişmemeli
+const METIN_SECICI = '.sahne, #damga, .seri, #alt';
+window.imza = () => { let s = ''; document.querySelectorAll(METIN_SECICI).forEach((e) => { s += e.textContent + '|'; }); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+window.rakamlar = () => { const r = new Set(); document.querySelectorAll(METIN_SECICI).forEach((e) => { (e.textContent.match(/\d+(?:,\d+)?/g) || []).forEach((x) => r.add(x)); }); return [...r]; };
+// Orta bant (y 620–1060) doluluğu: görünür (etkin opaklık > .3) bir öğe bu banda değiyor mu?
+window.ortaDolu = () => {
+  const opak = (e) => { let o = 1; for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
+  for (const e of document.querySelectorAll('.sahne *')) {
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom < 620 || r.top > 1060) continue;
+    const cs = getComputedStyle(e);
+    const gorsel = (e.children.length === 0 && e.textContent.trim()) || e.tagName === 'path' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0;
+    if (gorsel && opak(e) > 0.3) return true;
+  }
+  return false;
 };
 document.fonts.ready.then(() => { kur(); window.HAZIR = true; });
 </script></body></html>`;
@@ -428,13 +455,36 @@ const sayfalar = await Promise.all(Array.from({ length: ISCI }, sayfaAc));
 const sorunlar = await sayfalar[0].evaluate(() => window.denetle());
 if (sorunlar.length) console.warn('YERLEŞİM UYARILARI:\n  ' + sorunlar.join('\n  '));
 const t0 = Date.now();
+const imzalar = new Set();
 await Promise.all(sayfalar.map(async (p, w) => {
   for (let f = w; f < KARE; f += ISCI) {
-    await p.evaluate((tt) => window.setT(tt), f / FPS);
+    imzalar.add(await p.evaluate((tt) => { window.setT(tt); return window.imza(); }, f / FPS));
     await p.screenshot({ path: resolve(KDIR, `k${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 92 });
   }
 }));
 console.log(`${KARE} kare ${((Date.now() - t0) / 1000).toFixed(0)} sn'de üretildi`);
+
+// ---------- Rakam denetimi ----------
+// 1) Ekran metni tüm karelerde aynı olmalı (sayaç / ara değer yok).
+// 2) Ekrandaki her rakam senaryoda geçmeli: altyazı metinleri + seri + JSON'daki "rakamlar" listesi.
+const izinli = new Set([...V.map((v) => v.alt || ''), B.seri, ...(B.rakamlar || []).map(String)].join(' ').match(/\d+(?:,\d+)?/g) || []);
+const ekrandaki = await sayfalar[0].evaluate(() => window.rakamlar());
+const yabanci = ekrandaki.filter((x) => !izinli.has(x));
+const rakamDenetim = { metinSabit: imzalar.size === 1, ekrandakiRakamlar: ekrandaki.sort(), senaryodaOlmayan: yabanci };
+console.log('RAKAM DENETİMİ:', JSON.stringify(rakamDenetim));
+if (!rakamDenetim.metinSabit) throw new Error('RAKAM DENETİMİ: ekran metni kareler arasında değişiyor (ara değer riski)');
+if (yabanci.length) throw new Error('RAKAM DENETİMİ: senaryoda olmayan rakam ekranda: ' + yabanci.join(', '));
+
+// ---------- Orta bant doluluğu: 0,25 sn aralıkla örnekle, en uzun boş aralığı bul ----------
+let bosBas = null, enUzunBos = { sure: 0, bas: null };
+for (let tt = 0; tt <= TOPLAM; tt += 0.25) {
+  await sayfalar[0].evaluate((x) => window.setT(x), tt);
+  const dolu = await sayfalar[0].evaluate(() => window.ortaDolu());
+  if (!dolu && bosBas === null) bosBas = tt;
+  if ((dolu || tt + 0.25 > TOPLAM) && bosBas !== null) { const d = tt - bosBas; if (d > enUzunBos.sure) enUzunBos = { sure: +d.toFixed(2), bas: +bosBas.toFixed(2) }; bosBas = null; }
+}
+console.log(`ORTA BANT: en uzun boş aralık ${enUzunBos.sure} sn` + (enUzunBos.bas != null ? ` (${enUzunBos.bas} sn'den itibaren)` : ''));
+if (enUzunBos.sure > 1.5) console.warn('UYARI: ekranın ortası 1,5 sn\'den uzun boş kalıyor');
 
 // ---------- Senkron denetimi (görsel): her vuruşta F-1 ile F+3 karesi (ızgarasız, altyazı hariç) farklı olmalı ----------
 const p0 = sayfalar[0];
@@ -488,8 +538,8 @@ const etiketli = V.map((v, i) => {
 }).flat();
 run('montage', [...etiketli, '-tile', '7x', '-geometry', '+8+8', '-pointsize', '22', '-background', '#dddddd', KONTROL]);
 
-const ozet = { cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar,
+const ozet = { cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
   cizelge: V.map((v) => ({ id: v.id, bas: v.bas, sure: v.sure ?? null, kelimeEslesti: v.eslesti ?? null })) };
 writeFileSync(resolve(OUT, 'zaman-cizelgesi.json'), JSON.stringify({ ...ozet, olaylar, sfx, denetim: gorselDenetim }, null, 2));
 console.log(JSON.stringify(ozet));
-if (ozet.sure > 45) console.warn('UYARI: süre 45 saniyeyi aşıyor');
+if (ozet.sure > 50 || ozet.sure < 35) console.warn('UYARI: süre 35–50 sn aralığının dışında');
