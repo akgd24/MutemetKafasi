@@ -91,6 +91,12 @@ const buAy = new Date().getMonth();
             <select id="ay">{AYLAR.map((a, i) => <option value={i} selected={i === buAy}>{a} {VERGI.yil}</option>)}</select>
           </label>
         </div>
+        <div class="row">
+          <label>Şahıs sigortası primi (TL) <small>isteğe bağlı; bordrodaki "Sigorta" indirimi</small>
+            <input id="sigorta" type="number" min="0" step="10" inputmode="decimal" />
+          </label>
+        </div>
+        <p class="muted small">Kendi adınıza, eşiniz veya küçük çocuklarınız için ödediğiniz ve kurumunuza bildirdiğiniz sağlık, kaza, ölüm gibi şahıs sigortası primleri gelir vergisi matrahından düşülür; hayat sigortasında primin yarısı düşülür. İndirim ayın ücretinin %15'ini ve yılda brüt asgari ücretin 12 aylık tutarını aşamaz (GVK md. 63/3). Prim maaşınızdan kesilmez; yalnızca vergiyi azaltır. Bireysel emeklilik (BES) katkı payı bu kapsamda değildir.</p>
         <div class="row" id="emekliEkRow" hidden>
           <label>Emekliliğe esas ek gösterge <small>isteğe bağlı; boşsa ek gösterge kullanılır</small>
             <input id="emekliEkGosterge" type="number" min="0" step="100" list="ekg" inputmode="numeric" placeholder="Ek göstergeyle aynı" />
@@ -108,6 +114,7 @@ const buAy = new Date().getMonth();
           <div id="ek70Row" hidden><dt>Ek 70 tazminat aylığı<small id="ek70Lbl"></small></dt><dd id="ek70">–</dd></div>
           <div class="neg" id="ek67Row" hidden><dt>Ek gösterge farkı kurum karşılığı<small>5434 mülga ek 67, farkın %20'si</small></dt><dd id="ek67">–</dd></div>
           <div class="neg"><dt>Genel sağlık sigortası<small id="gssLbl">%5</small></dt><dd id="gss">–</dd></div>
+          <div id="sigRow" hidden><dt>Sigorta primi indirimi<small>yalnız vergi matrahından düşülür, kesilmez</small></dt><dd id="sig">–</dd></div>
           <div class="neg"><dt>Gelir vergisi<small id="gvLbl"></small></dt><dd id="gv">–</dd></div>
           <div class="neg"><dt>Damga vergisi<small>binde 7,59, istisna sonrası</small></dt><dd id="dv">–</dd></div>
           <div class="neg" id="sendikaRow"><dt>Sendika aidatı</dt><dd id="sen">–</dd></div>
@@ -143,7 +150,7 @@ const buAy = new Date().getMonth();
         <li><strong>Aile yardımı:</strong> eş için {AILE.es.toLocaleString('tr-TR')}, 0–6 yaş çocuk için {AILE.cocuk06}, diğer çocuklar için {AILE.cocuk} gösterge × aylık katsayı. Vergiden ve damga vergisinden istisna tutulur.</li>
         <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. İkisinden de gelir vergisi kesilmez, yalnızca damga vergisi kesilir (ÖHT için 657 sayılı Kanun md. 152, ek ödeme için 375 sayılı KHK ek md. 9). Özel hizmet tazminatı 5510'da yine de prime esas kazanca girer.</li>
         <li><strong>İlave ödeme ve toplu sözleşme ikramiyesi:</strong> ilave ödeme {ILAVE_GOSTERGE.toLocaleString('tr-TR')} gösterge × aylık katsayıdır, unvandan bağımsız olarak herkese aynı tutarda ödenir (375 sayılı KHK ek md. 40). Toplu sözleşme ikramiyesi aidatı kesilen sendika üyelerine her ay {TS_IKRAMIYE_GOSTERGE} gösterge × aylık katsayı olarak ödenir (375 sayılı KHK ek md. 4; Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı md. 22). İkisi de gelir vergisine ve SGK primine tabi değildir, emekli aylığına yansımaz; yalnızca damga vergisi kesilir.</li>
-        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek (matraha gösterge, ek gösterge, taban, kıdem aylığı ve yan ödeme girer; prim kişi payları ve sendika aidatı düşülür); damga vergisi aile yardımı dışındaki bütün ödemelerin binde 7,59'u, asgari ücretin damga vergisi düşülerek.</li>
+        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek (matraha gösterge, ek gösterge, taban, kıdem aylığı ve yan ödeme girer; prim kişi payları, sendika aidatı ve varsa şahıs sigortası primi indirimi düşülür); damga vergisi aile yardımı dışındaki bütün ödemelerin binde 7,59'u, asgari ücretin damga vergisi düşülerek.</li>
         <li><strong>5434 keseneğe esas aylık:</strong> gösterge, emekliliğe esas ek gösterge, taban ve kıdem aylığı + ek 70 tazminat aylığı. Ek 70 tutarı = 9.500 × aylık katsayı ({GUNCEL.aylik}) × ek göstergenize göre oran: 8.400 ve üstü %255 · 7.800–8.399 %215 · 7.000–7.799 %195 · 5.400–6.999 %165 · 3.600–5.399 %145 · 2.800–3.599 %85 · diğerleri (0 dahil) %55 (5434 mülga ek md. 70/b, 7417 sayılı Kanunla 15.01.2023'ten itibaren). Bu tutar size <strong>ödenmez</strong>; yalnızca kesenek matrahına girer, bu yüzden brüt maaşınızda görünmez ama keseneğinizi artırır.</li>
       </ol>
       <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; makam, görev veya temsil tazminatı alanların prim ve vergi hesabı bu aracın kapsamı dışındadır; 5434 kesenek hesabı ek 70 tazminat aylığını ve isteğe bağlı emekliliğe esas ek göstergeyi içerir, ama emekliliğe esas göstergenin (derece-kademe) farklı olduğu durumları kapsamaz. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
@@ -157,7 +164,7 @@ const buAy = new Date().getMonth();
   const eksi = (n: number) => (n > 0 ? '−' : '') + TL(n);
   const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-  const NUM = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'c06', 'c6', 'sendika'] as const;
+  const NUM = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'c06', 'c6', 'sendika', 'sigorta'] as const;
 
   function oku(): Girdi {
     const g: any = {};
@@ -205,6 +212,8 @@ const buAy = new Date().getMonth();
     $('gss').textContent = eksi(m.gss);
     $('gvLbl').textContent = `dilim %${Math.round(m.dilim * 100)}, asgari ücret istisnası sonrası`;
     $('gv').textContent = eksi(m.gv);
+    $('sigRow').hidden = !(m.sigorta > 0);
+    $('sig').textContent = TL(m.sigorta);
     $('dv').textContent = eksi(m.dv);
     $('sendikaRow').hidden = !g.sendika;
     $('sen').textContent = eksi(g.sendika);

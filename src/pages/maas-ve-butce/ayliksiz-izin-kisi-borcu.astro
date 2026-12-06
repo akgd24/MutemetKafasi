@@ -20,7 +20,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
     <p class="muted lede">Memur aylığı her ayın 15'inde peşin ödenir. Dönemin ortasında aylıksız izne ayrılan memura izinli günlerin aylığı da ödenmiş olur. Bu araç fazla ödenen günü, net kişi borcunu, SGK prim ya da kesenek düzeltmesini ve vergi etkisini kalem kalem çıkarır. Hesaplar tarayıcınızda yapılır, hiçbir veri gönderilmez.</p>
     <Guncellik donem={GUNCEL.ad} until={GUNCEL.bit} konu="Örnekteki katsayılar" />
 
-    <p class="warn"><strong>Dayanak teyit edilmeli:</strong> Bazı mevzuat dayanakları (GSS süresinin doğum sonrası izindeki uzunluğu, 5434 kurum karşılığı oranı, faiz ve tahsil usulü) henüz teyit aşamasındadır. Sayfanın sonundaki <a href="#dayanaklar">Dayanaklar</a> bölümünde hangi bilginin teyit beklediği tek tek işaretli. Sonuç bilgi amaçlıdır; kesin işlem için kurumunuzun mali hizmetler birimini esas alın.</p>
+    <p class="warn"><strong>Dayanak teyit edilmeli:</strong> Bazı mevzuat dayanakları (GSS süresinin doğum sonrası izindeki uzunluğu, faiz ve tahsil usulü) henüz teyit aşamasındadır. Sayfanın sonundaki <a href="#dayanaklar">Dayanaklar</a> bölümünde hangi bilginin teyit beklediği tek tek işaretli. Sonuç bilgi amaçlıdır; kesin işlem için kurumunuzun mali hizmetler birimini esas alın.</p>
 
     <div class="grid2">
       <form class="panel" id="form" onsubmit="return false" aria-labelledby="h-g">
@@ -162,7 +162,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
         <li><strong>Çalışılan gün:</strong> dönem başından izin başlangıcına kadar geçen gün; izin başlangıç günü çalışılmamış sayılır (seçenekle çalışılmış sayılabilir). En çok 30.</li>
         <li><strong>Kişi borcu (net):</strong> aylık net ödenen ÷ 30 × fazla gün. Net; brüt ödemelerden emeklilik / kesenek kişi payı, GSS kişi payı, gelir ve damga vergisi düşülerek bulunur. İcra, nafaka, sendika, BES gibi özel kesintiler neti azaltmaz.</li>
         <li><strong>5510:</strong> PEK çalışılan gün oranına çekilir. Fazla günlerin MYÖ primi (%{(PRIM['5510'].emeklilik * 100).toLocaleString('tr-TR')} kişi + %{(KURUM_PAYI['5510'].emeklilik * 100).toLocaleString('tr-TR')} kurum) ve GSS primi (%{(PRIM['5510'].gss * 100).toLocaleString('tr-TR')} kişi + %{(KURUM_PAYI['5510'].gss * 100).toLocaleString('tr-TR')} kurum) iade veya mahsup edilir. Aylıksız izin süresince %{(AYLIKSIZ_GSS * 100).toLocaleString('tr-TR')} GSS primi kurumca ödenmeye devam eder; bu yüzden GSS tamamen iptal edilmez.</li>
-        <li><strong>5434:</strong> kesenek matrahı gün oranına çekilir; fazla günün %{(PRIM['5434'].emeklilik * 100).toLocaleString('tr-TR')} kişi keseneği ve %{(KURUM_PAYI['5434'].emeklilik * 100).toLocaleString('tr-TR')} kurum karşılığı düzeltilir (kurum oranı teyit edilmeli). Ek 70 unsuru bu araçta yer almaz.</li>
+        <li><strong>5434:</strong> kesenek matrahı gün oranına çekilir; fazla günün %{(PRIM['5434'].emeklilik * 100).toLocaleString('tr-TR')} kişi keseneği ve %{(KURUM_PAYI['5434'].emeklilik * 100).toLocaleString('tr-TR')} kurum karşılığı düzeltilir. Ek 70 unsuru bu araçta yer almaz.</li>
         <li><strong>Tahsil:</strong> borç süresinde ödenirse faiz yoktur, ödenmezse kanuni faiz uygulanır. Memur peşin ödeyebilir ya da kurumdan alacağı varsa mahsup edilebilir. <span class="teyit">Dayanak teyit edilmeli</span></li>
       </ol>
       <h3>Mevzuat</h3>

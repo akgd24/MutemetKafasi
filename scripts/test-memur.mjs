@@ -140,5 +140,21 @@ kontrol('URL: yeni alanlar yazılır ve geri okunur', fromQuery(q2).ilaveOdeme =
 kontrol('URL: varsayılan ilave ödeme URL\'ye yazılmaz, eski bağlantıda varsayılan gelir',
   !toQuery({ ...ORNEK }).includes('ilaveOdeme') && fromQuery('gosterge=1110').ilaveOdeme === 25153.05);
 
+console.log('12) Şahıs sigortası primi indirimi (GVK md. 63/3) — hayali girdiler');
+const tanimsiz2 = { ...ORNEK }; delete tanimsiz2.sigorta;
+kontrol('sigorta 0, tanımsız ve hatalı (−5, NaN) aynı sonucu verir',
+  [{ ...ORNEK, sigorta: 0 }, { ...ORNEK, sigorta: -5 }, { ...ORNEK, sigorta: NaN }].every((g) => JSON.stringify(yillik(g)) === JSON.stringify(yillik(tanimsiz2))));
+const s0 = yillik({ ...hayali, sigorta: 0 })[11], s1 = yillik({ ...hayali, sigorta: 1000 })[11];
+kontrol('1.000 TL prim: Aralık matrahı tam 1.000 düşer; PEK, primler ve damga değişmez',
+  r2t(s0.matrah - s1.matrah) === 1000 && s1.sigorta === 1000 && s1.pek === s0.pek && s1.emeklilik === s0.emeklilik && s1.gss === s0.gss && s1.dv === s0.dv);
+kontrol('prim maaştan kesilmez: net farkı yalnızca gelir vergisi farkı kadar', r2t(s1.net - s0.net) === r2t(s0.gv - s1.gv));
+const ocakS = yillik({ ...hayali, sigorta: 1e6 })[0];
+esit('aylık sınır: indirim ayın ücretinin (aile yardımı hariç brüt) %15\'i', ocakS.sigorta,
+  r2t((ocakS.brut - (ocakS.kalemler.find((k) => k.key === 'aile')?.tutar ?? 0)) * 0.15));
+const yilS = yillik({ ...hayali, diger: 300000, sigorta: 1e6 });
+esit('yıllık sınır: 12 ayın indirim toplamı 33.030 × 12 = 396.360', r2t(yilS.reduce((t, x) => t + x.sigorta, 0)), 396360);
+const q3 = toQuery({ ...ORNEK, sigorta: 750 });
+kontrol('URL: sigorta yazılır ve geri okunur', fromQuery(q3).sigorta === 750 && !toQuery({ ...ORNEK }).includes('sigorta'));
+
 console.log(`\n${gecti} kontrol geçti, ${kaldi} kontrol başarısız.`);
 process.exit(kaldi ? 1 : 0);

@@ -50,13 +50,14 @@ export const PRIM = {
 // 5510: 5510 sayılı Kanun md. 81, mevzuat.gov.tr güncel metni (6 Aralık 2026'da okundu):
 //   (a) MYÖ işveren hissesi %12. 7566 sayılı Kanun md. 23 ile %11'den %12'ye çıktı (RG 19.12.2025/33112,
 //       Ocak 2026 bildirgesinden itibaren). (f) GSS işveren hissesi %7,5.
-// 5434: kurum karşılığı %20 patron bilgisidir; 5434 md. 15 mülga olup geç. md. 4 yollamasıyla uygulanıyor.
-//   Birincil kaynakla TEYİT EDİLMELİ (KURUM_TEYIT). GSS %12 kurumca ödenir (5510 geç. md. 4).
+// 5434: kurum karşılığı %20; 5434 md. 15 mülga olup geç. md. 4 yollamasıyla uygulanıyor. GSS %12 kurumca ödenir
+//   (5510 geç. md. 4). KBS uygulamasıyla karşılaştırılarak doğrulandı (06.12.2026): kurum karşılığı %20 ve GSS %12,
+//   kişi keseneğiyle aynı matrah (gösterge + emekliliğe esas ek gösterge + taban + kıdem + ek 70/b) üzerinden.
 export const KURUM_PAYI = {
   '5510': { emeklilik: 0.12, gss: 0.075 },
   '5434': { emeklilik: 0.20, gss: 0.12 },
 } as const;
-export const KURUM_TEYIT: Record<'5510' | '5434', boolean> = { '5510': false, '5434': true };
+export const KURUM_TEYIT: Record<'5510' | '5434', boolean> = { '5510': false, '5434': false };
 
 // Aylıksız izinde kurumca ödenen GSS primi: 5510 md. 45 son fıkra (6111 ile eklenen cümleler).
 // "Aylıksız izne ayrıldıkları tarihteki prime esas kazançları üzerinden %12" (PEK alt sınırının altında olmamak kaydıyla).
@@ -79,6 +80,9 @@ export type Girdi = {
    *  Boş veya 0 ise ekGosterge kullanılır. */
   emekliEkGosterge?: number;
   sendika: number;        // sendika aidatı (TL)
+  /** Şahıs sigortası primi indirimi (GVK md. 63/3), aylık TL: ölüm, kaza, sağlık vb. poliçelerde primin tamamı,
+   *  hayat sigortasında primin %50'si. Boşsa 0. Yalnız gelir vergisi matrahından düşülür; nete etkisi vergi üzerindendir. */
+  sigorta?: number;
   /** İlave ödeme (375 KHK ek md. 40), güncel dönem TL. Boşsa 0. Varsayılan: ILAVE_GOSTERGE × aylık katsayı. */
   ilaveOdeme?: number;
   /** Toplu sözleşme ikramiyesi (375 KHK ek md. 4), güncel dönem TL. Boşsa 0. Sendika üyelerine TS_IKRAMIYE_GOSTERGE × aylık katsayı. */
@@ -100,7 +104,7 @@ export const TS_IKRAMIYE_GOSTERGE = 707;
 export const ORNEK: Girdi = {
   gosterge: 1110, ekGosterge: 2200, yil: 10, yanPuan: 800, oht: 0, ekOdeme: 0, diger: 0,
   es: true, c06: 1, c6: 0, statu: '5510', sendika: 0, ay: 11,
-  ilaveOdeme: Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100, tsIkramiye: 0,
+  ilaveOdeme: Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100, tsIkramiye: 0, sigorta: 0,
 };
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -180,7 +184,9 @@ export type AySonuc = {
   pek: number;            // prime/keseneğe esas kazanç
   ek70: number;           // 5434: matraha eklenen tazminat aylığı (ödenmez); 5510'da 0
   ek67: number;           // 5434: yüksek emekli ek göstergesi farkının kişiden kesilen kurum karşılığı; diğerlerinde 0
-  emeklilik: number; gss: number; sendika: number; matrah: number; kumMatrah: number;
+  emeklilik: number; gss: number; sendika: number;
+  sigorta: number;        // GVK 63/3 kapsamında matrahtan düşülen şahıs sigortası primi (sınırlar uygulanmış)
+  matrah: number; kumMatrah: number;
   gv: number; dv: number; kesinti: number; net: number; dilim: number;
 };
 
@@ -190,6 +196,13 @@ export function yillik(g: Girdi): AySonuc[] {
   const asgMatrah = VERGI.asgariBrut * (1 - 0.14 - 0.01);
   const dvIst = r2(VERGI.asgariBrut * VERGI.damga);
   let kum = 0;
+  let sigKum = 0;
+  // GVK md. 63/3 (6327 s. K. ile değişik; mevzuat.gov.tr 193 metni, 01.07.2026 PDF'i, 06.12.2026'da okundu):
+  //   indirim konusu primler "ödendiği ayda elde edilen ücretin %15'ini ve yıllık olarak asgari ücretin yıllık tutarını aşamaz".
+  //   Cumhurbaşkanı oranları değiştirmeye yetkili; değiştirilmediği varsayıldı (kontrol edilmeli).
+  //   "Ücret" tabanı olarak aile yardımı dışındaki brüt ödemeler alındı (kontrol edilmeli: vergiden istisna kalemlerin
+  //   %15 tabanına girip girmediği). BES katkı payı bu bende girmez (2013'ten beri devlet katkısı sistemi).
+  const sigYillikSinir = VERGI.asgariBrut * 12;
   const out: AySonuc[] = [];
   for (let ay = 0; ay < 12; ay++) {
     const d = donemOf(ay);
@@ -226,7 +239,9 @@ export function yillik(g: Girdi): AySonuc[] {
     //   26.11.2026 PDF'i, 06.12.2026'da okundu), ilave ödeme (375 KHK ek 40) ve toplu sözleşme ikramiyesi (375 KHK ek 4).
     //   ÖHT yine de 5510 PEK'ine girer; emeklilik ve GSS kişi payları matrahtan tam olarak düşülür (GVK md. 63).
     const vergiye = brut - t('aile') - t('ekodeme') - t('oht') - t('ilave') - t('tsikramiye');
-    const matrah = Math.max(0, r2(vergiye - emeklilik - gss - g.sendika));
+    const sigorta = r2(Math.max(0, Math.min(tl(g.sigorta), (brut - t('aile')) * 0.15, sigYillikSinir - sigKum)));
+    sigKum = r2(sigKum + sigorta);
+    const matrah = Math.max(0, r2(vergiye - emeklilik - gss - g.sendika - sigorta));
     const onceki = kum; kum = r2(kum + matrah);
     const ist = vergi(asgMatrah * (ay + 1)) - vergi(asgMatrah * ay);
     const gv = Math.max(0, r2(vergi(kum) - vergi(onceki) - ist));
@@ -234,13 +249,13 @@ export function yillik(g: Girdi): AySonuc[] {
     // ek67 gelir vergisi matrahından düşülmez: GVK md. 63 kapsamında olup olmadığı teyit edilmedi (ihtiyatlı).
     const kesinti = r2(emeklilik + ek67 + gss + gv + dv + g.sendika);
     let dilim = 0.15; for (const [lim, o] of VERGI.dilim) if (kum <= lim) { dilim = o; break; }
-    out.push({ ay, donem: d, kalemler: ks, brut, pek, ek70, ek67, emeklilik, gss, sendika: g.sendika, matrah, kumMatrah: kum, gv, dv, kesinti, net: r2(brut - kesinti), dilim });
+    out.push({ ay, donem: d, kalemler: ks, brut, pek, ek70, ek67, emeklilik, gss, sendika: g.sendika, sigorta, matrah, kumMatrah: kum, gv, dv, kesinti, net: r2(brut - kesinti), dilim });
   }
   return out;
 }
 
 /** URL parametreleri ↔ girdi (hesap sonucunu bağlantıyla paylaşmak için). */
-const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'emekliEkGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'ay'];
+const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'emekliEkGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'sigorta', 'ay'];
 export function toQuery(g: Girdi) {
   const q = new URLSearchParams();
   for (const k of KEYS) { const v = g[k]; if (v !== ORNEK[k] || k === 'gosterge' || k === 'ay') q.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); }

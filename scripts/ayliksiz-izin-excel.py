@@ -220,7 +220,7 @@ def hesap_blogu(ws, r, g, p):
     sgk_ilk = r
     rows = [
         (f'=IF({S},"Malullük, yaşlılık, ölüm primi","Emekli keseneği")', 'Kişi', f'=IF({S},{p["k5510e"]},{p["k5434e"]})', None),
-        (f'=IF({S},"Malullük, yaşlılık, ölüm primi","Kurum karşılığı (oran teyit edilmeli)")', 'Kurum', f'=IF({S},{p["i5510e"]},{p["i5434e"]})', None),
+        (f'=IF({S},"Malullük, yaşlılık, ölüm primi","Kurum karşılığı")', 'Kurum', f'=IF({S},{p["i5510e"]},{p["i5434e"]})', None),
         ('Genel sağlık sigortası primi', 'Kişi', f'=IF({S},{p["k5510g"]},0)', None),
         ('Genel sağlık sigortası primi', 'Kurum', f'=IF({S},{p["i5510g"]},{p["i5434g"]})', 'gss'),
         ('Aylıksız izin GSS primi (fazla günler; GSS iptal edilmez)', 'Kurum', f'=IF({S},{p["ayl"]},0)', 'ayl'),
@@ -317,7 +317,7 @@ satirlar = [
     ('• Çalışılan gün: dönem başından izin başlangıcına kadar. İznin başladığı gün çalışılmamış sayılır (20\'sinde izin → 15–19 = 5 gün, fazla 25 gün). Bazı kurumlar başlangıç gününü de sayar (6 gün): Girdiler!C7.', ''),
     ('• Kişi borcu (net) = aylık net ödenen ÷ 30 × fazla gün. Net = brüt ödemeler − (emeklilik/kesenek kişi payı + GSS kişi payı + gelir vergisi + damga vergisi). İcra, nafaka, sendika, BES neti azaltmaz.', ''),
     ('• 5510: PEK çalışılan gün oranına çekilir; fazla günün MYÖ (%9 kişi + %12 kurum) ve GSS (%5 kişi + %7,5 kurum) primleri iade/mahsup edilir. Aylıksız izinde %12 GSS kurumca ödenmeye devam eder (ayrı satır).', ''),
-    ('• 5434: kesenek matrahı gün oranına çekilir; fazla günün %16 kişi keseneği ve %20 kurum karşılığı düzeltilir (kurum oranı teyit edilmeli). Ek 70 unsuru bu şablonda yoktur.', ''),
+    ('• 5434: kesenek matrahı gün oranına çekilir; fazla günün %16 kişi keseneği ve %20 kurum karşılığı düzeltilir. Ek 70 unsuru bu şablonda yoktur.', ''),
     ('• SGK ve vergi tarafını kurum düzeltir (KBS eksiltme/düzeltme bordrosu, SGK/kesenek bildirimi, muhtasar ve damga vergisi beyannamesi). Şablon fazla kesilen vergiyi bilgi amaçlı, orantılı yaklaşımla gösterir.', ''),
     ('• Tahsil: süresinde ödenirse faiz yok, ödenmezse kanuni faiz. Peşin ödeme ya da alacaktan mahsup (dayanak teyit edilmeli).', ''),
     ('', ''),
