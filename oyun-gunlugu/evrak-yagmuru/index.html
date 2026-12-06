@@ -268,6 +268,23 @@ button{font:inherit;cursor:pointer}
     ).join('') + `</tbody></table>`;
   }
 
+  // ---------- Genel skor tablosu (site sayfası EVRAK_GENEL sağlarsa) ----------
+  // EVRAK_GENEL = { liste(n) → Promise<[{id, ad, puan, mod}]>, kaydet({ad, puan, mod, gunler}) → Promise<{id, sira, toplam}> }
+  // Oyun tek başına açıldığında bu yoktur; o zaman yalnızca bu tarayıcıdaki rekorlar gösterilir.
+  const GENEL = () => { try { return (window.parent !== window && window.parent.EVRAK_GENEL) || window.EVRAK_GENEL || null; } catch (e) { return window.EVRAK_GENEL || null; } };
+  function genelHtml(list, vurgu) {
+    if (!list.length) return '<p class="modedesc">Genel sıralamada henüz kimse yok. İlk sen yaz.</p>';
+    return `<table class="board"><caption>Genel sıralama · herkes görür</caption><tbody>` + list.map((r, i) =>
+      `<tr class="${r.id === vurgu ? 'me' : ''}"><td>${i + 1}.</td><td>${esc(r.ad)} <span class="m">${esc(MODES[r.mod] ? MODES[r.mod].name : '')}</span></td><td>${r.puan}</td></tr>`
+    ).join('') + `</tbody></table>`;
+  }
+  function genelCiz(n, vurgu) {
+    const g = GENEL(), slot = $('boardSlot');
+    if (!g || !slot) return;
+    g.liste(n).then(list => { if (slot.isConnected) slot.innerHTML = genelHtml(list, vurgu); })
+      .catch(() => { /* bağlantı yoksa yerel rekorlar kalır */ });
+  }
+
   // ---------- Kar (İkramiye haftası) ----------
   const snow = Array.from({ length: 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: 18 + Math.random() * 30, w: Math.random() * 6 }));
   function updateSnow(dt) {
@@ -564,8 +581,9 @@ button{font:inherit;cursor:pointer}
     s = null; renderWeek(); updateHud();
     showOv({ title: 'Mesai haftası başlıyor',
       text: 'Beş gün, beş ayrı kural. Doğru evrakları yakala, sahtelerden uzak dur. Sabrın biterse hafta biter.',
-      extra: `<div class="stack">${modesHtml()}${legendHtml()}${boardHtml(5)}</div>`,
+      extra: `<div class="stack">${modesHtml()}${legendHtml()}<div id="boardSlot">${boardHtml(5)}</div></div>`,
       btn: 'Pazartesiye başla', action: () => introDay(0) });
+    genelCiz(5);
   }
 
   function chooseMode(k) {
@@ -618,25 +636,45 @@ button{font:inherit;cursor:pointer}
     const newBest = week.total > bestWeek;
     if (newBest) { bestWeek = week.total; store.set('evrak-best-week', bestWeek); }
     const rows = week.results.map(r => `<span>${r.day}</span><span>${r.score}</span>`).join('');
-    const canSave = qualifies(week.total);
+    const canSave = GENEL() ? week.total > 0 : qualifies(week.total);
     const lastName = esc(store.get('evrak-name', ''));
     const form = canSave ? `<form class="nameform" id="nameForm">
         <label for="nameInput" style="position:absolute;left:-9999px">Adın</label>
-        <input id="nameInput" maxlength="14" placeholder="Adın" value="${lastName}" autocomplete="nickname">
+        <input id="nameInput" minlength="2" maxlength="14" placeholder="Adın" value="${lastName}" autocomplete="nickname">
         <button type="submit">Kaydet</button></form>` : '';
     showOv({
       stamp: fired ? 'SABIR TÜKENDİ' : 'HAFTA TAMAM',
       title: fired ? s.D.name + ' günü, saat ' + clockText() + ' itibarıyla masadan kalktın' : 'Haftayı kapattın',
-      text: (newBest ? 'Yeni rekor! ' : 'En iyi hafta: ' + bestWeek + '. ') + (canSave ? 'Bu puan tabloya girer, adını yaz.' : ''),
+      text: (newBest ? 'Yeni rekor! ' : 'En iyi hafta: ' + bestWeek + '. ') + (canSave ? (GENEL() ? 'Adını yaz, genel sıralamaya gir; herkes görsün.' : 'Bu puan tabloya girer, adını yaz.') : ''),
       extra: `<div class="stack">${fired ? tally : ''}<div class="tally">${rows}<span class="sum">Hafta toplamı</span><span class="sum">${week.total}</span></div>${form}<div id="boardSlot">${boardHtml(BOARD_MAX)}</div></div>`,
       btn: 'Yeni hafta', action: introWeek, focus: !canSave });
+    genelCiz(10);
     if (canSave) $('nameInput').focus({ preventScroll: true });
   }
 
   function submitName(e) {
     e.preventDefault();
-    const name = ($('nameInput').value || '').trim().slice(0, 14) || 'İsimsiz mutemet';
+    const name = ($('nameInput').value || '').trim().replace(/\s+/g, ' ').slice(0, 14) || 'İsimsiz';
     store.set('evrak-name', name);
+    const g = GENEL();
+    if (g) {
+      if (!/^[A-Za-z0-9ÇĞİÖŞÜçğıöşü _.-]{2,14}$/.test(name)) {
+        $('ovText').textContent = 'Ad 2-14 karakter olmalı; harf, rakam, boşluk ve _ . - kullanılabilir.';
+        return;
+      }
+      const btn = $('nameForm').querySelector('button'); btn.disabled = true;
+      $('ovText').textContent = 'Kaydediliyor…';
+      g.kaydet({ ad: name, puan: week.total, mod: week.mode, gunler: week.results.map(r => r.score) })
+        .then(r => {
+          addScore({ name, score: week.total, mode: week.mode, date: new Date().toISOString().slice(0, 10) });
+          $('nameForm').remove();
+          $('ovText').textContent = `Kaydedildi. Genel sıralamada ${r.sira}. sıradasın (${r.toplam} oyuncu arasında).`;
+          genelCiz(10, r.id);
+          $('ovBtn').focus({ preventScroll: true });
+        })
+        .catch(err => { btn.disabled = false; $('ovText').textContent = 'Kaydedilemedi: ' + ((err && err.message) || 'bağlantı hatası') + ' Tekrar deneyebilirsin.'; });
+      return;
+    }
     const idx = addScore({ name, score: week.total, mode: week.mode, date: new Date().toISOString().slice(0, 10) });
     if (idx < 0) {
       $('ovText').textContent = 'Kaydedilemedi: bu tarayıcı oyunun veri saklamasına izin vermiyor (gizli pencere olabilir).';

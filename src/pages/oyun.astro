@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { FORUM } from '../site.config';
 // Oyunun tek kaynağı oyun-gunlugu/ klasöründe; site sayfası aynı dosyayı kullanır.
 import game from '../../oyun-gunlugu/evrak-yagmuru/index.html?raw';
 
@@ -9,10 +10,22 @@ const doc = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta na
   <div class="narrow section">
     <h1>Evrak Yağmuru</h1>
     <p class="muted">Bir haftalık mesai, her gün yeni bir kural. Klasörü kaydır, bordroları yakala, sahte evraklardan uzak dur. Müdür geldiğinde sadece bordro işle.</p>
+    {FORUM.supabaseUrl && FORUM.supabaseAnonKey && (
+      <script is:inline define:vars={{ url: FORUM.supabaseUrl, key: FORUM.supabaseAnonKey }}>
+        // Genel skor tablosu: oyun (iframe) bu nesneyi kullanır. Kurallar supabase/forum.sql içinde.
+        const h = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
+        const cevap = async (r) => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || 'Sunucu hatası.'); return j; };
+        window.EVRAK_GENEL = {
+          liste: (n) => fetch(`${url}/rest/v1/evrak_skorlar?select=id,ad,puan,mod&order=puan.desc,created_at.asc&limit=${n}`, { headers: h }).then(cevap),
+          kaydet: (e) => fetch(`${url}/rest/v1/rpc/evrak_skor_kaydet`, { method: 'POST', headers: h,
+            body: JSON.stringify({ p_ad: e.ad, p_puan: e.puan, p_mod: e.mod, p_gunler: e.gunler }) }).then(cevap),
+        };
+      </script>
+    )}
     <div class="cabinet">
       <iframe id="game" title="Evrak Yağmuru oyunu" srcdoc={doc} loading="eager"></iframe>
     </div>
-    <p class="muted small">Klavyede ← → veya A D ile, telefonda ekranın soluna ya da sağına dokunarak oynanır. M tuşu sesi açar/kapatır. Oyunun nasıl geliştiğini <a href="/blog/oyun-gunlugu-evrak-yagmuru">oyun günlüğünde</a> anlatıyorum.</p>
+    <p class="muted small">Klavyede ← → veya A D ile, telefonda ekranın soluna ya da sağına dokunarak oynanır. M tuşu sesi açar/kapatır.{FORUM.supabaseUrl && ' Hafta sonunda adını yazarak genel sıralamaya girebilirsin; sıralama herkese açıktır, uygunsuz adlar kaldırılır.'} Oyunun nasıl geliştiğini <a href="/blog/oyun-gunlugu-evrak-yagmuru">oyun günlüğünde</a> anlatıyorum.</p>
   </div>
 </Base>
 

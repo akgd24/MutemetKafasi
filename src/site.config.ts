@@ -27,6 +27,14 @@ export const COMMENTS = {
   categoryId: '',
 };
 
+// Forum (Supabase — üyelik ve veritabanı). Kurulum: README.md → "Forum kurulumu".
+// İki değer de Supabase panelinde: Project Settings → API. anon key herkese açık olacak şekilde tasarlanmıştır;
+// güvenliği supabase/forum.sql'deki erişim kuralları sağlar. Boş kaldıkça forum "hazırlanıyor" olarak görünür.
+export const FORUM = {
+  supabaseUrl: '',      // 'https://xxxxxxxx.supabase.co'
+  supabaseAnonKey: '',  // 'eyJhbGciOi...' (anon / public key)
+};
+
 // Ziyaretçi istatistikleri (GoatCounter — ücretsiz, çerezsiz). https://www.goatcounter.com
 // 'mutemetkafasi' gibi kod girildiğinde aktif olur.
 export const ANALYTICS = {
@@ -39,9 +47,11 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/blog', label: 'Blog' },
   { href: '/araclar', label: 'Araçlar' },
   { href: '/haberler', label: 'Haberler' },
+  { href: '/forum', label: 'Forum' },
   { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
   { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
   { href: '/hakkimda', label: 'Hakkımda' },
+  { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
   { href: '/iletisim', label: 'İletişim' },
 ];
 

@@ -11,8 +11,8 @@ import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
 import { SITE, ANALYTICS } from '../site.config';
 
-interface Props { title?: string; description?: string; image?: string; type?: string; jsonld?: object | object[] }
-const { title, description = SITE.description, image = '/og/site.png', type = 'website', jsonld } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; type?: string; jsonld?: object | object[]; noindex?: boolean }
+const { title, description = SITE.description, image = '/og/site.png', type = 'website', jsonld, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Site geneli yapılandırılmış veri: arama kutusu ve yayıncı bilgisi (Google)
@@ -28,6 +28,7 @@ const ld = [...siteLd, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) 
 <!doctype html>
 <html lang={SITE.lang}>
 <head>
+  {noindex && <meta name="robots" content="noindex" />}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
