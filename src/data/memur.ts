@@ -46,6 +46,22 @@ export const PRIM = {
   '5434': { emeklilik: 0.16, gss: 0 },
 } as const;
 
+// İşveren (kurum) payları. Aylıksız izin kişi borcu aracı (src/data/ayliksiz-izin.ts) kullanır.
+// 5510: 5510 sayılı Kanun md. 81, mevzuat.gov.tr güncel metni (6 Aralık 2026'da okundu):
+//   (a) MYÖ işveren hissesi %12. 7566 sayılı Kanun md. 23 ile %11'den %12'ye çıktı (RG 19.12.2025/33112,
+//       Ocak 2026 bildirgesinden itibaren). (f) GSS işveren hissesi %7,5.
+// 5434: kurum karşılığı %20 patron bilgisidir; 5434 md. 15 mülga olup geç. md. 4 yollamasıyla uygulanıyor.
+//   Birincil kaynakla TEYİT EDİLMELİ (KURUM_TEYIT). GSS %12 kurumca ödenir (5510 geç. md. 4).
+export const KURUM_PAYI = {
+  '5510': { emeklilik: 0.12, gss: 0.075 },
+  '5434': { emeklilik: 0.20, gss: 0.12 },
+} as const;
+export const KURUM_TEYIT: Record<'5510' | '5434', boolean> = { '5510': false, '5434': true };
+
+// Aylıksız izinde kurumca ödenen GSS primi: 5510 md. 45 son fıkra (6111 ile eklenen cümleler).
+// "Aylıksız izne ayrıldıkları tarihteki prime esas kazançları üzerinden %12" (PEK alt sınırının altında olmamak kaydıyla).
+export const AYLIKSIZ_GSS = 0.12;
+
 export const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
 export type Girdi = {
@@ -129,7 +145,7 @@ export function yillik(g: Girdi): AySonuc[] {
     //   ve özel hizmet tazminatı dahil; yan ödeme, 666 KHK ek ödemesi, aile ve çocuk yardımı hariç.
     //   ÖHT'nin 5510 PEK'ine girdiği patron tarafından teyit edildi (6 Aralık 2026). Makam/temsil/görev
     //   tazminatı için girdi alanı yok; bu tazminatları alanlar hesaplayıcının kapsamı dışında.
-    //   Oranlar: emeklilik %9 kişi + %11 devlet, GSS %5 kişi + %7,5 devlet (burada yalnızca kişi payı kesilir).
+    //   Oranlar: emeklilik %9 kişi + %12 devlet (Ocak 2026'dan beri; KURUM_PAYI), GSS %5 kişi + %7,5 devlet (burada yalnızca kişi payı kesilir).
     // 5434: gösterge, ek gösterge, taban ve kıdem aylığı; yan ödeme ve özel hizmet tazminatı girmez
     //   (5434'te ek 70 tazminat aylığı unsuru esas alınır; bu unsur araştırılıyor, kodda değişiklik yok).
     //   Eksik: ek göstergeye bağlı kesenek katkı unsuru (en yüksek devlet memuru aylığı × ek gösterge oranı) henüz eklenmedi.

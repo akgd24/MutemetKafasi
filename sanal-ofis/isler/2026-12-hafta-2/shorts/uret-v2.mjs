@@ -318,6 +318,7 @@ ${sahneSirasi.map((s) => `<div class="sahne" id="sc-${s}">${B.sahneler[s]}</div>
 <div id="alt">${V.map((v) => `<div class="altsatir" id="alt-${v.id}">${v.kel.map((k) => `<span class="k">${esc(k)}</span>`).join(' ')}</div>`).join('')}</div>
 <script>
 const VERI = ${JSON.stringify(VERI)};
+const DAMGA_Y = ${B.damga?.y ?? 1030}; // büyük damganın dikey merkezi (px)
 const ms = (s) => s * 1000;
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
 const anims = [], kayit = [];
@@ -332,7 +333,7 @@ function ekle(el, kf, o, vurus) {
 function damgaKoord() {
   const el = document.getElementById('damga'), r = el.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  return { dx: 540 - cx, dy: 1030 - cy, S: 2.3 };
+  return { dx: 540 - cx, dy: DAMGA_Y - cy, S: 2.3 };
 }
 const ANIM = {
   gir: (el, s) => [[{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { delay: ms(s), duration: 350 }],
