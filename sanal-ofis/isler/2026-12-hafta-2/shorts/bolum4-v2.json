@@ -193,6 +193,11 @@
     {
      "oge": "f-carp",
      "anim": "olcek",
+     "gecikme": 0.35
+    },
+    {
+     "oge": "f-carp",
+     "anim": "parla",
      "kelime": 2
     }
    ],

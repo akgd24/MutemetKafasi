@@ -219,6 +219,11 @@
     {
      "oge": "f-bol",
      "anim": "olcek",
+     "gecikme": 0.35
+    },
+    {
+     "oge": "f-bol",
+     "anim": "parla",
      "kelime": 4
     }
    ],

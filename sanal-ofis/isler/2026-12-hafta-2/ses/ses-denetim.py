@@ -14,6 +14,11 @@
 #   --stt-model M    faster-whisper modeli (varsayilan: small; tiny/base de olur)
 #   --json Y.json    tum sonuclari JSON olarak da yaz
 #   --fps N          kare hizi (varsayilan: videodan okunur, yoksa 30)
+#   --stt-zorla      bellek az olsa da STT'yi calistir
+#
+# BELLEK: STT (whisper small) ~1 GB RAM ister; her Chatterbox sureci ~5 GB. Kullanilabilir bellek
+# 2,5 GB'in altindaysa STT kendiliginden atlanir (Chatterbox uretimini OOM ile oldurmemek icin).
+# Uretim surerken denetim gerekiyorsa --stt-yok kullan. Esanli calisma sayisi: SES_STT_THREADS (2).
 #
 # Ne olcer:
 #   1) Loudness (I), true peak (TP), LRA  - ffmpeg ebur128
@@ -296,6 +301,7 @@ def main():
     ap.add_argument('--stt-model', default=os.environ.get('SES_STT_MODEL', 'small'))
     ap.add_argument('--json')
     ap.add_argument('--fps', type=float)
+    ap.add_argument('--stt-zorla', action='store_true')
     a = ap.parse_args()
 
     if not os.path.exists(a.video):
@@ -395,7 +401,13 @@ def main():
     yaz('    Boslukta tik  : ' + (', '.join(f'{t:.3f}s (+{f} dB)' + (' [dosya sonu: dongude duyulur]' if t > sure - 0.1 else '')
                                      for t, f in tikler) if tikler else 'yok'))
     yaz('    Ani tepe      : ' + (', '.join(f'{t:.3f}s (+{f} dB)' for t, f in tepeler) if tepeler else 'yok'))
-    kontrol('Tik (boslukta)', 'OK' if not tikler else 'KALDI', f'{len(tikler)} aday')
+    if not cz and tikler:
+        yaz('    Not: cizelge verilmedi, planli efektler (tik/kut/ding) de aday olarak cikabilir; dinleyerek ayir.')
+    ic_tik = [t for t, _ in tikler if t <= sure - 0.1]
+    son_tik = [t for t, _ in tikler if t > sure - 0.1]
+    kontrol('Tik (boslukta)', 'OK' if not ic_tik else ('KALDI' if cz else 'UYARI'), f'{len(ic_tik)} aday')
+    if son_tik:
+        kontrol('Dosya sonu kesik', 'UYARI', 'ses sifira inmeden bitiyor; karisimin tamamina son 50 ms fade-out')
     kontrol('Ani tepe', 'OK' if not tepeler else 'UYARI', f'{len(tepeler)} aday (dinleyerek dogrula)')
 
     # ---- 4) Kayma ----
@@ -450,8 +462,14 @@ def main():
         kontrol('Sure/hece orani', 'OK' if not aykiri else 'UYARI', f'{len(aykiri)} aykiri vurus')
 
     # ---- 7) STT ----
+    bos_mb = next((int(l.split()[1]) // 1024 for l in open('/proc/meminfo') if l.startswith('MemAvailable')), 99999) \
+        if os.path.exists('/proc/meminfo') else 99999
     if a.stt_yok:
         yaz('\n[7] STT: atlandi (--stt-yok)')
+    elif bos_mb < 2500 and not a.stt_zorla:
+        yaz(f'\n[7] STT: ATLANDI, kullanilabilir bellek {bos_mb} MB (< 2500). Calisan Chatterbox uretimini korumak icin. '
+            'Uretim bitince yeniden calistir ya da --stt-zorla.')
+        kontrol('STT', 'UYARI', f'bellek az ({bos_mb} MB), atlandi')
     else:
         parcalar = [[max(0, c['bas'] - 0.08), c['bas'] + (c.get('sure') or 0) + 0.12] for c in vuruslar] or None
         kel, py, hata = stt(a.video, a.stt_model, parcalar)

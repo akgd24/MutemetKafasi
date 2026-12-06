@@ -238,7 +238,7 @@ const EFEKT = {
   cizik: (s) => (s < 0.24 ? 0.32 * rnd() * Math.sin(Math.PI * s / 0.24) ** 2 : 0),
   tik: (s) => 0.5 * Math.sin(2 * Math.PI * 1150 * s) * Math.exp(-s * 55) + 0.25 * Math.sin(2 * Math.PI * 2300 * s) * Math.exp(-s * 80),
   ding: (s) => 0.32 * Math.sin(2 * Math.PI * 880 * s) * Math.exp(-s * 4.5) + 0.18 * Math.sin(2 * Math.PI * 1320 * s) * Math.exp(-s * 6) + 0.1 * Math.sin(2 * Math.PI * 1760 * s) * Math.exp(-s * 8),
-  kapanis: (s) => [261.63, 329.63, 392, 523.25].reduce((a, f) => a + 0.16 * Math.sin(2 * Math.PI * f * s), 0) * Math.min(1, s / 0.01) * Math.exp(-s * 1.6) + 0.6 * Math.sin(2 * Math.PI * 70 * s) * Math.exp(-s * 10),
+  kapanis: (s) => [174.61, 220.00, 261.63, 349.23].reduce((a, f) => a + 0.16 * Math.sin(2 * Math.PI * f * s), 0) * Math.min(1, s / 0.01) * Math.exp(-s * 1.6) + 0.6 * Math.sin(2 * Math.PI * 70 * s) * Math.exp(-s * 10),
 };
 const EFEKT_SURE = { kut: 0.6, cizik: 0.25, tik: 0.15, ding: 1.4, kapanis: 2.8 };
 const efekt = new Float32Array(N);
@@ -253,15 +253,18 @@ for (const e of sfx) {
   }
 }
 // Altyapı: yumuşak akor pedi (Am - F - C - G), 4 sn/akor, hafif detune, çapraz geçişli
-const AKOR = [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 261.63, 329.63], [196, 246.94, 293.66]];
+// Altyapı (video-ses-standardi.md §8, Deniz Kurt): Dm – B♭ – F – C, 76 BPM'de 2 ölçü = 6,32 sn/akor, 1 sn kosinüs geçiş,
+// ±4 cent detune, her şey < 1,2 kHz. Seri kimliği: bölümler aynı tonda, akor sırasına seri numarasına göre farklı yerden girer.
+const AKOR = [[146.83, 174.61, 220.00], [116.54, 146.83, 174.61], [87.31, 174.61, 220.00], [130.81, 164.81, 196.00]];
+const AKOR_SURE = 6.32, AKOR_BAS = ((parseInt(String(B.seri || '1'), 10) || 1) - 1) % 4;
 const muzik = new Float32Array(N);
 for (let i = 0; i < N; i++) {
-  const s = i / SR, k = s / 4, idx = Math.floor(k), fr = k - idx;
-  const kar = fr < 0.75 ? 0 : (1 - Math.cos(Math.PI * (fr - 0.75) / 0.25)) / 2; // son 1 sn bir sonraki akora geç
+  const s = i / SR, k = s / AKOR_SURE, idx = Math.floor(k) + AKOR_BAS, fr = k - Math.floor(k), g0 = 1 - 1 / AKOR_SURE;
+  const kar = fr < g0 ? 0 : (1 - Math.cos(Math.PI * (fr - g0) / (1 - g0))) / 2; // son 1 sn bir sonraki akora geç
   let x = 0;
   for (const [ai, g] of [[idx, 1 - kar], [idx + 1, kar]]) {
     if (g <= 0) continue;
-    for (const f of AKOR[ai % 4]) x += g * (Math.sin(2 * Math.PI * f * s) + Math.sin(2 * Math.PI * (f * 1.004) * s) + 0.25 * Math.sin(2 * Math.PI * 2 * f * s));
+    for (const f of AKOR[ai % 4]) x += g * (Math.sin(2 * Math.PI * f * s) + Math.sin(2 * Math.PI * (f * 1.0023) * s) + 0.25 * Math.sin(2 * Math.PI * 2 * f * s));
   }
   const nefes = 0.85 + 0.15 * Math.sin(2 * Math.PI * s / 6);
   muzik[i] = x * nefes * Math.min(1, s / 1.5);
@@ -301,6 +304,8 @@ for (let i = 0; i < N; i++) {
   const son = Math.max(0, Math.min(1, (TOPLAM - s) / 1.2));
   mix[i] = konusma[i] + efekt[i] * kR * 0.9 + muzik[i] * (kR / mR) * 10 ** (db / 20) * son;
 }
+// Son 0,3 sn tüm karışım yumuşakça söner (dosya sonunda tık olmasın)
+{ const F = Math.round(SR * 0.3), son = Math.round(TOPLAM * SR); for (let i = Math.max(0, son - F); i < N; i++) mix[i] *= Math.max(0, (son - i) / F); }
 let tepe = 0; for (const v of mix) tepe = Math.max(tepe, Math.abs(v));
 for (let i = 0; i < N; i++) mix[i] *= 0.89 / tepe;
 const konusmaWav = resolve(OUT, 'konusma.wav'), mixWav = resolve(OUT, 'mix.wav');
@@ -596,9 +601,10 @@ console.log(gecti ? 'SENKRON DENETİMİ: GEÇTİ (tüm vuruşlar ±3 kare içind
 // =====================================================================
 // 5) KURGU (ffmpeg): kareler + ses, iki geçişli loudnorm
 // =====================================================================
-const olc = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i "${mixWav}" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | tail -12`]).toString();
+const olc = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i "${mixWav}" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | tail -12`]).toString();
 const L = JSON.parse(olc.slice(olc.indexOf('{'), olc.lastIndexOf('}') + 1));
-const ln = `loudnorm=I=-14:TP=-1:LRA=11:measured_I=${L.input_i}:measured_TP=${L.input_tp}:measured_LRA=${L.input_lra}:measured_thresh=${L.input_thresh}:offset=${L.target_offset}:linear=true`;
+// TP hedefi -1,5: AAC kodlaması tepeyi ~0,3–0,5 dB aşırabildiği için son dosyada -1 dBTP altı kalsın (video-ses-standardi).
+const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${L.input_i}:measured_TP=${L.input_tp}:measured_LRA=${L.input_lra}:measured_thresh=${L.input_thresh}:offset=${L.target_offset}:linear=true`;
 run('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', resolve(KDIR, 'k%05d.jpg'), '-i', mixWav,
   '-af', `${ln},aresample=${SR}`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS),
   '-c:a', 'aac', '-b:a', '192k', '-ar', String(SR), '-t', TOPLAM.toFixed(3), '-movflags', '+faststart', SON]);
