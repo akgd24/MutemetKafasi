@@ -169,8 +169,9 @@ function kelimeZamanlari(v) {
   return { kel, z, eslesti: gruplar.length === parcalar.length };
 }
 
-// Vuruş arası boşluk (uzun anlatım): cümle içi 0,24 sn; cümle sonu 0,50 sn; sahne değişiminde +0,15 sn; sessiz vuruştan önce 0,45 sn.
-const BOSLUK_IC = +(process.env.BOSLUK_IC || 0.24), BOSLUK_SON = +(process.env.BOSLUK_SON || 0.5), BOSLUK_SAHNE = +(process.env.BOSLUK_SAHNE || 0.15);
+// Vuruş arası boşluk (uzun anlatım): cümle içi 0,24 sn; cümle sonu 0,40 sn; sahne değişiminde +0,10 sn (en çok 0,50 sn:
+// Ece'nin ses-denetim.py eşiği BOSLUK_MAX 0,6 sn); sessiz vuruştan (bitiş kartı) önce 0,45 sn.
+const BOSLUK_IC = +(process.env.BOSLUK_IC || 0.24), BOSLUK_SON = +(process.env.BOSLUK_SON || 0.4), BOSLUK_SAHNE = +(process.env.BOSLUK_SAHNE || 0.1);
 let t = B.basla ?? 0.2;
 V.forEach((v, i) => {
   v.bas = +t.toFixed(3);

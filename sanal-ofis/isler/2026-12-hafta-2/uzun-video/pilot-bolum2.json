@@ -1,11 +1,27 @@
 {
  "baslik": "Bölüm 2 · %7,44 nereden çıktı? Üç adımda hesap (pilot)",
  "not": "Kaynak: is2-uzun-video.md Bölüm 2 (Onur). Rakamlar: src/data/guncel.ts (AYLIK_TUFE, TEMMUZ_ZAMMI=7, OCAK_TS_ZAMMI=5, zamHesabi) ve kasim-2026-enflasyon-ocak-zammi.md. Enflasyon farkı ekranda yuvarlamasız 1,09485 ile: 1,09485 ÷ 1,07 − 1 = %2,3224 ≈ %2,32 (1,0949 ile %2,33 çıkar). 1,0232 × 1,05 − 1 = %7,436 ≈ %7,44 (yuvarlamasız fark ile %7,4389). Senaryodaki 'kâğıt üzerinde elle hesap çekimi' grafiğe çevrildi. Sevgi Hanım hayali karakterdir.",
- "bant": { "bolum": "Bölüm 2", "baslik": "Ocak zammı rehberi · Üç adımda hesap" },
+ "bant": {
+  "bolum": "Bölüm 2",
+  "baslik": "Ocak zammı rehberi · Üç adımda hesap"
+ },
  "koseEtiketi": "Kasım verisi · kesin değil",
- "hedef": { "min": 80, "max": 105 },
- "rakamlar": ["2", "3", "1,10", "1,21", "9,485", "7,32"],
- "kartlar": ["kart", "bitis"],
+ "hedef": {
+  "min": 80,
+  "max": 105
+ },
+ "rakamlar": [
+  "2",
+  "3",
+  "1,10",
+  "1,21",
+  "9,485",
+  "7,32"
+ ],
+ "kartlar": [
+  "kart",
+  "bitis"
+ ],
  "meta": {
   "kart": "kasim",
   "adim1": "yok",
@@ -36,94 +52,983 @@
   "bitis": "<div class='ana bk'><div class='bk-ust' id='p-et'>En az · kesin değil</div><div class='bk-baslik' id='p-ust'>Aralık verisiyle kesinleşir</div><div class='bk-alt' id='p-alt'>Aralık enflasyonu açıklandığında (Ocak'ın ilk iş günü)</div><div class='bk-sira' id='p-sira'>Sıradaki bölüm: Memur ile SSK/Bağ-Kur zammı neden farklı?</div></div>"
  },
  "vuruslar": [
-  { "id": "b1", "sahne": "kart", "ses": "İkinci bölüm: yüzde yedi virgül kırk dört nereden çıktı?", "alt": "İkinci bölüm: %7,44 nereden çıktı?",
-    "olaylar": [ { "oge": "k-ust", "anim": "gir" }, { "oge": "k-baslik", "anim": "olcek", "kelime": 2 } ],
-    "sfx": [ { "tip": "tik", "kelime": 2 } ] },
-  { "id": "b2", "sahne": "kart", "ses": "Üç adımda hesaplayalım.", "alt": "Üç adımda hesaplayalım.",
-    "olaylar": [ { "oge": "k-alt", "anim": "gir" }, { "oge": "k-a1", "anim": "gir", "kelime": 1 }, { "oge": "k-a2", "anim": "gir", "kelime": 1, "gecikme": 0.2 }, { "oge": "k-a3", "anim": "gir", "kelime": 1, "gecikme": 0.4 } ] },
-
-  { "id": "b3", "sahne": "adim1", "ses": "Birinci adım: aylık enflasyonlar toplanmaz, çarpılır.", "alt": "Birinci adım: aylık enflasyonlar toplanmaz, çarpılır.",
-    "olaylar": [ { "oge": "a-et", "anim": "gir" }, { "oge": "a-arti", "anim": "olcek", "gecikme": 0.1 }, { "oge": "a-ust", "anim": "gir", "kelime": 2 }, { "oge": "a-cz", "anim": "ciz", "kelime": 4 }, { "oge": "a-arti", "anim": "soluk", "kelime": 4 }, { "oge": "a-ok", "anim": "gir-sol", "kelime": 5 }, { "oge": "a-carpi", "anim": "olcek", "kelime": 5 } ],
-    "sfx": [ { "tip": "cizik", "kelime": 4 }, { "tip": "tik", "kelime": 5 } ] },
-  { "id": "b4", "sahne": "adim1", "ses": "Neden? Çünkü her ayın artışı, bir önceki ayın artmış fiyatının üstüne geliyor.", "alt": "Neden? Çünkü her ayın artışı, bir önceki ayın artmış fiyatının üstüne geliyor.",
-    "olaylar": [ { "oge": "a-carpi", "anim": "parla" }, { "oge": "a-metin", "anim": "gir", "kelime": 1 } ] },
-
-  { "id": "b5", "sahne": "zincir", "ses": "Basit, hayali bir örnek: yüz liralık bir şey, ilk ay yüzde on artsın; yüz on lira olur.", "alt": "Basit, hayali bir örnek: 100 liralık bir şey, ilk ay %10 artsın; 110 lira olur.",
-    "olaylar": [ { "oge": "z-et", "anim": "gir" }, { "oge": "z-100", "anim": "olcek", "kelime": 4 }, { "oge": "z-ok1", "anim": "ciz", "kelime": 8 }, { "oge": "z-y1", "anim": "gir", "kelime": 10 }, { "oge": "z-110", "anim": "olcek", "kelime": 12 }, { "oge": "z-n1", "anim": "gir", "kelime": 12, "gecikme": 0.3 } ],
-    "sfx": [ { "tip": "tik", "kelime": 12 } ] },
-  { "id": "b6", "sahne": "zincir", "ses": "İkinci ay yine yüzde on artsın.", "alt": "İkinci ay yine %10 artsın.",
-    "olaylar": [ { "oge": "z-ok2", "anim": "ciz" }, { "oge": "z-y2", "anim": "gir", "kelime": 3 } ] },
-  { "id": "b7", "sahne": "zincir", "ses": "Bu sefer yüz onun yüzde onu, yani on bir lira eklenir: yüz yirmi bir.", "alt": "Bu sefer 110'un %10'u, yani 11 lira eklenir: 121.",
-    "olaylar": [ { "oge": "z-110", "anim": "parla" }, { "oge": "z-n2", "anim": "gir", "kelime": 4 }, { "oge": "z-121", "anim": "olcek", "kelime": 8 } ],
-    "sfx": [ { "tip": "tik", "kelime": 8 } ] },
-
-  { "id": "b8", "sahne": "karsilastir", "ses": "Toplasan yüzde yirmi derdin.", "alt": "Toplasan %20 derdin.",
-    "olaylar": [ { "oge": "c-et", "anim": "gir" }, { "oge": "c-s1", "anim": "gir", "gecikme": 0.1 }, { "oge": "c-cz", "anim": "ciz", "kelime": 2 }, { "oge": "c-s1y", "anim": "soluk", "kelime": 2 }, { "oge": "c-x", "anim": "olcek", "kelime": 2 } ],
-    "sfx": [ { "tip": "cizik", "kelime": 2 } ] },
-  { "id": "b9", "sahne": "karsilastir", "ses": "Gerçekte, yüzde yirmi bir.", "alt": "Gerçekte, %21.",
-    "olaylar": [ { "oge": "c-s2", "anim": "gir" }, { "oge": "c-21", "anim": "parla", "kelime": 1 }, { "oge": "c-ok", "anim": "olcek", "kelime": 1 }, { "oge": "c-s2", "anim": "yesil-yak", "kelime": 1 }, { "oge": "c-not", "anim": "gir", "kelime": 1, "gecikme": 0.5 } ],
-    "sfx": [ { "tip": "ding", "kelime": 1 } ] },
-
-  { "id": "b10", "sahne": "aylar", "ses": "Temmuzdan kasıma beş ayı böyle üst üste çarpınca, yüzde dokuz virgül kırk dokuz çıkıyor.", "alt": "Temmuzdan kasıma 5 ayı böyle üst üste çarpınca, %9,49 çıkıyor.",
-    "olaylar": [ { "oge": "m-et", "anim": "gir" }, { "oge": "m-6", "anim": "gir", "gecikme": 0.1 }, { "oge": "m-1", "anim": "doldur", "kelime": 2 }, { "oge": "m-2", "anim": "doldur", "kelime": 2, "gecikme": 0.12 }, { "oge": "m-3", "anim": "doldur", "kelime": 2, "gecikme": 0.24 }, { "oge": "m-4", "anim": "doldur", "kelime": 2, "gecikme": 0.36 }, { "oge": "m-5", "anim": "doldur", "kelime": 2, "gecikme": 0.48 }, { "oge": "m-x1", "anim": "olcek", "kelime": 5 }, { "oge": "m-x2", "anim": "olcek", "kelime": 5, "gecikme": 0.1 }, { "oge": "m-x3", "anim": "olcek", "kelime": 5, "gecikme": 0.2 }, { "oge": "m-x4", "anim": "olcek", "kelime": 5, "gecikme": 0.3 }, { "oge": "m-949", "anim": "vurgu", "kelime": 8 } ],
-    "sfx": [ { "tip": "tik", "kelime": 8 } ] },
-  { "id": "b11", "sahne": "aylar", "ses": "Bütün hesabın temel taşı bu sayı.", "alt": "Bütün hesabın temel taşı bu sayı.",
-    "olaylar": [ { "oge": "m-cz", "anim": "ciz" }, { "oge": "m-temel", "anim": "gir", "kelime": 2 }, { "oge": "m-not", "anim": "gir", "kelime": 4 }, { "oge": "m-6", "anim": "titre", "kelime": 4 } ] },
-
-  { "id": "b12", "sahne": "cubuk", "ses": "İkinci adım: memurlar temmuzda toplu sözleşmeden yüzde yedi zam aldı.", "alt": "İkinci adım: memurlar temmuzda toplu sözleşmeden %7 zam aldı.",
-    "olaylar": [ { "oge": "u-et", "anim": "gir" }, { "oge": "u-ust", "anim": "gir", "gecikme": 0.15 }, { "oge": "u-ad1", "anim": "gir", "kelime": 2 }, { "oge": "u-b1", "anim": "yuksel", "kelime": 4 }, { "oge": "u-l1", "anim": "vurgu", "kelime": 6 } ],
-    "sfx": [ { "tip": "tik", "kelime": 6 } ] },
-  { "id": "b13", "sahne": "cubuk", "ses": "Fiyatlar ise şimdilik yüzde dokuz virgül kırk dokuz arttı.", "alt": "Fiyatlar ise şimdilik %9,49 arttı.",
-    "olaylar": [ { "oge": "u-ad2", "anim": "gir" }, { "oge": "u-b2", "anim": "yuksel", "kelime": 2 }, { "oge": "u-l2", "anim": "vurgu", "kelime": 3 } ],
-    "sfx": [ { "tip": "tik", "kelime": 3 } ] },
-  { "id": "b14", "sahne": "cubuk", "ses": "Aradaki açık: enflasyon farkı.", "alt": "Aradaki açık: enflasyon farkı.",
-    "olaylar": [ { "oge": "u-acik", "anim": "yuksel" }, { "oge": "u-metin", "anim": "gir", "kelime": 2 }, { "oge": "u-acik", "anim": "vurgula", "kelime": 2 } ],
-    "sfx": [ { "tip": "tik" } ] },
-
-  { "id": "b15", "sahne": "formul2", "ses": "Ama yine çıkarma yapmıyoruz, bölüyoruz.", "alt": "Ama yine çıkarma yapmıyoruz, bölüyoruz.",
-    "olaylar": [ { "oge": "f-et", "anim": "gir" }, { "oge": "f-yanlis", "anim": "gir", "gecikme": 0.1 }, { "oge": "f-cz", "anim": "ciz", "kelime": 3 }, { "oge": "f-yy", "anim": "soluk", "kelime": 3 }, { "oge": "f-x", "anim": "olcek", "kelime": 3 }, { "oge": "f-bol", "anim": "olcek", "kelime": 4 } ],
-    "sfx": [ { "tip": "cizik", "kelime": 3 }, { "tip": "tik", "kelime": 4 } ] },
-  { "id": "b16", "sahne": "formul2", "ses": "Fiyat çarpanı, bir virgül sıfır dokuz dört sekiz beş, bölü zam çarpanı, bir virgül sıfır yedi, eksi bir.", "alt": "Fiyat çarpanı, 1,09485, bölü zam çarpanı, 1,07, eksi 1.",
-    "olaylar": [ { "oge": "f-a", "anim": "gir", "kelime": 2 }, { "oge": "f-not", "anim": "gir", "kelime": 2, "gecikme": 0.5 }, { "oge": "f-b", "anim": "gir", "kelime": 3 }, { "oge": "f-c", "anim": "gir", "kelime": 7 } ] },
-  { "id": "b17", "sahne": "formul2", "ses": "Sonuç, yaklaşık yüzde iki virgül otuz iki.", "alt": "Sonuç, yaklaşık %2,32.",
-    "olaylar": [ { "oge": "f-bol", "anim": "parla" }, { "oge": "f-sonuc", "anim": "vurgu", "kelime": 1 } ],
-    "sfx": [ { "tip": "ding", "kelime": 1 } ] },
-  { "id": "b18", "sahne": "formul2", "ses": "Yani dokuz virgül kırk dokuz eksi yedi, iki virgül kırk dokuz değil; iki virgül otuz iki.", "alt": "Yani 9,49 eksi 7, 2,49 değil; 2,32.",
-    "olaylar": [ { "oge": "f-yy", "anim": "parla", "kelime": 1 }, { "oge": "f-x", "anim": "parla", "kelime": 5 }, { "oge": "f-sonuc", "anim": "parla", "kelime": 6 } ] },
-
-  { "id": "b19", "sahne": "yetis", "ses": "Neden bölüyoruz? Çünkü yüzde yediyi zaten aldın.", "alt": "Neden bölüyoruz? Çünkü %7'yi zaten aldın.",
-    "olaylar": [ { "oge": "y-et", "anim": "gir" }, { "oge": "y-b2", "anim": "yuksel", "gecikme": 0.1 }, { "oge": "y-l2", "anim": "olcek", "gecikme": 0.3 }, { "oge": "y-ad2", "anim": "gir", "gecikme": 0.3 }, { "oge": "y-ad1", "anim": "gir", "kelime": 2 }, { "oge": "y-b1", "anim": "yuksel", "kelime": 2 }, { "oge": "y-l1", "anim": "vurgu", "kelime": 3 }, { "oge": "y-ust", "anim": "gir", "kelime": 3 } ],
-    "sfx": [ { "tip": "tik", "kelime": 3 } ] },
-  { "id": "b20", "sahne": "yetis", "ses": "Fiyatlara yetişmek için, o yüzde yedinin üstüne, yüzde iki virgül otuz iki daha gerekiyor.", "alt": "Fiyatlara yetişmek için, o %7'nin üstüne, %2,32 daha gerekiyor.",
-    "olaylar": [ { "oge": "y-l1", "anim": "parla", "kelime": 4 }, { "oge": "y-ek", "anim": "yuksel", "kelime": 6 }, { "oge": "y-ekl", "anim": "vurgu", "kelime": 6, "gecikme": 0.15 }, { "oge": "y-metin", "anim": "gir", "kelime": 7 } ],
-    "sfx": [ { "tip": "tik", "kelime": 6 } ] },
-
-  { "id": "b21", "sahne": "bloklar", "ses": "Üçüncü adım: ocak için toplu sözleşmede zaten yüzde beş zam var.", "alt": "Üçüncü adım: ocak için toplu sözleşmede zaten %5 zam var.",
-    "olaylar": [ { "oge": "l-et", "anim": "gir" }, { "oge": "l-ust", "anim": "gir", "gecikme": 0.15 }, { "oge": "l-zemin", "anim": "gir", "gecikme": 0.1 }, { "oge": "l-5", "anim": "yuksel", "kelime": 4 }, { "oge": "l-5l", "anim": "vurgu", "kelime": 7 } ],
-    "sfx": [ { "tip": "tik", "kelime": 7 } ] },
-  { "id": "b22", "sahne": "bloklar", "ses": "Enflasyon farkı, bunun üstüne biniyor.", "alt": "Enflasyon farkı, bunun üstüne biniyor.",
-    "olaylar": [ { "oge": "l-232", "anim": "dus" }, { "oge": "l-232l", "anim": "vurgu", "kelime": 1 }, { "oge": "l-metin", "anim": "gir", "kelime": 2 }, { "oge": "l-232", "anim": "vurgula", "kelime": 4 } ],
-    "sfx": [ { "tip": "kut", "gecikme": 0.3 } ] },
-
-  { "id": "b23", "sahne": "formul3", "ses": "Yine toplamıyoruz, çarpıyoruz: bir virgül sıfır iki üç iki, çarpı bir virgül sıfır beş, eksi bir.", "alt": "Yine toplamıyoruz, çarpıyoruz: 1,0232 çarpı 1,05, eksi 1.",
-    "olaylar": [ { "oge": "g-et", "anim": "gir" }, { "oge": "g-yanlis", "anim": "gir", "gecikme": 0.1 }, { "oge": "g-cz", "anim": "ciz", "kelime": 1 }, { "oge": "g-yy", "anim": "soluk", "kelime": 1 }, { "oge": "g-x", "anim": "olcek", "kelime": 1 }, { "oge": "g-carp", "anim": "olcek", "kelime": 2 }, { "oge": "g-a", "anim": "gir", "kelime": 3 }, { "oge": "g-not", "anim": "gir", "kelime": 3, "gecikme": 0.5 }, { "oge": "g-b", "anim": "gir", "kelime": 4 }, { "oge": "g-c", "anim": "gir", "kelime": 6 } ],
-    "sfx": [ { "tip": "cizik", "kelime": 1 } ] },
-  { "id": "b24", "sahne": "formul3", "ses": "Sonuç: yüzde yedi virgül kırk dört.", "alt": "Sonuç: %7,44.",
-    "olaylar": [ { "oge": "g-carp", "anim": "parla" }, { "oge": "g-sonuc", "anim": "vurgu", "kelime": 1 } ],
-    "sfx": [ { "tip": "ding", "kelime": 1 } ] },
-
-  { "id": "b25", "sahne": "ozet", "ses": "İşte memur ve memur emeklisi için, ocak zammının şimdilik en az değeri bu.", "alt": "İşte memur ve memur emeklisi için, ocak zammının şimdilik en az değeri bu.",
-    "olaylar": [ { "oge": "o-et", "anim": "gir" }, { "oge": "o-k1", "anim": "gir", "gecikme": 0.1 }, { "oge": "o-o1", "anim": "gir", "gecikme": 0.25 }, { "oge": "o-k2", "anim": "gir", "gecikme": 0.4 }, { "oge": "o-o2", "anim": "gir", "gecikme": 0.55 }, { "oge": "o-k3", "anim": "olcek", "kelime": 6 }, { "oge": "o-k3", "anim": "vurgula", "kelime": 9 } ],
-    "sfx": [ { "tip": "tik", "kelime": 6 } ] },
-  { "id": "b26", "sahne": "ozet", "ses": "", "alt": "", "sure": 1.9,
-    "olaylar": [ { "oge": "o-sv", "anim": "gir-sag" }, { "oge": "o-balon", "anim": "olcek", "gecikme": 0.45 } ],
-    "sfx": [ { "tip": "balon", "gecikme": 0.45 } ] },
-  { "id": "b27", "sahne": "ozet", "ses": "Şimdilik. Aralık eklendiğinde birikimli enflasyon büyüyecek; fark da, bu rakam da yükselecek.", "alt": "Şimdilik. Aralık eklendiğinde birikimli enflasyon büyüyecek; fark da, bu rakam da yükselecek.",
-    "olaylar": [ { "oge": "o-simdi", "anim": "damga" }, { "oge": "o-buyur", "anim": "gir", "kelime": 5 }, { "oge": "o-k3d", "anim": "buyu", "kelime": 11 } ],
-    "sfx": [ { "tip": "kut", "gecikme": 0.15 } ] },
-
-  { "id": "bitis", "sahne": "bitis", "ses": "", "alt": "", "sure": 3.4,
-    "olaylar": [ { "oge": "p-et", "anim": "gir" }, { "oge": "p-ust", "anim": "olcek", "gecikme": 0.1 }, { "oge": "p-alt", "anim": "gir", "gecikme": 0.35 }, { "oge": "p-sira", "anim": "gir", "gecikme": 0.8 } ],
-    "sfx": [ { "tip": "kapanis" } ] }
+  {
+   "id": "b1",
+   "sahne": "kart",
+   "ses": "İkinci bölüm: yüzde yedi virgül kırk dört nereden çıktı?",
+   "alt": "İkinci bölüm: %7,44 nereden çıktı?",
+   "olaylar": [
+    {
+     "oge": "k-ust",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-baslik",
+     "anim": "olcek",
+     "kelime": 2
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 2
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "sahne": "kart",
+   "ses": "Üç adımda hesaplayalım.",
+   "alt": "Üç adımda hesaplayalım.",
+   "olaylar": [
+    {
+     "oge": "k-alt",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-a1",
+     "anim": "gir",
+     "kelime": 1
+    },
+    {
+     "oge": "k-a2",
+     "anim": "gir",
+     "kelime": 1,
+     "gecikme": 0.2
+    },
+    {
+     "oge": "k-a3",
+     "anim": "gir",
+     "kelime": 1,
+     "gecikme": 0.4
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "sahne": "adim1",
+   "ses": "Birinci adım: aylık enflasyonlar toplanmaz, çarpılır.",
+   "alt": "Birinci adım: aylık enflasyonlar toplanmaz, çarpılır.",
+   "olaylar": [
+    {
+     "oge": "a-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "a-arti",
+     "anim": "olcek",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "a-ust",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "a-cz",
+     "anim": "ciz",
+     "kelime": 4
+    },
+    {
+     "oge": "a-arti",
+     "anim": "soluk",
+     "kelime": 4
+    },
+    {
+     "oge": "a-ok",
+     "anim": "gir-sol",
+     "kelime": 5
+    },
+    {
+     "oge": "a-carpi",
+     "anim": "olcek",
+     "kelime": 5
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "cizik",
+     "kelime": 4
+    },
+    {
+     "tip": "tik",
+     "kelime": 5
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "sahne": "adim1",
+   "ses": "Neden? Çünkü her ayın artışı, bir önceki ayın artmış fiyatının üstüne geliyor.",
+   "alt": "Neden? Çünkü her ayın artışı, bir önceki ayın artmış fiyatının üstüne geliyor.",
+   "olaylar": [
+    {
+     "oge": "a-carpi",
+     "anim": "parla"
+    },
+    {
+     "oge": "a-metin",
+     "anim": "gir",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "sahne": "zincir",
+   "ses": "Basit, hayali bir örnek: yüz liralık bir şey, ilk ay yüzde on artsın; yüz on lira olur.",
+   "alt": "Basit, hayali bir örnek: 100 liralık bir şey, ilk ay %10 artsın; 110 lira olur.",
+   "olaylar": [
+    {
+     "oge": "z-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "z-100",
+     "anim": "olcek",
+     "kelime": 4
+    },
+    {
+     "oge": "z-ok1",
+     "anim": "ciz",
+     "kelime": 8
+    },
+    {
+     "oge": "z-y1",
+     "anim": "gir",
+     "kelime": 10
+    },
+    {
+     "oge": "z-110",
+     "anim": "olcek",
+     "kelime": 12
+    },
+    {
+     "oge": "z-n1",
+     "anim": "gir",
+     "kelime": 12,
+     "gecikme": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 12
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "sahne": "zincir",
+   "ses": "İkinci ay yine yüzde on artsın.",
+   "alt": "İkinci ay yine %10 artsın.",
+   "olaylar": [
+    {
+     "oge": "z-ok2",
+     "anim": "ciz"
+    },
+    {
+     "oge": "z-y2",
+     "anim": "gir",
+     "kelime": 3
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "sahne": "zincir",
+   "ses": "Bu sefer yüz onun yüzde onu, yani on bir lira eklenir: yüz yirmi bir.",
+   "alt": "Bu sefer 110'un %10'u, yani 11 lira eklenir: 121.",
+   "olaylar": [
+    {
+     "oge": "z-110",
+     "anim": "parla"
+    },
+    {
+     "oge": "z-n2",
+     "anim": "gir",
+     "kelime": 4
+    },
+    {
+     "oge": "z-121",
+     "anim": "olcek",
+     "kelime": 8
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 8
+    }
+   ]
+  },
+  {
+   "id": "b8",
+   "sahne": "karsilastir",
+   "ses": "Toplasan yüzde yirmi derdin.",
+   "alt": "Toplasan %20 derdin.",
+   "olaylar": [
+    {
+     "oge": "c-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "c-s1",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "c-cz",
+     "anim": "ciz",
+     "kelime": 2
+    },
+    {
+     "oge": "c-s1y",
+     "anim": "soluk",
+     "kelime": 2
+    },
+    {
+     "oge": "c-x",
+     "anim": "olcek",
+     "kelime": 2
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "cizik",
+     "kelime": 2
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "sahne": "karsilastir",
+   "ses": "Gerçekte, yüzde yirmi bir.",
+   "alt": "Gerçekte, %21.",
+   "olaylar": [
+    {
+     "oge": "c-s2",
+     "anim": "gir"
+    },
+    {
+     "oge": "c-21",
+     "anim": "parla",
+     "kelime": 1
+    },
+    {
+     "oge": "c-ok",
+     "anim": "olcek",
+     "kelime": 1
+    },
+    {
+     "oge": "c-s2",
+     "anim": "yesil-yak",
+     "kelime": 1
+    },
+    {
+     "oge": "c-not",
+     "anim": "gir",
+     "kelime": 1,
+     "gecikme": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "ding",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "sahne": "aylar",
+   "ses": "Temmuzdan kasıma beş ayı böyle üst üste çarpınca, yüzde dokuz virgül kırk dokuz çıkıyor.",
+   "alt": "Temmuzdan kasıma 5 ayı böyle üst üste çarpınca, %9,49 çıkıyor.",
+   "olaylar": [
+    {
+     "oge": "m-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "m-6",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "m-1",
+     "anim": "doldur",
+     "kelime": 2
+    },
+    {
+     "oge": "m-2",
+     "anim": "doldur",
+     "kelime": 2,
+     "gecikme": 0.12
+    },
+    {
+     "oge": "m-3",
+     "anim": "doldur",
+     "kelime": 2,
+     "gecikme": 0.24
+    },
+    {
+     "oge": "m-4",
+     "anim": "doldur",
+     "kelime": 2,
+     "gecikme": 0.36
+    },
+    {
+     "oge": "m-5",
+     "anim": "doldur",
+     "kelime": 2,
+     "gecikme": 0.48
+    },
+    {
+     "oge": "m-x1",
+     "anim": "olcek",
+     "kelime": 5
+    },
+    {
+     "oge": "m-x2",
+     "anim": "olcek",
+     "kelime": 5,
+     "gecikme": 0.1
+    },
+    {
+     "oge": "m-x3",
+     "anim": "olcek",
+     "kelime": 5,
+     "gecikme": 0.2
+    },
+    {
+     "oge": "m-x4",
+     "anim": "olcek",
+     "kelime": 5,
+     "gecikme": 0.3
+    },
+    {
+     "oge": "m-949",
+     "anim": "vurgu",
+     "kelime": 8
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 8
+    }
+   ]
+  },
+  {
+   "id": "b11",
+   "sahne": "aylar",
+   "ses": "Bütün hesabın temel taşı bu sayı.",
+   "alt": "Bütün hesabın temel taşı bu sayı.",
+   "olaylar": [
+    {
+     "oge": "m-cz",
+     "anim": "ciz"
+    },
+    {
+     "oge": "m-temel",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "m-not",
+     "anim": "gir",
+     "kelime": 4
+    },
+    {
+     "oge": "m-6",
+     "anim": "titre",
+     "kelime": 4
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "sahne": "cubuk",
+   "ses": "İkinci adım: memurlar temmuzda toplu sözleşmeden yüzde yedi zam aldı.",
+   "alt": "İkinci adım: memurlar temmuzda toplu sözleşmeden %7 zam aldı.",
+   "olaylar": [
+    {
+     "oge": "u-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "u-ust",
+     "anim": "gir",
+     "gecikme": 0.15
+    },
+    {
+     "oge": "u-ad1",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "u-b1",
+     "anim": "yuksel",
+     "kelime": 4
+    },
+    {
+     "oge": "u-l1",
+     "anim": "vurgu",
+     "kelime": 6
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 6
+    }
+   ]
+  },
+  {
+   "id": "b13",
+   "sahne": "cubuk",
+   "ses": "Fiyatlar ise şimdilik yüzde dokuz virgül kırk dokuz arttı.",
+   "alt": "Fiyatlar ise şimdilik %9,49 arttı.",
+   "olaylar": [
+    {
+     "oge": "u-ad2",
+     "anim": "gir"
+    },
+    {
+     "oge": "u-b2",
+     "anim": "yuksel",
+     "kelime": 2
+    },
+    {
+     "oge": "u-l2",
+     "anim": "vurgu",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 3
+    }
+   ]
+  },
+  {
+   "id": "b14",
+   "sahne": "cubuk",
+   "ses": "Aradaki açık: enflasyon farkı.",
+   "alt": "Aradaki açık: enflasyon farkı.",
+   "olaylar": [
+    {
+     "oge": "u-acik",
+     "anim": "yuksel"
+    },
+    {
+     "oge": "u-metin",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "u-acik",
+     "anim": "vurgula",
+     "kelime": 2
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik"
+    }
+   ]
+  },
+  {
+   "id": "b15",
+   "sahne": "formul2",
+   "ses": "Ama yine çıkarma yapmıyoruz, bölüyoruz.",
+   "alt": "Ama yine çıkarma yapmıyoruz, bölüyoruz.",
+   "olaylar": [
+    {
+     "oge": "f-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "f-yanlis",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "f-cz",
+     "anim": "ciz",
+     "kelime": 3
+    },
+    {
+     "oge": "f-yy",
+     "anim": "soluk",
+     "kelime": 3
+    },
+    {
+     "oge": "f-x",
+     "anim": "olcek",
+     "kelime": 3
+    },
+    {
+     "oge": "f-bol",
+     "anim": "olcek",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "cizik",
+     "kelime": 3
+    },
+    {
+     "tip": "tik",
+     "kelime": 4
+    }
+   ]
+  },
+  {
+   "id": "b16",
+   "sahne": "formul2",
+   "ses": "Fiyat çarpanı, bir virgül sıfır dokuz dört sekiz beş, bölü zam çarpanı, bir virgül sıfır yedi, eksi bir.",
+   "alt": "Fiyat çarpanı, 1,09485, bölü zam çarpanı, 1,07, eksi 1.",
+   "olaylar": [
+    {
+     "oge": "f-a",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "f-not",
+     "anim": "gir",
+     "kelime": 2,
+     "gecikme": 0.5
+    },
+    {
+     "oge": "f-b",
+     "anim": "gir",
+     "kelime": 3
+    },
+    {
+     "oge": "f-c",
+     "anim": "gir",
+     "kelime": 7
+    }
+   ]
+  },
+  {
+   "id": "b17",
+   "sahne": "formul2",
+   "ses": "Sonuç, yaklaşık yüzde iki virgül otuz iki.",
+   "alt": "Sonuç, yaklaşık %2,32.",
+   "olaylar": [
+    {
+     "oge": "f-bol",
+     "anim": "parla"
+    },
+    {
+     "oge": "f-sonuc",
+     "anim": "vurgu",
+     "kelime": 1
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "ding",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b18",
+   "sahne": "formul2",
+   "ses": "Yani dokuz virgül kırk dokuz eksi yedi, iki virgül kırk dokuz değil; iki virgül otuz iki.",
+   "alt": "Yani 9,49 eksi 7, 2,49 değil; 2,32.",
+   "olaylar": [
+    {
+     "oge": "f-yy",
+     "anim": "parla",
+     "kelime": 1
+    },
+    {
+     "oge": "f-x",
+     "anim": "parla",
+     "kelime": 5
+    },
+    {
+     "oge": "f-sonuc",
+     "anim": "parla",
+     "kelime": 6
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "sahne": "yetis",
+   "ses": "Neden bölüyoruz? Çünkü yüzde yediyi zaten aldın.",
+   "alt": "Neden bölüyoruz? Çünkü %7'yi zaten aldın.",
+   "olaylar": [
+    {
+     "oge": "y-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "y-b2",
+     "anim": "yuksel",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "y-l2",
+     "anim": "olcek",
+     "gecikme": 0.3
+    },
+    {
+     "oge": "y-ad2",
+     "anim": "gir",
+     "gecikme": 0.3
+    },
+    {
+     "oge": "y-ad1",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "y-b1",
+     "anim": "yuksel",
+     "kelime": 2
+    },
+    {
+     "oge": "y-l1",
+     "anim": "vurgu",
+     "kelime": 3
+    },
+    {
+     "oge": "y-ust",
+     "anim": "gir",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 3
+    }
+   ]
+  },
+  {
+   "id": "b20",
+   "sahne": "yetis",
+   "ses": "Fiyatlara yetişmek için, o yüzde yedinin üstüne, yüzde iki virgül otuz iki daha gerekiyor.",
+   "alt": "Fiyatlara yetişmek için, o %7'nin üstüne, %2,32 daha gerekiyor.",
+   "olaylar": [
+    {
+     "oge": "y-l1",
+     "anim": "parla",
+     "kelime": 4
+    },
+    {
+     "oge": "y-ek",
+     "anim": "yuksel",
+     "kelime": 6
+    },
+    {
+     "oge": "y-ekl",
+     "anim": "vurgu",
+     "kelime": 6,
+     "gecikme": 0.15
+    },
+    {
+     "oge": "y-metin",
+     "anim": "gir",
+     "kelime": 7
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 6
+    }
+   ]
+  },
+  {
+   "id": "b21",
+   "sahne": "bloklar",
+   "ses": "Üçüncü adım: ocak için toplu sözleşmede zaten yüzde beş zam var.",
+   "alt": "Üçüncü adım: ocak için toplu sözleşmede zaten %5 zam var.",
+   "olaylar": [
+    {
+     "oge": "l-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "l-ust",
+     "anim": "gir",
+     "gecikme": 0.15
+    },
+    {
+     "oge": "l-zemin",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "l-5",
+     "anim": "yuksel",
+     "kelime": 4
+    },
+    {
+     "oge": "l-5l",
+     "anim": "vurgu",
+     "kelime": 7
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 7
+    }
+   ]
+  },
+  {
+   "id": "b22",
+   "sahne": "bloklar",
+   "ses": "Enflasyon farkı, bunun üstüne biniyor.",
+   "alt": "Enflasyon farkı, bunun üstüne biniyor.",
+   "olaylar": [
+    {
+     "oge": "l-232",
+     "anim": "dus"
+    },
+    {
+     "oge": "l-232l",
+     "anim": "vurgu",
+     "kelime": 1
+    },
+    {
+     "oge": "l-metin",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "l-232",
+     "anim": "vurgula",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kut",
+     "gecikme": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b23",
+   "sahne": "formul3",
+   "ses": "Yine toplamıyoruz, çarpıyoruz: bir virgül sıfır iki üç iki, çarpı bir virgül sıfır beş, eksi bir.",
+   "alt": "Yine toplamıyoruz, çarpıyoruz: 1,0232 çarpı 1,05, eksi 1.",
+   "olaylar": [
+    {
+     "oge": "g-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "g-yanlis",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "g-cz",
+     "anim": "ciz",
+     "kelime": 1
+    },
+    {
+     "oge": "g-yy",
+     "anim": "soluk",
+     "kelime": 1
+    },
+    {
+     "oge": "g-x",
+     "anim": "olcek",
+     "kelime": 1
+    },
+    {
+     "oge": "g-carp",
+     "anim": "olcek",
+     "kelime": 2
+    },
+    {
+     "oge": "g-a",
+     "anim": "gir",
+     "kelime": 3
+    },
+    {
+     "oge": "g-not",
+     "anim": "gir",
+     "kelime": 3,
+     "gecikme": 0.5
+    },
+    {
+     "oge": "g-b",
+     "anim": "gir",
+     "kelime": 4
+    },
+    {
+     "oge": "g-c",
+     "anim": "gir",
+     "kelime": 6
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "cizik",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b24",
+   "sahne": "formul3",
+   "ses": "Sonuç: yüzde yedi virgül kırk dört.",
+   "alt": "Sonuç: %7,44.",
+   "olaylar": [
+    {
+     "oge": "g-carp",
+     "anim": "parla"
+    },
+    {
+     "oge": "g-sonuc",
+     "anim": "vurgu",
+     "kelime": 1
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "ding",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b25",
+   "sahne": "ozet",
+   "ses": "İşte memur ve memur emeklisi için, ocak zammının şimdilik en az değeri bu.",
+   "alt": "İşte memur ve memur emeklisi için, ocak zammının şimdilik en az değeri bu.",
+   "olaylar": [
+    {
+     "oge": "o-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "o-k1",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "o-o1",
+     "anim": "gir",
+     "gecikme": 0.25
+    },
+    {
+     "oge": "o-k2",
+     "anim": "gir",
+     "gecikme": 0.4
+    },
+    {
+     "oge": "o-o2",
+     "anim": "gir",
+     "gecikme": 0.55
+    },
+    {
+     "oge": "o-k3",
+     "anim": "olcek",
+     "kelime": 6
+    },
+    {
+     "oge": "o-k3",
+     "anim": "vurgula",
+     "kelime": 9
+    },
+    {
+     "oge": "o-sv",
+     "anim": "gir-sag",
+     "kelime": 5
+    },
+    {
+     "oge": "o-balon",
+     "anim": "olcek",
+     "kelime": 9
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 6
+    },
+    {
+     "tip": "balon",
+     "kelime": 9
+    }
+   ]
+  },
+  {
+   "id": "b27",
+   "sahne": "ozet",
+   "ses": "Şimdilik. Aralık eklendiğinde birikimli enflasyon büyüyecek; fark da, bu rakam da yükselecek.",
+   "alt": "Şimdilik. Aralık eklendiğinde birikimli enflasyon büyüyecek; fark da, bu rakam da yükselecek.",
+   "olaylar": [
+    {
+     "oge": "o-simdi",
+     "anim": "damga"
+    },
+    {
+     "oge": "o-buyur",
+     "anim": "gir",
+     "kelime": 5
+    },
+    {
+     "oge": "o-k3d",
+     "anim": "buyu",
+     "kelime": 11
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kut",
+     "gecikme": 0.15
+    }
+   ]
+  },
+  {
+   "id": "bitis",
+   "sahne": "bitis",
+   "ses": "",
+   "alt": "",
+   "sure": 3.4,
+   "olaylar": [
+    {
+     "oge": "p-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "p-ust",
+     "anim": "olcek",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "p-alt",
+     "anim": "gir",
+     "gecikme": 0.35
+    },
+    {
+     "oge": "p-sira",
+     "anim": "gir",
+     "gecikme": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kapanis"
+    }
+   ]
+  }
  ]
 }

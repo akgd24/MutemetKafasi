@@ -126,7 +126,7 @@ def konusma_maskesi(x):
 def tik_tara(x, m, korunan):
     """Iki ayri tarama (sentetik tik testiyle ayarlandi, bkz. video-ses-standardi.md):
     a) BOSLUK TIKI: konusma olmayan yerlerde (konusmaya 30 ms'den uzak) 12,5-20 kHz bandinda 1 ms'lik
-       sivri enerji, iki yanindaki 2-12 ms'ye gore 12 dB'den fazla. Chatterbox 24 kHz uretir; 12 kHz
+       sivri enerji, iki yanindaki 2-12 ms'ye gore 14 dB'den fazla. Chatterbox 24 kHz uretir; 12 kHz
        ustunde konusma enerjisi yoktur, yatak da orada sessizdir. Kesim/vurus kenari tiklari buradan yakalanir.
        Konusma icinde dogal unsuz/ses baslangiclari ayni imzayi verdigi icin orada bu tarama yapilmaz.
     b) ANI TEPE: 5 ms tepe degeri cevresindeki 100 ms RMS'ten 25 dB'den fazla yuksek ve -12 dBFS ustunde.
@@ -143,7 +143,7 @@ def tik_tara(x, m, korunan):
             continue
         t = i / 1000
         fark = e[i] - max(np.median(e[i - 12:i - 2]), np.median(e[i + 3:i + 13]))
-        if fark > 12 and e[i] > -85 and not efekt_ici(t):
+        if fark > 14 and e[i] > -85 and not efekt_ici(t):
             if bosluk and t - bosluk[-1][0] < 0.05:
                 continue
             bosluk.append((round(t, 3), round(float(fark), 1)))
@@ -313,16 +313,19 @@ def main():
     fps = a.fps or (eval(v_ak['r_frame_rate']) if v_ak and v_ak.get('r_frame_rate', '0/0') != '0/0' else 30.0)
 
     # ---- Zaman cizelgesi ve vurus metinleri ----
-    cz, metin = None, {}
+    cz, metin, json_idler = None, {}, set()
     if a.cizelge:
         cz = json.load(open(a.cizelge, encoding='utf-8'))
         bolum = a.bolum or os.path.join(os.path.dirname(os.path.abspath(a.cizelge)), '..', '..',
                                         os.path.basename(os.path.dirname(os.path.abspath(a.cizelge))) + '.json')
         if os.path.exists(bolum):
             for v in json.load(open(bolum, encoding='utf-8')).get('vuruslar', []):
+                json_idler.add(v['id'])
                 if v.get('ses'):
                     metin[v['id']] = v['ses']
             yaz(f'Cizelge: {a.cizelge}\nMetin  : {os.path.normpath(bolum)} ({len(metin)} konusan vurus)')
+            if os.path.getmtime(bolum) > os.path.getmtime(a.cizelge):
+                yaz('    Bilgi: metin dosyasi cizelgeden sonra degismis; metin farki STT bolumunde gorunur.')
         else:
             yaz(f'Cizelge: {a.cizelge}\nMetin  : BULUNAMADI ({bolum}); --bolum ile verin. Metin denetimleri atlanir.')
 
@@ -351,8 +354,16 @@ def main():
     m, hb, wd, ph, pw = konusma_maskesi(x)
 
     # Planli bolgeler
-    vuruslar = [c for c in (cz or {}).get('cizelge', []) if c['id'] in metin] if cz else []
-    sessiz_vurus = [c for c in (cz or {}).get('cizelge', []) if c['id'] not in metin] if cz else []
+    # Konusan vuruslar cizelgenin kendisinden: motorun denetim kaydinda sesOlculen dolu olanlar
+    konusan_id = {d['id'] for d in (cz or {}).get('denetim', []) if d.get('sesOlculen') is not None} or set(metin)
+    vuruslar = [c for c in (cz or {}).get('cizelge', []) if c['id'] in konusan_id] if cz else []
+    sessiz_vurus = [c for c in (cz or {}).get('cizelge', []) if c['id'] not in konusan_id] if cz else []
+    metinsiz = [c['id'] for c in vuruslar if c['id'] not in metin]
+    metin_tamam = bool(vuruslar) and not metinsiz
+    if cz and metinsiz:
+        yaz(f'    UYARI: cizelgedeki konusan vuruslarin metni bolum dosyasinda yok: {metinsiz}. '
+            'Video bu metinle uretilmemis (bolum dosyasi sonradan degismis). Metin denetimleri (STT, sure/hece) karsilastirmasiz.')
+        kontrol('Metin-cizelge eslesmesi', 'KALDI', f'metni olmayan vurus: {metinsiz}')
     efektler = (cz or {}).get('sfx', [])
     EF_SURE = {'kut': 0.6, 'cizik': 0.25, 'tik': 0.15, 'ding': 1.4, 'kapanis': 2.8}
     korunan = [(e['t'], e['t'] + EF_SURE.get(e.get('tip'), 0.5)) for e in efektler]
@@ -360,9 +371,11 @@ def main():
     # ---- 2) Bosluklar ----
     ilk = np.argmax(m) * HOP if m.any() else 0
     son = (len(m) - np.argmax(m[::-1])) * HOP if m.any() else sure
-    if sessiz_vurus:  # kapanis karti gibi konusmasiz vuruslar planli sessizliktir
-        son = min(son, min(c['bas'] for c in sessiz_vurus) + 0.05) if any(c['bas'] > ilk for c in sessiz_vurus) else son
-    ic = [(b, s) for b, s in bolgeler(m, False, 0.1) if b > ilk and b + s < son + 0.01]
+    if vuruslar:  # konusma, son konusan vurusun sonunda biter (kapanis karti planli sessizliktir)
+        son = min(son, max(c['bas'] + (c.get('sure') or 0) for c in vuruslar) + 0.05)
+    planli_sessiz = [(c['bas'], c['bas'] + (c.get('sure') or 0)) for c in sessiz_vurus]
+    ic = [(b, s) for b, s in bolgeler(m, False, 0.1) if b > ilk and b + s < son + 0.01
+          and not any(pb - 0.6 <= b and b + s <= pe + 0.6 for pb, pe in planli_sessiz)]
     ic = [(b, min(s, round(son - b, 2))) for b, s in ic]
     uzun = [(b, s) for b, s in ic if s > BOSLUK_MAX]
     en_uzun = max(ic, key=lambda z: z[1]) if ic else (None, 0)
@@ -379,7 +392,8 @@ def main():
     tikler, tepeler = tik_tara(x, m, korunan)
     sonuc['tik'] = {'bosluk': tikler, 'ani_tepe': tepeler}
     yaz(f'\n[3] TIK / ANI TEPE ({len(korunan)} planli efekt cevresi haric)')
-    yaz('    Boslukta tik  : ' + (', '.join(f'{t:.3f}s (+{f} dB)' for t, f in tikler) if tikler else 'yok'))
+    yaz('    Boslukta tik  : ' + (', '.join(f'{t:.3f}s (+{f} dB)' + (' [dosya sonu: dongude duyulur]' if t > sure - 0.1 else '')
+                                     for t, f in tikler) if tikler else 'yok'))
     yaz('    Ani tepe      : ' + (', '.join(f'{t:.3f}s (+{f} dB)' for t, f in tepeler) if tepeler else 'yok'))
     kontrol('Tik (boslukta)', 'OK' if not tikler else 'KALDI', f'{len(tikler)} aday')
     kontrol('Ani tepe', 'OK' if not tepeler else 'UYARI', f'{len(tepeler)} aday (dinleyerek dogrula)')
@@ -426,7 +440,7 @@ def main():
                 f'{len(disari)} bolge')
 
     # ---- Sure / hece orani ----
-    if vuruslar:
+    if metin_tamam:
         oranlar = [(c['id'], c['sure'] / hece(metin[c['id']])) for c in vuruslar if c.get('sure')]
         med = float(np.median([o for _, o in oranlar])) if oranlar else 0
         aykiri = [(i, round(o / med, 2)) for i, o in oranlar if med and not (ORAN_ALT <= o / med <= ORAN_UST)]
@@ -451,6 +465,11 @@ def main():
                 sonuc['stt']['metin'] = ' '.join(k['w'] for k in kel[0])
                 yaz('    Duyulan: ' + sonuc['stt']['metin'])
                 kontrol('STT metin', 'UYARI', 'karsilastirilacak metin yok (cizelge verilmedi); dokuyu elle oku')
+            elif not metin_tamam:
+                sonuc['stt']['vurus'] = {c['id']: ' '.join(k['w'] for k in kk) for c, kk in zip(vuruslar, kel)}
+                for c, kk in zip(vuruslar, kel):
+                    yaz(f'    {c["id"]:>6}: {" ".join(k["w"] for k in kk)}')
+                kontrol('STT metin', 'UYARI', 'metin eslesmedigi icin karsilastirma yapilmadi; doku yukarida')
             else:
                 vb, sorunlu, en_cer, T_ref, T_hata, T_kar, T_karh = {}, [], 0, 0, 0, 0, 0
                 for c, kk in zip(vuruslar, kel):
