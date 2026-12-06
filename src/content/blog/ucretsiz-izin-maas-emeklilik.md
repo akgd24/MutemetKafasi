@@ -27,7 +27,7 @@ Adı üstünde: Ücretsiz izinde olduğunuz süre boyunca **aylık ve diğer öd
 
 ### İzne ayrılış ayı
 
-Ücretsiz izne ayın ortasında ayrılıyorsanız, o ay için **kıst** hesaplama yapılır. Peşin ödenen maaşın izin dönemine denk gelen kısmı, ödenmişse geri alınır. Bu yüzden izne ayrılış tarihinizi mutemedinize zamanında bildirmeniz çok önemlidir; aksi hâlde [yersiz ödeme borcu](/blog/fazla-odeme-geri-alinmasi) doğar.
+Ücretsiz izne ayın ortasında ayrılıyorsanız, o ay için **kıst** hesaplama yapılır. Peşin ödenen maaşın izin dönemine denk gelen kısmı, ödenmişse geri alınır. Bu yüzden izne ayrılış tarihinizi mutemedinize zamanında bildirmeniz çok önemlidir; aksi hâlde [yersiz ödeme borcu](/blog/fazla-odeme-geri-alinmasi) doğar. Fazla ödenen günü, net kişi borcunu ve SGK düzeltmesini [Aylıksız izin kişi borcu hesaplayıcı](/maas-ve-butce/ayliksiz-izin-kisi-borcu) ile kalem kalem hesaplayabilirsiniz.
 
 ### Dönüş ayı
 

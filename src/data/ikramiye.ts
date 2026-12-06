@@ -28,14 +28,20 @@ export type IkramiyeYil = {
 export function ikramiyeYil(gosterge: number, ekGosterge: number, yil: number, d: Pick<Donem, 'aylik' | 'taban'>, zamCarpani = 1): IkramiyeYil {
   const a = d.aylik * zamCarpani, t = d.taban * zamCarpani;
   const k = ek70Katki(ekGosterge, { aylik: a });
-  const p = {
-    gost: r2(gosterge * a),
-    ek: r2(ekGosterge * a),
-    taban: r2(1000 * t),
-    kidem: r2(Math.min(Math.max(yil, 0), 25) * 20 * a),
-    ek70: k.tutar,
+  const ham = {
+    gost: gosterge * a,
+    ek: ekGosterge * a,
+    taban: 1000 * t,
+    kidem: Math.min(Math.max(yil, 0), 25) * 20 * a,
+    ek70: 9500 * a * k.oran,
   };
-  return { a, t, ...p, ek70Oran: k.oran, ek70Formul: k.formul, toplam: r2(p.gost + p.ek + p.taban + p.kidem + p.ek70) };
+  // Kalemler gösterim için kuruşa yuvarlanır; toplam ise yuvarlanmamış kalemlerden bulunup bir kez yuvarlanır.
+  // ÇSGB 2026/1 hesabı bu şekilde 64.948,77 verir (kalem kalem yuvarlansa 64.948,78 çıkardı); 2026/2 tavanı 73.729,87.
+  const toplam = r2(ham.gost + ham.ek + ham.taban + ham.kidem + ham.ek70);
+  return {
+    a, t, gost: r2(ham.gost), ek: r2(ham.ek), taban: r2(ham.taban), kidem: r2(ham.kidem), ek70: k.tutar,
+    ek70Oran: k.oran, ek70Formul: k.formul, toplam,
+  };
 }
 
 /** İkramiyeye esas yıl: tam yıl, en çok 30. */

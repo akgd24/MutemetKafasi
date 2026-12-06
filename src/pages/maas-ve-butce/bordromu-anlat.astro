@@ -15,7 +15,9 @@ const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, 
   ekodeme: { baslik: 'Ek ödeme (666 KHK)', metin: 'Kadroya göre belirlenen oranla hesaplanan ödeme. Gelir vergisine ve SGK primine tabi değildir; yalnızca damga vergisi kesilir. Bu yüzden bordroda ayrı izlenir.', yazi: ['/blog/ek-odeme-nedir', 'Ek ödeme nedir?'] },
   diger: { baslik: 'Diğer ödemeler', metin: 'Ek ders, nöbet, fazla çalışma, vekâlet gibi o aya özgü ödemeler. Hangilerinin vergiye ve prime tabi olduğu türüne göre değişir.', yazi: ['/blog/yan-haklar-ve-ek-odemeler', 'Yan haklar ve ek ödemeler'] },
   aile: { baslik: 'Aile yardımı', metin: 'Çalışmayan eş ve çocuklar için ödenir. 0–6 yaş çocuk için tutar iki katıdır. Gelir vergisinden istisnadır ve prime esas kazanca girmez. Eşiniz işe başlarsa hemen bildirin; aksi hâlde geriye dönük borç çıkar.', yazi: ['/blog/aile-yardimi-odenegi', 'Aile yardımı ödeneği'] },
-  emek: { baslik: 'Emeklilik kesintisi', metin: '5510 kapsamındaki memurlarda prime esas kazancın %9\'u malullük, yaşlılık ve ölüm sigortası kişi payı olarak kesilir; işveren payı ayrıca kurum tarafından ödenir. 2008 öncesi (5434) memurlarda kesenek sistemi farklıdır.', yazi: ['/blog/sgk-primleri-memur', 'Memur maaşında SGK primleri'] },
+  emek: { baslik: 'Emeklilik kesintisi', metin: '5510 kapsamındaki memurlarda prime esas kazancın %9\'u malullük, yaşlılık ve ölüm sigortası kişi payı olarak kesilir; işveren payı ayrıca kurum tarafından ödenir. 2008 öncesi (5434) memurlarda keseneğe esas aylığın (gösterge, emekliliğe esas ek gösterge, taban ve kıdem aylığı + ek 70 tazminat aylığı) %16\'sı kesenek olarak kesilir.', yazi: ['/blog/sgk-primleri-memur', 'Memur maaşında SGK primleri'] },
+  ek70: { baslik: 'Ek 70 tazminat aylığı (5434)', metin: '5434\'e tabi memurlarda keseneğe esas aylığa eklenen tutar: en yüksek devlet memuru aylığı (9.500 × aylık katsayı) × ek göstergenize göre oran. Oranlar: 8.400 ve üstü %255, 7.800–8.399 %215, 7.000–7.799 %195, 5.400–6.999 %165, 3.600–5.399 %145, 2.800–3.599 %85, diğerleri %55 (5434 mülga ek md. 70/b; 7417 sayılı Kanunla 15.01.2023\'ten itibaren). Bu tutar size ödenmez ve brüt maaşa, gelir vergisine, damga vergisine girmez; yalnızca %16 keseneğin ve %20 kurum karşılığının hesaplandığı matrahı büyütür.', yazi: ['/blog/sgk-primleri-memur', '5434 kesenekleri'] },
+  ek67: { baslik: 'Ek gösterge farkı kurum karşılığı', metin: 'Daha önce en az 6 ay daha yüksek ek göstergeli bir kadroda bulunduysanız keseneğiniz o ek gösterge üzerinden alınır (5434 mülga ek md. 67). Farktan doğan kesenek ve kurum karşılığının tamamı sizden kesilir; %16 kesenek zaten emeklilik kesintisinin içindedir, bu satır farkın %20 kurum karşılığıdır. Bu tutarın gelir vergisi matrahından düşülüp düşülmediği teyit edilmediği için hesapta düşülmemiştir.', yazi: ['/blog/sgk-primleri-memur', '5434 kesenekleri'] },
   gss: { baslik: 'Genel sağlık sigortası', metin: '5510 kapsamındaki memurlarda prime esas kazancın %5\'i kişi payı olarak kesilir; 5434 kapsamındakilerde kişi payı kesilmez, primi kurum öder. Bakmakla yükümlü olduğunuz eş ve çocuklarınız da bu sigortadan yararlanır.', yazi: ['/blog/gss-bakmakla-yukumlu', 'GSS ve bakmakla yükümlü olunan kişiler'] },
   gv: { baslik: 'Gelir vergisi', metin: 'Vergiye tabi kazançtan SGK kesintileri düşülerek bulunan matrah, yılbaşından bu yana biriktirilir (kümülatif matrah). Biriken tutar üst dilime geçtikçe oran %15\'ten %20\'ye, %27\'ye çıkar; bu yüzden yıl sonuna doğru net düşer. Asgari ücrete isabet eden vergi düşülür.', yazi: ['/blog/kumulatif-vergi-matrahi', 'Kümülatif vergi matrahı'] },
   dv: { baslik: 'Damga vergisi', metin: 'Brüt ödemelerin binde 7,59\'u. Asgari ücrete isabet eden kısım istisnadır; aile yardımından alınmaz.', yazi: ['/blog/damga-vergisi-maas', 'Maaşınızdaki damga vergisi'] },
@@ -47,6 +49,10 @@ const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, 
             <button type="button" class="line sum" data-k="kesinti" disabled><span>Kesinti toplamı</span><b id="bKes"></b></button>
           </div>
         </div>
+        <div id="bilgiWrap" hidden>
+          <h3>Bilgi (ödenmez, kesilmez)</h3>
+          <div id="bilgi"></div>
+        </div>
         <button type="button" class="line netline" data-k="net"><span>NET ÖDENEN</span><b id="bNet"></b></button>
       </div>
 
@@ -66,7 +72,7 @@ const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, 
   window.__ACIKLAMA = ACIKLAMA;
 </script>
 <script>
-  import { ORNEK, AYLAR, VERGI, yillik, fromQuery } from '../../data/memur';
+  import { ORNEK, AYLAR, VERGI, yillik, fromQuery, ek70Katki, emekliEkGostergesi } from '../../data/memur';
   const A = (window as any).__ACIKLAMA as Record<string, { baslik: string; metin: string; yazi?: [string, string] }>;
   const $ = (id: string) => document.getElementById(id)!;
   const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
@@ -82,19 +88,28 @@ const ACIKLAMA: Record<string, { baslik: string; metin: string; yazi?: [string, 
   const detay: Record<string, { tutar: number; formul: string }> = {};
   m.kalemler.forEach((k) => (detay[k.key] = { tutar: k.tutar, formul: k.formul }));
   const kes: [string, string, number, string][] = [
-    ['emek', g.statu === '5510' ? 'Emekli keseneği (%9)' : 'Emekli keseneği (5434)', m.emeklilik, 'Prime esas kazanç × oran'],
+    ['emek', g.statu === '5510' ? 'Emekli keseneği (%9)' : 'Emekli keseneği (5434)', m.emeklilik, g.statu === '5510' ? `Prime esas kazanç ${TL(m.pek)} × %9` : `Keseneğe esas aylık ${TL(m.pek)} × %16`],
     ['gss', g.statu === '5510' ? 'GSS primi (%5)' : 'GSS primi (5434: kişi payı yok)', m.gss, g.statu === '5510' ? 'Prime esas kazanç × %5' : 'Kurum öder, bordrodan kesilmez'],
     ['gv', 'Gelir vergisi', m.gv, `Kümülatif matrah ${TL(m.kumMatrah)}, dilim %${Math.round(m.dilim * 100)}`],
     ['dv', 'Damga vergisi', m.dv, 'Brüt × binde 7,59 − istisna'],
   ];
+  if (m.ek67 > 0) kes.splice(1, 0, ['ek67', 'Ek gösterge farkı karşılığı (ek 67)', m.ek67, 'Keseneğe esas aylık farkı × %20']);
   if (g.sendika) kes.push(['sen', 'Sendika aidatı', g.sendika, 'Üyelik']);
   kes.forEach(([k, , t, f]) => (detay[k] = { tutar: t, formul: f }));
+  if (g.statu === '5434') {
+    const k70 = ek70Katki(emekliEkGostergesi(g), m.donem);
+    detay.ek70 = { tutar: m.ek70, formul: `${k70.formul}; keseneğe esas aylık ${TL(m.pek)}` };
+  }
   detay.net = { tutar: m.net, formul: `${TL(m.brut)} − ${TL(m.kesinti)}` };
 
   const line = (k: string, ad: string, t: number) => `<button type="button" class="line" data-k="${k}" role="listitem"><span>${esc(ad)}</span><b>${TL(t)}</b></button>`;
   $('bAy').textContent = `${AYLAR[g.ay]} ${VERGI.yil}`;
   $('odemeler').innerHTML = m.kalemler.map((k) => line(k.key, k.ad, k.tutar)).join('');
   $('kesintiler').innerHTML = kes.map(([k, ad, t]) => line(k, ad, t)).join('');
+  if (detay.ek70) {
+    $('bilgi').innerHTML = line('ek70', 'Ek 70 tazminat aylığı (keseneğe esas)', m.ek70);
+    $('bilgiWrap').hidden = false;
+  }
   $('bBrut').textContent = TL(m.brut);
   $('bKes').textContent = TL(m.kesinti);
   $('bNet').textContent = TL(m.net);

@@ -8,6 +8,8 @@ export const TEMPLATES = [
     desc: 'Gelirini ve kalemlerini yaz; planlanan ve gerçekleşen harcamayı, ay sonunda kalanı ve 50/30/20 kuralına uyumunu görürsün.' },
   { href: '/indirmeler/harcama-takip-2026.xlsx', title: 'Harcama Takibi',
     desc: 'Her harcamayı tarih ve kategoriyle bir satıra gir; özet sayfası 12 ayı kategori kategori kendiliğinden toplar ve grafiğe döker.' },
+  { href: '/indirmeler/ayliksiz-izin-kisi-borcu.xlsx', title: 'Aylıksız İzin Kişi Borcu',
+    desc: 'İzin tarihini ve bordro kalemlerini gir; fazla ödenen gün, net kişi borcu, SGK / kesenek ve vergi düzeltmesi formüllerle hesaplanır. Doldurulmuş hayali örnek ve açıklama sayfası dahil.' },
 ];
 
 export const CARDS = [

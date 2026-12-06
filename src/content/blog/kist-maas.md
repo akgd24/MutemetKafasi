@@ -44,7 +44,7 @@ Görevden ayrıldığınızda (istifa, emeklilik, ücretsiz izin, başka kuruma 
 - 15 Haziran'da tam maaş aldınız (15 Haziran–14 Temmuz dönemi),
 - 25 Haziran'da ücretsiz izne ayrıldınız.
 
-Bu durumda 25 Haziran–14 Temmuz arası **20 günlük** maaş fazla ödenmiş olur ve geri alınır. Bakınız: [Yersiz ödemenin geri alınması](/blog/fazla-odeme-geri-alinmasi).
+Bu durumda 25 Haziran–14 Temmuz arası **20 günlük** maaş fazla ödenmiş olur ve geri alınır. Bakınız: [Yersiz ödemenin geri alınması](/blog/fazla-odeme-geri-alinmasi). Aylıksız izne ayrılışta kişi borcunu ve SGK düzeltmesini hesaplamak için: [Aylıksız izin kişi borcu hesaplayıcı](/maas-ve-butce/ayliksiz-izin-kisi-borcu).
 
 ### Önemli istisna: Ölüm
 

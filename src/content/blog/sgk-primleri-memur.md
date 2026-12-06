@@ -57,7 +57,27 @@ Sizin maaşınızdan kesilen, **sigortalı payları toplamı (%14)**'tür. İşv
 - Bazı ek kesenekler (örneğin artış farkı keseneği gibi),
 - **Genel sağlık sigortası primi:** %12'dir ve tamamını kurum öder; bordrodan ayrıca %5 kişi payı kesilmez. Memurun bordrosunda yalnızca %16 kişi keseneği görünür.
 
-Kesenekler, **emeklilik derece/kademesi** ve ek gösterge gibi unsurlardan oluşan **keseneğe esas aylık** üzerinden hesaplanır. 5510'dan önemli bir fark: **özel hizmet tazminatı 5434'lülerin keseneğine girmez.** Makam, temsil ve görev tazminatı yerine de 5434'te **ek 70. madde** kapsamındaki tazminat aylığı unsuru esas alınır. Bu yüzden 5434'e tabi memurların kesenek tutarları, 5510'daki prim tutarlarından farklı bir mantıkla belirlenir.
+Kesenekler, **emeklilik derece/kademesi** ve ek gösterge gibi unsurlardan oluşan **keseneğe esas aylık** üzerinden hesaplanır. 5510'dan önemli bir fark: **özel hizmet tazminatı 5434'lülerin keseneğine girmez.** Zam, tazminat ve ödeneklerin yerine keseneğe tek bir kalem eklenir: 5434 sayılı Kanunun mülga **ek 70. maddesinin (b) bendindeki "tazminat aylığı"**. Keseneğe esas aylık şöyle oluşur:
+
+> **Keseneğe esas aylık** = gösterge aylığı + emekliliğe esas ek gösterge aylığı + taban aylık + kıdem aylığı + ek 70 tutarı
+>
+> **Ek 70 tutarı** = 9.500 × aylık katsayı × ek gösterge oranı
+
+9.500, en yüksek devlet memurunun göstergesi (1.500) ile ek göstergesinin (8.000) toplamıdır; taban ve kıdem aylığı bu tutara girmez. Oran, emekliliğe esas ek göstergenize göre belirlenir. 7417 sayılı Kanunla 15 Ocak 2023'ten itibaren geçerli tablo:
+
+| Ek gösterge | Oran |
+|---|---|
+| 8.400 ve üstü | %255 |
+| 7.800 – 8.399 | %215 |
+| 7.000 – 7.799 | %195 |
+| 5.400 – 6.999 | %165 |
+| 3.600 – 5.399 | %145 |
+| 2.800 – 3.599 | %85 |
+| Diğerleri (0 dahil) | %55 |
+
+Bazı kaynaklarda hâlâ 2023 öncesi sınırlar (2.200, 3.600, 4.800, 6.400, 7.600, 8.400) geçer; ek göstergesi 2.200–2.799 arasında olanlar eski tabloda %85, bugün %55 grubundadır.
+
+Ek 70 tutarı **memura ödenmez**, bordroda ödeme olarak görünmez; yalnızca %16 keseneğin ve %20 kurum karşılığının hesaplandığı matraha girer. Brüt maaşa, gelir vergisine ve damga vergisine eklenmez. Makam, temsil ve görev tazminatı 5434'lülerin keseneğine ayrıca girmez. Daha önce en az altı ay daha yüksek ek göstergeli bir kadroda bulunanların keseneği o ek gösterge üzerinden alınabilir (mülga ek 67); bu durumda farktan doğan kurum karşılığı da kişiden kesilir. Bu yüzden 5434'e tabi memurların kesenek tutarları, 5510'daki prim tutarlarından farklı bir mantıkla belirlenir. Kendi tutarınızı [memur maaşı hesaplayıcıda](/maas-ve-butce/memur-maasi-hesaplayici) "5434" seçerek görebilirsiniz.
 
 ## Primler vergiyi nasıl etkiler?
 

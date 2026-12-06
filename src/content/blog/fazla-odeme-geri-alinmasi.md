@@ -40,7 +40,7 @@ Bu ayrım, size gelen borç yazısında faiz uygulanıp uygulanmadığını ve i
 Tipik süreç şöyle işler:
 
 1. **Tespit:** Mutemet veya denetim birimleri fazla ödemeyi tespit eder.
-2. **Hesaplama:** Fazla ödenen brüt ve net tutarlar ay ay hesaplanır. Önemli bir nokta: **Size net olarak ne yattıysa, geri ödemeniz gereken de kural olarak odur.** Vergi ve SGK kesintileri ayrıca düzeltilir.
+2. **Hesaplama:** Fazla ödenen brüt ve net tutarlar ay ay hesaplanır. Önemli bir nokta: **Size net olarak ne yattıysa, geri ödemeniz gereken de kural olarak odur.** Vergi ve SGK kesintileri ayrıca düzeltilir. Aylıksız izne ayrılışta peşin ödenen aylık için bu hesabı [Aylıksız izin kişi borcu hesaplayıcı](/maas-ve-butce/ayliksiz-izin-kisi-borcu) yapar.
 3. **Bildirim:** Borç tutarı, nedeni ve dayanağı ile birlikte size yazılı olarak bildirilir.
 4. **Tahsil:** Tutar tek seferde ödenebilir ya da maaşınızdan kesinti yoluyla tahsil edilir.
 

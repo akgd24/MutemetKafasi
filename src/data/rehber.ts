@@ -24,13 +24,14 @@ type Oneri = { yazilar: string[]; araclar?: string[] };
 type Harita = Partial<Record<(typeof KONULAR)[number]['id'], Oneri>>;
 
 const ORTAK_YOLLUK: Oneri = { yazilar: ['gecici-gorev-yollugu-hesaplama', 'tayin-surekli-gorev-yollugu', 'yolluk-bildirimi', 'tedavi-yollugu', 'yurt-disi-gorev-yollugu'] };
-const ORTAK_BORC: Oneri = { yazilar: ['fazla-odeme-geri-alinmasi', 'maasa-haciz-geldi', 'aylik-kesme-cezasi', 'yargi-karari-odeme', 'maasim-neden-eksik-yatti'] };
+const ORTAK_BORC: Oneri = { yazilar: ['fazla-odeme-geri-alinmasi', 'maasa-haciz-geldi', 'aylik-kesme-cezasi', 'yargi-karari-odeme', 'maasim-neden-eksik-yatti'], araclar: ['/maas-ve-butce/ayliksiz-izin-kisi-borcu'] };
 
 export const REHBER: Record<(typeof PROFILLER)[number]['id'], Harita> = {
   memur: {
     maas: { yazilar: ['maas-bordrosu-nasil-okunur', 'memur-maasi-nasil-hesaplanir', 'maasim-neden-eksik-yatti', 'yil-sonunda-maas-neden-dusuyor', 'enflasyon-farki-nedir', 'ek-odeme-nedir', 'tazminatlar-rehberi', 'asgari-ucret-istisnasi-memur', 'damga-vergisi-maas'],
       araclar: ['/maas-ve-butce/memur-maasi-hesaplayici', '/maas-ve-butce/bordromu-anlat', '/maas-ve-butce/ocak-2027-zam-hesaplayici'] },
-    haklar: { yazilar: ['raporlu-gunlerde-maas', 'aile-yardimi-odenegi', 'dogum-izni-sut-izni-maas', 'ucretsiz-izin-maas-emeklilik', 'dogum-yardimi', 'aile-durum-bildirimi', 'yabanci-dil-tazminati', 'olum-yardimi', 'mal-bildirimi'] },
+    haklar: { yazilar: ['raporlu-gunlerde-maas', 'aile-yardimi-odenegi', 'dogum-izni-sut-izni-maas', 'ucretsiz-izin-maas-emeklilik', 'dogum-yardimi', 'aile-durum-bildirimi', 'yabanci-dil-tazminati', 'olum-yardimi', 'mal-bildirimi'],
+      araclar: ['/maas-ve-butce/ayliksiz-izin-kisi-borcu'] },
     emeklilik: { yazilar: ['5434-mu-5510-mu', 'emekli-ikramiyesi-hesaplama', 'emeklilige-ayrilirken', 'hitap-nedir', 'sgk-primleri-memur', 'askerlik-suresi-memuriyet', 'dogum-borclanmasi', 'bes-otomatik-katilim'], araclar: ['/maas-ve-butce/emekli-ikramiyesi-hesaplayici'] },
     yolluk: ORTAK_YOLLUK,
     borc: ORTAK_BORC,
@@ -70,8 +71,8 @@ export const REHBER: Record<(typeof PROFILLER)[number]['id'], Harita> = {
     is: { yazilar: ['mutemet-nedir-ne-is-yapar', 'bir-mutemetin-ay-takvimi', 'mutemetlikte-sik-hatalar', 'onceki-ayla-karsilastirma', 'excel-bordro-kontrolu', 'harcama-belgeleri', 'odeme-emri-belgesi', 'kbs-nedir', 'muhsgk', 'yil-sonu-islemleri'],
       araclar: ['/maas-takvimi', '/maas-ve-butce/memur-maasi-hesaplayici'] },
     maas: { yazilar: ['memur-maasi-nasil-hesaplanir', 'fark-bordrosu', 'hatali-bordro-duzeltme', 'ocak-temmuz-katsayi', 'kist-maas', 'ek-ders-ucreti-hesaplama', 'ek-ders-puantaj-kontrolu', 'nobet-ucreti', 'zor-maas-sorulari'],
-      araclar: ['/maas-ve-butce/memur-maasi-hesaplayici', '/maas-ve-butce/bordromu-anlat'] },
-    borc: { yazilar: ['haciz-ihbarnamesi', 'fazla-odeme-geri-alinmasi', 'kamu-zarari', 'avans-kapatilmazsa', 'yargi-karari-odeme'] },
+      araclar: ['/maas-ve-butce/memur-maasi-hesaplayici', '/maas-ve-butce/bordromu-anlat', '/maas-ve-butce/ayliksiz-izin-kisi-borcu'] },
+    borc: { yazilar: ['haciz-ihbarnamesi', 'fazla-odeme-geri-alinmasi', 'kamu-zarari', 'avans-kapatilmazsa', 'yargi-karari-odeme'], araclar: ['/maas-ve-butce/ayliksiz-izin-kisi-borcu'] },
     yolluk: { yazilar: ['yolluk-bildirimi', 'gecici-gorev-yollugu-hesaplama', 'tayin-surekli-gorev-yollugu', 'yurt-disi-gorev-yollugu', 'is-avansi'] },
     degisiklik: { yazilar: ['mutemet-olmadan-once', 'devir-teslim', 'mutemetlikte-kariyer', 'mevzuat-takip-kaynaklari', 'mutemet-stres-yonetimi'] },
   },

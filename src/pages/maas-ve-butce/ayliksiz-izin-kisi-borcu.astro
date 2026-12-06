@@ -1,0 +1,327 @@
+---
+import Base from '../../layouts/Base.astro';
+import Guncellik from '../../components/Guncellik.astro';
+import '../../styles/tool.css';
+import { GUNCEL, PRIM, KURUM_PAYI, AYLIKSIZ_GSS } from '../../data/memur';
+import { KALEMLER, DAYANAKLAR, hesapla, ornekGirdi, ornekFormuller, trTarih, ORNEK_OHT, ORNEK_EK_ODEME } from '../../data/ayliksiz-izin';
+
+const EXCEL = '/indirmeler/ayliksiz-izin-kisi-borcu.xlsx';
+const ornek = ornekGirdi();
+const s = hesapla(ornek);
+const fo = ornekFormuller();
+const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
+---
+<Base title="Aylıksız İzin Kişi Borcu Hesaplayıcı" description="Aylıksız izne ayrılan memurun peşin aldığı aylıktan doğan kişi borcunu, SGK prim ve kesenek düzeltmesini ve vergi etkisini kalem kalem hesaplayın; Excel şablonunu indirin.">
+  <div class="container section tool-page">
+    <a href="/maas-ve-butce" class="back">← Maaş ve Bütçe</a>
+    <p class="eyebrow">Hesap aracı · Mutemetler ve memurlar için</p>
+    <h1>Aylıksız izin kişi borcu hesaplayıcı</h1>
+    <p class="muted lede">Memur aylığı her ayın 15'inde peşin ödenir. Dönemin ortasında aylıksız izne ayrılan memura izinli günlerin aylığı da ödenmiş olur. Bu araç fazla ödenen günü, net kişi borcunu, SGK prim ya da kesenek düzeltmesini ve vergi etkisini kalem kalem çıkarır. Hesaplar tarayıcınızda yapılır, hiçbir veri gönderilmez.</p>
+    <Guncellik donem={GUNCEL.ad} until={GUNCEL.bit} konu="Örnekteki katsayılar" />
+
+    <p class="warn"><strong>Dayanak teyit edilmeli:</strong> Bazı mevzuat dayanakları (GSS süresinin doğum sonrası izindeki uzunluğu, 5434 kurum karşılığı oranı, faiz ve tahsil usulü) henüz teyit aşamasındadır. Sayfanın sonundaki <a href="#dayanaklar">Dayanaklar</a> bölümünde hangi bilginin teyit beklediği tek tek işaretli. Sonuç bilgi amaçlıdır; kesin işlem için kurumunuzun mali hizmetler birimini esas alın.</p>
+
+    <div class="grid2">
+      <form class="panel" id="form" onsubmit="return false" aria-labelledby="h-g">
+        <h2 id="h-g">Bilgiler</h2>
+        <h3>İzin</h3>
+        <div class="row">
+          <label>İzin başlangıç tarihi<input id="izinTarihi" type="date" required /></label>
+          <label>Statü<select id="statu"><option value="5510">5510 (SGK)</option><option value="5434">5434 (Emekli Sandığı)</option></select></label>
+          <label>İzin türü<select id="izinTuru"><option value="diger">Diğer aylıksız izin</option><option value="dogum">Doğum sonrası aylıksız izin</option></select></label>
+        </div>
+        <label class="check"><input id="basCal" type="checkbox" /> İzin başlangıç günü çalışılmış sayılsın <small>(bazı kurumlar 5 değil 6 gün sayar)</small></label>
+
+        <h3>Aylık ödemeler</h3>
+        <div class="seg" role="group" aria-label="Giriş şekli">
+          <button type="button" data-mod="kalem" aria-pressed="true">Kalem kalem</button>
+          <button type="button" data-mod="toplam" aria-pressed="false">Tek net toplam</button>
+        </div>
+        <div id="kalemAlan">
+          <p class="muted small">İzne ayrılış ayında peşin ödenen bordrodaki brüt tutarları girin.</p>
+          <div class="row">
+            {KALEMLER.map((k) => (
+              <label>{k.ad} (TL)<input id={`k_${k.key}`} data-kalem={k.key} type="number" min="0" step="0.01" inputmode="decimal" /></label>
+            ))}
+          </div>
+        </div>
+        <div id="toplamAlan" hidden>
+          <label>Aylık net ödenen (TL) <small>yasal kesintiler (SGK kişi payı, gelir ve damga vergisi) düşülmüş tutar</small><input id="netToplam" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        </div>
+
+        <h3>Matrah ve vergi</h3>
+        <div class="row">
+          <label><span id="matrahLbl">Prime esas kazanç (PEK)</span> <small id="matrahNot">Boş bırakırsanız kalemlerden bulunur</small><input id="matrah" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+          <label>Kesilen gelir vergisi (TL)<input id="gv" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+          <label>Kesilen damga vergisi (TL)<input id="dv" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="ornekYukle">Hayali örneği yükle</button>
+          <button type="button" id="temizle">Formu temizle</button>
+        </div>
+      </form>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-s">
+        <h2 id="h-s">Sonuç</h2>
+        <dl>
+          <div><dt>Maaş dönemi</dt><dd id="oDonem">–</dd></div>
+          <div><dt>Çalışılan gün<small id="oCalNot"></small></dt><dd id="oCal">–</dd></div>
+          <div><dt>Fazla ödenen gün<small>30 − çalışılan gün</small></dt><dd id="oFazla">–</dd></div>
+          <div><dt>Aylık net ödenen</dt><dd id="oNet">–</dd></div>
+          <div class="big"><dt>Kişi borcu (net)<small id="oBorcF"></small></dt><dd id="oBorc">–</dd></div>
+          <div><dt>SGK / kesenek kişi payı düzeltmesi<small>kurumca iade veya mahsup</small></dt><dd id="oSgkKisi">–</dd></div>
+          <div><dt>SGK / kesenek kurum payı düzeltmesi<small>net; aylıksız izin GSS'si düşülmüş</small></dt><dd id="oSgkKurum">–</dd></div>
+          <div><dt>Fazla kesilen vergi<small>gelir + damga, bilgi amaçlı</small></dt><dd id="oVergi">–</dd></div>
+        </dl>
+        <p class="warn" id="uyari" hidden></p>
+        <div class="actions">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" onclick="print()">Yazdır / PDF</button>
+          <a href={EXCEL} download>Excel şablonunu indir ↓</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="h-kb">
+      <h2 id="h-kb">Kişi borcu, kalem kalem</h2>
+      <p class="muted small" id="kbNot">Her kalemin izne düşen kısmı: aylık tutar ÷ 30 × fazla gün. Yasal kesintilerin izne düşen kısmı düşülür; kalan, memurdan istenecek net kişi borcudur.</p>
+      <div class="table-wrap"><table><thead><tr><th>Kalem</th><th>Aylık tutar</th><th>Formül</th><th>İzne düşen</th></tr></thead><tbody id="tKb"></tbody></table></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-sgk">
+      <h2 id="h-sgk">SGK / kesenek düzeltmesi</h2>
+      <p class="muted small" id="sgkNot"></p>
+      <div class="table-wrap"><table><thead><tr><th>Kalem</th><th>Taraf</th><th>Oran</th><th>Ödenen (tam ay)</th><th>Olması gereken</th><th>Fark</th></tr></thead><tbody id="tSgk"></tbody></table></div>
+      <p class="muted small">Fark sütununda artı tutar iade veya mahsup edilecek, eksi tutar kurumca ayrıca ödenecek primdir. <span id="gssSure"></span></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-v">
+      <h2 id="h-v">Vergi (bilgi amaçlı)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Vergi</th><th>Ayın bordrosunda kesilen</th><th>Formül</th><th>Fazla kesilen</th></tr></thead><tbody id="tV"></tbody></table></div>
+      <p class="muted small">Kişi borcu net tutar üzerinden çıkarıldığı için fazla kesilen vergi memurdan istenmez; kurum muhtasar ve damga vergisi beyannamelerinde düzeltir. Orantılı hesap yaklaşıktır: kıst bordroda kümülatif matrah ve asgari ücret istisnası yeniden hesaplanınca tutar birkaç lira farklı çıkabilir.</p>
+    </section>
+
+    <section class="panel how" aria-labelledby="h-adim">
+      <h2 id="h-adim">Adım adım yapılacaklar</h2>
+      <ol id="adimlar"></ol>
+    </section>
+
+    <section class="panel" id="ornek" aria-labelledby="h-o">
+      <h2 id="h-o">Hayali örnek: 20 Aralık 2026'da aylıksız izne ayrılış</h2>
+      <p class="muted small"><strong>Hayali örnek.</strong> Gerçek bir kişiye ait değildir. 5510'lu, 3. derece 3. kademe (gösterge 1.110), ek gösterge 2.200, 10 hizmet yılı, yan ödeme 800 puan, çalışmayan eş ve 0–6 yaş bir çocuk. Gösterge, taban, kıdem, yan ödeme ve aile kalemleri {GUNCEL.ad} katsayılarıyla hesaplandı; özel hizmet tazminatı ({TL(ORNEK_OHT)}) ve ek ödeme ({TL(ORNEK_EK_ODEME)}) hayali tutarlardır. Vergi tutarları sitedeki memur maaşı hesap motorunun Aralık ayı sonucudur.</p>
+      <dl class="mini">
+        <div><dt>Maaş dönemi</dt><dd>{trTarih(s.donemBas)} – {trTarih(s.donemBit)}</dd></div>
+        <div><dt>Çalışılan günler</dt><dd>15–19 Aralık = {s.calisilan} gün (20 Aralık izin günü, çalışılmamış sayılır)</dd></div>
+        <div><dt>Fazla ödenen gün</dt><dd>30 − {s.calisilan} = {s.fazla} gün</dd></div>
+      </dl>
+      <h3>1. Kişi borcu</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Kalem</th><th>Formül (aylık)</th><th>Aylık tutar</th><th>Formül (izne düşen)</th><th>İzne düşen</th></tr></thead>
+        <tbody>
+          {s.odemeler.map((o, i) => <tr><td>{o.ad}</td><td>{fo[ornek.kalemler.filter((k) => k.tutar > 0)[i].key]}</td><td>{TL(o.tutar)}</td><td>{o.payFormul}</td><td>{TL(o.pay)}</td></tr>)}
+          <tr class="cur"><td>Brüt toplam</td><td>Kalemlerin toplamı</td><td>{TL(s.brut)}</td><td>{TL(s.brut)} ÷ 30 × {s.fazla}</td><td>{TL(Math.round(s.brut * s.fazla / 30 * 100) / 100)}</td></tr>
+          {s.kesintiler.map((o) => <tr><td>− {o.ad}</td><td>{o.formul}</td><td>{isaret(-o.tutar)}</td><td>{o.payFormul}</td><td>{isaret(-o.pay)}</td></tr>)}
+          <tr class="cur"><td>Aylık net ödenen</td><td>Brüt − yasal kesintiler</td><td>{TL(s.net)}</td><td></td><td></td></tr>
+          <tr class="cur"><td><strong>Kişi borcu (net)</strong></td><td></td><td></td><td>{TL(s.net)} ÷ 30 × {s.fazla}</td><td><strong>{TL(s.kisiBorcu)}</strong></td></tr>
+        </tbody>
+      </table></div>
+      <h3>2. SGK düzeltmesi (5510)</h3>
+      <p class="muted small">PEK: gösterge + ek gösterge + taban + kıdem + özel hizmet tazminatı = {TL(s.matrah)}. Çalışılan güne düşen PEK: {TL(s.matrah)} × {s.calisilan} ÷ 30 = {TL(s.matrahYeni)}; fazla günlere düşen: {TL(s.matrahFazla)}.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Kalem</th><th>Taraf</th><th>Formül</th><th>Ödenen</th><th>Olması gereken</th><th>Fark</th></tr></thead>
+        <tbody>
+          {s.sgk.map((x) => <tr><td>{x.ad}</td><td>{x.taraf}</td><td>{x.formul}</td><td>{TL(x.eski)}</td><td>{TL(x.yeni)}</td><td>{isaret(x.fark)}</td></tr>)}
+          <tr class="cur"><td>Kişi payı düzeltmesi</td><td>Kişi</td><td></td><td></td><td></td><td>{isaret(s.sgkKisiFark)}</td></tr>
+          <tr class="cur"><td>Kurum payı düzeltmesi (net)</td><td>Kurum</td><td></td><td></td><td></td><td>{isaret(s.sgkKurumFark)}</td></tr>
+        </tbody>
+      </table></div>
+      <h3>3. Vergi (bilgi amaçlı)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Vergi</th><th>Kesilen</th><th>Formül</th><th>Fazla kesilen</th></tr></thead>
+        <tbody>
+          <tr><td>Gelir vergisi</td><td>{TL(s.vergi.gv)}</td><td>{TL(s.vergi.gv)} ÷ 30 × {s.fazla}</td><td>{TL(s.vergi.fazlaGv)}</td></tr>
+          <tr><td>Damga vergisi</td><td>{TL(s.vergi.dv)}</td><td>{TL(s.vergi.dv)} ÷ 30 × {s.fazla}</td><td>{TL(s.vergi.fazlaDv)}</td></tr>
+        </tbody>
+      </table></div>
+      <h3>4. Sağlama</h3>
+      <p class="muted small">Memurdan istenen net borç ({TL(s.kisiBorcu)}) + SGK kişi payı düzeltmesi ({TL(s.sgkKisiFark)}) + fazla kesilen vergi ({TL(s.vergi.fazlaGv + s.vergi.fazlaDv)}) = <strong>{TL(s.mutabakat)}</strong>; bu, brüt aylığın izne düşen kısmına eşittir. Yani kurum fazla ödenen brütün tamamını üç ayrı yoldan geri alır.</p>
+      <div class="actions"><button type="button" id="ornekYukle2">Bu örneği araca yükle</button><a href={EXCEL} download>Aynı örnek Excel'de ↓</a></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-x">
+      <h2 id="h-x">Excel şablonu</h2>
+      <p class="muted small">Formüller canlıdır: sarı hücreleri doldurduğunuzda gün sayısı, kalem kalem kişi borcu, SGK ve vergi düzeltmesi kendiliğinden hesaplanır. Sayfalar: Girdiler, Hesap, Örnek (bu sayfadaki hayali örnekle birebir aynı sonuç) ve Açıklama (kurallar, dayanaklar, teyit notları). Excel, LibreOffice ve Google E-Tablolar'da açılır.</p>
+      <div class="actions"><a href={EXCEL} download>ayliksiz-izin-kisi-borcu.xlsx indir ↓</a></div>
+    </section>
+
+    <section class="panel how" id="dayanaklar" aria-labelledby="h-d">
+      <h2 id="h-d">Nasıl hesaplanıyor? Dayanaklar</h2>
+      <ol>
+        <li><strong>Maaş dönemi:</strong> ayın 15'inden ertesi ayın 14'üne kadar, 30 gün sayılır. İzin ayın 15'inden önce başlıyorsa dönem bir önceki ayın 15'inde başlamıştır.</li>
+        <li><strong>Çalışılan gün:</strong> dönem başından izin başlangıcına kadar geçen gün; izin başlangıç günü çalışılmamış sayılır (seçenekle çalışılmış sayılabilir). En çok 30.</li>
+        <li><strong>Kişi borcu (net):</strong> aylık net ödenen ÷ 30 × fazla gün. Net; brüt ödemelerden emeklilik / kesenek kişi payı, GSS kişi payı, gelir ve damga vergisi düşülerek bulunur. İcra, nafaka, sendika, BES gibi özel kesintiler neti azaltmaz.</li>
+        <li><strong>5510:</strong> PEK çalışılan gün oranına çekilir. Fazla günlerin MYÖ primi (%{(PRIM['5510'].emeklilik * 100).toLocaleString('tr-TR')} kişi + %{(KURUM_PAYI['5510'].emeklilik * 100).toLocaleString('tr-TR')} kurum) ve GSS primi (%{(PRIM['5510'].gss * 100).toLocaleString('tr-TR')} kişi + %{(KURUM_PAYI['5510'].gss * 100).toLocaleString('tr-TR')} kurum) iade veya mahsup edilir. Aylıksız izin süresince %{(AYLIKSIZ_GSS * 100).toLocaleString('tr-TR')} GSS primi kurumca ödenmeye devam eder; bu yüzden GSS tamamen iptal edilmez.</li>
+        <li><strong>5434:</strong> kesenek matrahı gün oranına çekilir; fazla günün %{(PRIM['5434'].emeklilik * 100).toLocaleString('tr-TR')} kişi keseneği ve %{(KURUM_PAYI['5434'].emeklilik * 100).toLocaleString('tr-TR')} kurum karşılığı düzeltilir (kurum oranı teyit edilmeli). Ek 70 unsuru bu araçta yer almaz.</li>
+        <li><strong>Tahsil:</strong> borç süresinde ödenirse faiz yoktur, ödenmezse kanuni faiz uygulanır. Memur peşin ödeyebilir ya da kurumdan alacağı varsa mahsup edilebilir. <span class="teyit">Dayanak teyit edilmeli</span></li>
+      </ol>
+      <h3>Mevzuat</h3>
+      <ul class="dayanak">
+        {DAYANAKLAR.map((d) => (
+          <li>
+            <strong>{d.konu}:</strong> {d.ref}
+            {d.url && <> · <a href={d.url} target="_blank" rel="noopener">mevzuat.gov.tr ↗</a></>}
+            {d.teyit && <span class="teyit">Dayanak teyit edilmeli</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="muted small">İlgili yazılar: <a href="/blog/ucretsiz-izin-maas-emeklilik">Ücretsiz izin maaşı ve emekliliği nasıl etkiler?</a> · <a href="/blog/kist-maas">Kıst maaş nedir?</a> · <a href="/blog/fazla-odeme-geri-alinmasi">Yersiz ödemenin geri alınması</a> · <a href="/blog/kamu-zarari">Kamu zararı nedir?</a> · <a href="/blog/maasa-haciz-geldi">Maaşa haciz geldi</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tool-page input[type=date] { font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 100%; }
+  .tool-page .warn { margin: 0 0 20px; }
+  .tool-page .result .warn { margin: 12px 0 0; }
+  .mini { display: grid; gap: 6px; margin: 0 0 8px; }
+  .mini div { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mini dt { color: var(--muted); min-width: 160px; }
+  .mini dd { margin: 0; font-weight: 600; }
+  .dayanak { margin: 0 0 12px; padding-left: 20px; }
+  .dayanak li { margin: 6px 0; }
+  .teyit { display: inline-block; margin-left: 8px; font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  td.wrap { white-space: normal; text-align: left; }
+</style>
+
+<script>
+  import { KALEMLER, hesapla, ornekGirdi, trTarih, type Girdi } from '../../data/ayliksiz-izin';
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
+  const yz = (o: number) => '%' + (o * 100).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const num = (id: string) => Math.max(0, parseFloat($(id).value.replace(',', '.')) || 0);
+  let mod: Girdi['mod'] = 'kalem';
+
+  function setMod(m: Girdi['mod']) {
+    mod = m;
+    document.querySelectorAll<HTMLButtonElement>('[data-mod]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mod === m)));
+    $('kalemAlan').hidden = m !== 'kalem';
+    $('toplamAlan').hidden = m !== 'toplam';
+  }
+
+  function oku(): Girdi {
+    return {
+      izinTarihi: $('izinTarihi').value,
+      statu: $<HTMLSelectElement>('statu').value as Girdi['statu'],
+      izinTuru: $<HTMLSelectElement>('izinTuru').value as Girdi['izinTuru'],
+      baslangicCalisilmis: $('basCal').checked,
+      mod,
+      kalemler: KALEMLER.map((k) => ({ ...k, tutar: num('k_' + k.key) })),
+      netToplam: num('netToplam'),
+      matrah: num('matrah'),
+      gelirVergisi: num('gv'),
+      damgaVergisi: num('dv'),
+    };
+  }
+
+  function yaz(g: Girdi) {
+    $('izinTarihi').value = g.izinTarihi;
+    $<HTMLSelectElement>('statu').value = g.statu;
+    $<HTMLSelectElement>('izinTuru').value = g.izinTuru;
+    $('basCal').checked = g.baslangicCalisilmis;
+    for (const k of g.kalemler) $('k_' + k.key).value = k.tutar ? String(k.tutar) : '';
+    $('netToplam').value = g.netToplam ? String(g.netToplam) : '';
+    $('matrah').value = g.matrah ? String(g.matrah) : '';
+    $('gv').value = g.gelirVergisi ? String(g.gelirVergisi) : '';
+    $('dv').value = g.damgaVergisi ? String(g.damgaVergisi) : '';
+    setMod(g.mod);
+  }
+
+  function hesap() {
+    const g = oku();
+    $('matrahLbl').textContent = g.statu === '5510' ? 'Prime esas kazanç (PEK)' : 'Kesenek matrahı';
+    $('matrahNot').textContent = g.mod === 'kalem' ? 'Boş bırakırsanız kalemlerden bulunur' : 'SGK / kesenek düzeltmesi için gerekli';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(g.izinTarihi)) { $('uyari').hidden = false; $('uyari').textContent = 'İzin başlangıç tarihini girin.'; return; }
+    const s = hesapla(g);
+    $('oDonem').textContent = `${trTarih(s.donemBas)} – ${trTarih(s.donemBit)}`;
+    $('oCalNot').textContent = `${trTarih(s.donemBas)} – ${trTarih(s.sonCalisilanGun)}`;
+    $('oCal').textContent = `${s.calisilan} gün`;
+    $('oFazla').textContent = `${s.fazla} gün`;
+    $('oNet').textContent = TL(s.net);
+    $('oBorcF').textContent = `${TL(s.net)} ÷ 30 × ${s.fazla}`;
+    $('oBorc').textContent = TL(s.kisiBorcu);
+    $('oSgkKisi').textContent = isaret(s.sgkKisiFark);
+    $('oSgkKurum').textContent = isaret(s.sgkKurumFark);
+    $('oVergi').textContent = TL(s.vergi.fazlaGv + s.vergi.fazlaDv);
+
+    const uy: string[] = [];
+    if (s.fazla === 0) uy.push('Fazla ödenen gün yok: izin, dönemin son gününden sonra başlıyor.');
+    if (!s.matrah) uy.push('Matrah girilmediği için SGK / kesenek düzeltmesi hesaplanamadı.');
+    if (g.mod === 'toplam' && !g.netToplam) uy.push('Aylık net ödenen tutarı girin.');
+    $('uyari').hidden = !uy.length; $('uyari').textContent = uy.join(' ');
+
+    // Kişi borcu tablosu
+    let rows = '';
+    if (g.mod === 'kalem') {
+      rows += s.odemeler.map((o) => `<tr><td>${esc(o.ad)}</td><td>${TL(o.tutar)}</td><td>${esc(o.payFormul)}</td><td>${TL(o.pay)}</td></tr>`).join('');
+      rows += `<tr class="cur"><td>Brüt toplam</td><td>${TL(s.brut)}</td><td></td><td>${TL(s.odemeler.reduce((a, o) => a + o.pay, 0))}</td></tr>`;
+      rows += s.kesintiler.map((o) => `<tr><td>− ${esc(o.ad)}<br><small class="muted">${esc(o.formul)}</small></td><td>${isaret(-o.tutar)}</td><td>${esc(o.payFormul)}</td><td>${isaret(-o.pay)}</td></tr>`).join('');
+      if (s.yuvarlama) rows += `<tr><td>Yuvarlama farkı</td><td></td><td></td><td>${isaret(s.yuvarlama)}</td></tr>`;
+    }
+    rows += `<tr class="cur"><td>Kişi borcu (net)</td><td>${TL(s.net)}</td><td>${TL(s.net)} ÷ 30 × ${s.fazla}</td><td>${TL(s.kisiBorcu)}</td></tr>`;
+    $('tKb').innerHTML = rows;
+
+    // SGK tablosu
+    $('sgkNot').textContent = s.matrah
+      ? `${g.statu === '5510' ? 'PEK' : 'Kesenek matrahı'} ${TL(s.matrah)}${s.matrahKaynak === 'kalem' ? ' (kalemlerden)' : ''} → çalışılan güne düşen ${TL(s.matrahYeni)} (${TL(s.matrah)} × ${s.calisilan} ÷ 30); fazla günlere düşen ${TL(s.matrahFazla)}.`
+      : 'Matrah girilmedi.';
+    $('tSgk').innerHTML = s.sgk.map((x) => `<tr><td>${esc(x.ad)}${x.not ? `<br><small class="muted" style="white-space:normal">${esc(x.not)}</small>` : ''}${x.teyit ? ' <span class="teyit">teyit edilmeli</span>' : ''}</td><td>${x.taraf}</td><td>${yz(x.oran)}</td><td>${TL(x.eski)}</td><td>${TL(x.yeni)}</td><td>${isaret(x.fark)}</td></tr>`).join('')
+      + (s.sgk.length ? `<tr class="cur"><td>Kişi payı düzeltmesi</td><td>Kişi</td><td></td><td></td><td></td><td>${isaret(s.sgkKisiFark)}</td></tr><tr class="cur"><td>Kurum payı düzeltmesi (net)</td><td>Kurum</td><td></td><td></td><td></td><td>${isaret(s.sgkKurumFark)}</td></tr>` : '');
+    $('gssSure').textContent = g.statu === '5510' ? s.gssSure : '';
+
+    // Vergi
+    $('tV').innerHTML = `<tr><td>Gelir vergisi</td><td>${TL(s.vergi.gv)}</td><td>${TL(s.vergi.gv)} ÷ 30 × ${s.fazla}</td><td>${TL(s.vergi.fazlaGv)}</td></tr>`
+      + `<tr><td>Damga vergisi</td><td>${TL(s.vergi.dv)}</td><td>${TL(s.vergi.dv)} ÷ 30 × ${s.fazla}</td><td>${TL(s.vergi.fazlaDv)}</td></tr>`;
+
+    $('adimlar').innerHTML = s.adimlar.map((a) => `<li>${esc(a)}</li>`).join('');
+
+    // Paylaşılabilir bağlantı
+    const q = new URLSearchParams({ t: g.izinTarihi, s: g.statu, i: g.izinTuru, b: g.baslangicCalisilmis ? '1' : '0', m: g.mod });
+    if (g.mod === 'kalem') for (const k of g.kalemler) { if (k.tutar) q.set(k.key, String(k.tutar)); }
+    else q.set('net', String(g.netToplam));
+    if (g.matrah) q.set('matrah', String(g.matrah));
+    if (g.gelirVergisi) q.set('gv', String(g.gelirVergisi));
+    if (g.damgaVergisi) q.set('dv', String(g.damgaVergisi));
+    history.replaceState(null, '', '?' + q);
+  }
+
+  function urldenOku(): Girdi | null {
+    const q = new URLSearchParams(location.search);
+    if (!q.get('t')) return null;
+    const n = (k: string) => Math.max(0, parseFloat(q.get(k) ?? '') || 0);
+    return {
+      izinTarihi: q.get('t')!, statu: q.get('s') === '5434' ? '5434' : '5510', izinTuru: q.get('i') === 'dogum' ? 'dogum' : 'diger',
+      baslangicCalisilmis: q.get('b') === '1', mod: q.get('m') === 'toplam' ? 'toplam' : 'kalem',
+      kalemler: KALEMLER.map((k) => ({ ...k, tutar: n(k.key) })), netToplam: n('net'), matrah: n('matrah'), gelirVergisi: n('gv'), damgaVergisi: n('dv'),
+    };
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-mod]').forEach((b) => b.addEventListener('click', () => { setMod(b.dataset.mod as Girdi['mod']); hesap(); }));
+  $('form').addEventListener('input', hesap);
+  $('form').addEventListener('change', hesap);
+  const ornekYukle = () => { yaz(ornekGirdi()); hesap(); };
+  $('ornekYukle').addEventListener('click', ornekYukle);
+  $('ornekYukle2').addEventListener('click', () => { ornekYukle(); $('form').scrollIntoView({ behavior: 'smooth' }); });
+  $('temizle').addEventListener('click', () => {
+    const g = ornekGirdi();
+    yaz({ ...g, kalemler: g.kalemler.map((k) => ({ ...k, tutar: 0 })), gelirVergisi: 0, damgaVergisi: 0, matrah: 0, netToplam: 0 });
+    hesap();
+  });
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
+  yaz(urldenOku() ?? ornekGirdi());
+  hesap();
+</script>

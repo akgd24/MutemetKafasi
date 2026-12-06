@@ -81,7 +81,7 @@ Bordrolarda karşılaşabileceğiniz diğer tazminatlar:
 
 ## Tazminatlar vergiye tabi mi?
 
-Evet. Tazminatlar ücret niteliğinde olduğu için **gelir vergisi** ve **damga vergisi** kesilir. SGK primi açısından durumu tabi olunan sisteme göre değişir: 5510'a tabi memurlarda **makam, temsil, görev ve özel hizmet tazminatı** prime esas kazanca girer (5510 md. 80/(a)). 5434'e tabi memurlarda özel hizmet tazminatı keseneğe girmez; makam, temsil ve görev tazminatı yerine 5434 ek 70. madde kapsamındaki tazminat aylığı unsuru esas alınır. Ayrıntı: [SGK primleri](/blog/sgk-primleri-memur).
+Evet. Tazminatlar ücret niteliğinde olduğu için **gelir vergisi** ve **damga vergisi** kesilir. SGK primi açısından durumu tabi olunan sisteme göre değişir: 5510'a tabi memurlarda **makam, temsil, görev ve özel hizmet tazminatı** prime esas kazanca girer (5510 md. 80/(a)). 5434'e tabi memurlarda özel hizmet tazminatı, makam, temsil ve görev tazminatı keseneğe girmez. Bunların yerine keseneğe esas aylığa 5434 sayılı Kanunun mülga ek 70. maddesindeki **tazminat aylığı** eklenir: **9.500 × aylık katsayı × ek gösterge oranı**. Oran ek göstergeye göre %55 ile %255 arasındadır (15 Ocak 2023'ten itibaren: 8.400 ve üstü %255 · 7.800–8.399 %215 · 7.000–7.799 %195 · 5.400–6.999 %165 · 3.600–5.399 %145 · 2.800–3.599 %85 · diğerleri %55). Bu tutar memura **ödenmez**; yalnızca kesenek ve kurum karşılığı matrahına girer. Ayrıntı: [SGK primleri](/blog/sgk-primleri-memur).
 
 ## Vekâleten görevde tazminat
 

@@ -80,6 +80,12 @@ const buAy = new Date().getMonth();
             <select id="ay">{AYLAR.map((a, i) => <option value={i} selected={i === buAy}>{a} {VERGI.yil}</option>)}</select>
           </label>
         </div>
+        <div class="row" id="emekliEkRow" hidden>
+          <label>Emekliliğe esas ek gösterge <small>isteğe bağlı; boşsa ek gösterge kullanılır</small>
+            <input id="emekliEkGosterge" type="number" min="0" step="100" list="ekg" inputmode="numeric" placeholder="Ek göstergeyle aynı" />
+          </label>
+        </div>
+        <p class="muted small" id="emekliEkNot" hidden>Daha önce en az 6 ay daha yüksek ek göstergeli bir kadroda bulunduysanız keseneğiniz o ek gösterge üzerinden alınabilir (5434 mülga ek md. 67). Bordronuzda veya HİTAP kaydınızda "emekliliğe esas ek gösterge" farklıysa buraya yazın; farktan doğan kurum karşılığı (%20) da sizden kesilir.</p>
       </form>
 
       <section class="panel result" aria-live="polite" aria-labelledby="h-sonuc">
@@ -88,12 +94,15 @@ const buAy = new Date().getMonth();
         <dl>
           <div class="sum"><dt>Brüt toplam</dt><dd id="brut">–</dd></div>
           <div class="neg"><dt>Emeklilik kesintisi<small id="emekLbl"></small></dt><dd id="emek">–</dd></div>
+          <div id="ek70Row" hidden><dt>Ek 70 tazminat aylığı<small id="ek70Lbl"></small></dt><dd id="ek70">–</dd></div>
+          <div class="neg" id="ek67Row" hidden><dt>Ek gösterge farkı kurum karşılığı<small>5434 mülga ek 67, farkın %20'si</small></dt><dd id="ek67">–</dd></div>
           <div class="neg"><dt>Genel sağlık sigortası<small id="gssLbl">%5</small></dt><dd id="gss">–</dd></div>
           <div class="neg"><dt>Gelir vergisi<small id="gvLbl"></small></dt><dd id="gv">–</dd></div>
           <div class="neg"><dt>Damga vergisi<small>binde 7,59, istisna sonrası</small></dt><dd id="dv">–</dd></div>
           <div class="neg" id="sendikaRow"><dt>Sendika aidatı</dt><dd id="sen">–</dd></div>
           <div class="big"><dt>Net maaş (yaklaşık)</dt><dd id="net">–</dd></div>
         </dl>
+        <p class="warn" id="kapsamUyari" hidden>5434 kapsamında şu gruplarda kesenek farklı hesaplanır ve bu araç doğru sonuç vermez: 375 sayılı KHK ek madde 10 kapsamında "ücret ve tazminat" alanlar (bakanlıklardaki daire başkanı, müfettiş, uzman gibi unvanlar; keseneği kadrolarına ait özel unsurlar üzerinden alınır) ile 7417 sayılı Kanun md. 23 gereği eski ek 70 oranlarının uygulanmaya devam ettiği geçiş grubu. Makam, görev veya temsil tazminatı alanlar da kapsam dışıdır.</p>
         <p class="warn" id="ohtUyari" hidden>Özel hizmet tazminatı ve ek ödeme çoğu memurun maaşında büyük yer tutar. Bordronuzdaki tutarları girmezseniz net maaşınız gerçeğinden düşük çıkar.</p>
         <div class="actions">
           <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
@@ -122,15 +131,16 @@ const buAy = new Date().getMonth();
         <li><strong>Yan ödeme:</strong> puan × yan ödeme katsayısı ({GUNCEL.yan}).</li>
         <li><strong>Aile yardımı:</strong> eş için {AILE.es.toLocaleString('tr-TR')}, 0–6 yaş çocuk için {AILE.cocuk06}, diğer çocuklar için {AILE.cocuk} gösterge × aylık katsayı. Vergiden ve damga vergisinden istisna tutulur.</li>
         <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. Ek ödemeden yalnızca damga vergisi kesilir.</li>
-        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek, gösterge, ek gösterge, taban ve kıdem aylığından (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek; damga vergisi binde 7,59.</li>
+        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek; damga vergisi binde 7,59.</li>
+        <li><strong>5434 keseneğe esas aylık:</strong> gösterge, emekliliğe esas ek gösterge, taban ve kıdem aylığı + ek 70 tazminat aylığı. Ek 70 tutarı = 9.500 × aylık katsayı ({GUNCEL.aylik}) × ek göstergenize göre oran: 8.400 ve üstü %255 · 7.800–8.399 %215 · 7.000–7.799 %195 · 5.400–6.999 %165 · 3.600–5.399 %145 · 2.800–3.599 %85 · diğerleri (0 dahil) %55 (5434 mülga ek md. 70/b, 7417 sayılı Kanunla 15.01.2023'ten itibaren). Bu tutar size <strong>ödenmez</strong>; yalnızca kesenek matrahına girer, bu yüzden brüt maaşınızda görünmez ama keseneğinizi artırır.</li>
       </ol>
-      <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; makam, görev veya temsil tazminatı alanların prim ve vergi hesabı bu aracın kapsamı dışındadır; 5434 kesenek hesabında ek göstergeye bağlı kesenek unsuru henüz yer almaz. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
+      <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; makam, görev veya temsil tazminatı alanların prim ve vergi hesabı bu aracın kapsamı dışındadır; 5434 kesenek hesabı ek 70 tazminat aylığını ve isteğe bağlı emekliliğe esas ek göstergeyi içerir, ama emekliliğe esas göstergenin (derece-kademe) farklı olduğu durumları kapsamaz. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
     </section>
   </div>
 </Base>
 
 <script>
-  import { GOSTERGE, AYLAR, ORNEK, VERGI, yillik, toQuery, fromQuery, type Girdi } from '../../data/memur';
+  import { GOSTERGE, AYLAR, ORNEK, VERGI, yillik, toQuery, fromQuery, ek70Katki, emekliEkGostergesi, type Girdi } from '../../data/memur';
   const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
   const eksi = (n: number) => (n > 0 ? '−' : '') + TL(n);
   const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
@@ -142,6 +152,9 @@ const buAy = new Date().getMonth();
     for (const k of NUM) g[k] = Math.max(0, parseFloat($(k).value.replace(',', '.')) || 0);
     g.es = $('es').checked;
     g.statu = $<HTMLSelectElement>('statu').value;
+    // NUM dizisinde değil: boş değer "yok" anlamına gelir (0 değil); o durumda ekGosterge kullanılır.
+    const eeg = parseFloat($('emekliEkGosterge').value.replace(',', '.'));
+    if (g.statu === '5434' && Number.isFinite(eeg) && eeg > 0) g.emekliEkGosterge = eeg;
     g.ay = +$<HTMLSelectElement>('ay').value;
     return g;
   }
@@ -149,6 +162,7 @@ const buAy = new Date().getMonth();
     for (const k of NUM) $(k).value = String(g[k]);
     $('es').checked = g.es;
     $<HTMLSelectElement>('statu').value = g.statu;
+    $('emekliEkGosterge').value = g.emekliEkGosterge ? String(g.emekliEkGosterge) : '';
     $<HTMLSelectElement>('ay').value = String(g.ay);
     // Göstergeye uyan derece/kademe varsa seç
     for (const [d, ks] of Object.entries(GOSTERGE)) {
@@ -167,6 +181,15 @@ const buAy = new Date().getMonth();
     $('emekLbl').textContent = g.statu === '5510' ? '%9 kişi payı' : '%16 kesenek';
     $('gssLbl').textContent = g.statu === '5510' ? '%5' : '5434: kişi payı yok';
     $('emek').textContent = eksi(m.emeklilik);
+    const s5434 = g.statu === '5434';
+    $('emekliEkRow').hidden = !s5434;
+    $('emekliEkNot').hidden = !s5434;
+    $('kapsamUyari').hidden = !s5434;
+    $('ek70Row').hidden = !s5434;
+    $('ek70Lbl').textContent = s5434 ? `keseneğe esas, size ödenmez · 9.500 × ${m.donem.aylik} × %${Math.round(ek70Katki(emekliEkGostergesi(g), m.donem).oran * 100)}` : '';
+    $('ek70').textContent = TL(m.ek70);
+    $('ek67Row').hidden = !(m.ek67 > 0);
+    $('ek67').textContent = eksi(m.ek67);
     $('gss').textContent = eksi(m.gss);
     $('gvLbl').textContent = `dilim %${Math.round(m.dilim * 100)}, asgari ücret istisnası sonrası`;
     $('gv').textContent = eksi(m.gv);
@@ -178,7 +201,7 @@ const buAy = new Date().getMonth();
     let prev = 0.15;
     $('yilTablo').innerHTML = yil.map((r) => {
       const jump = r.dilim > prev; prev = r.dilim;
-      return `<tr class="${r.ay === g.ay ? 'cur' : ''} ${jump ? 'jump' : ''}"><td>${AYLAR[r.ay]}</td><td>${TL(r.brut)}</td><td>${TL(r.emeklilik + r.gss)}</td><td>${TL(r.kumMatrah)}</td><td>${TL(r.gv)}</td><td>${TL(r.dv)}</td><td><b>${TL(r.net)}</b></td></tr>`;
+      return `<tr class="${r.ay === g.ay ? 'cur' : ''} ${jump ? 'jump' : ''}"><td>${AYLAR[r.ay]}</td><td>${TL(r.brut)}</td><td>${TL(r.emeklilik + r.gss + r.ek67)}</td><td>${TL(r.kumMatrah)}</td><td>${TL(r.gv)}</td><td>${TL(r.dv)}</td><td><b>${TL(r.net)}</b></td></tr>`;
     }).join('');
     const q = toQuery(g);
     history.replaceState(null, '', q ? '?' + q : location.pathname);

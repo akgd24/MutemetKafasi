@@ -4,6 +4,7 @@ description: "Memur emekli ikramiyesinin mantığı, hizmet yılının etkisi, e
 date: 2026-12-01T19:10:00Z
 tags: ["Emeklilik", "İkramiye", "Rehber"]
 category: "Emeklilik ve SGK"
+updated: 2026-12-06
 ---
 
 > Kendi ikramiyenizi güncel katsayılarla hesaplamak için [Emekli İkramiyesi Hesaplayıcı](/maas-ve-butce/emekli-ikramiyesi-hesaplayici)yı kullanabilirsiniz.
@@ -31,14 +32,31 @@ Hangi sisteme tabi olduğunuzu [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu) yazı
 
 - **Aylık gösterge** × aylık katsayı,
 - **Ek gösterge** × aylık katsayı,
-- **Taban aylık** (gösterge × taban aylık katsayısı),
-- **Kıdem aylığı.**
+- **Taban aylık** (1.000 × taban aylık katsayısı),
+- **Kıdem aylığı** (her hizmet yılı için 20 gösterge × aylık katsayı, en çok 25 yıl yani 500 gösterge),
+- **Tazminat yansıtma tutarı** (ek 70): 9.500 × aylık katsayı × ek göstergenize göre oran.
+
+Son kalem en çok gözden kaçanıdır. 5434 sayılı Kanunun mülga ek 70. maddesine dayanır: en yüksek devlet memuru aylığı (1.500 gösterge + 8.000 ek gösterge = 9.500 × aylık katsayı), ek göstergenize göre bir oranla çarpılır. Bu tutar çalışırken size ödenmez, ama ikramiyeye esas tutara girer. Çalışma ve Sosyal Güvenlik Bakanlığının her dönem açıkladığı kıdem tazminatı tavanı da tam olarak bu beş kalemle, en yüksek devlet memuru için hesaplanan bir yıllık ikramiyedir.
+
+15 Ocak 2023'ten itibaren geçerli oranlar (7417 sayılı Kanun):
+
+| Ek gösterge | Oran |
+|---|---|
+| 8.400 ve üstü | %255 |
+| 7.800 – 8.399 | %215 |
+| 7.000 – 7.799 | %195 |
+| 5.400 – 6.999 | %165 |
+| 3.600 – 5.399 | %145 |
+| 2.800 – 3.599 | %85 |
+| Diğerleri (0 dahil) | %55 |
+
+Eski tablodaki sınırlar (2.200, 3.600, 4.800, 6.400, 7.600, 8.400) artık geçerli değildir.
 
 Dikkat: Bu hesaplamada brüt maaşınızdaki tüm kalemler (ek ödeme, yan ödeme, tazminatların çoğu) **yer almaz.** Bu yüzden emekli ikramiyesi, çoğu zaman beklenen "maaş × yıl" tutarından düşük çıkar.
 
 ### Ek göstergenin önemi
 
-Ek gösterge, ikramiye hesabındaki en etkili kalemlerden biridir. 3600 ek gösterge düzenlemesi gibi değişiklikler bu yüzden emekli ikramiyesini doğrudan etkiler. Emekliliğe yakın dönemde ek göstergeniz yükseliyorsa, emeklilik tarihinizi buna göre planlamak isteyebilirsiniz.
+Ek gösterge, ikramiye hesabındaki en etkili kalemlerden biridir; iki yoldan etkiler: ek gösterge aylığını artırır ve tazminat yansıtma oranının grubunu belirler. Örneğin ek göstergenin 3.599'dan 3.600'e çıkması, oranı %85'ten %145'e yükseltir. 3600 ek gösterge düzenlemesi gibi değişiklikler bu yüzden emekli ikramiyesini doğrudan etkiler. Emekliliğe yakın dönemde ek göstergeniz yükseliyorsa, emeklilik tarihinizi buna göre planlamak isteyebilirsiniz.
 
 ## Hizmet yılı nasıl hesaplanır?
 
