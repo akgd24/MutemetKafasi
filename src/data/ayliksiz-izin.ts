@@ -222,7 +222,8 @@ export const ORNEK_OHT = 8000;
 export const ORNEK_EK_ODEME = 7500;
 
 export function ornekGirdi(): Girdi {
-  const mg = { ...MEMUR_ORNEK, oht: ORNEK_OHT, ekOdeme: ORNEK_EK_ODEME, ay: 11 };
+  // İlave ödeme ve TS ikramiyesi bu aracın kalem listesinde yok; vergi tutarları listedeki kalemlerle tutarlı olsun diye 0.
+  const mg = { ...MEMUR_ORNEK, oht: ORNEK_OHT, ekOdeme: ORNEK_EK_ODEME, ilaveOdeme: 0, tsIkramiye: 0, ay: 11 };
   const ay = yillik(mg)[11];
   const t = (key: string) => ay.kalemler.find((x) => x.key === key)?.tutar ?? 0;
   const d = ay.donem.aylik;

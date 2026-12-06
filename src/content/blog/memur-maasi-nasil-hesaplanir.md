@@ -66,10 +66,15 @@ Her hizmet yılı için **20 gösterge**, en fazla 25 yıla kadar. Yani **hizmet
 
 Bu iki kalem gösterge ile değil, **en yüksek devlet memuru aylığının belirli bir yüzdesi** olarak hesaplanır. Oran unvana ve kadroya göre değişir.
 
-- **Özel hizmet tazminatı:** Unvana göre belirlenmiş oranla hesaplanır.
-- **Ek ödeme (666 sayılı KHK):** Kadroya göre belirlenen oranla hesaplanır. **Damga vergisi dışında** vergi ve prim kesintisine tabi değildir; bordroda bu yüzden ayrı izlenir.
+- **Özel hizmet tazminatı:** Unvana göre belirlenmiş oranla hesaplanır. **Damga vergisi dışında vergiye tabi değildir** (657 sayılı Kanun md. 152), yani gelir vergisi matrahına girmez. 5510'a tabi memurlarda yine de prime esas kazanca girer; emeklilik ve GSS primi bu tazminattan da kesilir.
+- **Ek ödeme (666 sayılı KHK):** Kadroya göre belirlenen oranla hesaplanır. **Damga vergisi dışında** vergiye tabi değildir (375 sayılı KHK ek md. 9) ve prime esas kazanca girmez; bordroda bu yüzden ayrı izlenir.
 
-### 7. Aile ve çocuk yardımı
+### 7. İlave ödeme ve toplu sözleşme ikramiyesi
+
+- **İlave ödeme (375 sayılı KHK ek md. 40):** 2023'teki "seyyanen zam" bu kalemdir. Tutarı **15.965 gösterge × aylık katsayı**; unvan ve dereceden bağımsız olarak kapsamdaki herkese aynıdır. Temmuz 2026'da 15.965 × 1,575512 = **25.153,05 TL**. Katsayıya bağlı olduğu için her zamla artar. Damga vergisi dışında vergi ve sigorta primi kesilmez, bu yüzden emekli aylığına yansımaz.
+- **Toplu sözleşme ikramiyesi (375 sayılı KHK ek md. 4):** Aidatı maaşından kesilen sendika üyelerine her ay ödenir. 2026–2027 için tutar **707 gösterge × aylık katsayı** (Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı md. 22); Temmuz 2026'da **1.113,89 TL**. Bundan da yalnızca damga vergisi kesilir.
+
+### 8. Aile ve çocuk yardımı
 
 Çalışmayan eş ve çocuklar için ödenir; tutarı yine belirli göstergelerin aylık katsayıyla çarpılmasıyla bulunur. Çocuk yardımı, çocuğun yaşına göre farklılaşabilir. Aile yardımı belirli sınırlar içinde gelir vergisinden istisnadır ve prime esas kazanca girmez.
 
@@ -77,9 +82,9 @@ Bu iki kalem gösterge ile değil, **en yüksek devlet memuru aylığının beli
 
 Brütten nete geçerken şu kalemler düşülür:
 
-- **Gelir vergisi:** Özel sektördeki gibi **kümülatif matrah** üzerinden hesaplanır. 2026 dilimleri 190.000, 400.000, 1.500.000 ve 5.300.000 TL'dir. Bu yüzden memur maaşı da yılın ilerleyen aylarında vergi dilimine bağlı olarak düşebilir. Bunu [Brüt Aynı, Net Neden Değişiyor?](/blog/brut-ayni-net-neden-degisiyor) yazısında ayrıntılı anlattım.
+- **Gelir vergisi:** Özel sektördeki gibi **kümülatif matrah** üzerinden hesaplanır. Matraha gösterge, ek gösterge, taban, kıdem aylığı ve yan ödeme girer; özel hizmet tazminatı, ek ödeme, ilave ödeme, toplu sözleşme ikramiyesi ve aile yardımı girmez. Emeklilik ve GSS kişi payları ile sendika aidatı matrahtan düşülür. 2026 dilimleri 190.000, 400.000, 1.500.000 ve 5.300.000 TL'dir. Bu yüzden memur maaşı da yılın ilerleyen aylarında vergi dilimine bağlı olarak düşebilir. Bunu [Brüt Aynı, Net Neden Değişiyor?](/blog/brut-ayni-net-neden-degisiyor) yazısında ayrıntılı anlattım.
 - **Asgari ücret istisnası:** Asgari ücrete isabet eden gelir ve damga vergisi memurların bordrosunda da düşülür.
-- **Damga vergisi:** Binde 7,59 oranında uygulanır.
+- **Damga vergisi:** Aile yardımı dışındaki bütün ödemelerin (özel hizmet tazminatı, ek ödeme, ilave ödeme ve toplu sözleşme ikramiyesi dahil) toplamının binde 7,59'u. Bu yüzden gelir vergisi sıfır çıksa bile damga vergisi kesilir.
 - **Sosyal güvenlik primleri:** 2008'den sonra göreve başlayan (5510 sayılı Kanun kapsamındaki) memurlarda emeklilik (malullük, yaşlılık, ölüm) ve genel sağlık sigortası primlerinin kişi hisseleri, **prime esas kazanç** üzerinden kesilir. 2008 öncesinde göreve başlayanlarda (5434 sayılı Kanun) kesenek sistemi farklıdır. Oranları ve prime esas kazanca giren kalemleri [Memur Maaşında SGK Primleri](/blog/sgk-primleri-memur) yazısında ayrıca anlattım; kesin rakam için kendi bordrondaki oranları esas al.
 - **Diğer kesintiler:** Sendika aidatı, BES, icra ve nafaka gibi kişiye özel kesintiler.
 
@@ -108,13 +113,13 @@ Toplu sözleşmedeki zam, gerçekleşen enflasyonun altında kalırsa aradaki fa
 
 ### 3. Seyyanen (sabit tutarlı) artış
 
-Zaman zaman toplu sözleşme ya da yasal düzenlemelerle tüm memurlara aynı tutarda **seyyanen artış** yapılır. Artışın hangi kalem üzerinden verildiği önemlidir, çünkü emekli aylığına yansıyıp yansımayacağını bu belirler. Örneğin 2023'teki seyyanen artış **ilave ödeme** olarak verildi ve **emekli aylığına yansıtılmadı.** Memur emeklileri Ocak ve Temmuz'da çalışan memurlarla aynı oranda zam alsa da, bu yüzden aylıklarına eklenen artış tutarı çalışan memurdan düşük kalır.
+Zaman zaman toplu sözleşme ya da yasal düzenlemelerle tüm memurlara aynı tutarda **seyyanen artış** yapılır. Artışın hangi kalem üzerinden verildiği önemlidir, çünkü emekli aylığına yansıyıp yansımayacağını bu belirler. Örneğin 2023'teki seyyanen artış **ilave ödeme** olarak verildi (375 sayılı KHK ek md. 40). Sigorta primi kesilmediği için çalışan memurun ileride bağlanacak **emekli aylığına yansımaz.** Tutarı başta sabit TL gibi görünse de kanunda 15.965 gösterge × aylık katsayı olarak tanımlıdır; bu yüzden sonraki zamlarla birlikte arttı. Memur emeklileri Ocak ve Temmuz'da çalışan memurlarla aynı oranda zam alsa da, bu yüzden aylıklarına eklenen artış tutarı çalışan memurdan düşük kalır.
 
 ## Neden herkes aynı oranda zam almaz?
 
 Zam katsayılara uygulandığında, katsayıyla çarpılan kalemler aynı oranda artar. Ama maaşta katsayıya bağlı olmayan ya da farklı mantıkla hesaplanan kalemler de vardır:
 
-- **Seyyanen artışlar:** Sabit tutarlı oldukları için düşük maaşlılarda yüzde olarak daha büyük, yüksek maaşlılarda daha küçük etki yaratır.
+- **Seyyanen artışlar:** Herkese aynı tutarda oldukları için düşük maaşlılarda yüzde olarak daha büyük, yüksek maaşlılarda daha küçük etki yaratır. İlave ödeme gibi göstergeye bağlı olanlar zamla aynı oranda artar ama bu etki sürer.
 - **Sabit tutarlı ödemeler:** Bazı tazminat ve ödemeler katsayıya bağlı değildir.
 - **Vergi dilimi:** Zam brüt maaşı artırır, ama artan matrah seni yıl içinde daha erken bir üst dilime taşıyabilir. Bu yüzden net artış, brüt artış oranının altında kalabilir. Bakınız: [Yıl sonunda maaş neden düşer?](/blog/yil-sonunda-maas-neden-dusuyor)
 - **Kesintiler:** Prime esas kazanç da artar. Sendika aidatı oransal ise o da artar.
@@ -154,4 +159,4 @@ Katsayılar Ocak 2027'de yeniden güncellenecek. Yeni genelge yayımlandığınd
 
 *Bu yazı, sitedeki "Memur Maaş Zammı Nasıl Hesaplanır?" yazısıyla birleştirildi.*
 
-*Kaynaklar: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklara İlişkin Genelgeler (Ocak ve Temmuz 2026), [alomaliye.com memur maaş katsayıları](https://www.alomaliye.com/memur-maas-katsayisi/), [Habertürk: Temmuz 2026 zamlı maaşlar](https://www.haberturk.com/bilgi/foto/temmuz-2026-zamli-maaslar-belli-oldu-en-dusuk-memur-maasi-ne-kadar-oldu-en-dusuk-emekli-memur-ayligi-ne-kadar-oldu-3896798). Bu yazı bilgi amaçlıdır; kesin hesap için kurumunun mutemetliğine ya da personel birimine danış.*
+*Kaynaklar: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklara İlişkin Genelgeler (Ocak ve Temmuz 2026), 657 sayılı Kanun md. 152 ve 375 sayılı KHK ek md. 4, 9, 40 ([mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/4.5.375.pdf)), Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı (RG 27.08.2025/32999), [alomaliye.com memur maaş katsayıları](https://www.alomaliye.com/memur-maas-katsayisi/), [Habertürk: Temmuz 2026 zamlı maaşlar](https://www.haberturk.com/bilgi/foto/temmuz-2026-zamli-maaslar-belli-oldu-en-dusuk-memur-maasi-ne-kadar-oldu-en-dusuk-emekli-memur-ayligi-ne-kadar-oldu-3896798). Bu yazı bilgi amaçlıdır; kesin hesap için kurumunun mutemetliğine ya da personel birimine danış.*

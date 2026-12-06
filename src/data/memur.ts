@@ -79,15 +79,33 @@ export type Girdi = {
    *  Boş veya 0 ise ekGosterge kullanılır. */
   emekliEkGosterge?: number;
   sendika: number;        // sendika aidatı (TL)
+  /** İlave ödeme (375 KHK ek md. 40), güncel dönem TL. Boşsa 0. Varsayılan: ILAVE_GOSTERGE × aylık katsayı. */
+  ilaveOdeme?: number;
+  /** Toplu sözleşme ikramiyesi (375 KHK ek md. 4), güncel dönem TL. Boşsa 0. Sendika üyelerine TS_IKRAMIYE_GOSTERGE × aylık katsayı. */
+  tsIkramiye?: number;
   ay: number;             // 0-11
 };
+
+// İlave ödeme: 375 sayılı KHK ek md. 40 (7456 s. K. md. 28 ile eklendi, 14.07.2023). Tutar = 15.965 gösterge × memur aylık
+//   katsayısı; unvandan bağımsız, kapsamdakilere aynı tutar. "Damga vergisi hariç herhangi bir vergi ve sigorta prim
+//   kesintisine tabi tutulmaz" ve başka ödemelerin hesabına girmez → gelir vergisi matrahına ve PEK'e girmez, damgaya girer.
+//   Kaynak: mevzuat.gov.tr 375 KHK metni (MevzuatMetin/4.5.375.pdf), 06.12.2026'da okundu.
+export const ILAVE_GOSTERGE = 15965;
+// Toplu sözleşme ikramiyesi: 375 sayılı KHK ek md. 4 (birinci fıkra 7524 s. K. md. 59 ile değişik): aidatı kesilen sendika
+//   üyelerine her ay, toplu sözleşmeyle belirlenen tutarda. Aynı maddeye göre damga vergisi hariç vergi ve kesintiye tabi değil.
+//   Tutar: Kamu Görevlileri Hakem Kurulu 26.08.2025 tarihli 2025/1 sayılı Kararı md. 22 (RG 27.08.2025/32999; 2026–2027):
+//   aylık 707 gösterge × memur aylık katsayısı.
+export const TS_IKRAMIYE_GOSTERGE = 707;
 
 export const ORNEK: Girdi = {
   gosterge: 1110, ekGosterge: 2200, yil: 10, yanPuan: 800, oht: 0, ekOdeme: 0, diger: 0,
   es: true, c06: 1, c6: 0, statu: '5510', sendika: 0, ay: 11,
+  ilaveOdeme: Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100, tsIkramiye: 0,
 };
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
+/** İsteğe bağlı TL alanı: tanımsız, NaN veya negatifse 0. */
+const tl = (n: number | undefined) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0);
 
 // 5434 iştirakçileri: kesenek/karşılık matrahına eklenen "tazminat aylığı". Memura ödenmez; brüte, vergiye, damgaya girmez.
 // Dayanak: 5434 s. K. mülga ek md. 70/(b); bent metni 7417 s. K. md. 2 (RG 05.07.2022/31887), yürürlük 15.01.2023
@@ -149,6 +167,8 @@ export function kalemler(g: Girdi, d: Donem): Kalem[] {
     { key: 'yanodeme', ad: 'Yan ödeme', tutar: r2(g.yanPuan * d.yan), formul: `${f(g.yanPuan)} × ${d.yan}` },
     { key: 'oht', ad: 'Özel hizmet tazminatı', tutar: r2(g.oht * olcek), formul: bordro },
     { key: 'ekodeme', ad: 'Ek ödeme (666 KHK)', tutar: r2(g.ekOdeme * olcek), formul: bordro },
+    { key: 'ilave', ad: 'İlave ödeme (375 KHK ek 40)', tutar: r2(tl(g.ilaveOdeme) * olcek), formul: bordro },
+    { key: 'tsikramiye', ad: 'Toplu sözleşme ikramiyesi', tutar: r2(tl(g.tsIkramiye) * olcek), formul: bordro },
     { key: 'diger', ad: 'Diğer ödemeler', tutar: r2(g.diger), formul: 'Bordronuzdan' },
     { key: 'aile', ad: 'Aile yardımı', tutar: r2(aileG * d.aylik), formul: `${f(aileG)} × ${d.aylik}` },
   ];
@@ -200,7 +220,12 @@ export function yillik(g: Girdi): AySonuc[] {
     }
     const emeklilik = r2(pek * p.emeklilik);
     const gss = r2(pek * p.gss);
-    const vergiye = brut - t('aile') - t('ekodeme');
+    // Gelir vergisine tabi olmayanlar: aile yardımı (657 md. 202), 666 KHK ek ödemesi (375 KHK ek 9: "damga vergisi hariç
+    //   herhangi bir vergiye tabi tutulmaz"), özel hizmet tazminatı (657 md. 152 III son paragraf: "Bu maddenin ikinci
+    //   bölümünde yer alan tazminatlar damga vergisi hariç herhangi bir vergiye tabi değildir"; mevzuat.gov.tr 657 metni,
+    //   26.11.2026 PDF'i, 06.12.2026'da okundu), ilave ödeme (375 KHK ek 40) ve toplu sözleşme ikramiyesi (375 KHK ek 4).
+    //   ÖHT yine de 5510 PEK'ine girer; emeklilik ve GSS kişi payları matrahtan tam olarak düşülür (GVK md. 63).
+    const vergiye = brut - t('aile') - t('ekodeme') - t('oht') - t('ilave') - t('tsikramiye');
     const matrah = Math.max(0, r2(vergiye - emeklilik - gss - g.sendika));
     const onceki = kum; kum = r2(kum + matrah);
     const ist = vergi(asgMatrah * (ay + 1)) - vergi(asgMatrah * ay);
@@ -215,7 +240,7 @@ export function yillik(g: Girdi): AySonuc[] {
 }
 
 /** URL parametreleri ↔ girdi (hesap sonucunu bağlantıyla paylaşmak için). */
-const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'emekliEkGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'ay'];
+const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'emekliEkGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'ay'];
 export function toQuery(g: Girdi) {
   const q = new URLSearchParams();
   for (const k of KEYS) { const v = g[k]; if (v !== ORNEK[k] || k === 'gosterge' || k === 'ay') q.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); }

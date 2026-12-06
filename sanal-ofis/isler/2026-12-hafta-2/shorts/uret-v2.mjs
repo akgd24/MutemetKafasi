@@ -56,7 +56,7 @@ const CB_AYAR = { exaggeration: +(process.env.CB_EX || 1.1), cfg_weight: +(proce
 function seslendir(metinler) {
   const motor = (process.env.TTS_MOTOR || 'chatterbox').toLowerCase();
   const ayar = motor === 'mms' ? `${process.env.MMS_HIZ || '1.05'}|${process.env.MMS_GURULTU || '0.7'}`
-    : motor === 'chatterbox' ? `v1|${JSON.stringify(CB_AYAR)}`
+    : motor === 'chatterbox' ? `v2|${JSON.stringify(CB_AYAR)}`
     : motor === 'piper' ? `${process.env.PIPER_MODEL}|${process.env.PIPER_AYAR || ''}` : process.env.TTS_KOMUT;
   const isler = metinler.map((metin) => {
     const h = createHash('sha1').update(`${motor}|${ayar}|${metin}`).digest('hex').slice(0, 12);
@@ -69,7 +69,7 @@ function seslendir(metinler) {
       // Model bir kez yüklenir; tüm vuruşlar (ve gerekirse yeniden denemeler) tek süreçte üretilir. Metin olduğu gibi gider.
       const lst = resolve(OUT, 'tts', 'liste-cb.json');
       writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, cikti: i.cikti, hece: hece(i.metin) }))));
-      execFileSync(CB_PY, [resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR)], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
+      execFileSync(CB_PY, [resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
     } else if (motor === 'mms') {
       // Model bir kez yüklenir, tüm vuruşlar aynı süreçte üretilir (her vuruşta sabit seed).
       const py = resolve(OUT, 'tts', 'mms_toplu.py');
@@ -157,7 +157,7 @@ if (ttsOlcum.length) {
   const supheli = ttsOlcum.filter((o) => !o.temiz);
   if (supheli.length) console.warn('UYARI: temiz aday bulunamayan vuruşlar (elle dinlenmeli): ' + supheli.map((o) => o.id).join(', '));
 }
-const TEMIZ = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=5:release=80,' +
+const TEMIZ = 'highpass=f=80:poles=2,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02,areverse,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse';
 konusan.forEach((v, i) => {
@@ -165,6 +165,9 @@ konusan.forEach((v, i) => {
   run('ffmpeg', ['-v', 'error', '-y', '-i', hamlar[i], '-af', TEMIZ, '-ar', String(SR), '-ac', '1', '-c:a', 'pcm_s16le', '-map_metadata', '-1', '-fflags', '+bitexact', v.wav]);
   v.sure = ffsure(v.wav);
   v.pcm = wavOku(v.wav);
+  // 18 ms fade-in/out: vuruş uçlarında tık kalmasın
+  const F = Math.round(SR * 0.018);
+  for (let i = 0; i < F && i < v.pcm.length / 2; i++) { const g = i / F; v.pcm[i] *= g; v.pcm[v.pcm.length - 1 - i] *= g; }
 });
 
 // Vuruş içi duraklamalar (virgül vb.) -> altyazı kelime zamanları
@@ -190,12 +193,21 @@ function kelimeZamanlari(v) {
   return { kel, z, eslesti: gruplar.length === parcalar.length };
 }
 
+// Vuruş arası boşluk doğal konuşma ritmiyle: cümle içi (virgül, iki nokta, noktalamasız) 0,20 sn;
+// cümle sonu (. ? !) 0,38 sn; kapanış kartından önceki son vuruş 0,45 sn. (JSON'daki 'bosluk' artık kullanılmaz.)
+const BOSLUK_IC = +(process.env.BOSLUK_IC || 0.2), BOSLUK_SON = +(process.env.BOSLUK_SON || 0.38);
 let t = B.basla ?? 0.12;
-for (const v of V) {
+V.forEach((v, i) => {
   v.bas = +t.toFixed(3);
-  if (v.ses) { Object.assign(v, kelimeZamanlari(v)); t += v.sure + (v.bosluk ?? B.bosluk ?? 0.2); } else { v.kel = []; v.z = []; t += v.sure; }
-}
+  if (v.ses) {
+    Object.assign(v, kelimeZamanlari(v));
+    const sonCumle = /[.?!]["')]?$/.test(v.ses.trim());
+    v.bosluk = V[i + 1] && !V[i + 1].ses ? 0.45 : sonCumle ? BOSLUK_SON : BOSLUK_IC;
+    t += v.sure + v.bosluk;
+  } else { v.kel = []; v.z = []; t += v.sure; }
+});
 const TOPLAM = +t.toFixed(3);
+const enUzunSessizlik = Math.max(...V.filter((v) => v.ses).map((v) => v.bosluk));
 const KARE = Math.ceil(TOPLAM * FPS);
 const olayZamani = (v, o) => +(v.bas + (o.kelime != null ? v.z[o.kelime][0] : 0) + (o.gecikme || 0)).toFixed(3);
 for (const v of V) for (const o of v.olaylar || []) {
@@ -251,12 +263,35 @@ for (let i = 0; i < N; i++) {
 // Seviyeler: konuşmanın etkin RMS'ine göre. Altyapı -24 dB, kapanışta -16 dB'ye çıkar, sonda söner.
 const rmsEtkin = (x) => { let s = 0, n = 0; for (const v of x) if (Math.abs(v) > 0.02) { s += v * v; n++; } return Math.sqrt(s / Math.max(1, n)); };
 const rmsTum = (x) => { let s = 0; for (const v of x) s += v * v; return Math.sqrt(s / x.length); };
+// Ece'nin konuşma zincirinden zamanı bozmayan kısım (../ses/isle.sh, konusma profili): de-esser + hafif kompresör.
+// Sessizlik kısaltma ve dynaudnorm uygulanmaz (senkronu / ritmi bozar). Birleşik konuşma izine uygulanır.
+{
+  const ham = resolve(OUT, 'konusma-ham.wav'), isl = resolve(OUT, 'konusma-islenmis.wav');
+  let tp = 0; for (const x of konusma) tp = Math.max(tp, Math.abs(x));
+  wavYaz(ham, konusma.map((x) => x * 0.7 / tp));
+  run('ffmpeg', ['-v', 'error', '-y', '-i', ham, '-af', 'deesser=i=0.4:m=0.5:f=0.5:s=o,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120:makeup=2',
+    '-ar', String(SR), '-ac', '1', '-c:a', 'pcm_s16le', isl]);
+  const y = wavOku(isl);
+  for (let i = 0; i < N; i++) konusma[i] = i < y.length ? y[i] : 0;
+}
 const kR = rmsEtkin(konusma), mR = rmsTum(muzik);
+// Ducking: konuşma zarfı (10 ms pencere, atak 60 ms / bırakma 350 ms). Konuşma altında -26 dB, araların -19 dB.
+const duck = new Float32Array(N);
+{
+  const P = Math.round(SR * 0.01), aA = Math.exp(-1 / 6), aR = Math.exp(-1 / 35);
+  let z = 0;
+  for (let p = 0; p * P < N; p++) {
+    let e = 0; for (let i = p * P; i < Math.min(N, (p + 1) * P); i++) e = Math.max(e, Math.abs(konusma[i]));
+    const hedef = e > kR * 0.15 ? 1 : 0;
+    z = hedef > z ? aA * z + (1 - aA) * hedef : aR * z + (1 - aR) * hedef;
+    for (let i = p * P; i < Math.min(N, (p + 1) * P); i++) duck[i] = z;
+  }
+}
 const kapBas = V.at(-1).bas;
 const mix = new Float32Array(N);
 for (let i = 0; i < N; i++) {
   const s = i / SR;
-  const db = s < kapBas ? -24 : -24 + 8 * Math.min(1, (s - kapBas) / 0.3);
+  const db = s < kapBas ? -19 - 7 * duck[i] : -19 + 3 * Math.min(1, (s - kapBas) / 0.4);
   const son = Math.max(0, Math.min(1, (TOPLAM - s) / 1.2));
   mix[i] = konusma[i] + efekt[i] * kR * 0.9 + muzik[i] * (kR / mR) * 10 ** (db / 20) * son;
 }
@@ -382,8 +417,9 @@ function kur() {
     const gir = VERI.vuruslar.find((v) => v.sahne === s).bas;
     const sonraki = VERI.sahneler[i + 1] && VERI.vuruslar.find((v) => v.sahne === VERI.sahneler[i + 1]).bas;
     const ilkVurus = VERI.vuruslar.find((v) => v.sahne === s).id;
-    if (i > 0) ekle(el, [{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { delay: ms(gir), duration: 250 }, ilkVurus);
-    if (sonraki != null) ekle(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { delay: ms(sonraki), duration: 250, fill: 'forwards' });
+    // Yumuşak geçiş: giriş 240 ms (ease-out), çıkış 220 ms (ease-in-out, hafif küçülerek); ikisi de vuruş karesinde başlar
+    if (i > 0) ekle(el, [{ opacity: 0, transform: 'translateY(28px) scale(.985)' }, { opacity: 1, transform: 'none' }], { delay: ms(gir), duration: 240, easing: 'cubic-bezier(.2,.7,.3,1)' }, ilkVurus);
+    if (sonraki != null) ekle(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-24px) scale(.985)' }], { delay: ms(sonraki), duration: 220, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
   });
   const dk = damgaKoord();
   const buyuk = (sc) => 'translate(' + dk.dx + 'px,' + dk.dy + 'px) rotate(-6deg) scale(' + (dk.S * sc) + ')';
@@ -498,15 +534,16 @@ if (!rakamDenetim.metinSabit) throw new Error('RAKAM DENETİMİ: ekran metni kar
 if (yabanci.length) throw new Error('RAKAM DENETİMİ: senaryoda olmayan rakam ekranda: ' + yabanci.join(', '));
 
 // ---------- Orta bant doluluğu: 0,25 sn aralıkla örnekle, en uzun boş aralığı bul ----------
-let bosBas = null, enUzunBos = { sure: 0, bas: null };
+let bosBas = null, enUzunBos = { sure: 0, bas: null }; const bosluklar = [];
 for (let tt = 0; tt <= TOPLAM; tt += 0.25) {
   await sayfalar[0].evaluate((x) => window.setT(x), tt);
   const dolu = await sayfalar[0].evaluate(() => window.ortaDolu());
   if (!dolu && bosBas === null) bosBas = tt;
-  if ((dolu || tt + 0.25 > TOPLAM) && bosBas !== null) { const d = tt - bosBas; if (d > enUzunBos.sure) enUzunBos = { sure: +d.toFixed(2), bas: +bosBas.toFixed(2) }; bosBas = null; }
+  if ((dolu || tt + 0.25 > TOPLAM) && bosBas !== null) { const d = tt - bosBas; if (d >= 0.75) bosluklar.push(`${bosBas.toFixed(2)}+${d.toFixed(2)}`); if (d > enUzunBos.sure) enUzunBos = { sure: +d.toFixed(2), bas: +bosBas.toFixed(2) }; bosBas = null; }
 }
 console.log(`ORTA BANT: en uzun boş aralık ${enUzunBos.sure} sn` + (enUzunBos.bas != null ? ` (${enUzunBos.bas} sn'den itibaren)` : ''));
-if (enUzunBos.sure > 1.5) console.warn('UYARI: ekranın ortası 1,5 sn\'den uzun boş kalıyor');
+if (bosluklar.length) console.log('ORTA BANT boşlukları (>= 0,75 sn, başlangıç+süre): ' + bosluklar.join(', '));
+if (enUzunBos.sure > 1.0) console.warn('UYARI: ekranın ortası 1 sn\'den uzun boş kalıyor');
 
 // ---------- Senkron denetimi (görsel): her vuruşta F-1 ile F+3 karesi (ızgarasız, altyazı hariç) farklı olmalı ----------
 const p0 = sayfalar[0];
@@ -560,7 +597,7 @@ const etiketli = V.map((v, i) => {
 }).flat();
 run('montage', [...etiketli, '-tile', '7x', '-geometry', '+8+8', '-pointsize', '22', '-background', '#dddddd', KONTROL]);
 
-const ozet = { tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
+const ozet = { enUzunSessizlik, yenidenUretilen: ttsOlcum.filter((o) => o.secilen_seed !== 1).length, konusanVurus: konusan.length, tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
   cizelge: V.map((v) => ({ id: v.id, bas: v.bas, sure: v.sure ?? null, kelimeEslesti: v.eslesti ?? null })) };
 writeFileSync(resolve(OUT, 'zaman-cizelgesi.json'), JSON.stringify({ ...ozet, olaylar, sfx, denetim: gorselDenetim }, null, 2));
 console.log(JSON.stringify(ozet));

@@ -61,7 +61,7 @@ Görevden uzaklaştırma süresince ek ödeme genellikle ödenmez.
 
 ## Ek ödeme vergi ve prime tabi mi?
 
-- **Gelir vergisi:** Evet, vergiye tabidir.
+- **Gelir vergisi:** Hayır. 375 sayılı KHK ek md. 9'a göre ek ödeme "damga vergisi hariç herhangi bir vergiye tabi tutulmaz"; gelir vergisi matrahına girmez.
 - **Damga vergisi:** Evet.
 - **SGK primi:** 5510'a tabi memurlarda ek ödeme, 5510 sayılı Kanun'un 80. maddesinde sayılmadığı için prime esas kazanca girmez; emeklilik ve GSS primi kesilmez. 5434'e tabi olanlarda da kesenek hesabına dahil edilmez. Bakınız: [SGK primleri](/blog/sgk-primleri-memur).
 

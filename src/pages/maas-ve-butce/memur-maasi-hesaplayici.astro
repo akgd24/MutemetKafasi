@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Guncellik from '../../components/Guncellik.astro';
 import '../../styles/tool.css';
-import { GOSTERGE, GUNCEL, AYLAR, DONEMLER, AILE, VERGI } from '../../data/memur';
+import { GOSTERGE, GUNCEL, AYLAR, DONEMLER, AILE, VERGI, ORNEK, ILAVE_GOSTERGE, TS_IKRAMIYE_GOSTERGE } from '../../data/memur';
+const TLs = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tsVarsayilan = Math.round(TS_IKRAMIYE_GOSTERGE * GUNCEL.aylik * 100) / 100;
 
 const ekGostergeler = [0, 1100, 1300, 1500, 1600, 2000, 2200, 2800, 3000, 3600, 4800, 5400, 6400, 7000, 7600, 8400];
 const buAy = new Date().getMonth();
@@ -56,6 +58,15 @@ const buAy = new Date().getMonth();
             <input id="diger" type="number" min="0" step="100" inputmode="decimal" />
           </label>
         </div>
+        <div class="row">
+          <label>İlave ödeme (TL) <small>375 KHK ek 40</small>
+            <input id="ilaveOdeme" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+          <label>Toplu sözleşme ikramiyesi (TL) <small>sendika üyelerine</small>
+            <input id="tsIkramiye" type="number" min="0" step="10" inputmode="decimal" />
+          </label>
+        </div>
+        <p class="muted small">İlave ödeme {ILAVE_GOSTERGE.toLocaleString('tr-TR')} gösterge × aylık katsayıdır; {GUNCEL.ad} için {TLs(ORNEK.ilaveOdeme ?? 0)} TL olarak dolu gelir. Aidatı maaşınızdan kesilen sendika üyeleri her ay {TS_IKRAMIYE_GOSTERGE} gösterge × aylık katsayı = {TLs(tsVarsayilan)} TL toplu sözleşme ikramiyesi alır. İkisinden de yalnızca damga vergisi kesilir; bordronuzdaki tutar farklıysa onu yazın.</p>
 
         <h3>Aile durumu</h3>
         <label class="check"><input id="es" type="checkbox" /> Eşim çalışmıyor (eş yardımı alıyorum)</label>
@@ -103,7 +114,7 @@ const buAy = new Date().getMonth();
           <div class="big"><dt>Net maaş (yaklaşık)</dt><dd id="net">–</dd></div>
         </dl>
         <p class="warn" id="kapsamUyari" hidden>5434 kapsamında şu gruplarda kesenek farklı hesaplanır ve bu araç doğru sonuç vermez: 375 sayılı KHK ek madde 10 kapsamında "ücret ve tazminat" alanlar (bakanlıklardaki daire başkanı, müfettiş, uzman gibi unvanlar; keseneği kadrolarına ait özel unsurlar üzerinden alınır) ile 7417 sayılı Kanun md. 23 gereği eski ek 70 oranlarının uygulanmaya devam ettiği geçiş grubu. Makam, görev veya temsil tazminatı alanlar da kapsam dışıdır.</p>
-        <p class="warn" id="ohtUyari" hidden>Özel hizmet tazminatı ve ek ödeme çoğu memurun maaşında büyük yer tutar. Bordronuzdaki tutarları girmezseniz net maaşınız gerçeğinden düşük çıkar.</p>
+        <p class="warn" id="ohtUyari" hidden>Özel hizmet tazminatı, ek ödeme ve ilave ödeme çoğu memurun maaşında büyük yer tutar. Bordronuzdaki tutarları girmezseniz net maaşınız gerçeğinden düşük çıkar.</p>
         <div class="actions">
           <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
           <button type="button" id="yazdir">Yazdır / PDF</button>
@@ -130,8 +141,9 @@ const buAy = new Date().getMonth();
         <li><strong>Taban aylık:</strong> 1.000 × taban aylık katsayısı ({GUNCEL.taban}); herkese aynı.</li>
         <li><strong>Yan ödeme:</strong> puan × yan ödeme katsayısı ({GUNCEL.yan}).</li>
         <li><strong>Aile yardımı:</strong> eş için {AILE.es.toLocaleString('tr-TR')}, 0–6 yaş çocuk için {AILE.cocuk06}, diğer çocuklar için {AILE.cocuk} gösterge × aylık katsayı. Vergiden ve damga vergisinden istisna tutulur.</li>
-        <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. Ek ödemeden yalnızca damga vergisi kesilir.</li>
-        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek; damga vergisi binde 7,59.</li>
+        <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. İkisinden de gelir vergisi kesilmez, yalnızca damga vergisi kesilir (ÖHT için 657 sayılı Kanun md. 152, ek ödeme için 375 sayılı KHK ek md. 9). Özel hizmet tazminatı 5510'da yine de prime esas kazanca girer.</li>
+        <li><strong>İlave ödeme ve toplu sözleşme ikramiyesi:</strong> ilave ödeme {ILAVE_GOSTERGE.toLocaleString('tr-TR')} gösterge × aylık katsayıdır, unvandan bağımsız olarak herkese aynı tutarda ödenir (375 sayılı KHK ek md. 40). Toplu sözleşme ikramiyesi aidatı kesilen sendika üyelerine her ay {TS_IKRAMIYE_GOSTERGE} gösterge × aylık katsayı olarak ödenir (375 sayılı KHK ek md. 4; Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı md. 22). İkisi de gelir vergisine ve SGK primine tabi değildir, emekli aylığına yansımaz; yalnızca damga vergisi kesilir.</li>
+        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek (matraha gösterge, ek gösterge, taban, kıdem aylığı ve yan ödeme girer; prim kişi payları ve sendika aidatı düşülür); damga vergisi aile yardımı dışındaki bütün ödemelerin binde 7,59'u, asgari ücretin damga vergisi düşülerek.</li>
         <li><strong>5434 keseneğe esas aylık:</strong> gösterge, emekliliğe esas ek gösterge, taban ve kıdem aylığı + ek 70 tazminat aylığı. Ek 70 tutarı = 9.500 × aylık katsayı ({GUNCEL.aylik}) × ek göstergenize göre oran: 8.400 ve üstü %255 · 7.800–8.399 %215 · 7.000–7.799 %195 · 5.400–6.999 %165 · 3.600–5.399 %145 · 2.800–3.599 %85 · diğerleri (0 dahil) %55 (5434 mülga ek md. 70/b, 7417 sayılı Kanunla 15.01.2023'ten itibaren). Bu tutar size <strong>ödenmez</strong>; yalnızca kesenek matrahına girer, bu yüzden brüt maaşınızda görünmez ama keseneğinizi artırır.</li>
       </ol>
       <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; makam, görev veya temsil tazminatı alanların prim ve vergi hesabı bu aracın kapsamı dışındadır; 5434 kesenek hesabı ek 70 tazminat aylığını ve isteğe bağlı emekliliğe esas ek göstergeyi içerir, ama emekliliğe esas göstergenin (derece-kademe) farklı olduğu durumları kapsamaz. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
@@ -145,7 +157,7 @@ const buAy = new Date().getMonth();
   const eksi = (n: number) => (n > 0 ? '−' : '') + TL(n);
   const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-  const NUM = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'diger', 'c06', 'c6', 'sendika'] as const;
+  const NUM = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'c06', 'c6', 'sendika'] as const;
 
   function oku(): Girdi {
     const g: any = {};
@@ -159,7 +171,7 @@ const buAy = new Date().getMonth();
     return g;
   }
   function yaz(g: Girdi) {
-    for (const k of NUM) $(k).value = String(g[k]);
+    for (const k of NUM) $(k).value = String(g[k] ?? 0);
     $('es').checked = g.es;
     $<HTMLSelectElement>('statu').value = g.statu;
     $('emekliEkGosterge').value = g.emekliEkGosterge ? String(g.emekliEkGosterge) : '';

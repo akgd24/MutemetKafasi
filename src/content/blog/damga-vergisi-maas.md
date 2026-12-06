@@ -2,7 +2,7 @@
 title: "Maaşınızdaki Damga Vergisi: Küçük Kalem, Büyük Merak"
 description: "Bordrodaki damga vergisi nedir, nasıl hesaplanır, hangi ödemelerden kesilir? Asgari ücret istisnasının damga vergisine etkisi."
 date: 2026-12-01T15:00:00Z
-updated: 2026-12-05
+updated: 2026-12-06
 tags: ["Vergi", "Maaş", "Bordro"]
 category: "Maaş ve Bütçe"
 ---
@@ -51,6 +51,8 @@ Bu konuyu [asgari ücret istisnası yazısında](/blog/asgari-ucret-istisnasi-me
 - Fazla çalışma ve nöbet ücretleri,
 - İkramiyeler,
 - Tazminatlar.
+
+Memur bordrosunda gelir vergisine tabi **olmayan** özel hizmet tazminatı, ek ödeme (666 sayılı KHK), ilave ödeme (375 sayılı KHK ek md. 40) ve toplu sözleşme ikramiyesi de damga vergisine tabidir; ilgili hükümler bu ödemeler için "damga vergisi hariç" diye istisnayı açıkça dışarıda bırakır. Bu yüzden memurun damga matrahı, aile yardımı dışındaki ödemelerin tamamıdır ve gelir vergisi matrahından çok daha büyüktür.
 
 ## Hangi ödemelerden kesilmez?
 

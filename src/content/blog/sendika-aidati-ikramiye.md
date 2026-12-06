@@ -4,6 +4,7 @@ description: "Sendika üyeliğinin bordroya etkisi: aidat kesintisi, toplu sözl
 date: 2026-12-01T16:40:00Z
 tags: ["Maaş", "Sendika", "Toplu Sözleşme"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 Kamu görevlilerinin önemli bir kısmı bir sendikaya üyedir. Sendika üyeliği, bordroda iki kalemle kendini gösterir: Kesintiler tarafında **sendika aidatı**, ödemeler tarafında **toplu sözleşme ikramiyesi** (sendika ödeneği). Bu yazıda her ikisini de anlatıyorum.
@@ -36,16 +37,16 @@ Toplu sözleşmeyle, **sendika üyesi olan** kamu görevlilerine ek bir ödeme y
 
 ### Şartlar
 
-- Kamu görevlisinin, ödemenin yapılacağı dönemde **bir sendikaya üye olması** gerekir.
-- Tutar, toplu sözleşme hükümlerine göre belirlenir.
+- Kamu görevlisinin **bir sendikaya üye olması ve aidatının aylığından kesilmesi** gerekir (375 sayılı KHK ek md. 4, 7524 sayılı Kanunla değişik birinci fıkra).
+- Tutar toplu sözleşmeyle belirlenir. 2026–2027 için **aylık 707 gösterge × memur aylık katsayısı** (Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı md. 22, RG 27.08.2025/32999). Temmuz–Aralık 2026'da 707 × 1,575512 = **1.113,89 TL**.
 
 ### Kesintiler
 
-Toplu sözleşme ikramiyesinden gelir vergisi ve damga vergisi kesilebilir; SGK primi açısından durumu mevzuata göre değerlendirilir.
+Toplu sözleşme ikramiyesinden **yalnızca damga vergisi** kesilir. 375 sayılı KHK ek md. 4'e göre bu ödeme "damga vergisi hariç herhangi bir vergi ve kesintiye tabi tutulmaz"; gelir vergisi matrahına ve prime esas kazanca girmez, emekli aylığına yansımaz.
 
 ### Ne zaman ödenir?
 
-Genellikle maaşla birlikte, belirli dönemlerde (örneğin her ay veya üç ayda bir) ödenir. Toplu sözleşme metni ödeme zamanını belirler.
+Kanuna göre **her ay** aylıkla birlikte ödenir (375 sayılı KHK ek md. 4).
 
 ## Sendika değiştirme
 

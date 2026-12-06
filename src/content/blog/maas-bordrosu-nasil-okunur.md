@@ -50,11 +50,15 @@ Unvanınıza ve derecenize göre belirlenen ek gösterge, aylık katsayı ile ç
 
 **Yan ödeme**, unvanınıza göre belirlenen puanların **yan ödeme katsayısı** ile çarpılmasıyla hesaplanır. Görevin niteliğine göre değişir ve prime esas kazanca girmez.
 
-**Özel hizmet tazminatı** ise unvana göre belirlenen oranın en yüksek devlet memuru aylığına uygulanmasıyla bulunur. 5510'a tabi memurlarda prime esas kazanca girer, 5434'e tabi olanlarda keseneğe girmez. Ayrıntı: [Tazminatlar rehberi](/blog/tazminatlar-rehberi).
+**Özel hizmet tazminatı** ise unvana göre belirlenen oranın en yüksek devlet memuru aylığına uygulanmasıyla bulunur. Damga vergisi dışında vergiye tabi değildir (657 sayılı Kanun md. 152), bu yüzden gelir vergisi matrahında görünmez. 5510'a tabi memurlarda prime esas kazanca girer, 5434'e tabi olanlarda keseneğe girmez. Ayrıntı: [Tazminatlar rehberi](/blog/tazminatlar-rehberi).
 
 ### Ek ödeme
 
-Kurumunuza ve unvanınıza göre belirlenen oranın, belirli bir gösterge ve katsayıyla çarpılmasıyla bulunur. Raporlu günlerde kesintiye uğrayabilen kalemlerdendir.
+Kurumunuza ve unvanınıza göre belirlenen oranın, belirli bir gösterge ve katsayıyla çarpılmasıyla bulunur. Raporlu günlerde kesintiye uğrayabilen kalemlerdendir. Damga vergisi dışında vergiye tabi değildir ve prime esas kazanca girmez.
+
+### İlave ödeme
+
+Bordroda "İlave ödeme (375 KHK ek 40)" diye geçen satır, 2023'teki "seyyanen zam"dır. Tutarı 15.965 gösterge × aylık katsayıdır ve unvandan bağımsız olarak herkese aynıdır. Yalnızca damga vergisi kesilir; gelir vergisine ve SGK primine tabi değildir, emekli aylığına yansımaz.
 
 ### Aile yardımı
 
@@ -62,7 +66,7 @@ Kurumunuza ve unvanınıza göre belirlenen oranın, belirli bir gösterge ve ka
 
 ### Toplu sözleşme ikramiyesi ve sendika ödeneği
 
-Sendika üyesiyseniz toplu sözleşme hükümlerine göre ek bir ödeme alırsınız.
+Aidatı maaşınızdan kesilen bir sendikaya üyeyseniz her ay toplu sözleşme ikramiyesi alırsınız (375 sayılı KHK ek md. 4). 2026–2027 için tutar 707 gösterge × aylık katsayıdır. Bundan da yalnızca damga vergisi kesilir.
 
 ### Diğerleri
 
@@ -83,8 +87,8 @@ Hangi sisteme tabi olduğunuzu [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu) yazı
 
 ### b) Vergi kesintileri
 
-- **Gelir vergisi:** Vergi matrahınıza (brüt maaştan sosyal güvenlik kesintileri ve bazı indirimler düşüldükten sonra kalan tutar) yıl içinde bulunduğunuz dilimin oranı uygulanır.
-- **Damga vergisi:** Vergiye tabi ödemeler üzerinden binde oranla kesilir.
+- **Gelir vergisi:** Vergi matrahınıza yıl içinde bulunduğunuz dilimin oranı uygulanır. Matrah, brütün tamamı değildir: gösterge, ek gösterge, taban, kıdem aylığı ve yan ödemeden sosyal güvenlik kişi payları ve sendika aidatı düşülerek bulunur. Özel hizmet tazminatı, ek ödeme, ilave ödeme, toplu sözleşme ikramiyesi ve aile yardımı matraha girmez.
+- **Damga vergisi:** Aile yardımı dışındaki bütün ödemelerin toplamı üzerinden binde 7,59 oranında kesilir. Gelir vergisine girmeyen özel hizmet tazminatı, ek ödeme, ilave ödeme ve toplu sözleşme ikramiyesi damga matrahına girer; bu yüzden damga matrahı gelir vergisi matrahından çok daha büyüktür.
 - **Asgari ücret istisnası:** Asgari ücrete isabet eden gelir ve damga vergisi tutarı kadar istisna uygulanır. Bordroda genellikle "istisna" ya da "GV istisnası" şeklinde ayrı bir satırda görünür.
 
 ### c) Diğer kesintiler
