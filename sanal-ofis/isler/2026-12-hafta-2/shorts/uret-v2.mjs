@@ -382,12 +382,12 @@ function kur() {
     }
     const el = document.getElementById(o.oge);
     if (!el) throw new Error('öğe yok: ' + o.oge);
-    if (!ANIM[o.anim]) throw new Error('bilinmeyen animasyon: ' + o.anim + ' (' + o.oge + ')');
     if (o.anim === 'kay') {
       ekle(el, ANIM['gir-sol'](el, o.t)[0], ANIM['gir-sol'](el, o.t)[1], o.vurus);
       ekle(el, [{ transform: 'translateX(0)' }, { transform: 'translateX(46px)' }, { transform: 'translateX(0)' }], { delay: ms(o.t + 0.35), duration: 1100, iterations: Infinity, easing: 'ease-in-out', fill: 'forwards' });
       continue;
     }
+    if (!ANIM[o.anim]) throw new Error('bilinmeyen animasyon: ' + o.anim + ' (' + o.oge + ')');
     const [kf, op] = ANIM[o.anim](el, o.t);
     ekle(el, kf, op, o.vurus);
   }
