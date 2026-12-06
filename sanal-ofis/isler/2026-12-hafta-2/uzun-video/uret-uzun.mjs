@@ -280,12 +280,13 @@ asama('ses_isleme');
 // 3) SAHNE SAYFASI (tek HTML, Web Animations API), 1920x1080
 // =====================================================================
 // Sevgi Hanım: yüzsüz silüet (topuz saç, hırka, elinde dosya). Yüz çizgisi yok; gerçek kişiye dayanmaz.
+// Not: genel 'svg path{fill:none}' kuralı fill niteliğini ezdiği için dolu yollarda style='fill:..' kullanılır.
 const SEVGI_SVG = `<svg class='sv-svg' viewBox='0 0 240 300' aria-label='Sevgi Hanım (hayali karakter, yüzsüz silüet)'>
 <circle cx='146' cy='40' r='24' fill='#334155'/>
 <circle cx='120' cy='84' r='46' fill='#64748b'/>
-<path d='M74 84 C74 44 166 40 166 84 C150 66 96 62 74 84 Z' fill='#334155'/>
+<path d='M74 84 C74 44 166 40 166 84 C150 66 96 62 74 84 Z' style='fill:#334155'/>
 <rect x='106' y='122' width='28' height='22' fill='#64748b'/>
-<path d='M24 300 C24 196 62 146 120 146 C178 146 216 196 216 300 Z' fill='#0f2744'/>
+<path d='M24 300 C24 196 62 146 120 146 C178 146 216 196 216 300 Z' style='fill:#0f2744'/>
 <path d='M96 148 L120 186 L144 148' fill='none' stroke='#c2410c' stroke-width='10' stroke-linejoin='round'/>
 <g transform='rotate(-9 168 236)'><rect x='126' y='204' width='86' height='66' rx='6' fill='#fbbf24'/><rect x='138' y='220' width='54' height='6' rx='3' fill='#b45309'/><rect x='138' y='234' width='40' height='6' rx='3' fill='#b45309'/></g>
 </svg>`;
