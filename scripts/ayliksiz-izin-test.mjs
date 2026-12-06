@@ -18,7 +18,8 @@ const ornek = M.ornekGirdi();
 const s = M.hesapla(ornek);
 
 if (process.argv.includes('--json')) {
-  process.stdout.write(JSON.stringify({ parametreler: M.PARAMETRELER, kalemler: M.KALEMLER, ornek, sonuc: s, dayanaklar: M.DAYANAKLAR, adimlar: M.adimlar({ statu: '5510' }) }, null, 1));
+  const ornek5434 = M.ornekGirdi5434();
+  process.stdout.write(JSON.stringify({ parametreler: M.PARAMETRELER, kalemler: M.KALEMLER, ornek, sonuc: s, ornek5434, sonuc5434: M.hesapla(ornek5434), dayanaklar: M.DAYANAKLAR, adimlar: M.adimlar({ statu: '5510' }) }, null, 1));
   process.exit(0);
 }
 
@@ -47,10 +48,36 @@ assert.ok(gssSatir && gssSatir.yeni > 0, 'GSS satırı var');
 const t = M.hesapla({ ...ornek, mod: 'toplam', netToplam: s.net, matrah: s.matrah });
 assert.equal(t.kisiBorcu, s.kisiBorcu);
 
-// 4) 5434
-const k = M.hesapla({ ...ornek, statu: '5434' });
+// 4) 5434 (hayali): kesenek matrahı = işaretli kalemler + ek 70/b tazminat aylığı (memur.ts yillik() pek'iyle aynı)
+const ornek5434 = M.ornekGirdi5434();
+const k = M.hesapla(ornek5434);
 assert.equal(k.sgk.length, 3);
-assert.equal(k.matrah, M.r2(ornek.kalemler.filter((x) => x.kesenek).reduce((a, x) => a + x.tutar, 0)));
+const kalemToplam = M.r2(ornek.kalemler.filter((x) => x.kesenek).reduce((a, x) => a + x.tutar, 0));
+// Elle (Aralık 2026, ek gösterge 2.200 → grup "diğerleri" %55): 9.500 × 1,575512 × 0,55 = 8.232,05
+assert.equal(k.ek70.ekGosterge, 2200, 'emekliliğe esas ek gösterge kalemden: 3.466,13 ÷ 1,575512 = 2.200');
+assert.equal(k.ek70.oran, 0.55);
+assert.equal(k.ek70.tutar, 8232.05, 'ek 70 = 9.500 × 1,575512 × %55');
+assert.equal(k.matrah, M.r2(kalemToplam + 8232.05), 'kesenek matrahı = kalemler + ek 70');
+// Elle: 1.748,82 + 3.466,13 + 25.794,92 + 315,10 + 8.232,05 = 39.557,02
+assert.equal(k.matrah, 39557.02, 'kesenek matrahı 39.557,02');
+assert.equal(k.matrah, M.yillikPek5434(), 'memur.ts yillik() pek ile aynı');
+const satir5434 = (taraf, bas) => k.sgk.find((x) => x.taraf === taraf && x.ad.startsWith(bas));
+assert.equal(satir5434('Kişi', 'Emekli keseneği').eski, M.r2(39557.02 * 0.16), '%16 kişi keseneği tam ay: 6.329,12');
+assert.equal(satir5434('Kişi', 'Emekli keseneği').eski, 6329.12);
+assert.equal(satir5434('Kurum', 'Kurum karşılığı').eski, 7911.40, '%20 kurum karşılığı: 39.557,02 × 0,20');
+assert.equal(satir5434('Kurum', 'Genel sağlık').eski, 4746.84, '%12 GSS: 39.557,02 × 0,12 = 4.746,84');
+// Çalışılan 5 gün: 39.557,02 × 5 ÷ 30 = 6.592,84; fazla 32.964,18 → kişi farkı 32.964,18 × 0,16 = 5.274,27 (yuvarlamayla 5.274,26–5.274,27)
+assert.equal(k.matrahYeni, 6592.84);
+assert.ok(Math.abs(k.sgkKisiFark - 5274.27) <= 0.01, `kişi keseneği farkı ≈ 5.274,27 (gelen ${k.sgkKisiFark})`);
+// Emekliliğe esas ek gösterge 3.600 girilirse oran %145: 9.500 × 1,575512 × 1,45 = 21.702,68
+const k36 = M.hesapla({ ...ornek5434, emekliEkGosterge: 3600 });
+assert.equal(k36.ek70.tutar, 21702.68);
+assert.equal(k36.matrah, M.r2(kalemToplam + 21702.68));
+// Matrah elle girilirse ek 70 eklenmez (girilen tutar esas)
+const kM = M.hesapla({ ...ornek5434, matrah: 50000 });
+assert.equal(kM.matrah, 50000); assert.equal(kM.ek70, null);
+// 5510'da ek 70 yok
+assert.equal(s.ek70, null);
 
 const TL = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 console.log(`Hayali örnek: izin ${s.girdi.izinTarihi}, dönem ${s.donemBas} – ${s.donemBit}, çalışılan ${s.calisilan}, fazla ${s.fazla}`);

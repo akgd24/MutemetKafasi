@@ -30,6 +30,8 @@ veri = json.loads(subprocess.run(['node', str(KOK / 'scripts/ayliksiz-izin-test.
 P = veri['parametreler']
 ORNEK = veri['ornek']
 SONUC = veri['sonuc']
+ORNEK5434 = veri['ornek5434']
+SONUC5434 = veri['sonuc5434']
 
 TL = '#,##0.00 "TL"'
 YUZDE = '0.00%'
@@ -120,6 +122,7 @@ def girdi_blogu(ws, r, g, sayfa=''):
     son = r - 1
     ref['kalem_ad'] = [f'{pre}$B${i}' for i in range(ilk, son + 1)]
     ref['kalem'] = [f'{pre}$C${i}' for i in range(ilk, son + 1)]
+    ref['ekg'] = f'{pre}$C${ilk + [k["key"] for k in veri["kalemler"]].index("ekgosterge")}'
     ref['K'] = f'{pre}$C${ilk}:$C${son}'
     ref['PEK'] = f'{pre}$D${ilk}:$D${son}'
     ref['KES'] = f'{pre}$E${ilk}:$E${son}'
@@ -130,9 +133,11 @@ def girdi_blogu(ws, r, g, sayfa=''):
         ('mat', 'PEK (5510) / kesenek matrahı (5434). Boşsa kalemlerden bulunur', g['matrah'] if g else None),
         ('gv', 'O ayın bordrosunda kesilen gelir vergisi', g['gelirVergisi'] if g else None),
         ('dv', 'O ayın bordrosunda kesilen damga vergisi', g['damgaVergisi'] if g else None),
+        ('eeg', 'Yalnız 5434: emekliliğe esas ek gösterge (boşsa ek gösterge kaleminden bulunur)', (g.get('emekliEkGosterge') or None) if g else None),
+        ('akat', f"Yalnız 5434: izin ayının aylık katsayısı (ek 70 için; {P['donem']}: {str(P['aylik']).replace('.', ',')})", P['aylik']),
     ):
         ws.cell(r, 2, ad)
-        girdi(ws.cell(r, 3, val or None), TL)
+        girdi(ws.cell(r, 3, val or None), '0.000000' if key == 'akat' else ('0' if key == 'eeg' else TL))
         ref[key] = f'{pre}$C${r}'
         r += 1
     return ref, r
@@ -195,7 +200,14 @@ def hesap_blogu(ws, r, g, p):
     pay_son = r - 1
     BRUT = satir('Brüt toplam', f'=ROUND(SUM(C{pay_ilk}:C{pay_son}),2)', bold=True, key='brut')
     ws.cell(r - 1, 4, f'=SUM(D{pay_ilk}:D{pay_son})'); formul(ws.cell(r - 1, 4))
-    M = satir('Matrah (PEK / kesenek)', f'=IF(N({g["mat"]})>0,ROUND({g["mat"]},2),IF({S},ROUND(SUMPRODUCT(--({g["PEK"]}="Evet"),{g["K"]}),2),ROUND(SUMPRODUCT(--({g["KES"]}="Evet"),{g["K"]}),2)))', key='m', aciklama='Girildiyse o; yoksa işaretli kalemlerin toplamı')
+    # 5434: kesenek matrahına ödenmeyen ek 70/b tazminat aylığı eklenir (memur.ts ek70Katki ile aynı).
+    EG = satir('5434: emekliliğe esas ek gösterge', f'=IF(N({g["eeg"]})>0,{g["eeg"]},IF(N({g["akat"]})>0,ROUND(N({g["ekg"]})/{g["akat"]},0),0))', '0', aciklama='Girildiyse o; yoksa ek gösterge kalemi ÷ aylık katsayı')
+    oran = '0.55'
+    for alt, o in sorted(((a, o) for a, o in P['EK70_ORAN'] if a > 0)):
+        oran = f'IF({EG}>={alt},{o},{oran})'
+    E70O = satir('5434: ek 70 oranı', f'={oran}', YUZDE, aciklama='5434 mülga ek md. 70/b, ek gösterge grubuna göre')
+    E70 = satir('5434: ek 70 tazminat aylığı (ödenmez, yalnız matraha girer)', f'=IF(AND(NOT({S}),N({g["mat"]})=0,SUMPRODUCT(--({g["KES"]}="Evet"),{g["K"]})>0),ROUND(9500*N({g["akat"]})*{E70O},2),0)', key='e70', aciklama='9.500 × aylık katsayı × oran')
+    M = satir('Matrah (PEK / kesenek)', f'=IF(N({g["mat"]})>0,ROUND({g["mat"]},2),IF({S},ROUND(SUMPRODUCT(--({g["PEK"]}="Evet"),{g["K"]}),2),ROUND(SUMPRODUCT(--({g["KES"]}="Evet"),{g["K"]})+{E70},2)))', key='m', aciklama='Girildiyse o; yoksa işaretli kalemlerin toplamı (5434: + ek 70)')
     OE = satir('Emeklilik / kesenek kişi oranı', f'=IF({S},{p["k5510e"]},{p["k5434e"]})', YUZDE)
     OG = satir('GSS kişi oranı', f'=IF({S},{p["k5510g"]},0)', YUZDE)
     kes_ilk = r
@@ -303,6 +315,20 @@ po_ref, r = parametre_blogu(wo, r + 1)
 o_out, _ = hesap_blogu(wo, r + 1, o_ref, po_ref)
 koru(wo)
 
+# --- Örnek 5434
+wo2 = wb.create_sheet('Örnek 5434')
+sutunlar(wo2)
+wo2['B1'] = 'HAYALİ ÖRNEK (5434): aynı kadro, Emekli Sandığı\'na tabi (gerçek kişi verisi değildir)'
+wo2['B1'].font = Font(bold=True, size=14, color='C2410C')
+wo2['B2'] = ('Kesenek matrahı = gösterge + ek gösterge + taban + kıdem aylığı + ek 70 tazminat aylığı (9.500 × aylık katsayı × %55; '
+             'ek gösterge 2.200). %16 kişi, %20 kurum karşılığı ve %12 GSS bu matrah üzerinden. Sitedeki araçla birebir aynı sonucu verir.')
+wo2['B2'].alignment = Alignment(wrap_text=True)
+wo2.row_dimensions[2].height = 45
+o2_ref, r = girdi_blogu(wo2, 4, ORNEK5434)
+po2_ref, r = parametre_blogu(wo2, r + 1)
+o2_out, _ = hesap_blogu(wo2, r + 1, o2_ref, po2_ref)
+koru(wo2)
+
 # --- Açıklama
 wa = wb.create_sheet('Açıklama')
 wa.column_dimensions['A'].width = 2
@@ -317,7 +343,7 @@ satirlar = [
     ('• Çalışılan gün: dönem başından izin başlangıcına kadar. İznin başladığı gün çalışılmamış sayılır (20\'sinde izin → 15–19 = 5 gün, fazla 25 gün). Bazı kurumlar başlangıç gününü de sayar (6 gün): Girdiler!C7.', ''),
     ('• Kişi borcu (net) = aylık net ödenen ÷ 30 × fazla gün. Net = brüt ödemeler − (emeklilik/kesenek kişi payı + GSS kişi payı + gelir vergisi + damga vergisi). İcra, nafaka, sendika, BES neti azaltmaz.', ''),
     ('• 5510: PEK çalışılan gün oranına çekilir; fazla günün MYÖ (%9 kişi + %12 kurum) ve GSS (%5 kişi + %7,5 kurum) primleri iade/mahsup edilir. Aylıksız izinde %12 GSS kurumca ödenmeye devam eder (ayrı satır).', ''),
-    ('• 5434: kesenek matrahı gün oranına çekilir; fazla günün %16 kişi keseneği ve %20 kurum karşılığı düzeltilir. Ek 70 unsuru bu şablonda yoktur.', ''),
+    ('• 5434: kesenek matrahı = gösterge + ek gösterge + taban + kıdem aylığı + ek 70 tazminat aylığı (9.500 × aylık katsayı × ek gösterge grubuna göre oran; 5434 mülga ek md. 70/b). Ek 70 memura ödenmez, kişi borcuna girmez. Matrah gün oranına çekilir; fazla günün %16 kişi keseneği ve %20 kurum karşılığı düzeltilir; %12 GSS aynı matrah üzerinden kurumca ödenir.', ''),
     ('• SGK ve vergi tarafını kurum düzeltir (KBS eksiltme/düzeltme bordrosu, SGK/kesenek bildirimi, muhtasar ve damga vergisi beyannamesi). Şablon fazla kesilen vergiyi bilgi amaçlı, orantılı yaklaşımla gösterir.', ''),
     ('• Tahsil: süresinde ödenirse faiz yok, ödenmezse kanuni faiz. Peşin ödeme ya da alacaktan mahsup (dayanak teyit edilmeli).', ''),
     ('', ''),
@@ -356,23 +382,26 @@ if '--dogrula' in sys.argv:
         subprocess.run([soffice, '--headless', '--calc', '--convert-to', 'xlsx', '--outdir', d, str(CIKTI)],
                        check=True, capture_output=True)
         wbv = load_workbook(pathlib.Path(d) / CIKTI.name, data_only=True)
-        ws = wbv['Örnek']
-        v = lambda k: ws[o_out[k].replace('$', '')].value
-        beklenen = {
-            'w': SONUC['calisilan'], 'f': SONUC['fazla'], 'brut': SONUC['brut'], 'm': SONUC['matrah'],
-            'net': SONUC['net'], 'borc': SONUC['kisiBorcu'], 'yuv': SONUC['yuvarlama'],
-            'my': SONUC['matrahYeni'], 'mf': SONUC['matrahFazla'],
-            'sgk_kisi': SONUC['sgkKisiFark'], 'sgk_kurum': SONUC['sgkKurumFark'],
-            'fgv': SONUC['vergi']['fazlaGv'], 'fdv': SONUC['vergi']['fazlaDv'], 'mut': SONUC['mutabakat'],
-        }
         hata = 0
-        for k, b in beklenen.items():
-            x = v(k)
-            ok = x is not None and abs(float(x) - float(b)) < 0.005
-            hata += not ok
-            print(f"  {'OK ' if ok else 'HATA'} {k:10} Excel={x}  site={b}")
+        for sayfa, out, SON in (('Örnek', o_out, SONUC), ('Örnek 5434', o2_out, SONUC5434)):
+            ws = wbv[sayfa]
+            v = lambda k: ws[out[k].replace('$', '')].value
+            beklenen = {
+                'w': SON['calisilan'], 'f': SON['fazla'], 'brut': SON['brut'], 'm': SON['matrah'],
+                'net': SON['net'], 'borc': SON['kisiBorcu'], 'yuv': SON['yuvarlama'],
+                'my': SON['matrahYeni'], 'mf': SON['matrahFazla'],
+                'sgk_kisi': SON['sgkKisiFark'], 'sgk_kurum': SON['sgkKurumFark'],
+                'fgv': SON['vergi']['fazlaGv'], 'fdv': SON['vergi']['fazlaDv'], 'mut': SON['mutabakat'],
+                'e70': (SON['ek70'] or {}).get('tutar', 0),
+            }
+            print(f'  [{sayfa}]')
+            for k, b in beklenen.items():
+                x = v(k)
+                ok = x is not None and abs(float(x) - float(b)) < 0.005
+                hata += not ok
+                print(f"  {'OK ' if ok else 'HATA'} {k:10} Excel={x}  site={b}")
         # Boş şablon da hatasız hesaplanmalı (hata değeri yok)
-        for name in ('Hesap', 'Örnek'):
+        for name in ('Hesap', 'Örnek', 'Örnek 5434'):
             for row in wbv[name].iter_rows():
                 for c in row:
                     if isinstance(c.value, str) and c.value.startswith('#') or (isinstance(c.value, str) and c.value.startswith('Err:')):
@@ -380,4 +409,4 @@ if '--dogrula' in sys.argv:
                         print('  HATA hücresi', name, c.coordinate, c.value)
         if hata:
             sys.exit(f'{hata} uyuşmazlık')
-        print('Örnek sayfası sitedeki sonuçla birebir aynı.')
+        print('Örnek sayfaları (5510 ve 5434) sitedeki sonuçla birebir aynı.')

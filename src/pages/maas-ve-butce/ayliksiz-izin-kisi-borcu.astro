@@ -56,6 +56,10 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
           <label>Kesilen gelir vergisi (TL)<input id="gv" type="number" min="0" step="0.01" inputmode="decimal" /></label>
           <label>Kesilen damga vergisi (TL)<input id="dv" type="number" min="0" step="0.01" inputmode="decimal" /></label>
         </div>
+        <div class="row" id="e70Alan" hidden>
+          <label>Emekliliğe esas ek gösterge <small>5434; boşsa ek gösterge kaleminden bulunur</small><input id="emekliEkGosterge" type="number" min="0" step="100" inputmode="numeric" placeholder="Ek göstergeyle aynı" /></label>
+        </div>
+        <p class="muted small" id="e70Not" hidden>5434'te kesenek matrahına size ödenmeyen <strong>ek 70 tazminat aylığı</strong> eklenir: 9.500 × aylık katsayı × ek göstergenize göre oran (5434 mülga ek md. 70/b). %16 kişi keseneği, %20 kurum karşılığı ve %12 GSS bu matrah üzerinden hesaplanır. Matrahı kendiniz girerseniz ek 70 ayrıca eklenmez.</p>
         <div class="actions">
           <button type="button" id="ornekYukle">Hayali örneği yükle</button>
           <button type="button" id="temizle">Formu temizle</button>
@@ -162,7 +166,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
         <li><strong>Çalışılan gün:</strong> dönem başından izin başlangıcına kadar geçen gün; izin başlangıç günü çalışılmamış sayılır (seçenekle çalışılmış sayılabilir). En çok 30.</li>
         <li><strong>Kişi borcu (net):</strong> aylık net ödenen ÷ 30 × fazla gün. Net; brüt ödemelerden emeklilik / kesenek kişi payı, GSS kişi payı, gelir ve damga vergisi düşülerek bulunur. İcra, nafaka, sendika, BES gibi özel kesintiler neti azaltmaz.</li>
         <li><strong>5510:</strong> PEK çalışılan gün oranına çekilir. Fazla günlerin MYÖ primi (%{(PRIM['5510'].emeklilik * 100).toLocaleString('tr-TR')} kişi + %{(KURUM_PAYI['5510'].emeklilik * 100).toLocaleString('tr-TR')} kurum) ve GSS primi (%{(PRIM['5510'].gss * 100).toLocaleString('tr-TR')} kişi + %{(KURUM_PAYI['5510'].gss * 100).toLocaleString('tr-TR')} kurum) iade veya mahsup edilir. Aylıksız izin süresince %{(AYLIKSIZ_GSS * 100).toLocaleString('tr-TR')} GSS primi kurumca ödenmeye devam eder; bu yüzden GSS tamamen iptal edilmez.</li>
-        <li><strong>5434:</strong> kesenek matrahı gün oranına çekilir; fazla günün %{(PRIM['5434'].emeklilik * 100).toLocaleString('tr-TR')} kişi keseneği ve %{(KURUM_PAYI['5434'].emeklilik * 100).toLocaleString('tr-TR')} kurum karşılığı düzeltilir. Ek 70 unsuru bu araçta yer almaz.</li>
+        <li><strong>5434:</strong> kesenek matrahı gün oranına çekilir; fazla günün %{(PRIM['5434'].emeklilik * 100).toLocaleString('tr-TR')} kişi keseneği ve %{(KURUM_PAYI['5434'].emeklilik * 100).toLocaleString('tr-TR')} kurum karşılığı düzeltilir. Kesenek matrahı gösterge, ek gösterge, taban ve kıdem aylığına ek 70 tazminat aylığı (9.500 × aylık katsayı × ek gösterge grubuna göre oran; 5434 mülga ek md. 70/b) eklenerek bulunur; %12 GSS de bu matrah üzerinden kurumca ödenir. Ek 70 tutarı memura ödenmediği için kişi borcuna girmez.</li>
         <li><strong>Tahsil:</strong> borç süresinde ödenirse faiz yoktur, ödenmezse kanuni faiz uygulanır. Memur peşin ödeyebilir ya da kurumdan alacağı varsa mahsup edilebilir. <span class="teyit">Dayanak teyit edilmeli</span></li>
       </ol>
       <h3>Mevzuat</h3>
@@ -223,6 +227,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
       matrah: num('matrah'),
       gelirVergisi: num('gv'),
       damgaVergisi: num('dv'),
+      emekliEkGosterge: num('emekliEkGosterge'),
     };
   }
 
@@ -236,12 +241,15 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
     $('matrah').value = g.matrah ? String(g.matrah) : '';
     $('gv').value = g.gelirVergisi ? String(g.gelirVergisi) : '';
     $('dv').value = g.damgaVergisi ? String(g.damgaVergisi) : '';
+    $('emekliEkGosterge').value = g.emekliEkGosterge ? String(g.emekliEkGosterge) : '';
     setMod(g.mod);
   }
 
   function hesap() {
     const g = oku();
     $('matrahLbl').textContent = g.statu === '5510' ? 'Prime esas kazanç (PEK)' : 'Kesenek matrahı';
+    $('e70Alan').hidden = g.statu !== '5434';
+    $('e70Not').hidden = g.statu !== '5434';
     $('matrahNot').textContent = g.mod === 'kalem' ? 'Boş bırakırsanız kalemlerden bulunur' : 'SGK / kesenek düzeltmesi için gerekli';
     if (!/^\d{4}-\d{2}-\d{2}$/.test(g.izinTarihi)) { $('uyari').hidden = false; $('uyari').textContent = 'İzin başlangıç tarihini girin.'; return; }
     const s = hesapla(g);
@@ -275,7 +283,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
 
     // SGK tablosu
     $('sgkNot').textContent = s.matrah
-      ? `${g.statu === '5510' ? 'PEK' : 'Kesenek matrahı'} ${TL(s.matrah)}${s.matrahKaynak === 'kalem' ? ' (kalemlerden)' : ''} → çalışılan güne düşen ${TL(s.matrahYeni)} (${TL(s.matrah)} × ${s.calisilan} ÷ 30); fazla günlere düşen ${TL(s.matrahFazla)}.`
+      ? `${g.statu === '5510' ? 'PEK' : 'Kesenek matrahı'} ${TL(s.matrah)}${s.matrahKaynak === 'kalem' ? (s.ek70 ? ` (kalemler + ek 70 tazminat aylığı ${TL(s.ek70.tutar)}: ${s.ek70.formul}, ek gösterge ${s.ek70.ekGosterge.toLocaleString('tr-TR')})` : ' (kalemlerden)') : ''} → çalışılan güne düşen ${TL(s.matrahYeni)} (${TL(s.matrah)} × ${s.calisilan} ÷ 30); fazla günlere düşen ${TL(s.matrahFazla)}.`
       : 'Matrah girilmedi.';
     $('tSgk').innerHTML = s.sgk.map((x) => `<tr><td>${esc(x.ad)}${x.not ? `<br><small class="muted" style="white-space:normal">${esc(x.not)}</small>` : ''}${x.teyit ? ' <span class="teyit">teyit edilmeli</span>' : ''}</td><td>${x.taraf}</td><td>${yz(x.oran)}</td><td>${TL(x.eski)}</td><td>${TL(x.yeni)}</td><td>${isaret(x.fark)}</td></tr>`).join('')
       + (s.sgk.length ? `<tr class="cur"><td>Kişi payı düzeltmesi</td><td>Kişi</td><td></td><td></td><td></td><td>${isaret(s.sgkKisiFark)}</td></tr><tr class="cur"><td>Kurum payı düzeltmesi (net)</td><td>Kurum</td><td></td><td></td><td></td><td>${isaret(s.sgkKurumFark)}</td></tr>` : '');
@@ -294,6 +302,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
     if (g.matrah) q.set('matrah', String(g.matrah));
     if (g.gelirVergisi) q.set('gv', String(g.gelirVergisi));
     if (g.damgaVergisi) q.set('dv', String(g.damgaVergisi));
+    if (g.statu === '5434' && g.emekliEkGosterge) q.set('eeg', String(g.emekliEkGosterge));
     history.replaceState(null, '', '?' + q);
   }
 
@@ -304,7 +313,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
     return {
       izinTarihi: q.get('t')!, statu: q.get('s') === '5434' ? '5434' : '5510', izinTuru: q.get('i') === 'dogum' ? 'dogum' : 'diger',
       baslangicCalisilmis: q.get('b') === '1', mod: q.get('m') === 'toplam' ? 'toplam' : 'kalem',
-      kalemler: KALEMLER.map((k) => ({ ...k, tutar: n(k.key) })), netToplam: n('net'), matrah: n('matrah'), gelirVergisi: n('gv'), damgaVergisi: n('dv'),
+      kalemler: KALEMLER.map((k) => ({ ...k, tutar: n(k.key) })), netToplam: n('net'), matrah: n('matrah'), gelirVergisi: n('gv'), damgaVergisi: n('dv'), emekliEkGosterge: n('eeg'),
     };
   }
 
@@ -316,7 +325,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
   $('ornekYukle2').addEventListener('click', () => { ornekYukle(); $('form').scrollIntoView({ behavior: 'smooth' }); });
   $('temizle').addEventListener('click', () => {
     const g = ornekGirdi();
-    yaz({ ...g, kalemler: g.kalemler.map((k) => ({ ...k, tutar: 0 })), gelirVergisi: 0, damgaVergisi: 0, matrah: 0, netToplam: 0 });
+    yaz({ ...g, kalemler: g.kalemler.map((k) => ({ ...k, tutar: 0 })), gelirVergisi: 0, damgaVergisi: 0, matrah: 0, netToplam: 0, emekliEkGosterge: 0 });
     hesap();
   });
   $('paylas').addEventListener('click', async () => {

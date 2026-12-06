@@ -13,7 +13,7 @@
 // - SGK ve vergi tarafı kurumca düzeltilir; araç bunları bilgi amaçlı gösterir.
 // Dayanaklar ve teyit notları DAYANAKLAR dizisindedir.
 
-import { PRIM, KURUM_PAYI, KURUM_TEYIT, AYLIKSIZ_GSS, GUNCEL, AILE, ORNEK as MEMUR_ORNEK, yillik } from './memur';
+import { PRIM, KURUM_PAYI, KURUM_TEYIT, AYLIKSIZ_GSS, GUNCEL, AILE, ORNEK as MEMUR_ORNEK, EK70_ORAN, yillik, ek70Katki, donemOf } from './memur';
 
 export type Statu = '5510' | '5434';
 export type IzinTuru = 'dogum' | 'diger';
@@ -35,6 +35,9 @@ export type Girdi = {
   kalemler: KalemGirdi[];
   netToplam: number;             // "toplam" modunda: aylık net ödenen
   matrah: number;                // PEK (5510) / kesenek matrahı (5434); 0 ise kalemlerden bulunur
+  /** Yalnız 5434: emekliliğe esas ek gösterge (ek 70/b oranı bunun grubuna göre). 0 veya boşsa
+   *  ek gösterge kaleminden bulunur (tutar ÷ aylık katsayı). Matrah girildiyse kullanılmaz. */
+  emekliEkGosterge?: number;
   gelirVergisi: number;          // o ayın bordrosunda kesilen
   damgaVergisi: number;
 };
@@ -109,7 +112,10 @@ export function hesapla(g: Girdi) {
 
   // 2) Matrah: girildiyse o, yoksa kalemlerden
   const bayrak = (k: KalemGirdi) => (g.statu === '5510' ? k.pek : k.kesenek);
-  const matrahKalem = r2(kalemler.filter(bayrak).reduce((s, k) => s + k.tutar, 0));
+  // 5434: kesenek matrahına ödenmeyen ek 70/b tazminat aylığı eklenir (memur.ts ek70Katki; yillik() pek'iyle aynı hesap).
+  // KBS uygulamasında %16 kişi, %20 kurum karşılığı ve %12 GSS bu matrah üzerinden hesaplanıyor.
+  const e70 = g.statu === '5434' && kalemModu ? ek70Bilgi(g) : null;
+  const matrahKalem = r2(kalemler.filter(bayrak).reduce((s, k) => s + k.tutar, 0) + (e70 && kalemler.some(bayrak) ? e70.tutar : 0));
   const matrah = g.matrah > 0 ? r2(g.matrah) : matrahKalem;
   const matrahKaynak = g.matrah > 0 ? 'girdi' : 'kalem';
 
@@ -178,6 +184,7 @@ export function hesapla(g: Girdi) {
   return {
     girdi: g, ...gun, odemeler, kesintiler, brut, kesintiToplam, net, kisiBorcu, yuvarlama,
     matrah, matrahKaynak, matrahYeni: mYeni, matrahFazla: mFazla,
+    ek70: matrahKaynak === 'kalem' && e70 && kalemler.some(bayrak) ? e70 : null,
     sgk, sgkKisiFark, sgkKurumFark,
     vergi: { gv: r2(g.gelirVergisi), dv: r2(g.damgaVergisi), fazlaGv, fazlaDv },
     // Kurumun toplam geri alacağı: memurdan net + SGK kişi payı + vergi (brüt izne düşen kısma eşit olmalı)
@@ -185,6 +192,19 @@ export function hesapla(g: Girdi) {
     gssSure,
     adimlar: adimlar(g, kisiBorcu),
   };
+}
+
+/** 5434 ek 70/b tazminat aylığı: izin tarihinin düştüğü maaş döneminin aylık katsayısıyla.
+ *  Emekliliğe esas ek gösterge girilmediyse ek gösterge kaleminden (tutar ÷ katsayı) bulunur. */
+export function ek70Bilgi(g: Pick<Girdi, 'izinTarihi' | 'kalemler' | 'emekliEkGosterge'>) {
+  const bas = gunler(g.izinTarihi, false).donemBas;
+  const [y, m] = bas.split('-').map(Number);
+  const d = donemOf(m - 1, y);
+  const ekgTutar = g.kalemler.find((k) => k.key === 'ekgosterge')?.tutar ?? 0;
+  const girilen = Number.isFinite(g.emekliEkGosterge) && (g.emekliEkGosterge as number) > 0 ? (g.emekliEkGosterge as number) : 0;
+  const ekGosterge = girilen || Math.round(ekgTutar / d.aylik);
+  const k = ek70Katki(ekGosterge, d);
+  return { ekGosterge, kaynak: girilen ? 'girdi' as const : 'kalem' as const, aylik: d.aylik, donem: d.ad, oran: k.oran, tutar: k.tutar, formul: k.formul };
 }
 
 /** Mutemedin adım adım işlem listesi. */
@@ -197,7 +217,7 @@ export function adimlar(g: Pick<Girdi, 'statu'>, borc?: number): string[] {
     `Kişi borcunu net tutar üzerinden çıkarın${tl}: borcun tutarı, sebebi, doğuş tarihi ve ödeme yeri yazılı olarak personele tebliğ edilir, muhasebe birimine kişi borcu olarak bildirilir.`,
     g.statu === '5510'
       ? 'SGK: ayrılış ayının prim gün sayısını ve prime esas kazancını çalışılan güne indirin; fazla günlerin emeklilik (MYÖ) ve GSS primleri iade veya mahsup edilir. Aylıksız izin GSS primini (%12, kurumca) ayrıca bildirin.'
-      : 'Emekli Sandığı (5434): kesenek bildiriminde kesenek matrahını çalışılan güne indirin; fazla günlerin kişi keseneği ve kurum karşılığı iade veya mahsup edilir. GSS priminin izinde sürüp sürmediğini teyit edin.',
+      : 'Emekli Sandığı (5434): kesenek bildiriminde kesenek matrahını (ek 70 tazminat aylığı dahil) çalışılan güne indirin; fazla günlerin kişi keseneği ve kurum karşılığı iade veya mahsup edilir. GSS priminin izinde sürüp sürmediğini teyit edin.',
     'Vergi: fazla kesilen gelir vergisi muhtasar ve prim hizmet beyannamesi düzeltmesiyle, damga vergisi damga vergisi beyannamesi düzeltmesiyle kurumca düzeltilir. Kümülatif vergi matrahını kıst tutara göre güncelleyin.',
     'Tahsil: borç süresinde peşin ödenirse faiz yoktur; ödenmezse kanuni faiz uygulanır. Memur rızasıyla kurumdan alacağı varsa takas yoluyla mahsup edilebilir (dayanak teyit edilmeli).',
     'Kontrol listesi: icra ve nafaka kesintileri için icra dairesine izin bildirimi (fazla gönderilen kesinti varsa düzeltme); sendikaya aidat kesilmeyeceği bildirimi; BES otomatik katılım kesintisinin durdurulması; aile yardımı bildirimi; dönüşte kıst aylık ve göreve başlama bildirimi.',
@@ -259,4 +279,17 @@ export function ornekFormuller(): Record<string, string> {
 }
 
 /** Excel betiği ve testler için parametreler. */
-export const PARAMETRELER = { PRIM, KURUM_PAYI, KURUM_TEYIT, AYLIKSIZ_GSS, donem: GUNCEL.ad };
+export const PARAMETRELER = { PRIM, KURUM_PAYI, KURUM_TEYIT, AYLIKSIZ_GSS, EK70_ORAN, aylik: GUNCEL.aylik, donem: GUNCEL.ad };
+
+/** Hayali 5434 örneği: aynı kadro, 5434'e tabi; emekliliğe esas ek gösterge ek gösterge kaleminden bulunur.
+ *  Gelir ve damga vergisi memur.ts motorunun 5434 Aralık sonucudur. Gerçek kişi verisi değildir. */
+export function ornekGirdi5434(): Girdi {
+  const g = ornekGirdi();
+  const ay = yillik({ ...MEMUR_ORNEK, statu: '5434', oht: ORNEK_OHT, ekOdeme: ORNEK_EK_ODEME, ilaveOdeme: 0, tsIkramiye: 0, ay: 11 })[11];
+  return { ...g, statu: '5434', gelirVergisi: ay.gv, damgaVergisi: ay.dv };
+}
+
+/** Test yardımcısı: hayali 5434 örneğinin memur.ts yillik() motorundaki Aralık kesenek matrahı (pek). */
+export function yillikPek5434(): number {
+  return yillik({ ...MEMUR_ORNEK, statu: '5434', oht: ORNEK_OHT, ekOdeme: ORNEK_EK_ODEME, ilaveOdeme: 0, tsIkramiye: 0, ay: 11 })[11].pek;
+}
