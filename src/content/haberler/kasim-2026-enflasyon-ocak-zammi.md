@@ -43,7 +43,7 @@ Aylık oranlar toplanmaz, çarpılır. Bu yüzden beş ayın toplamı %9,15 değ
 
 Toplu sözleşmeye göre memurlara Temmuz 2026'da **%7**, Ocak 2027'de **%5** zam yapılıyor. Temmuz–Aralık enflasyonu %7'yi aşarsa, aşan kısım **enflasyon farkı** olarak ocak zammına eklenir:
 
-1. **Enflasyon farkı** = 1,0949 ÷ 1,07 − 1 = **%2,32**
+1. **Enflasyon farkı** = 1,09485 ÷ 1,07 − 1 ≈ **%2,32** (yuvarlamadan; 1,0949 ile hesaplanırsa %2,33 çıkar)
 2. **Ocak zammı** = 1,0232 × 1,05 − 1 = **%7,44**
 
 Aralık enflasyonu eklendiğinde bu oran yükselecek. Bazı senaryolar:
