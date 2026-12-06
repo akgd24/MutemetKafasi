@@ -1,3 +1,4 @@
+# UZUN VIDEO KOPYASI (shorts/chatterbox_toplu.py'den). Farklar: STT CER ölçümü, daha sıkı seçim (CER <= 0,15), temiz aday yoksa seed 5-6.
 # Chatterbox (multilingual, MIT) toplu seslendirme + kalite seçimi.
 # uret-v2.mjs çağırır (TTS_MOTOR=chatterbox). Elle kullanım:
 #   <venv>/bin/python chatterbox_toplu.py liste.json '{"exaggeration":1.1,"cfg_weight":0.3,"temperature":0.8}' <ham_dizin>
@@ -138,7 +139,18 @@ def dinle(x, metin):
     seg, _ = m.transcribe(y, language="tr", beam_size=5, vad_filter=False, condition_on_previous_text=False)
     yazi = " ".join(s.text for s in seg).strip()
     a, b = norm(metin), norm(yazi)
-    return {"yazi": yazi, "benzerlik": round(difflib.SequenceMatcher(None, a.replace(" ", ""), b.replace(" ", "")).ratio(), 3), "wer": round(wer(a, b), 3)}
+    # CER: boşluksuz normalize metinde karakter düzeyi düzenleme uzaklığı / metin uzunluğu (Ece'nin ses-denetim.py ölçüsü)
+    return {"yazi": yazi, "benzerlik": round(difflib.SequenceMatcher(None, a.replace(" ", ""), b.replace(" ", "")).ratio(), 3), "wer": round(wer(a, b), 3),
+            "cer": round(cer(a.replace(" ", ""), b.replace(" ", "")), 3)}
+
+
+def cer(a, b):
+    d = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        p, d[0] = d[0], i
+        for j in range(1, len(b) + 1):
+            p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] != b[j - 1]))
+    return d[len(b)] / max(1, len(a))
 
 
 HECE = {}
@@ -178,21 +190,22 @@ def sorunlar(a):
     if not 0.5 <= r <= ust: s.append(f"oran {r:.2f}")
     if a["kuyruk"]: s.append("kuyruk")
     if a["tekrar"] and not (a["stt"] and a["stt"]["benzerlik"] >= 0.95): s.append("tekrar")
-    if a["stt"] and (a["stt"]["benzerlik"] < 0.90 or a["stt"]["wer"] > 0.5): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['wer']}")
+    # Uzun video kopyası: STT karşılaştırması daha sıkı (koordinatör notu: Chatterbox "virgül"ü ve sayıları bozabiliyor).
+    # CER > 0,15 (Ece'nin UYARI eşiği) ya da benzerlik < 0,92 ise şüpheli.
+    if a["stt"] and (a["stt"]["cer"] > 0.15 or a["stt"]["benzerlik"] < 0.92 or a["stt"]["wer"] > 0.5): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['cer']}")
     return s
 
 
 def puan(a):
     p = abs(math.log(max(a["oran"], 1e-3) / MED)) + (0.4 if a["kuyruk"] else 0) + (0.6 if a["tekrar"] else 0)
-    if a["stt"]: p += 3 * (1 - a["stt"]["benzerlik"]) + 0.3 * a["stt"]["wer"]
+    if a["stt"]: p += 3 * (1 - a["stt"]["benzerlik"]) + 4 * a["stt"]["cer"] + 0.3 * a["stt"]["wer"]
     return p
 
 
 EK_SEED = [5, 6]  # yalnızca tüm adaylarda STT sorunu varsa
 for i, it in enumerate(isler):
     for seed in SEEDLER[1:] + EK_SEED:
-        if seed in EK_SEED and not all(any(x.startswith("stt") for x in sorunlar(a)) for a in adaylar[i]):
-            break
+        # Uzun video kopyası: temiz aday yoksa seed 5 ve 6 her durumda denenir (yalnız STT sorununda değil)
         if any(not sorunlar(a) for a in adaylar[i]):
             break
         if any(a["seed"] == seed for a in adaylar[i]):

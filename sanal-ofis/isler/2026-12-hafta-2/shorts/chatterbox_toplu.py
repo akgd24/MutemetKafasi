@@ -144,13 +144,14 @@ def dinle(x, metin):
 HECE = {}
 
 
-def aday(it, seed):
-    x, uyari = ham(it["metin"], seed)
+def aday(it, seed, metin=None):
+    metin = metin or it["metin"]
+    x, uyari = ham(metin, seed)
     o = olc(x, it["hece"])
     tekrar = any("alignment_repetition=tensor(True)" in k or "token_repetition=True" in k for k in uyari)
     # STT, kuyruk kırpılmış hal üzerinde (seçilirse yayınlanacak olan bu)
     st = dinle(x[o["bas"]: o["son"]], it["metin"])
-    a = {"seed": seed, "x": x, "uyari": uyari, "tekrar": tekrar, "stt": st, **o}
+    a = {"seed": seed, "metin": metin, "x": x, "uyari": uyari, "tekrar": tekrar, "stt": st, **o}
     HECE[id(a)] = it["hece"]
     return a
 
@@ -178,7 +179,7 @@ def sorunlar(a):
     if not 0.5 <= r <= ust: s.append(f"oran {r:.2f}")
     if a["kuyruk"]: s.append("kuyruk")
     if a["tekrar"] and not (a["stt"] and a["stt"]["benzerlik"] >= 0.95): s.append("tekrar")
-    if a["stt"] and (a["stt"]["benzerlik"] < 0.90 or a["stt"]["wer"] > 0.5): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['wer']}")
+    if a["stt"] and (a["stt"]["benzerlik"] < 0.92 or a["stt"]["wer"] > 0.5): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['wer']}")
     return s
 
 
@@ -188,17 +189,28 @@ def puan(a):
     return p
 
 
-EK_SEED = [5, 6]  # yalnızca tüm adaylarda STT sorunu varsa
+# Seçim kapısı: aday üret, STT ile metne en yakın olanı seç. Sayı/"virgül"/"sıfır" geçen vuruşlarda 10 adaya kadar,
+# diğerlerinde 4 adaya kadar denenir. Vuruşta "alternatif" metinler varsa (aynı anlam ve rakam, Chatterbox'ın daha iyi
+# okuduğu yazım; ör. "dokuz, virgül, kırk dokuz") seed'lerle dönüşümlü denenir. STT her zaman asıl metinle karşılaştırılır
+# (noktalama atıldığı için yazım farkı ceza almaz). Çok iyi aday (sorunsuz ve STT benzerliği >= 0,95) bulununca durulur.
+def cok_iyi(a):
+    return not sorunlar(a) and (a["stt"] is None or a["stt"]["benzerlik"] >= 0.95)
+
 for i, it in enumerate(isler):
-    for seed in SEEDLER[1:] + EK_SEED:
-        if seed in EK_SEED and not all(any(x.startswith("stt") for x in sorunlar(a)) for a in adaylar[i]):
-            break
-        if any(not sorunlar(a) for a in adaylar[i]):
-            break
-        if any(a["seed"] == seed for a in adaylar[i]):
-            continue
-        a = aday(it, seed); adaylar[i].append(a)
-        print(f"[{i+1}] yeniden seed{seed}: {sorunlar(a) or 'temiz'} oran={a['oran']} stt={a['stt'] and a['stt']['yazi']}", flush=True)
+    sayili = bool(re.search(r"virgül|sıfır", it["metin"]))
+    limit = 10 if sayili else 4
+    metinler = [it["metin"]] + list(it.get("alternatif") or [])
+    sira = [(m, sd) for sd in range(1, 11) for m in metinler]
+    # önbellekte hazır olan adaylar (ucuz: yalnızca STT)
+    for m, sd in sira[: limit * 2]:
+        if any(a["seed"] == sd and a["metin"] == m for a in adaylar[i]): continue
+        h = hashlib.sha1(f"{EX}|{CFG}|{TEMP}|{sd}|{m}".encode()).hexdigest()[:14]
+        if os.path.exists(os.path.join(HAM, h + ".json")): adaylar[i].append(aday(it, sd, m))
+    for m, sd in sira:
+        if any(cok_iyi(a) for a in adaylar[i]) or len(adaylar[i]) >= limit: break
+        if any(a["seed"] == sd and a["metin"] == m for a in adaylar[i]): continue
+        a = aday(it, sd, m); adaylar[i].append(a)
+        print(f"[{i+1}] yeniden seed{sd} '{m[:30]}': {sorunlar(a) or 'temiz'} oran={a['oran']} stt={a['stt'] and (a['stt']['benzerlik'], a['stt']['yazi'])}", flush=True)
 
 F = int(SR * 0.018)
 for i, it in enumerate(isler):
@@ -209,9 +221,9 @@ for i, it in enumerate(isler):
         y[:F] *= np.linspace(0, 1, F, dtype=np.float32); y[-F:] *= np.linspace(1, 0, F, dtype=np.float32)
     ta.save(it["cikti"], torch.from_numpy(y).unsqueeze(0), SR)
     json.dump({
-        "metin": it["metin"], "hece": it["hece"], "secilen_seed": sec["seed"], "temiz": bool(temizler), "sorun": sorunlar(sec),
+        "metin": it["metin"], "secilen_metin": sec["metin"], "hece": it["hece"], "secilen_seed": sec["seed"], "temiz": bool(temizler), "sorun": sorunlar(sec),
         "oran": sec["oran"], "medyan": round(MED, 4), "oran_medyana": round(sec["oran"] / MED, 3), "konusma_sn": sec["konusma"],
         "kuyruk_kirpildi": sec["kuyruk"], "ham_sn": round(len(sec["x"]) / SR, 3), "stt": sec["stt"],
-        "denemeler": [{"seed": a["seed"], "oran": a["oran"], "kuyruk": a["kuyruk"], "tekrar": a["tekrar"], "stt": a["stt"], "sorun": sorunlar(a)} for a in adaylar[i]],
+        "denemeler": [{"seed": a["seed"], "metin": a["metin"], "oran": a["oran"], "kuyruk": a["kuyruk"], "tekrar": a["tekrar"], "stt": a["stt"], "sorun": sorunlar(a)} for a in adaylar[i]],
     }, open(it["cikti"] + ".json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("bitti", flush=True)

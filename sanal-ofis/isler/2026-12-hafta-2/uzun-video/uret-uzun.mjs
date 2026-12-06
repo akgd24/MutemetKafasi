@@ -11,7 +11,7 @@
 //       rakam görünürken iki etiketten biri görünmüyorsa üretim hata ile durur.
 //   - Bölüm başlık kartı ve Sevgi Hanım (yüzsüz SVG silüet + konuşma balonu): sahne HTML'inde {{SEVGI}} yer tutucusu.
 //   - Daha sakin anlatım: SES_HIZ varsayılanı 1.04 (Shorts 1.12), vuruş arası boşluklar uzun, sahne değişiminde +0,15 sn.
-//   - Ses çıkışı 48 kHz (video standardı), hedef -14 LUFS / -1 dBTP; son dosyada loudness ve A/V süre farkı ölçülür.
+//   - Ses çıkışı 48 kHz, hedef -14 LUFS, loudnorm TP=-1,5 (kodlanmış dosyada <= -1 dBTP), sonda 50 ms fade-out; son dosyada loudness ve A/V süre farkı ölçülür.
 //   - Aşama süreleri (ses / render / denetim / kodlama) ölçülüp zaman-cizelgesi.json'a yazılır.
 //
 // Seslendirme: Chatterbox Multilingual (chatterbox_toplu.py, bu klasördeki kopya). CB_PYTHON=<venv>/bin/python,
@@ -52,6 +52,7 @@ const asama = (ad) => { const n = Date.now(); SURE[ad] = +(((SURE[ad] || 0) * 10
 // =====================================================================
 const CB_PY = process.env.CB_PYTHON || '/tmp/claude-0/s/139681778161/scratchpad/cb/venv/bin/python';
 // Uzun anlatım ayarı: bkz. pilot raporu (B ayarı ile karşılaştırma). Ortam değişkeniyle değiştirilebilir.
+const CB_KILIT = process.env.CB_KILIT || '/tmp/claude-0/s/139681778161/scratchpad/cb/chatterbox.lock';
 const CB_AYAR = { exaggeration: +(process.env.CB_EX || 0.8), cfg_weight: +(process.env.CB_CFG || 0.4), temperature: +(process.env.CB_TEMP || 0.8) };
 function seslendir(metinler) {
   const motor = (process.env.TTS_MOTOR || 'chatterbox').toLowerCase();
@@ -66,7 +67,8 @@ function seslendir(metinler) {
     if (motor === 'chatterbox') {
       const lst = resolve(OUT, 'tts', 'liste-cb.json');
       writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, cikti: i.cikti, hece: hece(i.metin) }))));
-      execFileSync(CB_PY, [resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
+      // Ortak bellek kilidi (Chatterbox ~5 GB, STT ~1 GB; makine 15 GB, Mert de kullanıyor): aynı anda tek Chatterbox süreci
+      execFileSync('flock', [CB_KILIT, CB_PY, resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
     } else if (motor === 'komut') {
       if (!process.env.TTS_KOMUT) throw new Error('TTS_KOMUT gerekli');
       for (const i of eksik) run('bash', ['-c', process.env.TTS_KOMUT], { env: { ...process.env, METIN: i.metin, CIKTI: i.cikti } });
@@ -131,12 +133,12 @@ if (ttsOlcum.length) {
   const supheli = ttsOlcum.filter((o) => !o.temiz);
   if (supheli.length) console.warn('UYARI: temiz aday bulunamayan vuruşlar (elle dinlenmeli): ' + supheli.map((o) => o.id).join(', '));
 }
-// Uzun anlatımda daha sakin tempo: SES_HIZ varsayılanı 1.04 (Shorts'ta 1.12). Cümle içi duraklar 0,28 sn'ye indirilir.
+// Uzun anlatımda daha sakin tempo: SES_HIZ varsayılanı 1.04 (Shorts'ta 1.12). Cümle içi duraklar 0,25 sn'ye indirilir (standart: <= 0,30).
 const SES_HIZ = +(process.env.SES_HIZ || 1.04);
 const TEMIZ = 'highpass=f=80:poles=2,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02,areverse,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse,' +
-  'silenceremove=stop_periods=-1:stop_duration=0.36:stop_threshold=-40dB:stop_silence=0.28,' +
+  'silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-40dB:stop_silence=0.25,' +
   `atempo=${SES_HIZ}`;
 konusan.forEach((v, i) => {
   v.wav = resolve(OUT, `vurus-${v.id}.wav`);
@@ -169,6 +171,7 @@ function kelimeZamanlari(v) {
   return { kel, z, eslesti: gruplar.length === parcalar.length };
 }
 
+// TP hedefi -1,5: AAC kodlaması tepeyi ~0,5 dB yükseltiyor (Ece, video-ses-standardi.md bölüm 5)
 // Vuruş arası boşluk (uzun anlatım): cümle içi 0,24 sn; cümle sonu 0,40 sn; sahne değişiminde +0,10 sn (en çok 0,50 sn:
 // Ece'nin ses-denetim.py eşiği BOSLUK_MAX 0,6 sn); sessiz vuruştan (bitiş kartı) önce 0,45 sn.
 const BOSLUK_IC = +(process.env.BOSLUK_IC || 0.24), BOSLUK_SON = +(process.env.BOSLUK_SON || 0.4), BOSLUK_SAHNE = +(process.env.BOSLUK_SAHNE || 0.1);
@@ -211,8 +214,8 @@ const EFEKT = {
   kapanis: (s) => [261.63, 329.63, 392, 523.25].reduce((a, f) => a + 0.16 * Math.sin(2 * Math.PI * f * s), 0) * Math.min(1, s / 0.01) * Math.exp(-s * 1.6) + 0.6 * Math.sin(2 * Math.PI * 70 * s) * Math.exp(-s * 10),
 };
 const EFEKT_SURE = { kut: 0.6, cizik: 0.25, tik: 0.15, ding: 1.4, balon: 0.3, kapanis: 2.8 };
-// Uzun videoda efektler Shorts'a göre daha geride (-4 dB)
-const EFEKT_SEVIYE = 10 ** (-4 / 20);
+// Efekt seviyeleri ses/video-ses-standardi.md bölüm 4 ile aynı (Shorts motoru değerleri)
+const EFEKT_SEVIYE = 1;
 const efekt = new Float32Array(N);
 for (const e of sfx) {
   const o = Math.round(e.t * SR), n = Math.round(EFEKT_SURE[e.tip] * SR);
@@ -261,17 +264,19 @@ const duck = new Float32Array(N);
     for (let i = p * P; i < Math.min(N, (p + 1) * P); i++) duck[i] = z;
   }
 }
-// Seviyeler (uzun anlatım, dinleme yorgunluğu olmasın): konuşma altında -29 dB, aralarda -23 dB, bitiş kartında -18 dB.
+// Seviyeler (video-ses-standardi.md bölüm 3, izinli aralığın sakin ucu): konuşma altında -27 dB, aralarda -21 dB, bitiş kartında -16 dB.
 const kapBas = V.at(-1).ses ? TOPLAM : V.at(-1).bas;
 const mix = new Float32Array(N);
 for (let i = 0; i < N; i++) {
   const s = i / SR;
-  const db = s < kapBas ? -23 - 6 * duck[i] : -23 + 5 * Math.min(1, (s - kapBas) / 0.4);
+  const db = s < kapBas ? -21 - 6 * duck[i] : -21 + 5 * Math.min(1, (s - kapBas) / 0.4);
   const son = Math.max(0, Math.min(1, (TOPLAM - s) / 1.2));
   mix[i] = konusma[i] + efekt[i] * kR * 0.9 + muzik[i] * (kR / mR) * 10 ** (db / 20) * son;
 }
 let tepe = 0; for (const v of mix) tepe = Math.max(tepe, Math.abs(v));
 for (let i = 0; i < N; i++) mix[i] *= 0.89 / tepe;
+// Standart: dosya sonunda karışımın tamamına 50 ms fade-out (efekt kuyruğu dahil, tam sıfır). Video süresi TOPLAM'da kesildiği için fade TOPLAM'a göre.
+{ const son = Math.round(TOPLAM * SR), F = Math.round(SR * 0.05); for (let i = 0; i < N; i++) { const k = son - i; mix[i] *= k <= 0 ? 0 : k < F ? k / F : 1; } }
 const konusmaWav = resolve(OUT, 'konusma.wav'), mixWav = resolve(OUT, 'mix.wav');
 wavYaz(konusmaWav, konusma.map((x) => x * 0.89 / tepe));
 wavYaz(mixWav, mix);
@@ -611,16 +616,16 @@ asama('denetim');
 // =====================================================================
 // 5) KURGU (ffmpeg): kareler + ses, iki geçişli loudnorm, 48 kHz AAC
 // =====================================================================
-const olc = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i "${mixWav}" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | tail -12`]).toString();
+const olc = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i "${mixWav}" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | tail -12`]).toString();
 const L = JSON.parse(olc.slice(olc.indexOf('{'), olc.lastIndexOf('}') + 1));
-const ln = `loudnorm=I=-14:TP=-1:LRA=11:measured_I=${L.input_i}:measured_TP=${L.input_tp}:measured_LRA=${L.input_lra}:measured_thresh=${L.input_thresh}:offset=${L.target_offset}:linear=true`;
+const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${L.input_i}:measured_TP=${L.input_tp}:measured_LRA=${L.input_lra}:measured_thresh=${L.input_thresh}:offset=${L.target_offset}:linear=true`;
 run('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', resolve(KDIR, 'k%05d.jpg'), '-i', mixWav,
   '-af', `${ln},aresample=${SR_CIKIS}`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS),
   '-c:a', 'aac', '-b:a', '192k', '-ar', String(SR_CIKIS), '-t', TOPLAM.toFixed(3), '-movflags', '+faststart', SON]);
 asama('kodlama');
 
 // Son dosya ölçümü: entegre loudness, gerçek tepe, A/V süre farkı
-const sonOlc = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i "${SON}" -map 0:a -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | tail -12`]).toString();
+const sonOlc = execFileSync('bash', ['-c', `ffmpeg -hide_banner -i "${SON}" -map 0:a -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | tail -12`]).toString();
 const SL = JSON.parse(sonOlc.slice(sonOlc.indexOf('{'), sonOlc.lastIndexOf('}') + 1));
 const akisSure = (sel) => parseFloat(run('ffprobe', ['-v', 'error', '-select_streams', sel, '-show_entries', 'stream=duration', '-of', 'csv=p=0', SON]).toString());
 const avFark = +(akisSure('a:0') - akisSure('v:0')).toFixed(3);

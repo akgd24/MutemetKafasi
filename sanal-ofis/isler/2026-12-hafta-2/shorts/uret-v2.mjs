@@ -53,14 +53,18 @@ const trKucuk = (s) => s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
 // 1) SESLENDİRME: tek giriş noktası. Motor değişirse yalnızca burası değişir.
 // =====================================================================
 const CB_PY = process.env.CB_PYTHON || '/tmp/claude-0/s/139681778161/scratchpad/cb/venv/bin/python';
+const CB_KILIT = process.env.CB_KILIT || '/tmp/claude-0/s/139681778161/scratchpad/cb/chatterbox.lock';
+// İsteğe bağlı: vuruşta "ses_alternatif": ["..."] (aynı anlam ve rakam, farklı yazım). Seçim kapısı bunları da dener.
+const SES_ALTERNATIF = new Map();
 const CB_AYAR = { exaggeration: +(process.env.CB_EX || 1.1), cfg_weight: +(process.env.CB_CFG || 0.3), temperature: +(process.env.CB_TEMP || 0.8) };
 function seslendir(metinler) {
   const motor = (process.env.TTS_MOTOR || 'chatterbox').toLowerCase();
   const ayar = motor === 'mms' ? `${process.env.MMS_HIZ || '1.05'}|${process.env.MMS_GURULTU || '0.7'}`
-    : motor === 'chatterbox' ? `v2|${JSON.stringify(CB_AYAR)}`
+    : motor === 'chatterbox' ? `v3|${JSON.stringify(CB_AYAR)}`
     : motor === 'piper' ? `${process.env.PIPER_MODEL}|${process.env.PIPER_AYAR || ''}` : process.env.TTS_KOMUT;
   const isler = metinler.map((metin) => {
-    const h = createHash('sha1').update(`${motor}|${ayar}|${metin}`).digest('hex').slice(0, 12);
+    const alt = SES_ALTERNATIF.get(metin);
+    const h = createHash('sha1').update(`${motor}|${ayar}|${metin}` + (alt ? `|${alt.join('|')}` : '')).digest('hex').slice(0, 12);
     return { metin, cikti: resolve(OUT, 'tts', `${motor}-${h}.wav`) };
   });
   const eksik = isler.filter((i) => !existsSync(i.cikti));
@@ -69,8 +73,9 @@ function seslendir(metinler) {
     if (motor === 'chatterbox') {
       // Model bir kez yüklenir; tüm vuruşlar (ve gerekirse yeniden denemeler) tek süreçte üretilir. Metin olduğu gibi gider.
       const lst = resolve(OUT, 'tts', 'liste-cb.json');
-      writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, cikti: i.cikti, hece: hece(i.metin) }))));
-      execFileSync(CB_PY, [resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
+      writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, alternatif: SES_ALTERNATIF.get(i.metin) || [], cikti: i.cikti, hece: hece(i.metin) }))));
+      // Ortak kilit: makinede aynı anda tek Chatterbox/STT süreci (süreç başına ~5 GB bellek). flock sırayla bekletir.
+      execFileSync('flock', [CB_KILIT, CB_PY, resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
     } else if (motor === 'mms') {
       // Model bir kez yüklenir, tüm vuruşlar aynı süreçte üretilir (her vuruşta sabit seed).
       const py = resolve(OUT, 'tts', 'mms_toplu.py');
@@ -150,6 +155,12 @@ const V = B.vuruslar;
 const konusan = V.filter((v) => v.ses);
 // Sayılar seste yazıyla okunur: 'ses' alanında rakam olamaz (altyazı 'alt' rakamla yazılır).
 for (const v of konusan) if (/\d/.test(v.ses)) throw new Error(`vuruş ${v.id}: 'ses' içinde rakam var, yazıyla yaz: ${v.ses}`);
+// "virgül" geçen vuruşlara otomatik alternatif: kısa duraklı okuma ("dokuz, virgül, kırk dokuz"). Anlam/rakam aynı.
+for (const v of konusan) if (!v.ses_alternatif && / virgül /.test(v.ses)) v.ses_alternatif = [v.ses.replace(/,? virgül /g, ', virgül, ')];
+for (const v of konusan) if (v.ses_alternatif?.length) {
+  for (const a of v.ses_alternatif) if (/\d/.test(a)) throw new Error(`vuruş ${v.id}: ses_alternatif içinde rakam var: ${a}`);
+  SES_ALTERNATIF.set(v.ses, v.ses_alternatif);
+}
 const hamlar = seslendir(konusan.map((v) => v.ses));
 // Chatterbox kalite ölçümleri (varsa): vuruş başına seçilen seed, süre/hece oranı, kuyruk kırpma
 const ttsOlcum = konusan.map((v, i) => (existsSync(hamlar[i] + '.json') ? { id: v.id, ...JSON.parse(readFileSync(hamlar[i] + '.json', 'utf8')) } : null)).filter(Boolean);
