@@ -4,7 +4,10 @@
 //   node uret-v2.mjs bolum1-v2.json [cikti.mp4] [kontrol.png]
 //
 // Seslendirme motoru (sesten bağımsız; TTS çağrısı tek fonksiyonda: seslendir()):
-//   TTS_MOTOR=mms    (varsayılan) facebook/mms-tts-tur, MMS_HIZ=1.05, MMS_GURULTU=0.7, sabit seed
+//   TTS_MOTOR=chatterbox (varsayılan) Chatterbox Multilingual (MIT), chatterbox_toplu.py ile; CB_PYTHON=<venv>/bin/python
+//                    CB_EX=1.1 CB_CFG=0.3 CB_TEMP=0.8 ("B ayarı"), her vuruşta seed 1; aykırı süre/kuyruk/tekrar
+//                    çıkarsa seed 2–5 ile yeniden üretir ve kırpar (ayrıntı: chatterbox_toplu.py). Metin olduğu gibi verilir.
+//   TTS_MOTOR=mms    facebook/mms-tts-tur (ticari kullanıma kapalı lisans), MMS_HIZ=1.05, MMS_GURULTU=0.7, sabit seed
 //   TTS_MOTOR=piper  PIPER_MODEL=/yol/model.onnx (PIPER_AYAR="--length-scale 0.95 --noise-scale 0.75 --noise-w-scale 1.0")
 //   TTS_MOTOR=komut  TTS_KOMUT='benim-tts --out "$CIKTI" --text "$METIN"'  (bash ile; $METIN ve $CIKTI ortam değişkeni)
 //
@@ -48,9 +51,12 @@ const trKucuk = (s) => s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
 // =====================================================================
 // 1) SESLENDİRME: tek giriş noktası. Motor değişirse yalnızca burası değişir.
 // =====================================================================
+const CB_PY = process.env.CB_PYTHON || '/tmp/claude-0/s/139681778161/scratchpad/cb/venv/bin/python';
+const CB_AYAR = { exaggeration: +(process.env.CB_EX || 1.1), cfg_weight: +(process.env.CB_CFG || 0.3), temperature: +(process.env.CB_TEMP || 0.8) };
 function seslendir(metinler) {
-  const motor = (process.env.TTS_MOTOR || 'mms').toLowerCase();
+  const motor = (process.env.TTS_MOTOR || 'chatterbox').toLowerCase();
   const ayar = motor === 'mms' ? `${process.env.MMS_HIZ || '1.05'}|${process.env.MMS_GURULTU || '0.7'}`
+    : motor === 'chatterbox' ? `v1|${JSON.stringify(CB_AYAR)}`
     : motor === 'piper' ? `${process.env.PIPER_MODEL}|${process.env.PIPER_AYAR || ''}` : process.env.TTS_KOMUT;
   const isler = metinler.map((metin) => {
     const h = createHash('sha1').update(`${motor}|${ayar}|${metin}`).digest('hex').slice(0, 12);
@@ -59,7 +65,12 @@ function seslendir(metinler) {
   const eksik = isler.filter((i) => !existsSync(i.cikti));
   if (eksik.length) {
     console.log(`TTS (${motor}): ${eksik.length} vuruş seslendiriliyor`);
-    if (motor === 'mms') {
+    if (motor === 'chatterbox') {
+      // Model bir kez yüklenir; tüm vuruşlar (ve gerekirse yeniden denemeler) tek süreçte üretilir. Metin olduğu gibi gider.
+      const lst = resolve(OUT, 'tts', 'liste-cb.json');
+      writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, cikti: i.cikti, hece: hece(i.metin) }))));
+      execFileSync(CB_PY, [resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR)], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
+    } else if (motor === 'mms') {
       // Model bir kez yüklenir, tüm vuruşlar aynı süreçte üretilir (her vuruşta sabit seed).
       const py = resolve(OUT, 'tts', 'mms_toplu.py');
       writeFileSync(py, `import sys, json, torch, scipy.io.wavfile as w
@@ -136,7 +147,16 @@ function hece(k) {
 // =====================================================================
 const V = B.vuruslar;
 const konusan = V.filter((v) => v.ses);
+// Sayılar seste yazıyla okunur: 'ses' alanında rakam olamaz (altyazı 'alt' rakamla yazılır).
+for (const v of konusan) if (/\d/.test(v.ses)) throw new Error(`vuruş ${v.id}: 'ses' içinde rakam var, yazıyla yaz: ${v.ses}`);
 const hamlar = seslendir(konusan.map((v) => v.ses));
+// Chatterbox kalite ölçümleri (varsa): vuruş başına seçilen seed, süre/hece oranı, kuyruk kırpma
+const ttsOlcum = konusan.map((v, i) => (existsSync(hamlar[i] + '.json') ? { id: v.id, ...JSON.parse(readFileSync(hamlar[i] + '.json', 'utf8')) } : null)).filter(Boolean);
+if (ttsOlcum.length) {
+  console.table(ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, hece: o.hece, sn: o.konusma_sn, oran: o.oran, medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi, deneme: o.denemeler.length })));
+  const supheli = ttsOlcum.filter((o) => !o.temiz);
+  if (supheli.length) console.warn('UYARI: temiz aday bulunamayan vuruşlar (elle dinlenmeli): ' + supheli.map((o) => o.id).join(', '));
+}
 const TEMIZ = 'highpass=f=70,acompressor=threshold=-20dB:ratio=2:attack=5:release=80,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02,areverse,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse';
@@ -540,7 +560,7 @@ const etiketli = V.map((v, i) => {
 }).flat();
 run('montage', [...etiketli, '-tile', '7x', '-geometry', '+8+8', '-pointsize', '22', '-background', '#dddddd', KONTROL]);
 
-const ozet = { cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
+const ozet = { tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
   cizelge: V.map((v) => ({ id: v.id, bas: v.bas, sure: v.sure ?? null, kelimeEslesti: v.eslesti ?? null })) };
 writeFileSync(resolve(OUT, 'zaman-cizelgesi.json'), JSON.stringify({ ...ozet, olaylar, sfx, denetim: gorselDenetim }, null, 2));
 console.log(JSON.stringify(ozet));
