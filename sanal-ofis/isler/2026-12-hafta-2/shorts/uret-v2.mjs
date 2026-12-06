@@ -21,6 +21,7 @@
 //          doğrudan son değeriyle girer) ve ekrandaki her rakam senaryoda (altyazı ya da B.rakamlar) bulunmalıdır.
 //          'say' animasyonu kaldırıldı: kullanılırsa üretim hata ile durur.
 // Bölüme özel CSS: JSON'da "css" alanı (motor CSS'inin sonuna eklenir).
+// Kapak: JSON'da isteğe bağlı "kapak": {"vurus": "b17"} -> <cikti>-kapak.png (vuruş sonu, altyazısız).
 // Ara dosyalar: ./cikti/<bolum>/ (git'e girmez).
 import { readFileSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -564,6 +565,18 @@ for (const v of V) {
   const ilkOlay = Math.min(...kayit.filter((k) => k.vurus === v.id).map((k) => k.t));
   gorselDenetim.push({ id: v.id, sesKare: F, olayKare: Math.round(ilkOlay * FPS), fark: Math.round(ilkOlay * FPS) - F, degisti: !a.equals(b) });
 }
+// ---------- Kapak karesi (isteğe bağlı): JSON'da "kapak": {"vurus": "b17"} -> vuruşun sonundaki an, altyazısız ----------
+let KAPAK = null;
+if (B.kapak?.vurus) {
+  const i = V.findIndex((v) => v.id === B.kapak.vurus);
+  if (i < 0) throw new Error('kapak vuruşu yok: ' + B.kapak.vurus);
+  const tk = B.kapak.t ?? ((i < V.length - 1 ? V[i + 1].bas : TOPLAM) - 0.1);
+  KAPAK = SON.replace(/\.mp4$/, '') + '-kapak.png';
+  await p0.evaluate((x) => { window.setT(x); document.getElementById('alt').style.visibility = 'hidden'; }, tk);
+  await p0.screenshot({ path: KAPAK, type: 'png' });
+  await p0.evaluate(() => { document.getElementById('alt').style.visibility = 'visible'; });
+  console.log(`KAPAK: ${KAPAK} (${B.kapak.vurus}, ${tk.toFixed(2)} sn, altyazısız)`);
+}
 await browser.close();
 
 // ---------- Senkron denetimi (ses): konuşma izinde sessizlik bitişleri = vuruş başlangıçları ----------
@@ -602,7 +615,7 @@ const etiketli = V.map((v, i) => {
 }).flat();
 run('montage', [...etiketli, '-tile', '7x', '-geometry', '+8+8', '-pointsize', '22', '-background', '#dddddd', KONTROL]);
 
-const ozet = { sesHiz: SES_HIZ, enUzunSessizlik, yenidenUretilen: ttsOlcum.filter((o) => o.secilen_seed !== 1).length, konusanVurus: konusan.length, tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
+const ozet = { kapak: KAPAK, sesHiz: SES_HIZ, enUzunSessizlik, yenidenUretilen: ttsOlcum.filter((o) => o.secilen_seed !== 1).length, konusanVurus: konusan.length, tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
   cizelge: V.map((v) => ({ id: v.id, bas: v.bas, sure: v.sure ?? null, kelimeEslesti: v.eslesti ?? null })) };
 writeFileSync(resolve(OUT, 'zaman-cizelgesi.json'), JSON.stringify({ ...ozet, olaylar, sfx, denetim: gorselDenetim }, null, 2));
 console.log(JSON.stringify(ozet));

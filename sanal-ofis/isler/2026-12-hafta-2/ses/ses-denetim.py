@@ -52,7 +52,6 @@ BOSLUK_MAX = 0.6                  # sn; vurus arasi en uzun bosluk
 KAYMA_UYARI, KAYMA_KALDI = 2, 3   # kare (mutlak)
 CER_UYARI, CER_KALDI = 0.15, 0.35 # vurus basina karakter hata orani
 ORAN_ALT, ORAN_UST = 0.6, 1.5     # sure/hece orani, medyana gore
-EFEKT_KORUMA = 0.15               # sn; planli efektlerin cevresi tik taramasindan cikar
 
 
 def calis(args, **kw):
@@ -124,30 +123,38 @@ def konusma_maskesi(x):
     return m, hb, wd, ph, pw
 
 
-def tik_tara(x, korunan):
-    """1 ms'lik pencerelerde ikinci fark enerjisi, +-3..12 ms komsulara gore 15 dB'den
-    fazla siciyorsa tik/ani tepe adayi. Patlamali unsuzler (p,t,k) 10+ ms surdugu icin elenir."""
-    d2 = np.diff(x, 2)
+def tik_tara(x, m, korunan):
+    """Iki ayri tarama (sentetik tik testiyle ayarlandi, bkz. video-ses-standardi.md):
+    a) BOSLUK TIKI: konusma olmayan yerlerde (konusmaya 30 ms'den uzak) 12,5-20 kHz bandinda 1 ms'lik
+       sivri enerji, iki yanindaki 2-12 ms'ye gore 12 dB'den fazla. Chatterbox 24 kHz uretir; 12 kHz
+       ustunde konusma enerjisi yoktur, yatak da orada sessizdir. Kesim/vurus kenari tiklari buradan yakalanir.
+       Konusma icinde dogal unsuz/ses baslangiclari ayni imzayi verdigi icin orada bu tarama yapilmaz.
+    b) ANI TEPE: 5 ms tepe degeri cevresindeki 100 ms RMS'ten 25 dB'den fazla yuksek ve -12 dBFS ustunde.
+    Planli efektlerin cevresi (+-50 ms) iki taramadan da cikarilir."""
+    efekt_ici = lambda t: any(a - 0.05 <= t <= b + 0.05 for a, b in korunan)
+    h = bant(x, 12500, 20000)
     H = SR // 1000
-    m = len(d2) // H
-    e = 10 * np.log10((d2[:m * H].reshape(m, H) ** 2).mean(1) + 1e-14)
-    tepe_ust = 10 * np.log10(np.percentile((d2[:m * H].reshape(m, H) ** 2).mean(1), 99.5) + 1e-14)
-    adaylar = []
-    for i in range(12, m - 12):
-        # iki yan ayri ayri: tik iki yandan da sivri olmali (unsuz baslangici sag yanda surer)
+    n = len(h) // H
+    e = 10 * np.log10((h[:n * H].reshape(n, H) ** 2).mean(1) + 1e-14)
+    yakin = np.convolve(np.repeat(m, 10)[:n].astype(float), np.ones(61), 'same') > 0
+    bosluk = []
+    for i in range(12, n - 12):
+        if yakin[i]:
+            continue
+        t = i / 1000
         fark = e[i] - max(np.median(e[i - 12:i - 2]), np.median(e[i + 3:i + 13]))
-        if fark > 15 and e[i] > tepe_ust - 20:
-            t = i / 1000
-            if any(a - EFEKT_KORUMA <= t <= b + EFEKT_KORUMA for a, b in korunan):
+        if fark > 12 and e[i] > -85 and not efekt_ici(t):
+            if bosluk and t - bosluk[-1][0] < 0.05:
                 continue
-            if adaylar and t - adaylar[-1][0] < 0.05:
-                if fark > adaylar[-1][1]:
-                    adaylar[-1] = (t, fark)
-                continue
-            adaylar.append((t, fark))
-    # ornek tepe: tam olcek yakininda tek ornek
-    tepe = [round(i / SR, 3) for i in np.where(np.abs(x) > 0.995)[0][:20]]
-    return [(round(t, 3), round(f, 1)) for t, f in adaylar], tepe
+            bosluk.append((round(t, 3), round(float(fark), 1)))
+    W = int(0.005 * SR)
+    nn = len(x) // W
+    pk = 20 * np.log10(np.abs(x[:nn * W]).reshape(nn, W).max(1) + 1e-9)
+    K = int(0.1 * SR)
+    rm = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(K) / K, 'same'))[::W][:nn] + 1e-9)
+    tepe = [(round(i * W / SR, 3), round(float(pk[i] - rm[i]), 1)) for i in range(nn)
+            if pk[i] - rm[i] > 25 and pk[i] > -12 and not efekt_ici(i * W / SR)]
+    return bosluk, tepe
 
 
 # ---- Turkce yardimcilar (uret-v2.mjs'teki hece()/sayiOku() ile ayni mantik) ----
@@ -174,6 +181,17 @@ def ondalik_oku(d):
     return ' '.join('sıfır' if c == '0' else BIR[int(c)] for c in d) if d.startswith('0') else sayi_oku(d)
 
 
+SIRA = {'bir': 'birinci', 'iki': 'ikinci', 'üç': 'üçüncü', 'dört': 'dördüncü', 'beş': 'beşinci', 'altı': 'altıncı',
+        'yedi': 'yedinci', 'sekiz': 'sekizinci', 'dokuz': 'dokuzuncu', 'on': 'onuncu', 'yirmi': 'yirminci',
+        'otuz': 'otuzuncu', 'kırk': 'kırkıncı', 'elli': 'ellinci', 'altmış': 'altmışıncı', 'yetmiş': 'yetmişinci',
+        'seksen': 'sekseninci', 'doksan': 'doksanıncı', 'yüz': 'yüzüncü', 'bin': 'bininci', 'sıfır': 'sıfırıncı'}
+
+
+def sira_oku(s):
+    k = sayi_oku(s).split()
+    return ' '.join(k[:-1] + [SIRA.get(k[-1], k[-1])])
+
+
 def tr_kucuk(s):
     return s.replace('İ', 'i').replace('I', 'ı').lower()
 
@@ -181,6 +199,8 @@ def tr_kucuk(s):
 def normal(s):
     """Karsilastirma icin: kucuk harf, rakamlar okunusa, % -> yuzde, kesme isareti eki birlesir, noktalama atilir."""
     s = tr_kucuk(s)
+    # sira sayisi: "2. ay" -> "ikinci ay" (yalnizca arkasindan kucuk harfli kelime gelirse)
+    s = re.sub(r'\b(\d+)\.\s+(?=[a-zçğıöşü])', lambda m: sira_oku(m.group(1)) + ' ', s)
     s = re.sub(r'%\s*(\d+(?:,\d+)?)', r'yüzde \1', s)
     s = re.sub(r'(\d+)[.,](\d+)', lambda m: f'{sayi_oku(m.group(1))} virgül {ondalik_oku(m.group(2))}', s)
     s = re.sub(r'\d+', lambda m: sayi_oku(m.group(0)), s)
@@ -231,17 +251,22 @@ import sys, json, numpy as np
 from faster_whisper import WhisperModel
 # Ses numpy dizisi olarak verilir (16 kHz mono float32): faster-whisper'in PyAV ile dosya acmasina gerek kalmaz
 # (venv'deki PyAV surumu faster-whisper 1.2.1 ile uyumsuz: 'metadata_errors' hatasi).
+# Parcalar verilirse (vurus pencereleri) her biri ayri cozulur: bir vurusun hatasi komsusuna tasinmaz.
 ses = np.fromfile(sys.argv[1], dtype=np.float32)
+parcalar = json.loads(sys.argv[4]) if len(sys.argv) > 4 else [[0, len(ses) / 16000]]
 m = WhisperModel(sys.argv[2], device="cpu", compute_type="int8", cpu_threads=int(sys.argv[3]))
-seg, info = m.transcribe(ses, language="tr", beam_size=5, word_timestamps=True,
-                         condition_on_previous_text=False, vad_filter=False, temperature=0)
-k = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3), "p": round(w.probability, 3)}
-     for s in seg for w in (s.words or [])]
-print("@@JSON@@" + json.dumps(k, ensure_ascii=False))
+out = []
+for a, b in parcalar:
+    p = ses[max(0, int(a * 16000)):int(b * 16000)]
+    seg, info = m.transcribe(p, language="tr", beam_size=5, word_timestamps=True,
+                             condition_on_previous_text=False, vad_filter=False, temperature=0)
+    out.append([{"w": w.word.strip(), "s": round(a + w.start, 3), "e": round(a + w.end, 3), "p": round(w.probability, 3)}
+                for s in seg for w in (s.words or [])])
+print("@@JSON@@" + json.dumps(out, ensure_ascii=False))
 '''
 
 
-def stt(video, model):
+def stt(video, model, parcalar=None):
     """faster-whisper'i once bu yorumlayicida, olmazsa SES_STT_PYTHON / Chatterbox venv'inde dener."""
     adaylar = [sys.executable, os.environ.get('SES_STT_PYTHON', VARSAYILAN_STT_PY)]
     hata = []
@@ -254,7 +279,7 @@ def stt(video, model):
         for py in dict.fromkeys(adaylar):
             if not py or not os.path.exists(py):
                 continue
-            r = subprocess.run([py, '-I', kod, wav, model, str(min(4, os.cpu_count() or 2))], capture_output=True,
+            r = subprocess.run([py, '-I', kod, wav, model, os.environ.get('SES_STT_THREADS', '2')] + ([json.dumps(parcalar)] if parcalar else []), capture_output=True,
                                text=True, env={**os.environ, 'TQDM_DISABLE': '1'})
             if '@@JSON@@' in r.stdout:
                 return json.loads(r.stdout.split('@@JSON@@', 1)[1]), py, None
@@ -351,15 +376,13 @@ def main():
     kontrol('Yatak kesintisiz', 'OK' if not olu else 'UYARI', f'{len(olu)} kesinti')
 
     # ---- 3) Tik / ani tepe ----
-    tikler, tepeler = tik_tara(x, korunan)
-    sonuc['tik'] = tikler
+    tikler, tepeler = tik_tara(x, m, korunan)
+    sonuc['tik'] = {'bosluk': tikler, 'ani_tepe': tepeler}
     yaz(f'\n[3] TIK / ANI TEPE ({len(korunan)} planli efekt cevresi haric)')
-    yaz('    ' + (', '.join(f'{t:.3f}s (+{f} dB)' for t, f in tikler[:25]) if tikler else 'yok')
-        + (f' ... toplam {len(tikler)}' if len(tikler) > 25 else ''))
-    if tepeler:
-        yaz(f'    Tam olcege dayanan ornek: {tepeler[:5]}')
-    kontrol('Tik/ani tepe', 'OK' if not tikler and not tepeler else ('UYARI' if len(tikler) <= 2 and not tepeler else 'KALDI'),
-            f'{len(tikler)} aday')
+    yaz('    Boslukta tik  : ' + (', '.join(f'{t:.3f}s (+{f} dB)' for t, f in tikler) if tikler else 'yok'))
+    yaz('    Ani tepe      : ' + (', '.join(f'{t:.3f}s (+{f} dB)' for t, f in tepeler) if tepeler else 'yok'))
+    kontrol('Tik (boslukta)', 'OK' if not tikler else 'KALDI', f'{len(tikler)} aday')
+    kontrol('Ani tepe', 'OK' if not tepeler else 'UYARI', f'{len(tepeler)} aday (dinleyerek dogrula)')
 
     # ---- 4) Kayma ----
     if vuruslar:
@@ -416,70 +439,53 @@ def main():
     if a.stt_yok:
         yaz('\n[7] STT: atlandi (--stt-yok)')
     else:
-        kel, py, hata = stt(a.video, a.stt_model)
+        parcalar = [[max(0, c['bas'] - 0.08), c['bas'] + (c.get('sure') or 0) + 0.12] for c in vuruslar] or None
+        kel, py, hata = stt(a.video, a.stt_model, parcalar)
         if kel is None:
             yaz(f'\n[7] STT: KURULU DEGIL / CALISMADI ({hata}). Metin denetimi yalnizca sure/hece oranina dayaniyor.')
             kontrol('STT', 'UYARI', 'calismadi')
         else:
-            hyp_ham = ' '.join(k['w'] for k in kel)
-            yaz(f'\n[7] STT (faster-whisper {a.stt_model}, {py})')
-            sonuc['stt'] = {'model': a.stt_model, 'metin': hyp_ham}
+            yaz(f'\n[7] STT (faster-whisper {a.stt_model}, CPU; {"vurus vurus" if vuruslar else "tum dosya"}; {py})')
+            sonuc['stt'] = {'model': a.stt_model}
             if not vuruslar:
-                yaz('    Doku: ' + hyp_ham)
+                sonuc['stt']['metin'] = ' '.join(k['w'] for k in kel[0])
+                yaz('    Duyulan: ' + sonuc['stt']['metin'])
+                kontrol('STT metin', 'UYARI', 'karsilastirilacak metin yok (cizelge verilmedi); dokuyu elle oku')
             else:
-                ref, ref_vurus = [], []
-                for c in vuruslar:
-                    for w in normal(metin[c['id']]):
-                        ref.append(w); ref_vurus.append(c['id'])
-                hyp, hyp_t = [], []
-                for k in kel:
-                    for w in normal(k['w']):
-                        hyp.append(w); hyp_t.append(k['s'])
-                ops = hizala(ref, hyp)
-                vb = {c['id']: {'ref': [], 'hyp': [], 'sil': [], 'ekle': [], 'deg': []} for c in vuruslar}
-                son_v = vuruslar[0]['id']
-                for op, i, j in ops:
-                    v = ref_vurus[i] if i is not None else son_v
-                    son_v = v
-                    if i is not None:
-                        vb[v]['ref'].append(ref[i])
-                    if j is not None:
-                        vb[v]['hyp'].append(hyp[j])
-                    if op == 'sil':
-                        vb[v]['sil'].append(ref[i])
-                    elif op == 'ekle':
-                        vb[v]['ekle'].append(hyp[j])
-                    elif op == 'deg':
-                        vb[v]['deg'].append(f'{ref[i]}->{hyp[j]}')
-                top_h = sum(op != 'ok' for op, _, _ in ops)
-                wer = top_h / max(1, len(ref))
-                cer_top = lev(''.join(ref), ''.join(hyp)) / max(1, len(''.join(ref)))
-                yaz(f'    Genel: WER {wer:.2f}  CER {cer_top:.2f}  ({len(ref)} kelime)')
-                sorunlu, en_cer = [], 0
-                for c in vuruslar:
-                    d = vb[c['id']]
-                    r, h = ''.join(d['ref']), ''.join(d['hyp'])
+                vb, sorunlu, en_cer, T_ref, T_hata, T_kar, T_karh = {}, [], 0, 0, 0, 0, 0
+                for c, kk in zip(vuruslar, kel):
+                    ref = normal(metin[c['id']])
+                    hyp = [w for k in kk for w in normal(k['w'])]
+                    ops = hizala(ref, hyp)
+                    sil = [ref[i] for op, i, j in ops if op == 'sil']
+                    ekle = [hyp[j] for op, i, j in ops if op == 'ekle']
+                    deg = [f'{ref[i]}->{hyp[j]}' for op, i, j in ops if op == 'deg']
+                    r, h = ''.join(ref), ''.join(hyp)
                     cer = lev(r, h) / max(1, len(r))
-                    w = (len(d['sil']) + len(d['ekle']) + len(d['deg'])) / max(1, len(d['ref']))
-                    tekrar = [e for e in d['ekle'] if e in d['ref']]
+                    w = (len(sil) + len(ekle) + len(deg)) / max(1, len(ref))
+                    # tekrar: ayni kelime/ikili arka arkaya fazladan duyulmus
+                    tekrar = [hyp[i] for i in range(1, len(hyp)) if hyp[i] == hyp[i - 1] and hyp[i] in ekle]
+                    tekrar += [' '.join(hyp[i:i + 2]) for i in range(2, len(hyp) - 1) if hyp[i:i + 2] == hyp[i - 2:i]
+                               and ' '.join(hyp[i:i + 2]) not in ' '.join(ref)]
+                    T_ref += len(ref); T_hata += len(sil) + len(ekle) + len(deg); T_kar += len(r); T_karh += lev(r, h)
                     en_cer = max(en_cer, cer)
-                    d.update(cer=round(cer, 2), wer=round(w, 2), tekrar=tekrar)
-                    if cer > CER_UYARI or len(d['sil']) >= 2 or tekrar:
+                    vb[c['id']] = {'beklenen': ' '.join(ref), 'duyulan': ' '.join(hyp), 'cer': round(cer, 2), 'wer': round(w, 2),
+                                   'atlanan': sil, 'fazla': ekle, 'degisen': deg, 'tekrar': tekrar}
+                    if cer > CER_UYARI or len(sil) >= 2 or tekrar:
                         sorunlu.append(c['id'])
-                        yaz(f'    ! {c["id"]:>4} CER {cer:.2f} WER {w:.2f}  beklenen: "{" ".join(d["ref"])}"')
-                        yaz(f'           duyulan : "{" ".join(d["hyp"])}"'
-                            + (f'  atlanan: {d["sil"]}' if d['sil'] else '') + (f'  fazla: {d["ekle"]}' if d['ekle'] else '')
+                        yaz(f'    ! {c["id"]:>4} CER {cer:.2f} WER {w:.2f}  beklenen: "{" ".join(ref)}"')
+                        yaz(f'           duyulan : "{" ".join(hyp)}"'
+                            + (f'  atlanan: {sil}' if sil else '') + (f'  fazla: {ekle}' if ekle else '')
                             + (f'  TEKRAR?: {tekrar}' if tekrar else ''))
-                # cizelge disinda (kapanis vb.) duyulan soz
-                bitis = max(c['bas'] + (c.get('sure') or 0) for c in vuruslar) + 0.3
-                sonra = [kel_ for kel_ in kel if kel_['s'] > bitis]
-                if sonra:
-                    yaz('    Son vurustan sonra duyulan: ' + ' '.join(k['w'] for k in sonra) + ' (kuyruk/halusinasyon kontrol et)')
+                wer, cer_top = T_hata / max(1, T_ref), T_karh / max(1, T_kar)
+                yaz(f'    Genel: WER {wer:.2f}  CER {cer_top:.2f}  ({T_ref} kelime, {len(vuruslar)} vurus)')
                 if not sorunlu:
                     yaz('    Tum vuruslar esik icinde (CER <= %.2f, cift atlama/tekrar yok)' % CER_UYARI)
+                else:
+                    yaz('    Not: STT de yanilabilir; isaretli vuruslari dinleyerek dogrula. CER > %.2f ise yeniden uret.' % CER_KALDI)
                 sonuc['stt'].update(wer=round(wer, 3), cer=round(cer_top, 3), vurus=vb, sorunlu=sorunlu)
-                kontrol('STT metin', 'KALDI' if en_cer > CER_KALDI else ('UYARI' if sorunlu or sonra else 'OK'),
-                        f'genel CER {cer_top:.2f}; sorunlu {sorunlu}')
+                kontrol('STT metin', 'KALDI' if en_cer > CER_KALDI else ('UYARI' if sorunlu else 'OK'),
+                        f'genel CER {cer_top:.2f}; isaretli {sorunlu}')
 
     # ---- Ozet ----
     yaz('\n=== OZET')

@@ -1,6 +1,6 @@
 # İş 2 / Reels metinleri, Shorts başlıkları ve tek yayın takvimi
 
-Hazırlayan: Elif Şahin (instagram-icerik), metinlerde Kerem Aydın (metin-yazari) bakışıyla · Tarih: 6 Aralık 2026 · Durum: **TASLAK. Hiçbir şey paylaşılmayacak, yayımlanmayacak; her adım patron onayına bağlı. Hesaplar patronun, paylaşımı patron yapar.**
+Hazırlayan: Elif Şahin (instagram-icerik), metinlerde Kerem Aydın (metin-yazari) bakışıyla · Tarih: 6 Aralık 2026 · Durum: **TAKVİM TARİHLERİ ONAYLANDI (patron, 6 Aralık 2026); 5 bölümlük seri uygulanıyor. İçerikler hazırlanıyor, paylaşımı patron kendi hesaplarından yapar. Hiçbir şey paylaşılmayacak, yayımlanmayacak; her adım patron onayına bağlı. Hesaplar patronun, paylaşımı patron yapar.**
 
 Kaynaklar: `is2-shorts.md`, `shorts/bolum1-v2.json`, `bolum2-v2.json`, `bolum3-v2.json`, `shorts/cikti/bolum*-v2/zaman-cizelgesi.json` (sahne süreleri), `is2-instagram-metinleri.md`, `is2-instagram-kart-plani.md`, `instagram-kartlari/` (23 PNG: G1 7, G2 8, G3 8 kart), `pazarlama-baslangic-plani.md` (UTM), `is2-uzun-video.md`, `src/content/haberler/kasim-2026-enflasyon-ocak-zammi.md` (rakamlar).
 
@@ -374,7 +374,7 @@ Tamamı uzun videoda (ilgili video bağlantısında).
 
 ---
 
-## 4. Tek yayın takvimi taslağı
+## 4. Tek yayın takvimi (tarihler patron tarafından onaylandı, 6 Aralık 2026)
 
 **Tarihler öneridir; patron onaylar, paylaşımı patron yapar.** Saatler hesap istatistiğine değil genel alışkanlık varsayımına dayanıyor (iş çıkışı akşam, hafta sonu sabah); hesap istatistikleri açılınca güncellenmeli. Karusel tarihleri `is2-instagram-kart-plani.md` Bölüm 6'daki önerimle aynı tutuldu.
 
