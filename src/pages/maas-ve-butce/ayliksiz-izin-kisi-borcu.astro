@@ -59,7 +59,7 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
         <div class="row" id="e70Alan" hidden>
           <label>Emekliliğe esas ek gösterge <small>5434; boşsa ek gösterge kaleminden bulunur</small><input id="emekliEkGosterge" type="number" min="0" step="100" inputmode="numeric" placeholder="Ek göstergeyle aynı" /></label>
         </div>
-        <p class="muted small" id="e70Not" hidden>5434'te kesenek matrahına size ödenmeyen <strong>ek 70 tazminat aylığı</strong> eklenir: 9.500 × aylık katsayı × ek göstergenize göre oran (5434 mülga ek md. 70/b). %16 kişi keseneği, %20 kurum karşılığı ve %12 GSS bu matrah üzerinden hesaplanır. Matrahı kendiniz girerseniz ek 70 ayrıca eklenmez.</p>
+        <p class="muted small" id="e70Not" hidden>5434'te kesenek matrahına size ödenmeyen <strong>ek 70 tazminat aylığı</strong> eklenir: 9.500 × aylık katsayı × ek göstergenize göre oran (5434 mülga ek md. 70/b). %16 kişi keseneği, %20 kurum karşılığı ve %12 GSS bu matrah üzerinden hesaplanır. Matrahı kendiniz girerseniz ek 70 ayrıca eklenmez. <strong>Dikkat:</strong> emekliliğe esas ek göstergeniz ödemeye esas ek göstergenizden farklıysa (5434 ek md. 67) ek gösterge aylığı farkı ve kurum karşılığı bu araçta hesaplanmaz; kesenek matrahını bordrodan elle girin.</p>
         <div class="actions">
           <button type="button" id="ornekYukle">Hayali örneği yükle</button>
           <button type="button" id="temizle">Formu temizle</button>
@@ -268,6 +268,8 @@ const isaret = (n: number) => (n < 0 ? '−' + TL(-n) : TL(n));
     if (s.fazla === 0) uy.push('Fazla ödenen gün yok: izin, dönemin son gününden sonra başlıyor.');
     if (!s.matrah) uy.push('Matrah girilmediği için SGK / kesenek düzeltmesi hesaplanamadı.');
     if (g.mod === 'toplam' && !g.netToplam) uy.push('Aylık net ödenen tutarı girin.');
+    if (s.ek70 && s.ek70.farkli) uy.push(`Emekliliğe esas ek gösterge (${s.ek70.ekGosterge.toLocaleString('tr-TR')}) ödemeye esas ek göstergeden (${s.ek70.odemeEkGosterge.toLocaleString('tr-TR')}) farklı. Bu araç ek gösterge aylığı farkını ve ek 67 kurum karşılığı kesintisini hesaplamaz; doğru sonuç için kesenek matrahını bordrodan (KBS "Emekliliğe Esas" tutarı) elle girin.`);
+    if (g.statu === '5434' && g.mod === 'toplam' && !g.matrah) uy.push('5434: net toplam modunda ek 70 unsuru otomatik eklenmez; kesenek matrahını bordrodan girin.');
     $('uyari').hidden = !uy.length; $('uyari').textContent = uy.join(' ');
 
     // Kişi borcu tablosu

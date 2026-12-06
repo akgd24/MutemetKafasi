@@ -134,7 +134,7 @@ def girdi_blogu(ws, r, g, sayfa=''):
         ('gv', 'O ayın bordrosunda kesilen gelir vergisi', g['gelirVergisi'] if g else None),
         ('dv', 'O ayın bordrosunda kesilen damga vergisi', g['damgaVergisi'] if g else None),
         ('eeg', 'Yalnız 5434: emekliliğe esas ek gösterge (boşsa ek gösterge kaleminden bulunur)', (g.get('emekliEkGosterge') or None) if g else None),
-        ('akat', f"Yalnız 5434: izin ayının aylık katsayısı (ek 70 için; {P['donem']}: {str(P['aylik']).replace('.', ',')})", P['aylik']),
+        ('akat', f"Yalnız 5434: izin ayının aylık katsayısı (ek 70 için; {P['donem']}: {str(P['aylik']).replace('.', ',')}). DİKKAT: izin başka bir döneme (ör. Ocak–Haziran) düşüyorsa o dönemin katsayısını yazın", P['aylik']),
     ):
         ws.cell(r, 2, ad)
         girdi(ws.cell(r, 3, val or None), '0.000000' if key == 'akat' else ('0' if key == 'eeg' else TL))
@@ -205,6 +205,8 @@ def hesap_blogu(ws, r, g, p):
     oran = '0.55'
     for alt, o in sorted(((a, o) for a, o in P['EK70_ORAN'] if a > 0)):
         oran = f'IF({EG}>={alt},{o},{oran})'
+    UY = satir('5434: ek gösterge uyarısı', f'=IF(AND(NOT({S}),N({g["eeg"]})>0,N({g["akat"]})>0,N({g["eeg"]})<>ROUND(N({g["ekg"]})/{g["akat"]},0)),"UYARI: emekliliğe esas ek gösterge ödemeye esas olandan farklı. Ek gösterge aylığı farkı ve ek 67 kurum karşılığı hesaplanmaz; kesenek matrahını bordrodan elle girin.","")', '@', aciklama='5434 ek md. 67 durumu')
+    ws[UY.replace('$', '')].font = Font(bold=True, color='C00000')
     E70O = satir('5434: ek 70 oranı', f'={oran}', YUZDE, aciklama='5434 mülga ek md. 70/b, ek gösterge grubuna göre')
     E70 = satir('5434: ek 70 tazminat aylığı (ödenmez, yalnız matraha girer)', f'=IF(AND(NOT({S}),N({g["mat"]})=0,SUMPRODUCT(--({g["KES"]}="Evet"),{g["K"]})>0),ROUND(9500*N({g["akat"]})*{E70O},2),0)', key='e70', aciklama='9.500 × aylık katsayı × oran')
     M = satir('Matrah (PEK / kesenek)', f'=IF(N({g["mat"]})>0,ROUND({g["mat"]},2),IF({S},ROUND(SUMPRODUCT(--({g["PEK"]}="Evet"),{g["K"]}),2),ROUND(SUMPRODUCT(--({g["KES"]}="Evet"),{g["K"]})+{E70},2)))', key='m', aciklama='Girildiyse o; yoksa işaretli kalemlerin toplamı (5434: + ek 70)')

@@ -204,7 +204,11 @@ export function ek70Bilgi(g: Pick<Girdi, 'izinTarihi' | 'kalemler' | 'emekliEkGo
   const girilen = Number.isFinite(g.emekliEkGosterge) && (g.emekliEkGosterge as number) > 0 ? (g.emekliEkGosterge as number) : 0;
   const ekGosterge = girilen || Math.round(ekgTutar / d.aylik);
   const k = ek70Katki(ekGosterge, d);
-  return { ekGosterge, kaynak: girilen ? 'girdi' as const : 'kalem' as const, aylik: d.aylik, donem: d.ad, oran: k.oran, tutar: k.tutar, formul: k.formul };
+  // Ödemeye esas ek gösterge (kalemden). Emekliliğe esas olandan farklıysa bu araç ek gösterge aylığı farkını
+  // ve 5434 ek 67 kurum karşılığını hesaplamaz; kesenek matrahı bordrodan elle girilmelidir.
+  const odemeEkGosterge = Math.round(ekgTutar / d.aylik);
+  const farkli = girilen > 0 && girilen !== odemeEkGosterge;
+  return { ekGosterge, odemeEkGosterge, farkli, kaynak: girilen ? 'girdi' as const : 'kalem' as const, aylik: d.aylik, donem: d.ad, oran: k.oran, tutar: k.tutar, formul: k.formul };
 }
 
 /** Mutemedin adım adım işlem listesi. */
