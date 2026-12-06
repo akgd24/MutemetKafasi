@@ -75,6 +75,9 @@ export type Girdi = {
   es: boolean;            // çalışmayan eş
   c06: number; c6: number; // 0-6 yaş ve 6 yaş üstü çocuk
   statu: '5510' | '5434';
+  /** Yalnız 5434: emekliliğe esas ek gösterge (KBS "Emekliliğe Esas Ek Gösterge"; 5434 mülga ek 67).
+   *  Boş veya 0 ise ekGosterge kullanılır. */
+  emekliEkGosterge?: number;
   sendika: number;        // sendika aidatı (TL)
   ay: number;             // 0-11
 };
@@ -85,6 +88,36 @@ export const ORNEK: Girdi = {
 };
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
+
+// 5434 iştirakçileri: kesenek/karşılık matrahına eklenen "tazminat aylığı". Memura ödenmez; brüte, vergiye, damgaya girmez.
+// Dayanak: 5434 s. K. mülga ek md. 70/(b); bent metni 7417 s. K. md. 2 (RG 05.07.2022/31887), yürürlük 15.01.2023
+//   (7417 md. 65/1-a). 5510 geç. md. 4 gereği uygulanır. Ek 70'in ikinci fıkrası AYM E.2022/110, K.2023/115 ile
+//   iptal (RG 19.09.2023/32314); oran tablosu yürürlükte. Kontrol: mevzuat.gov.tr 5434 metni, 18.08.2026 sürümü.
+// Oranlar 2015/8057 BKK ile 15'er puan artırılmış hâlidir; 7417 yalnız grup sınırlarını değiştirdi.
+// Araştırma: sanal-ofis/isler/2026-12-hafta-2/is3-5434-kesenek-unsuru.md (Can Öztürk, 2. tur, 06.12.2026).
+// [ek gösterge alt sınırı (dahil), oran], azalan sırada.
+export const EK70_ORAN: [number, number][] = [
+  [8400, 2.55], [7800, 2.15], [7000, 1.95], [5400, 1.65], [3600, 1.45], [2800, 0.85], [0, 0.55],
+];
+
+/** 5434 kurum karşılığı oranı (%20). Yalnız mülga ek 67 farkının kişiden kesilen karşılık kısmında kullanılır.
+ *  Kaynak: SGK Kesenek Bilgi Sistemi Kullanma Kılavuzu (2008) ve SGK 2023/1 Genelgesi (%16 kişi / %20 kurum). */
+export const KURUM_KARSILIGI_5434 = 0.20;
+
+/** Ek 70/b'deki "en yüksek Devlet memuru aylığı (ek gösterge dahil) brüt tutarı" = (1500 + 8000) × aylık katsayı.
+ *  Taban ve kıdem aylığı dahil DEĞİLDİR (SGK 2023/1 Genelgesi örnekleri). ÖHT/ek ödeme hesabında kullanmayın. */
+export const enYuksekMemurAyligiEk70 = (d: Pick<Donem, 'aylik'>) => 9500 * d.aylik;
+
+/** Ek göstergeye bağlı kesenek katkı unsuru (5434 mülga ek 70/b). */
+export function ek70Katki(ekGosterge: number, d: Pick<Donem, 'aylik'>): { oran: number; tutar: number; formul: string } {
+  const eg = Number.isFinite(ekGosterge) ? Math.max(0, ekGosterge) : 0;
+  const oran = EK70_ORAN.find(([alt]) => eg >= alt)![1];
+  return { oran, tutar: r2(enYuksekMemurAyligiEk70(d) * oran), formul: `9.500 × ${d.aylik} × %${Math.round(oran * 100)}` };
+}
+
+/** 5434 kesenek hesabındaki ek gösterge: emekliEkGosterge > 0 ise o, değilse ekGosterge. */
+export const emekliEkGostergesi = (g: Girdi): number =>
+  Number.isFinite(g.emekliEkGosterge) && (g.emekliEkGosterge as number) > 0 ? (g.emekliEkGosterge as number) : g.ekGosterge;
 
 export function donemOf(ay: number, yil = VERGI.yil): Donem {
   const d = `${yil}-${String(ay + 1).padStart(2, '0')}-15`;
@@ -124,6 +157,9 @@ export function kalemler(g: Girdi, d: Donem): Kalem[] {
 
 export type AySonuc = {
   ay: number; donem: Donem; kalemler: Kalem[]; brut: number;
+  pek: number;            // prime/keseneğe esas kazanç
+  ek70: number;           // 5434: matraha eklenen tazminat aylığı (ödenmez); 5510'da 0
+  ek67: number;           // 5434: yüksek emekli ek göstergesi farkının kişiden kesilen kurum karşılığı; diğerlerinde 0
   emeklilik: number; gss: number; sendika: number; matrah: number; kumMatrah: number;
   gv: number; dv: number; kesinti: number; net: number; dilim: number;
 };
@@ -146,10 +182,22 @@ export function yillik(g: Girdi): AySonuc[] {
     //   ÖHT'nin 5510 PEK'ine girdiği patron tarafından teyit edildi (6 Aralık 2026). Makam/temsil/görev
     //   tazminatı için girdi alanı yok; bu tazminatları alanlar hesaplayıcının kapsamı dışında.
     //   Oranlar: emeklilik %9 kişi + %12 devlet (Ocak 2026'dan beri; KURUM_PAYI), GSS %5 kişi + %7,5 devlet (burada yalnızca kişi payı kesilir).
-    // 5434: gösterge, ek gösterge, taban ve kıdem aylığı; yan ödeme ve özel hizmet tazminatı girmez
-    //   (5434'te ek 70 tazminat aylığı unsuru esas alınır; bu unsur araştırılıyor, kodda değişiklik yok).
-    //   Eksik: ek göstergeye bağlı kesenek katkı unsuru (en yüksek devlet memuru aylığı × ek gösterge oranı) henüz eklenmedi.
-    const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + (g.statu === '5510' ? t('oht') : 0);
+    // 5434: gösterge, emekliliğe esas ek gösterge, taban ve kıdem aylığı + ek 70/b tazminat aylığı;
+    //   yan ödeme, ÖHT ve ek ödeme girmez (SGK Kesenek Bilgi Sistemi kılavuzu; SGK 2023/1 Genelgesi).
+    let pek: number, ek70 = 0, ek67 = 0;
+    if (g.statu === '5434') {
+      const eeg = emekliEkGostergesi(g);
+      ek70 = ek70Katki(eeg, d).tutar;
+      pek = r2(t('aylik') + r2(eeg * d.aylik) + t('taban') + t('kidem') + ek70);
+      if (eeg > g.ekGosterge) {
+        // Mülga ek 67: ek gösterge farkından doğan kesenek ve karşılığın tamamı kişiden kesilir.
+        // Kesenek (%16) zaten pek üzerinden alınıyor; burada farkın karşılık (%20) kısmı eklenir.
+        const pekOdeme = r2(t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + ek70Katki(g.ekGosterge, d).tutar);
+        ek67 = r2((pek - pekOdeme) * KURUM_KARSILIGI_5434);
+      }
+    } else {
+      pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + t('oht');
+    }
     const emeklilik = r2(pek * p.emeklilik);
     const gss = r2(pek * p.gss);
     const vergiye = brut - t('aile') - t('ekodeme');
@@ -158,15 +206,16 @@ export function yillik(g: Girdi): AySonuc[] {
     const ist = vergi(asgMatrah * (ay + 1)) - vergi(asgMatrah * ay);
     const gv = Math.max(0, r2(vergi(kum) - vergi(onceki) - ist));
     const dv = Math.max(0, r2((brut - t('aile')) * VERGI.damga - dvIst));
-    const kesinti = r2(emeklilik + gss + gv + dv + g.sendika);
+    // ek67 gelir vergisi matrahından düşülmez: GVK md. 63 kapsamında olup olmadığı teyit edilmedi (ihtiyatlı).
+    const kesinti = r2(emeklilik + ek67 + gss + gv + dv + g.sendika);
     let dilim = 0.15; for (const [lim, o] of VERGI.dilim) if (kum <= lim) { dilim = o; break; }
-    out.push({ ay, donem: d, kalemler: ks, brut, emeklilik, gss, sendika: g.sendika, matrah, kumMatrah: kum, gv, dv, kesinti, net: r2(brut - kesinti), dilim });
+    out.push({ ay, donem: d, kalemler: ks, brut, pek, ek70, ek67, emeklilik, gss, sendika: g.sendika, matrah, kumMatrah: kum, gv, dv, kesinti, net: r2(brut - kesinti), dilim });
   }
   return out;
 }
 
 /** URL parametreleri ↔ girdi (hesap sonucunu bağlantıyla paylaşmak için). */
-const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'ay'];
+const KEYS: (keyof Girdi)[] = ['gosterge', 'ekGosterge', 'emekliEkGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'diger', 'es', 'c06', 'c6', 'statu', 'sendika', 'ay'];
 export function toQuery(g: Girdi) {
   const q = new URLSearchParams();
   for (const k of KEYS) { const v = g[k]; if (v !== ORNEK[k] || k === 'gosterge' || k === 'ay') q.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); }

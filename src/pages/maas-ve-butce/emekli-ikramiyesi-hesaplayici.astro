@@ -38,6 +38,7 @@ const ekGostergeler = [0, 1100, 1300, 1500, 1600, 2000, 2200, 2800, 3000, 3600, 
           <div><dt>Ek gösterge aylığı<small id="f2"></small></dt><dd id="o2"></dd></div>
           <div><dt>Taban aylık<small id="f3"></small></dt><dd id="o3"></dd></div>
           <div><dt>Kıdem aylığı<small id="f4"></small></dt><dd id="o4"></dd></div>
+          <div><dt>Tazminat yansıtma tutarı (ek 70)<small id="f5"></small></dt><dd id="o5"></dd></div>
           <div class="sum"><dt>Bir yıl için</dt><dd id="oYil"></dd></div>
           <div><dt>İkramiyeye esas yıl<small id="fYil"></small></dt><dd id="oSure"></dd></div>
           <div class="big"><dt>Toplam emekli ikramiyesi</dt><dd id="oTop"></dd></div>
@@ -52,56 +53,56 @@ const ekGostergeler = [0, 1100, 1300, 1500, 1600, 2000, 2200, 2800, 3000, 3600, 
 
     <section class="panel" aria-labelledby="h-ek">
       <h2 id="h-ek">Ek gösterge ne kadar fark ettiriyor?</h2>
-      <p class="muted small">Aynı derece-kademe ve hizmet yılıyla, farklı ek göstergelerde toplam ikramiye:</p>
-      <div class="table-wrap"><table><thead><tr><th>Ek gösterge</th><th>Bir yıl için</th><th>Toplam</th><th>Fark</th></tr></thead><tbody id="ekTablo"></tbody></table></div>
+      <p class="muted small">Aynı derece-kademe ve hizmet yılıyla, farklı ek göstergelerde toplam ikramiye. Satırlar, ek 70 oran gruplarının alt sınırlarıdır (7417 sayılı Kanunla 15.01.2023'ten itibaren geçerli sınırlar); ek gösterge bir grubun içinde arttıkça yalnız ek gösterge aylığı artar, grup sınırını geçince tazminat yansıtma oranı da yükselir.</p>
+      <div class="table-wrap"><table><thead><tr><th>Ek gösterge</th><th>Ek 70 oranı</th><th>Bir yıl için</th><th>Toplam</th><th>Fark</th></tr></thead><tbody id="ekTablo"></tbody></table></div>
     </section>
 
     <section class="panel how" aria-labelledby="h-n">
       <h2 id="h-n">Nasıl hesaplanıyor?</h2>
       <ol>
-        <li><strong>Bir aylık tutar:</strong> (gösterge + ek gösterge) × aylık katsayı + 1.000 × taban aylık katsayısı + kıdem aylığı (hizmet yılı × 20, en çok 500 gösterge × aylık katsayı).</li>
+        <li><strong>Bir aylık tutar:</strong> (gösterge + ek gösterge) × aylık katsayı + 1.000 × taban aylık katsayısı + kıdem aylığı (hizmet yılı × 20, en çok 500 gösterge × aylık katsayı) + tazminat yansıtma tutarı.</li>
+        <li><strong>Tazminat yansıtma tutarı (5434 mülga ek md. 70):</strong> en yüksek devlet memuru aylığı (9.500 × aylık katsayı) × ek göstergenize göre oran. Oranlar: 8.400 ve üstü %255 · 7.800–8.399 %215 · 7.000–7.799 %195 · 5.400–6.999 %165 · 3.600–5.399 %145 · 2.800–3.599 %85 · diğerleri (0 dahil) %55. Bu kalem çalışırken memura ödenmez, ama ikramiyeye esas tutara girer; Çalışma ve Sosyal Güvenlik Bakanlığının resmî kıdem tazminatı tavanı hesabı da bu beş kalemle yapılır.</li>
         <li><strong>Toplam:</strong> bir aylık tutar × ikramiyeye esas hizmet yılı (en çok 30).</li>
         <li>Yan ödeme, ek ödeme, özel hizmet tazminatı ve aile yardımı ikramiye hesabına <strong>girmez</strong>. Makam, görev ve temsil tazminatı alan kadrolarda ikramiye daha yüksek çıkar; bu araç onları hesaba katmaz.</li>
       </ol>
-      <p class="muted small">Sonuç yaklaşıktır ve bilgi amaçlıdır. Kesin tutarı SGK emeklilik onayı sonrasında hesaplar. Ayrıntılı anlatım: <a href="/blog/emekli-ikramiyesi-hesaplama">Emekli ikramiyesi nasıl hesaplanır?</a> · <a href="/blog/emeklilige-ayrilirken">Emekliliğe ayrılırken</a> · <a href="/blog/5434-mu-5510-mu">5434 mü, 5510 mu?</a></p>
+      <p class="muted small">Sonuç yaklaşıktır ve bilgi amaçlıdır. Oran grubu emekliliğe esas ek göstergenize göre belirlenir; 375 sayılı KHK ek madde 10 kapsamında ücret ve tazminat alanlar ile eski ek 70 oranlarının uygulanmaya devam ettiği geçiş grubunda (7417 sayılı Kanun md. 23) sonuç farklı olabilir. Kesin tutarı SGK emeklilik onayı sonrasında hesaplar. Ayrıntılı anlatım: <a href="/blog/emekli-ikramiyesi-hesaplama">Emekli ikramiyesi nasıl hesaplanır?</a> · <a href="/blog/emeklilige-ayrilirken">Emekliliğe ayrılırken</a> · <a href="/blog/5434-mu-5510-mu">5434 mü, 5510 mu?</a></p>
     </section>
   </div>
 </Base>
 
 <script>
   import { GOSTERGE, GUNCEL } from '../../data/memur';
+  import { ikramiyeYil, ikramiyeSure, KARSILASTIRMA_EK_GOSTERGE } from '../../data/ikramiye';
   const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
   const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
   const n = (id: string) => Math.max(0, parseFloat($(id).value.replace(',', '.')) || 0);
   const r2 = (x: number) => Math.round(x * 100) / 100;
 
-  function yillik(g: number, eg: number, yil: number, k: number) {
-    const a = GUNCEL.aylik * k, t = GUNCEL.taban * k;
-    const p = { gost: r2(g * a), ek: r2(eg * a), taban: r2(1000 * t), kidem: r2(Math.min(yil, 25) * 20 * a), a, t };
-    return { ...p, toplam: r2(p.gost + p.ek + p.taban + p.kidem) };
-  }
+  // Hesap motoru src/data/ikramiye.ts'te (kaynaklar orada); bu sayfa yalnız gösterir.
+  const yillik = (g: number, eg: number, yil: number, k: number) => ikramiyeYil(g, eg, yil, GUNCEL, k);
 
   function hesapla() {
     const g = n('gosterge'), eg = n('ekGosterge'), yil = Math.floor(n('yil')), zam = n('zam');
     const k = 1 + zam / 100;
     const y = yillik(g, eg, yil, k);
-    const sure = Math.min(yil, 30);
+    const sure = ikramiyeSure(yil);
     const kat = (x: number) => x.toLocaleString('tr-TR', { maximumFractionDigits: 6 });
     $('f1').textContent = `${g.toLocaleString('tr-TR')} × ${kat(y.a)}`;
     $('f2').textContent = `${eg.toLocaleString('tr-TR')} × ${kat(y.a)}`;
     $('f3').textContent = `1.000 × ${kat(y.t)}`;
     $('f4').textContent = `${Math.min(yil, 25)} yıl × 20 × ${kat(y.a)}`;
-    $('o1').textContent = TL(y.gost); $('o2').textContent = TL(y.ek); $('o3').textContent = TL(y.taban); $('o4').textContent = TL(y.kidem);
+    $('f5').textContent = `9.500 × ${kat(y.a)} × %${Math.round(y.ek70Oran * 100)} (ödenmez, ikramiyeye esas)`;
+    $('o1').textContent = TL(y.gost); $('o2').textContent = TL(y.ek); $('o3').textContent = TL(y.taban); $('o4').textContent = TL(y.kidem); $('o5').textContent = TL(y.ek70);
     $('oYil').textContent = TL(y.toplam);
     $('fYil').textContent = zam ? `katsayılar %${zam.toLocaleString('tr-TR')} artırılarak` : GUNCEL.ad + ' katsayılarıyla';
     $('oSure').textContent = `${sure} yıl`;
     $('oTop').textContent = TL(r2(y.toplam * sure));
     $('uyari30').hidden = yil <= 30;
     const base = r2(y.toplam * sure);
-    $('ekTablo').innerHTML = [0, 2200, 3000, 3600, 4800, 6400].map((e) => {
-      const t = yillik(g, e, yil, k).toplam;
+    $('ekTablo').innerHTML = KARSILASTIRMA_EK_GOSTERGE.map((e) => {
+      const ye = yillik(g, e, yil, k), t = ye.toplam;
       const top = r2(t * sure);
-      return `<tr class="${e === eg ? 'cur' : ''}"><td>${e.toLocaleString('tr-TR')}</td><td>${TL(t)}</td><td>${TL(top)}</td><td>${top === base ? '–' : (top > base ? '+' : '−') + TL(Math.abs(top - base))}</td></tr>`;
+      return `<tr class="${e === eg ? 'cur' : ''}"><td>${e.toLocaleString('tr-TR')}</td><td>%${Math.round(ye.ek70Oran * 100)}</td><td>${TL(t)}</td><td>${TL(top)}</td><td>${top === base ? '–' : (top > base ? '+' : '−') + TL(Math.abs(top - base))}</td></tr>`;
     }).join('');
     const q = new URLSearchParams({ gosterge: String(g), ekGosterge: String(eg), yil: String(yil) });
     if (zam) q.set('zam', String(zam));
