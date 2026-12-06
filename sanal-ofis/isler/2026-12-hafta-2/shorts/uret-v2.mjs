@@ -420,7 +420,7 @@ window.denetle = () => {
 // Rakam denetimi için: ekrandaki (altyazı dahil) tüm metin; hiçbir karede değişmemeli
 const METIN_SECICI = '.sahne, #damga, .seri, #alt';
 window.imza = () => { let s = ''; document.querySelectorAll(METIN_SECICI).forEach((e) => { s += e.textContent + '|'; }); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
-window.rakamlar = () => { const r = new Set(); document.querySelectorAll(METIN_SECICI).forEach((e) => { (e.textContent.match(/\d+(?:,\d+)?/g) || []).forEach((x) => r.add(x)); }); return [...r]; };
+window.rakamlar = () => { const r = new Set(); document.querySelectorAll(METIN_SECICI).forEach((e) => { (e.textContent.match(/\\d+(?:,\\d+)?/g) || []).forEach((x) => r.add(x)); }); return [...r]; };
 // Orta bant (y 620–1060) doluluğu: görünür (etkin opaklık > .3) bir öğe bu banda değiyor mu?
 window.ortaDolu = () => {
   const opak = (e) => { let o = 1; for (let x = e; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; } return o; };
