@@ -2,7 +2,7 @@
 title: "Ek Ödeme Nedir? 666 Sayılı KHK'nın Maaşınızdaki İzi"
 description: "Memur bordrolarındaki 'ek ödeme' kalemi nereden geliyor? 666 sayılı KHK, oranların belirlenmesi, kesinti hâlleri ve sık sorulan sorular."
 date: 2026-12-01T15:20:00Z
-updated: 2026-12-05
+updated: 2026-12-06
 tags: ["Maaş", "Ek Ödemeler", "Mevzuat"]
 category: "Maaş ve Bütçe"
 ---
@@ -68,9 +68,9 @@ Görevden uzaklaştırma süresince ek ödeme genellikle ödenmez.
 ## Ek ödeme emekli aylığına yansır mı?
 
 - **5434'e tabi** memurlarda: Ek ödeme, emekli aylığı hesabında genellikle doğrudan dikkate alınmaz.
-- **5510'a tabi** memurlarda: Prime esas kazanca dahil olduğu ölçüde, emekli aylığı hesabına yansıyabilir.
+- **5510'a tabi** memurlarda: Ek ödeme prime esas kazanca girmediği için (5510 md. 80/(a)) emekli aylığı hesabına da yansımaz. Emekli aylığına yansıyan, prim kesilen kalemlerdir: gösterge, ek gösterge, taban, kıdem aylığı, makam/temsil/görev tazminatı ve özel hizmet tazminatı.
 
-Bu fark, iki sistem arasındaki önemli farklardan biridir. Bakınız: [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu)
+Ek ödeme iki sistemde de prime ya da keseneğe esas alınmaz; farklılaşan, prime ya da keseneğe giren diğer kalemlerdir (örneğin özel hizmet tazminatı 5510'da prime esas kazanca girer, 5434'te keseneğe girmez). Bakınız: [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu)
 
 ## Sık sorulan sorular
 

@@ -4,6 +4,7 @@ description: "Bordronuzdaki onlarca kalem ne anlama geliyor? Brütten nete giden
 date: 2026-12-01T22:10:00Z
 tags: ["Maaş", "Bordro", "Rehber"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 Her ay maaşınız yattığında telefonunuza bir bildirim düşer ve çoğumuz sadece en alttaki rakama bakarız: **net ödenen.** Peki o rakamın üstündeki onlarca satır ne anlatıyor? Dört yıldır her ay yüzlerce bordro hazırlayan biri olarak şunu rahatlıkla söyleyebilirim: Bordrosunu okuyabilen bir çalışan, hem hatayı ilk fark eden kişi olur hem de "maaşım neden değişti?" sorusunun cevabını kendisi bulur.
@@ -47,7 +48,9 @@ Unvanınıza ve derecenize göre belirlenen ek gösterge, aylık katsayı ile ç
 
 ### Yan ödeme ve özel hizmet tazminatı
 
-Unvanınıza göre belirlenen puanların **yan ödeme katsayısı** ile çarpılmasıyla hesaplanır. Görevin niteliğine göre değişir.
+**Yan ödeme**, unvanınıza göre belirlenen puanların **yan ödeme katsayısı** ile çarpılmasıyla hesaplanır. Görevin niteliğine göre değişir ve prime esas kazanca girmez.
+
+**Özel hizmet tazminatı** ise unvana göre belirlenen oranın en yüksek devlet memuru aylığına uygulanmasıyla bulunur. 5510'a tabi memurlarda prime esas kazanca girer, 5434'e tabi olanlarda keseneğe girmez. Ayrıntı: [Tazminatlar rehberi](/blog/tazminatlar-rehberi).
 
 ### Ek ödeme
 

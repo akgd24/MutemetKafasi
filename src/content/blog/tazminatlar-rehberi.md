@@ -4,6 +4,7 @@ description: "Memur bordrosundaki tazminat kalemleri ne anlama gelir? Makam, gö
 date: 2026-12-01T15:10:00Z
 tags: ["Maaş", "Tazminat", "Rehber"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 Bordronuzda "tazminat" kelimesiyle biten birkaç kalem görebilirsiniz: **makam tazminatı, görev tazminatı, temsil tazminatı, özel hizmet tazminatı...** Adları birbirine benzese de her birinin dayanağı, kimlere ödendiği ve maaş üzerindeki etkisi farklıdır.
@@ -25,6 +26,11 @@ Kanuna ekli cetvellerde her unvan için belirlenen **oranın**, **en yüksek Dev
 ### Kimlere ödenir?
 
 Kanunda sayılan hizmet sınıflarında (genel idare, teknik, sağlık, eğitim-öğretim, avukatlık, din hizmetleri, emniyet vb.) ve unvanlarda görev yapan memurlara.
+
+### Prim ve emekliliğe etkisi
+
+- **5510'a tabi** memurlarda özel hizmet tazminatı **prime esas kazanca girer** (5510 md. 80/(a)). Emeklilik primi (%9 kişi + %11 devlet) ve GSS primi (%5 kişi + %7,5 devlet) bu tazminat üzerinden de hesaplanır; dolayısıyla ileride bağlanacak emekli aylığını etkiler.
+- **5434'e tabi** memurlarda özel hizmet tazminatı **keseneğe girmez.**
 
 ## 2. Makam tazminatı
 
@@ -75,7 +81,7 @@ Bordrolarda karşılaşabileceğiniz diğer tazminatlar:
 
 ## Tazminatlar vergiye tabi mi?
 
-Evet. Tazminatlar ücret niteliğinde olduğu için **gelir vergisi** ve **damga vergisi** kesilir. SGK primi açısından durumu, tabi olunan sisteme ve prime esas kazanç tanımına göre değişir.
+Evet. Tazminatlar ücret niteliğinde olduğu için **gelir vergisi** ve **damga vergisi** kesilir. SGK primi açısından durumu tabi olunan sisteme göre değişir: 5510'a tabi memurlarda **makam, temsil, görev ve özel hizmet tazminatı** prime esas kazanca girer (5510 md. 80/(a)). 5434'e tabi memurlarda özel hizmet tazminatı keseneğe girmez; makam, temsil ve görev tazminatı yerine 5434 ek 70. madde kapsamındaki tazminat aylığı unsuru esas alınır. Ayrıntı: [SGK primleri](/blog/sgk-primleri-memur).
 
 ## Vekâleten görevde tazminat
 
@@ -85,7 +91,7 @@ Vekâleten bir göreve atanan memur, kanunda belirtilen şartlarla vekâlet etti
 
 | Tazminat | Kimlere | Emekliliğe yansıma |
 |----------|---------|--------------------|
-| Özel hizmet | Hizmet sınıfına göre çok sayıda memura | Sınırlı (sisteme göre) |
+| Özel hizmet | Hizmet sınıfına göre çok sayıda memura | 5510'da prime esas kazanca girer; 5434'te keseneğe girmez |
 | Makam | Belirli üst düzey kadrolara | Şartlarla yansır |
 | Görev | Belirli yönetici kadrolarına | Şartlara bağlı |
 | Temsil | Temsil yetkili üst kadrolara | Şartlara bağlı |

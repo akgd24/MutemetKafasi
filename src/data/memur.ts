@@ -125,8 +125,13 @@ export function yillik(g: Girdi): AySonuc[] {
     const t = (key: string) => ks.find((x) => x.key === key)?.tutar ?? 0;
     const brut = r2(ks.reduce((s, x) => s + x.tutar, 0));
     // Prime/keseneğe esas kazanç.
-    // 5510 (4/1-c): 5510 md. 80'de sayılan kalemler; yan ödeme ve 666 KHK ek ödemesi girmez.
-    // 5434: gösterge, ek gösterge, taban ve kıdem aylığı; yan ödeme ve özel hizmet tazminatı girmez.
+    // 5510 (4/1-c), md. 80/(a): gösterge, ek gösterge, taban, kıdem aylığı, makam/temsil/görev tazminatı
+    //   ve özel hizmet tazminatı dahil; yan ödeme, 666 KHK ek ödemesi, aile ve çocuk yardımı hariç.
+    //   ÖHT'nin 5510 PEK'ine girdiği patron tarafından teyit edildi (6 Aralık 2026). Makam/temsil/görev
+    //   tazminatı için girdi alanı yok; bu tazminatları alanlar hesaplayıcının kapsamı dışında.
+    //   Oranlar: emeklilik %9 kişi + %11 devlet, GSS %5 kişi + %7,5 devlet (burada yalnızca kişi payı kesilir).
+    // 5434: gösterge, ek gösterge, taban ve kıdem aylığı; yan ödeme ve özel hizmet tazminatı girmez
+    //   (5434'te ek 70 tazminat aylığı unsuru esas alınır; bu unsur araştırılıyor, kodda değişiklik yok).
     //   Eksik: ek göstergeye bağlı kesenek katkı unsuru (en yüksek devlet memuru aylığı × ek gösterge oranı) henüz eklenmedi.
     const pek = t('aylik') + t('ekgosterge') + t('taban') + t('kidem') + (g.statu === '5510' ? t('oht') : 0);
     const emeklilik = r2(pek * p.emeklilik);

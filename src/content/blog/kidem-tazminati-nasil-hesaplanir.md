@@ -4,6 +4,7 @@ description: "Kimler kıdem tazminatı alır, giydirilmiş ücret nedir, tavan n
 date: 2026-12-01
 tags: ["Kıdem Tazminatı", "İş Hukuku", "Bordro"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 Kıdem tazminatı, bir işyerinde uzun süre çalışan işçinin iş sözleşmesi belirli nedenlerle sona erdiğinde aldığı toplu ödemedir. Hesabı basit görünür: **her tam yıl için 30 günlük ücret**. Ama "hangi ücret", "tavan ne", "hangi durumda hak kazanılır" sorularının cevabı sonucu çok değiştirir.
@@ -98,6 +99,22 @@ Dikkat edilmesi gereken iki durum:
 | **Net kıdem tazminatı** | **660.598,47 TL** |
 
 Aynı kişi Temmuz'da ayrılsaydı, tavan 73.729,87 TL'ye çıktığı için tazminatı belirgin biçimde artardı. Yüksek ücretlilerin ayrılış tarihini Temmuz sonrasına ertelemesinin sebebi budur.
+
+## Örnek 3: Yemek ve yol yardımıyla giydirilmiş ücret
+
+- Kıdem: **5 yıl 6 ay** (5,5 yıl); ayrılış 1 Temmuz – 31 Aralık 2026 arasında (örneğin giriş 15 Ocak 2021, çıkış 15 Temmuz 2026)
+- Çıplak brüt ücret 40.000 TL + düzenli yemek yardımı 3.000 TL + düzenli yol yardımı 2.000 TL → giydirilmiş ücret **45.000 TL**
+- Tavan 73.729,87 TL; giydirilmiş ücret altında kaldığı için esas ücret **45.000 TL**
+
+| Kalem | Tutar |
+|---|---|
+| 5 yıl × 45.000 | 225.000,00 TL |
+| 6 ay × 45.000 ÷ 12 | 22.500,00 TL |
+| **Brüt kıdem tazminatı** | **247.500,00 TL** |
+| Damga vergisi (247.500 × 0,00759 = 1.878,525) | −1.878,53 TL |
+| **Net kıdem tazminatı** | **245.621,47 TL** |
+
+Gelir vergisi ve SGK primi kesilmez; yalnızca damga vergisi düşülür. Giydirilmiş ücret tavanı aşsaydı, örneğin 80.000 TL olsaydı, her yıl için 80.000 TL yerine en fazla tavan olan 73.729,87 TL esas alınırdı. Aynı 5 yıl 6 ay için brüt tazminat bu durumda 405.514,29 TL olurdu.
 
 ## Sık sorulan sorular
 

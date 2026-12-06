@@ -2,7 +2,7 @@
 title: "Memur Maaşında SGK Primleri: Kim, Ne Kadar Öder?"
 description: "Bordronuzdaki sigorta primleri nasıl hesaplanır? Prime esas kazanç, sigortalı ve işveren payları, 5434 kesenekleri ve sık sorulan sorular."
 date: 2026-12-01T18:10:00Z
-updated: 2026-12-05
+updated: 2026-12-06
 tags: ["SGK", "Maaş", "Emeklilik"]
 category: "Emeklilik ve SGK"
 ---
@@ -22,9 +22,9 @@ Bu ayrımı [5434 mü, 5510 mu?](/blog/5434-mu-5510-mu) yazısında ayrıntılı
 
 ### Prime esas kazanç
 
-5510'a tabi memurlarda primler, **prime esas kazanç** üzerinden hesaplanır. Prime esas kazanç; gösterge aylığı, ek gösterge, taban aylık, kıdem aylığı ile makam, görev, temsil ve özel hizmet tazminatı gibi **5510 sayılı Kanun'un 80. maddesinde sayılan** kalemlerden oluşur.
+5510'a tabi memurlarda primler, **prime esas kazanç** üzerinden hesaplanır. **5510 sayılı Kanun'un 80. maddesinin (a) bendine** göre prime esas kazanç şu kalemlerden oluşur: gösterge aylığı, ek gösterge aylığı, taban aylık, kıdem aylığı, **makam, temsil ve görev tazminatı** ile **özel hizmet tazminatı**. Yani özel hizmet tazminatı alan her 5510'lu memurun primi bu tazminat üzerinden de kesilir.
 
-Her ödeme prime esas kazanca dahil değildir. **Yan ödeme** (iş güçlüğü, iş riski, temininde güçlük, mali sorumluluk zamları), **666 sayılı KHK ek ödemesi**, ilave ödemeler ve **aile yardımı** prime esas kazanca girmez; bu kalemlerden emeklilik ve GSS primi kesilmez.
+Her ödeme prime esas kazanca dahil değildir. **Yan ödeme** (iş güçlüğü, iş riski, temininde güçlük, mali sorumluluk zamları), **666 sayılı KHK ek ödemesi**, ilave ödemeler ile **aile ve çocuk yardımı** prime esas kazanca girmez; bu kalemlerden emeklilik ve GSS primi kesilmez.
 
 ### Prim oranları
 
@@ -57,7 +57,7 @@ Sizin maaşınızdan kesilen, **sigortalı payları toplamı (%14)**'tür. İşv
 - Bazı ek kesenekler (örneğin artış farkı keseneği gibi),
 - **Genel sağlık sigortası primi:** %12'dir ve tamamını kurum öder; bordrodan ayrıca %5 kişi payı kesilmez. Memurun bordrosunda yalnızca %16 kişi keseneği görünür.
 
-Kesenekler, **emeklilik derece/kademesi** ve ek gösterge gibi unsurlardan oluşan **keseneğe esas aylık** üzerinden hesaplanır. Bu yüzden 5434'e tabi memurların kesenek tutarları, 5510'daki prim tutarlarından farklı bir mantıkla belirlenir.
+Kesenekler, **emeklilik derece/kademesi** ve ek gösterge gibi unsurlardan oluşan **keseneğe esas aylık** üzerinden hesaplanır. 5510'dan önemli bir fark: **özel hizmet tazminatı 5434'lülerin keseneğine girmez.** Makam, temsil ve görev tazminatı yerine de 5434'te **ek 70. madde** kapsamındaki tazminat aylığı unsuru esas alınır. Bu yüzden 5434'e tabi memurların kesenek tutarları, 5510'daki prim tutarlarından farklı bir mantıkla belirlenir.
 
 ## Primler vergiyi nasıl etkiler?
 
