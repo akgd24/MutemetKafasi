@@ -2,6 +2,7 @@
   "seri": "1/3",
   "baslik": "Enflasyon toplanmaz, çarpılır: %9,49 nereden çıktı?",
   "not": "v2.1: sayaç (say) yok; sayılar son değeriyle ölçek/vurgu ile girer. vuruş (beat) tabanlı. 'ses' seslendirilir (sayılar yazıyla), 'alt' altyazıdır (rakamla). Her vuruşun ilk olayı gecikmesiz (sesle aynı karede) başlar. Olaylardaki 'kelime' = altyazıdaki kelime sırası (0'dan), tahmini kelime zamanına bağlar.",
+  "rakamlar": ["1,10", "2/3"],
   "basla": 0.12,
   "bosluk": 0.2,
   "damga": { "metin": "EN AZ<br>KESİN DEĞİL" },
