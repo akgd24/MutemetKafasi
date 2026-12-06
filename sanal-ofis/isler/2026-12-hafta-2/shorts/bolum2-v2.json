@@ -1,0 +1,456 @@
+{
+ "seri": "2/3",
+ "baslik": "9,49 eksi 7 neden 2,49 değil? Enflasyon farkı",
+ "not": "v2.1 bölüm 2. Rakam kaynağı: src/data/guncel.ts (AYLIK_TUFE, TEMMUZ_ZAMMI, zamHesabi). Senaryodaki '1,0949 ÷ 1,07 − 1 = %2,32' satırı yuvarlanmış girdiyle %2,33 verdiği için ekranda yuvarlamasız 1,09485 kullanıldı (1,09485 ÷ 1,07 − 1 = %2,322).",
+ "rakamlar": [
+  "1,09485",
+  "1,07",
+  "9,485",
+  "3/3"
+ ],
+ "basla": 0.12,
+ "bosluk": 0.2,
+ "damga": {
+  "metin": "EN AZ<br>KESİN DEĞİL"
+ },
+ "css": "\n.formul{font:700 84px/1.1 Lora,serif;white-space:nowrap;text-align:center;display:flex;justify-content:center;gap:26px}\n.formul span{display:inline-block}\n.sonuc-dev{font:700 170px/1 Lora,serif;text-align:center;letter-spacing:-.02em}\n.bol-dev{font:700 150px/1 Lora,serif;text-align:center;color:#c2410c}\n.ortala{align-self:center}\n.not.orta{text-align:center}\n\n.cubuklar{display:flex;justify-content:center;align-items:flex-end;gap:110px}\n.ckol{display:flex;flex-direction:column;align-items:center;width:300px}\n.cubuk{width:300px;border-radius:18px 18px 0 0;transform-origin:50% 100%;display:flex;justify-content:center;align-items:flex-start;padding-top:24px}\n.cubuk.lac{background:#0f2744}.cubuk.trn{background:#c2410c}\n.cdeger{font:700 92px/1 Lora,serif;color:#fff;display:inline-block}\n.cad{margin-top:18px;font:800 34px/1.2 Inter;color:#1c1917;text-transform:uppercase;letter-spacing:.04em;text-align:center;border-top:6px solid #1c1917;padding-top:14px;width:300px}\n.acik{width:300px;height:142px;border:6px dashed #d97706;border-bottom:none;background:rgba(251,191,36,.35);border-radius:18px 18px 0 0;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;font:700 72px Lora,serif;color:#b45309}\n.ek{width:300px;height:142px;background:#fbbf24;border-radius:18px 18px 0 0;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center}\n.ekl{font:700 64px Lora,serif;color:#78350f;display:inline-block}\n.uz{width:300px;height:96px;border:6px dashed #c2410c;border-bottom:none;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:center;font:800 34px Inter;color:#c2410c;text-transform:uppercase}\n.kanca-islem{font:700 150px/1 Lora,serif;white-space:nowrap;display:flex;gap:30px;justify-content:center}\n.kanca-islem span{display:inline-block}\n.kanca-sonuc{position:relative;display:inline-block;font:700 230px/1 Lora,serif;color:#c2410c;align-self:center}\n.cizik-yatay{position:absolute;left:-6%;width:112%;top:50%;height:40px;transform:translateY(-50%)}.cizik-yatay path{stroke:#dc2626;stroke-width:14}\n",
+ "sahneler": {
+  "kanca": "<div class='ana'><div class='etiket ortala' id='k-et'>Hızlı soru</div><div class='kanca-islem'><span id='k-a'>9,49</span><span id='k-eksi' class='tur'>−</span><span id='k-b'>7</span><span id='k-esit'>=</span></div><div class='kanca-sonuc' id='k-sonuc'><span id='k-sy'>2,49</span><span class='tur' id='k-soru'>?</span><svg class='cizik-yatay' viewBox='0 0 100 10' preserveAspectRatio='none'><path id='k-cz' d='M2 7 L98 3'/></svg></div></div>",
+  "cubuk": "<div class='ana'><div class='etiket' id='c-et'>Temmuz–Kasım · kasım verisi</div><div class='cubuklar'><div class='ckol'><div class='acik' id='c-acik'>?</div><div class='cubuk lac' id='c-b1' style='height:398px'><span class='cdeger' id='c-l1'>%7</span></div><div class='cad' id='c-ad1'>Temmuz zammı</div></div><div class='ckol'><div class='cubuk trn' id='c-b2' style='height:540px'><span class='cdeger' id='c-l2'>%9,49</span></div><div class='cad' id='c-ad2'>Fiyatlar</div></div></div><div class='rozet ortala' id='c-adim'>2. adım · enflasyon farkı</div></div>",
+  "formul": "<div class='ana' style='gap:36px'><div class='etiket' id='f-et'>2. adım · enflasyon farkı</div><div class='satir' id='f-yanlis'><span class='yazi' id='f-yy'>9,49 − 7 = 2,49<svg class='ustcizgi' viewBox='0 0 100 10' preserveAspectRatio='none'><path id='f-cz' d='M0 5 L100 5'/></svg></span><span class='isr kirmizi' id='f-x'>✗</span></div><div class='bol-dev' id='f-bol'>÷</div><div class='formul'><span id='f-a'>1,09485</span><span id='f-b'>÷ 1,07</span><span id='f-c'>− 1</span></div><div class='sonuc-dev yesil' id='f-sonuc'>= %2,32</div><div class='not orta' id='f-not'>Yuvarlamadan: fiyatlar %9,485 arttı → 1,09485</div></div>",
+  "yetis": "<div class='ana'><div class='etiket' id='y-et'>Neden bölüyoruz?</div><div class='cubuklar'><div class='ckol'><div class='ek' id='y-ek'><span class='ekl' id='y-ekl'>+%2,32</span></div><div class='cubuk lac' id='y-b1' style='height:398px'><span class='cdeger' id='y-l1'>%7</span></div><div class='cad' id='y-ad1'>Aldığın zam</div></div><div class='ckol'><div class='uz' id='y-uz'>Aralık?</div><div class='cubuk trn' id='y-b2' style='height:540px'><span class='cdeger' id='y-l2'>%9,49</span></div><div class='cad' id='y-ad2'>Fiyatlar</div></div></div><div class='rozet ortala' id='y-rozet'>%7'nin üstüne %2,32</div></div>",
+  "siradaki": "<div class='ana'><div class='etiket' id='s-et'>Sıradaki · 3/3</div><div class='ust' id='s-ust'>Farkın üstüne<br><span class='tur'>+%5</span></div><div class='dev ok-dev tur' id='s-ok' style='align-self:flex-start'>→</div><div class='not' id='s-not'>Aralık eklenince %2,32 de büyüyecek.</div></div>",
+  "kapanis": "<div class='ana' style='justify-content:center'><div class='etiket' style='color:#fb923c' id='p-et'>En az · kesin değil</div><div class='ust' id='p-ust'>Aralık verisiyle kesinleşir</div><div class='kalt' id='p-alt'>Aralık enflasyonu açıklandığında (Ocak'ın ilk iş günü)</div></div>"
+ },
+ "vuruslar": [
+  {
+   "id": "b1",
+   "sahne": "kanca",
+   "ses": "Dokuz virgül kırk dokuz eksi yedi kaç eder?",
+   "alt": "9,49 eksi 7 kaç eder?",
+   "olaylar": [
+    {
+     "oge": "k-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-a",
+     "anim": "olcek",
+     "gecikme": 0.08
+    },
+    {
+     "oge": "k-eksi",
+     "anim": "olcek",
+     "kelime": 1
+    },
+    {
+     "oge": "k-b",
+     "anim": "olcek",
+     "kelime": 2
+    },
+    {
+     "oge": "k-esit",
+     "anim": "olcek",
+     "kelime": 3
+    }
+   ],
+   "bosluk": 0.15
+  },
+  {
+   "id": "b2",
+   "sahne": "kanca",
+   "ses": "Zam hesabında iki virgül kırk dokuz değil.",
+   "alt": "Zam hesabında 2,49 değil.",
+   "olaylar": [
+    {
+     "oge": "k-esit",
+     "anim": "parla"
+    },
+    {
+     "oge": "k-sonuc",
+     "anim": "olcek",
+     "kelime": 2
+    },
+    {
+     "anim": "damga",
+     "kelime": 3
+    },
+    {
+     "oge": "k-cz",
+     "anim": "ciz",
+     "kelime": 3
+    },
+    {
+     "oge": "k-sy",
+     "anim": "soluk",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kut",
+     "kelime": 3
+    }
+   ],
+   "bosluk": 0.25
+  },
+  {
+   "id": "b3",
+   "sahne": "cubuk",
+   "ses": "Memurlar temmuzda toplu sözleşmeden yüzde yedi zam aldı.",
+   "alt": "Memurlar temmuzda toplu sözleşmeden %7 zam aldı.",
+   "olaylar": [
+    {
+     "anim": "damga-kose"
+    },
+    {
+     "oge": "c-et",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "c-ad1",
+     "anim": "gir",
+     "kelime": 1
+    },
+    {
+     "oge": "c-b1",
+     "anim": "yuksel",
+     "kelime": 3
+    },
+    {
+     "oge": "c-l1",
+     "anim": "vurgu",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 4
+    }
+   ],
+   "bosluk": 0.15
+  },
+  {
+   "id": "b4",
+   "sahne": "cubuk",
+   "ses": "Fiyatlar ise temmuzdan kasıma yüzde dokuz virgül kırk dokuz arttı.",
+   "alt": "Fiyatlar ise temmuzdan kasıma %9,49 arttı.",
+   "olaylar": [
+    {
+     "oge": "c-ad2",
+     "anim": "gir"
+    },
+    {
+     "oge": "c-b2",
+     "anim": "yuksel",
+     "kelime": 3
+    },
+    {
+     "oge": "c-l2",
+     "anim": "vurgu",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 4
+    }
+   ],
+   "bosluk": 0.2
+  },
+  {
+   "id": "b5",
+   "sahne": "cubuk",
+   "ses": "Aradaki açık: enflasyon farkı.",
+   "alt": "Aradaki açık: enflasyon farkı.",
+   "olaylar": [
+    {
+     "oge": "c-acik",
+     "anim": "yuksel"
+    },
+    {
+     "oge": "c-adim",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "c-acik",
+     "anim": "vurgula",
+     "kelime": 2
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik"
+    }
+   ],
+   "bosluk": 0.25
+  },
+  {
+   "id": "b6",
+   "sahne": "formul",
+   "ses": "Ama bu da çıkarılmaz, bölünür.",
+   "alt": "Ama bu da çıkarılmaz, bölünür.",
+   "olaylar": [
+    {
+     "oge": "f-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "f-yanlis",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "f-cz",
+     "anim": "ciz",
+     "kelime": 3
+    },
+    {
+     "oge": "f-yy",
+     "anim": "soluk",
+     "kelime": 3
+    },
+    {
+     "oge": "f-x",
+     "anim": "olcek",
+     "kelime": 3
+    },
+    {
+     "oge": "f-bol",
+     "anim": "olcek",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "cizik",
+     "kelime": 3
+    },
+    {
+     "tip": "tik",
+     "kelime": 4
+    }
+   ],
+   "bosluk": 0.2
+  },
+  {
+   "id": "b7",
+   "sahne": "formul",
+   "ses": "Fiyat çarpanını, zam çarpanına bölüyoruz, eksi bir.",
+   "alt": "Fiyat çarpanını, zam çarpanına bölüyoruz, eksi 1.",
+   "olaylar": [
+    {
+     "oge": "f-a",
+     "anim": "gir"
+    },
+    {
+     "oge": "f-not",
+     "anim": "gir",
+     "gecikme": 0.25
+    },
+    {
+     "oge": "f-b",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "f-c",
+     "anim": "gir",
+     "kelime": 5
+    }
+   ],
+   "bosluk": 0.15
+  },
+  {
+   "id": "b8",
+   "sahne": "formul",
+   "ses": "Sonuç: yüzde iki virgül otuz iki.",
+   "alt": "Sonuç: %2,32.",
+   "olaylar": [
+    {
+     "oge": "f-bol",
+     "anim": "parla"
+    },
+    {
+     "oge": "f-sonuc",
+     "anim": "vurgu",
+     "kelime": 1
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "ding",
+     "kelime": 1
+    }
+   ],
+   "bosluk": 0.3
+  },
+  {
+   "id": "b9",
+   "sahne": "yetis",
+   "ses": "Neden bölüyoruz? Çünkü yüzde yediyi zaten aldın.",
+   "alt": "Neden bölüyoruz? Çünkü %7'yi zaten aldın.",
+   "olaylar": [
+    {
+     "oge": "y-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "y-b2",
+     "anim": "yuksel",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "y-l2",
+     "anim": "olcek",
+     "gecikme": 0.3
+    },
+    {
+     "oge": "y-ad2",
+     "anim": "gir",
+     "gecikme": 0.3
+    },
+    {
+     "oge": "y-ad1",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "y-b1",
+     "anim": "yuksel",
+     "kelime": 2
+    },
+    {
+     "oge": "y-l1",
+     "anim": "vurgu",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 3
+    }
+   ],
+   "bosluk": 0.15
+  },
+  {
+   "id": "b10",
+   "sahne": "yetis",
+   "ses": "Fiyatlara yetişmek için, o yüzde yedinin üstüne, yüzde iki virgül otuz iki daha gerekiyor.",
+   "alt": "Fiyatlara yetişmek için, o %7'nin üstüne, %2,32 daha gerekiyor.",
+   "olaylar": [
+    {
+     "oge": "y-l1",
+     "anim": "parla"
+    },
+    {
+     "oge": "y-ek",
+     "anim": "yuksel",
+     "kelime": 6
+    },
+    {
+     "oge": "y-ekl",
+     "anim": "vurgu",
+     "kelime": 6,
+     "gecikme": 0.15
+    },
+    {
+     "oge": "y-rozet",
+     "anim": "gir",
+     "kelime": 8
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 6
+    }
+   ],
+   "bosluk": 0.2
+  },
+  {
+   "id": "b11",
+   "sahne": "yetis",
+   "ses": "Aralık eklenince, bu fark da büyüyecek.",
+   "alt": "Aralık eklenince, bu fark da büyüyecek.",
+   "olaylar": [
+    {
+     "oge": "y-uz",
+     "anim": "gir"
+    },
+    {
+     "oge": "y-uz",
+     "anim": "titre",
+     "kelime": 1
+    },
+    {
+     "oge": "y-ekl",
+     "anim": "buyu",
+     "kelime": 5
+    }
+   ],
+   "bosluk": 0.3
+  },
+  {
+   "id": "b12",
+   "sahne": "siradaki",
+   "ses": "Son bölümde: farkın üstüne gelen yüzde beş.",
+   "alt": "Son bölümde: farkın üstüne gelen %5.",
+   "olaylar": [
+    {
+     "oge": "s-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "s-ust",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "s-ok",
+     "anim": "kay",
+     "kelime": 2
+    },
+    {
+     "oge": "s-not",
+     "anim": "gir",
+     "kelime": 5
+    }
+   ],
+   "bosluk": 0.35
+  },
+  {
+   "id": "kapanis",
+   "sahne": "kapanis",
+   "ses": "",
+   "alt": "",
+   "sure": 3.0,
+   "olaylar": [
+    {
+     "oge": "p-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "p-ust",
+     "anim": "olcek",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "p-alt",
+     "anim": "gir",
+     "gecikme": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kapanis"
+    }
+   ]
+  }
+ ]
+}

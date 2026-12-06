@@ -6,6 +6,7 @@ category: "Maaş ve Ödemeler"
 source: "TÜİK"
 sourceUrl: "https://data.tuik.gov.tr"
 tags: ["Enflasyon", "Memur Zammı", "Emekli Zammı", "Ocak 2027"]
+updated: 2026-12-06
 ---
 
 Türkiye İstatistik Kurumu (TÜİK) kasım ayı enflasyon rakamlarını bugün açıkladı. Tüketici fiyatları kasımda **aylık %1,11**, **yıllık %30,08** arttı. Ekonomistlerin beklentisi aylık %1,13 civarındaydı.
@@ -55,6 +56,10 @@ Aralık enflasyonu eklendiğinde bu oran yükselecek. Bazı senaryolar:
 | %1,50 | %11,13 | %3,86 | **%9,05** | **%11,13** |
 
 Hesabın ayrıntısını [enflasyon farkı](/blog/enflasyon-farki-nedir) ve [memur maaşı nasıl hesaplanır](/blog/memur-maasi-nasil-hesaplanir) yazılarında anlattım.
+
+## Memur emeklileri
+
+Memur emeklileri çalışan memurlarla **aynı oranda** zam alır; yukarıdaki %7,44 ve senaryo oranları onlar için de geçerlidir. Ancak 2023'teki seyyanen artış (ilave ödeme olarak verildi) emekli aylığına yansıtılmadı. Bu yüzden oran aynı olsa da emeklinin aylığına eklenen tutar, çalışan memurun maaşına eklenenden düşük kalır.
 
 ## SSK ve Bağ-Kur emeklileri
 

@@ -4,6 +4,7 @@ description: "Prim günleri, ortalama aylık kazanç, aylık bağlama oranı ve 
 date: 2026-12-01
 tags: ["Emekli Maaşı", "SGK", "Emeklilik"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 "Kaç lira emekli maaşı alacağım?" sorusunun tek cümlelik bir cevabı yok. Emekli aylığı, çalışma hayatı boyunca **ne kadar süre** ve **ne kadar kazançla** prim ödendiğine, ayrıca bu sürelerin **hangi yıllara** denk geldiğine göre hesaplanır. Bu yazıda SGK'nın mantığını sadeleştirerek anlatıyorum.
@@ -65,6 +66,8 @@ SSK ve Bağ-Kur emekli aylıkları her yıl **Ocak ve Temmuz** aylarında, önce
 - **Ocak 2026:** emekli aylıklarına **%12,19** zam.
 - **Temmuz 2026:** **%17,76** zam.
 - **En düşük emekli aylığı:** Ocak'ta **20.000 TL**, Temmuz'dan itibaren haberlere göre **23.552 TL**.
+
+> **Memur emeklileri (4/c) farklıdır.** Onların aylığı Ocak ve Temmuz'da çalışan memurlarla aynı oranda artırılır: toplu sözleşme zammı ve enflasyon farkı aynı formülle uygulanır. Ancak 2023'teki seyyanen artış (ilave ödeme olarak verildi) emekli aylığına yansıtılmadı; bu nedenle aynı oranda zam alsalar da eline geçen artış tutarı çalışan memurdan düşük kalır. Ayrıntı: [Enflasyon farkı nedir?](/blog/enflasyon-farki-nedir)
 
 "En düşük emekli aylığı" bir taban uygulamasıdır. Hesaplanan aylığı bu tutarın altında kalan emeklilere aradaki fark ödenir. Bu yüzden düşük kazançla emekli olan birçok kişi, hesaplanan aylığı ne olursa olsun taban tutarı alır.
 

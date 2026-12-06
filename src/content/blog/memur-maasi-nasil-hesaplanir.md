@@ -4,6 +4,7 @@ description: "Gösterge, katsayı, taban aylık, ek gösterge, kıdem, yan ödem
 date: 2026-12-01T21:30:00Z
 tags: ["Memur Maaşı", "Maaş", "Zam", "Toplu Sözleşme", "Bordro", "Mutemetlik"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 Özel sektörde maaş genellikle tek bir brüt rakamla konuşulur. Memur maaşı ise onlarca kalemin toplamıdır ve bu kalemlerin çoğu **gösterge × katsayı** mantığıyla hesaplanır. Zam da çoğu zaman doğrudan maaşa değil, bu **katsayılara** yapılır. Açıklanan zam oranıyla maaşını çarpıp maaş günü farklı bir rakam görmenin sebebi budur. Mutemet olarak her ay hazırladığım bordroların arkasındaki mantığı, önce maaşın kalemleri sonra zammın işleyişi olarak iki bölümde anlatıyorum.
@@ -107,7 +108,7 @@ Toplu sözleşmedeki zam, gerçekleşen enflasyonun altında kalırsa aradaki fa
 
 ### 3. Seyyanen (sabit tutarlı) artış
 
-Zaman zaman toplu sözleşme ya da yasal düzenlemelerle tüm memurlara aynı tutarda **seyyanen artış** yapılır. Bu artış genellikle taban aylığa ya da ek göstergeye eklenerek uygulanır.
+Zaman zaman toplu sözleşme ya da yasal düzenlemelerle tüm memurlara aynı tutarda **seyyanen artış** yapılır. Artışın hangi kalem üzerinden verildiği önemlidir, çünkü emekli aylığına yansıyıp yansımayacağını bu belirler. Örneğin 2023'teki seyyanen artış **ilave ödeme** olarak verildi ve **emekli aylığına yansıtılmadı.** Memur emeklileri Ocak ve Temmuz'da çalışan memurlarla aynı oranda zam alsa da, bu yüzden aylıklarına eklenen artış tutarı çalışan memurdan düşük kalır.
 
 ## Neden herkes aynı oranda zam almaz?
 

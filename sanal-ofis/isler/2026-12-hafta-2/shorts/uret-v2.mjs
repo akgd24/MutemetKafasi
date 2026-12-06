@@ -159,7 +159,7 @@ function kelimeZamanlari(v) {
   });
   if (bas !== null) parcalar.push([bas, rms.length]);
   const gruplar = [[]];
-  kel.forEach((k, i) => { gruplar.at(-1).push(i); if (/[,:;.]$/.test(k) && i < kel.length - 1) gruplar.push([]); });
+  kel.forEach((k, i) => { gruplar.at(-1).push(i); if (/[,:;.?!]$/.test(k) && i < kel.length - 1) gruplar.push([]); });
   const span = gruplar.length === parcalar.length ? parcalar.map(([a, b]) => [a / 100, b / 100]) : [[parcalar[0]?.[0] / 100 || 0, (parcalar.at(-1)?.[1] ?? rms.length) / 100]];
   const grp = gruplar.length === parcalar.length ? gruplar : [kel.map((_, i) => i)];
   const z = [];

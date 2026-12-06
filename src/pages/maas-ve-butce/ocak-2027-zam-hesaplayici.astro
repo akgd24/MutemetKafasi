@@ -91,6 +91,7 @@ const f = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, m
         <li><strong>6 aylık enflasyon:</strong> Temmuz–Aralık aylık oranları toplanmaz, çarpılır: (1 + temmuz) × (1 + ağustos) × … − 1.</li>
         <li><strong>Enflasyon farkı:</strong> (1 + 6 aylık enflasyon) ÷ (1 + %{TEMMUZ_ZAMMI}) − 1. Temmuz zammını aşan kısım.</li>
         <li><strong>Memur zammı:</strong> (1 + enflasyon farkı) × (1 + %{OCAK_TS_ZAMMI}) − 1. Toplu sözleşmedeki ocak zammına eklenir.</li>
+        <li><strong>Memur emeklisi:</strong> memurla aynı oran. Ancak 2023'teki seyyanen artış (ilave ödeme) emekli aylığına yansıtılmadığı için, emeklinin aylığına eklenen tutar çalışan memurdan düşük kalır. Kendi aylığınızı girerseniz hesaplanan artış tutarı buna göre çıkar.</li>
         <li><strong>SSK / Bağ-Kur emeklisi:</strong> 6 aylık enflasyon oranında artış.</li>
       </ol>
       <p class="muted">Ayrıntılı anlatım: <a href="/blog/enflasyon-farki-nedir">Enflasyon farkı nedir?</a> · <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı ve zammı nasıl hesaplanır?</a></p>

@@ -4,6 +4,7 @@ description: "Toplu sözleşmedeki zam enflasyonun altında kalırsa ne olur? En
 date: 2026-12-01T21:20:00Z
 tags: ["Maaş", "Zam", "Toplu Sözleşme"]
 category: "Maaş ve Bütçe"
+updated: 2026-12-06
 ---
 
 Temmuz ve ocak aylarında memur maaş zammı konuşulurken mutlaka bir kavram öne çıkar: **enflasyon farkı.** Kimi zaman zammın en büyük kısmını oluşturan bu kalem, aslında maaşınızın enflasyon karşısında erimesini engellemek için tasarlanmış bir güvencedir.
@@ -54,7 +55,11 @@ Bazı toplu sözleşme dönemlerinde istisnai olarak geriye dönük ödeme yapı
 
 ## Emeklilere de yansır mı?
 
-Memur emeklilerinin aylıkları da genellikle aynı katsayı artışlarından etkilendiği için, enflasyon farkı emekli aylıklarına da yansır. Ancak emekli aylıklarının hesaplanması kendi mevzuatına tabidir; ayrıntılar SGK düzenlemelerine göre değişebilir.
+Evet. Memur emeklilerinin aylıkları Ocak ve Temmuz'da çalışan memurlarla **aynı oranda** artırılır: toplu sözleşme zammı ve enflasyon farkı aynı formülle uygulanır.
+
+Ama eline geçen artış **tutarı** aynı olmaz. 2023'teki seyyanen artış (ilave ödeme olarak verildi) emekli aylığına yansıtılmadı. Bu yüzden aynı oranda zam alsa da emeklinin aylığına eklenen tutar, çalışan memurun maaşına eklenenden düşük kalır.
+
+SSK ve Bağ-Kur emeklileri ise ayrı kurala tabidir: aylıkları önceki altı ayın enflasyonu kadar artırılır; toplu sözleşme zammı ve enflasyon farkı hesabı onlara uygulanmaz.
 
 ## Sık yapılan yanlışlar
 
