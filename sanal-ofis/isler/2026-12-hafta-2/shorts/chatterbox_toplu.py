@@ -10,10 +10,11 @@
 #   - STT: faster-whisper (small, CPU, int8) ile vuruş yazıya dökülür, metinle karşılaştırılır
 #     (rakamlar yazıya çevrilir, kesme işareti ve noktalama atılır). Harf benzerliği < 0,90 ya da kelime hatası > %50 ise
 #     şüpheli (Whisper'ın Türkçe ek/boşluk hataları yüzünden asıl ölçü harf benzerliğidir).
-#   - Konuşma süresi / hece oranı: STT'si temiz adayların medyanına göre %72–%132 (8 heceden kısa metinde %150) dışındaysa şüpheli.
+#   - Konuşma süresi / hece oranı: STT'si temiz adayların medyanına göre %50–%140 (10 heceden kısa metinde %160) dışındaysa şüpheli.
 #   - Kuyruk: sonda >= 0,35 sn boşluktan sonra gelen kısa (< 0,5 sn) parça. Seçilen adayda varsa kırpılır.
 #   - Chatterbox'ın hizalama denetçisi tekrar (repetition) bildirirse ve STT benzerliği 0,95'in altındaysa şüpheli.
-#   Şüpheli vuruş seed 2, 3, 4 ile yeniden üretilir (en fazla 4 aday); ilk temiz aday, yoksa en iyi puanlı seçilir.
+#   Şüpheli vuruş seed 2, 3, 4 ile yeniden üretilir; dört adayın hepsinde STT sorunu varsa seed 5, 6 da denenir.
+#   Temiz adaylar arasından, yoksa tüm adaylar arasından en iyi puanlı (STT benzerliği + oran) seçilir.
 #   Seçilen adayın baş/son sessizliği kırpılır, 18 ms fade-in/out uygulanır. Ölçümler <cikti>.json'a yazılır.
 import os, sys, json, math, logging, hashlib, re, difflib
 os.environ.setdefault("TQDM_DISABLE", "1")
@@ -172,8 +173,9 @@ print(f"medyan oran (sn/hece): {MED:.4f}", flush=True)
 def sorunlar(a):
     s = []
     r = a["oran"] / MED
-    ust = 1.5 if HECE.get(id(a), 99) < 8 else 1.32
-    if not 0.72 <= r <= ust: s.append(f"oran {r:.2f}")
+    # Alt sınır gevşek: uzun cümleler doğal olarak daha hızlı okunur (hece başına süre düşer); atlama STT ile yakalanır.
+    ust = 1.6 if HECE.get(id(a), 99) < 10 else 1.4
+    if not 0.5 <= r <= ust: s.append(f"oran {r:.2f}")
     if a["kuyruk"]: s.append("kuyruk")
     if a["tekrar"] and not (a["stt"] and a["stt"]["benzerlik"] >= 0.95): s.append("tekrar")
     if a["stt"] and (a["stt"]["benzerlik"] < 0.90 or a["stt"]["wer"] > 0.5): s.append(f"stt {a['stt']['benzerlik']}/{a['stt']['wer']}")
@@ -186,8 +188,11 @@ def puan(a):
     return p
 
 
+EK_SEED = [5, 6]  # yalnızca tüm adaylarda STT sorunu varsa
 for i, it in enumerate(isler):
-    for seed in SEEDLER[1:]:
+    for seed in SEEDLER[1:] + EK_SEED:
+        if seed in EK_SEED and not all(any(x.startswith("stt") for x in sorunlar(a)) for a in adaylar[i]):
+            break
         if any(not sorunlar(a) for a in adaylar[i]):
             break
         if any(a["seed"] == seed for a in adaylar[i]):

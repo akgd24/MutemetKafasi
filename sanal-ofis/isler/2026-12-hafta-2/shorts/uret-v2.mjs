@@ -157,9 +157,14 @@ if (ttsOlcum.length) {
   const supheli = ttsOlcum.filter((o) => !o.temiz);
   if (supheli.length) console.warn('UYARI: temiz aday bulunamayan vuruşlar (elle dinlenmeli): ' + supheli.map((o) => o.id).join(', '));
 }
+// Vuruş içi: baş/son sessizlik kırpılır; cümle içi duraklar (Chatterbox virgüllerde uzun durur) 0,22 sn'ye indirilir;
+// SES_HIZ (varsayılan 1.12) ile perdeyi bozmadan hızlandırılır (atempo). Hepsi zaman çizelgesinden ÖNCE: senkron bozulmaz.
+const SES_HIZ = +(process.env.SES_HIZ || 1.12);
 const TEMIZ = 'highpass=f=80:poles=2,' +
   'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02,areverse,' +
-  'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse';
+  'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse,' +
+  'silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-40dB:stop_silence=0.22,' +
+  `atempo=${SES_HIZ}`;
 konusan.forEach((v, i) => {
   v.wav = resolve(OUT, `vurus-${v.id}.wav`);
   run('ffmpeg', ['-v', 'error', '-y', '-i', hamlar[i], '-af', TEMIZ, '-ar', String(SR), '-ac', '1', '-c:a', 'pcm_s16le', '-map_metadata', '-1', '-fflags', '+bitexact', v.wav]);
@@ -486,7 +491,7 @@ window.ortaDolu = () => {
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height || r.bottom < 620 || r.top > 1060) continue;
     const cs = getComputedStyle(e);
-    const gorsel = (e.children.length === 0 && e.textContent.trim()) || e.tagName === 'path' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0;
+    const gorsel = [...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) || e.tagName === 'path' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0;
     if (gorsel && opak(e) > 0.3) return true;
   }
   return false;
@@ -597,7 +602,7 @@ const etiketli = V.map((v, i) => {
 }).flat();
 run('montage', [...etiketli, '-tile', '7x', '-geometry', '+8+8', '-pointsize', '22', '-background', '#dddddd', KONTROL]);
 
-const ozet = { enUzunSessizlik, yenidenUretilen: ttsOlcum.filter((o) => o.secilen_seed !== 1).length, konusanVurus: konusan.length, tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
+const ozet = { sesHiz: SES_HIZ, enUzunSessizlik, yenidenUretilen: ttsOlcum.filter((o) => o.secilen_seed !== 1).length, konusanVurus: konusan.length, tts: (process.env.TTS_MOTOR || 'chatterbox').toLowerCase(), ttsOlcum: ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, oran_medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi })), cikti: SON, sure: +ffsure(SON).toFixed(2), vurus: V.length, kare: KARE, kontrol: KONTROL, senkron: gecti, yerlesim: sorunlar, rakam: rakamDenetim, ortaBos: enUzunBos,
   cizelge: V.map((v) => ({ id: v.id, bas: v.bas, sure: v.sure ?? null, kelimeEslesti: v.eslesti ?? null })) };
 writeFileSync(resolve(OUT, 'zaman-cizelgesi.json'), JSON.stringify({ ...ozet, olaylar, sfx, denetim: gorselDenetim }, null, 2));
 console.log(JSON.stringify(ozet));

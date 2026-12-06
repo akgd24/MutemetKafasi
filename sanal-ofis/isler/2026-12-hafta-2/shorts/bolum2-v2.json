@@ -26,7 +26,7 @@
   {
    "id": "b1",
    "sahne": "kanca",
-   "ses": "Dokuz virgül kırk dokuz eksi yedi kaç eder?",
+   "ses": "Dokuz virgül kırk dokuz, eksi yedi, kaç eder?",
    "alt": "9,49 eksi 7 kaç eder?",
    "olaylar": [
     {
@@ -398,7 +398,7 @@
     {
      "oge": "s-ust",
      "anim": "gir",
-     "kelime": 2
+     "kelime": 1
     },
     {
      "oge": "s-ok",
