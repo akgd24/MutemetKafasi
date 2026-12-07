@@ -23,6 +23,8 @@ import numpy as np, torch, torchaudio as ta
 isler = json.load(open(sys.argv[1], encoding="utf-8"))
 ayar = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
 HAM = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(isler[0]["cikti"]), "cb-ham")
+# STT, videoda duyulacak hız üzerinde yapılır (motor vuruşu atempo ile hızlandırır; hızlanınca bozulan aday elenir)
+HIZ = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 os.makedirs(HAM, exist_ok=True)
 EX, CFG, TEMP = ayar.get("exaggeration", 1.1), ayar.get("cfg_weight", 0.3), ayar.get("temperature", 0.8)
 SEEDLER = [1, 2, 3, 4]
@@ -134,7 +136,12 @@ def dinle(x, metin):
     m = stt()
     if not m:
         return None
-    y = ta.functional.resample(torch.from_numpy(x), SR, 16000).numpy()
+    y = ta.functional.resample(torch.from_numpy(x), SR, 16000).numpy().astype(np.float32)
+    if abs(HIZ - 1) > 1e-3:
+        import subprocess
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", "16000", "-ac", "1", "-i", "-", "-af", f"atempo={HIZ}", "-f", "f32le", "-"],
+                           input=y.tobytes(), capture_output=True)
+        if r.returncode == 0 and r.stdout: y = np.frombuffer(r.stdout, np.float32).copy()
     seg, _ = m.transcribe(y, language="tr", beam_size=5, vad_filter=False, condition_on_previous_text=False)
     yazi = " ".join(s.text for s in seg).strip()
     a, b = norm(metin), norm(yazi)
@@ -184,8 +191,9 @@ def sorunlar(a):
 
 
 def puan(a):
-    p = abs(math.log(max(a["oran"], 1e-3) / MED)) + (0.4 if a["kuyruk"] else 0) + (0.6 if a["tekrar"] else 0)
-    if a["stt"]: p += 3 * (1 - a["stt"]["benzerlik"]) + 0.3 * a["stt"]["wer"]
+    # STT ağırlıklı: metne en yakın aday öne geçer; oran yalnızca eşitlikte ayırır
+    p = 0.5 * abs(math.log(max(a["oran"], 1e-3) / MED)) + (0.3 if a["kuyruk"] else 0) + (0.6 if a["tekrar"] else 0)
+    if a["stt"]: p += 6 * (1 - a["stt"]["benzerlik"]) + 0.3 * a["stt"]["wer"]
     return p
 
 

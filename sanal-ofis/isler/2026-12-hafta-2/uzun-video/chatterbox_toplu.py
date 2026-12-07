@@ -110,6 +110,8 @@ def yuzluk(n):
 def sayi(n):
     n = int(n)
     if n == 0: return "sıfır"
+    if n >= 1000000:  # STT bazen "1,09485"i "109485" gibi tek sayı yazar: rakam rakam oku (IndexError düzeltmesi)
+        return " ".join("sıfır" if c == "0" else BIR[int(c)] for c in str(n))
     b, k = n // 1000, n % 1000
     return " ".join(p for p in [((yuzluk(b) + " ") if b > 1 else "") + "bin" if b else "", yuzluk(k)] if p)
 def ondalik(d):

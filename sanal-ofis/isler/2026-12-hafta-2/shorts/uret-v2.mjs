@@ -60,7 +60,7 @@ const CB_AYAR = { exaggeration: +(process.env.CB_EX || 1.1), cfg_weight: +(proce
 function seslendir(metinler) {
   const motor = (process.env.TTS_MOTOR || 'chatterbox').toLowerCase();
   const ayar = motor === 'mms' ? `${process.env.MMS_HIZ || '1.05'}|${process.env.MMS_GURULTU || '0.7'}`
-    : motor === 'chatterbox' ? `v3|${JSON.stringify(CB_AYAR)}`
+    : motor === 'chatterbox' ? `v4|${JSON.stringify(CB_AYAR)}|hiz${process.env.SES_HIZ || 1.12}`
     : motor === 'piper' ? `${process.env.PIPER_MODEL}|${process.env.PIPER_AYAR || ''}` : process.env.TTS_KOMUT;
   const isler = metinler.map((metin) => {
     const alt = SES_ALTERNATIF.get(metin);
@@ -75,7 +75,7 @@ function seslendir(metinler) {
       const lst = resolve(OUT, 'tts', 'liste-cb.json');
       writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, alternatif: SES_ALTERNATIF.get(i.metin) || [], cikti: i.cikti, hece: hece(i.metin) }))));
       // Ortak kilit: makinede aynı anda tek Chatterbox/STT süreci (süreç başına ~5 GB bellek). flock sırayla bekletir.
-      execFileSync('flock', [CB_KILIT, CB_PY, resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
+      execFileSync('flock', [CB_KILIT, CB_PY, resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham'), String(process.env.SES_HIZ || 1.12)], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
     } else if (motor === 'mms') {
       // Model bir kez yüklenir, tüm vuruşlar aynı süreçte üretilir (her vuruşta sabit seed).
       const py = resolve(OUT, 'tts', 'mms_toplu.py');
