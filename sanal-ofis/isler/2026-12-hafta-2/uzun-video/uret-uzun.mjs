@@ -51,9 +51,12 @@ const asama = (ad) => { const n = Date.now(); SURE[ad] = +(((SURE[ad] || 0) * 10
 // 1) SESLENDİRME (Chatterbox; Shorts motoruyla aynı arayüz, yalnızca chatterbox ve komut motorları)
 // =====================================================================
 const CB_PY = process.env.CB_PYTHON || '/tmp/claude-0/s/139681778161/scratchpad/cb/venv/bin/python';
-// Uzun anlatım ayarı: bkz. pilot raporu (B ayarı ile karşılaştırma). Ortam değişkeniyle değiştirilebilir.
+// Ses ayarı: patronun B ayarı (1.1 / 0.3 / 0.8). 4 cümlelik denemede (cikti/ses-deneme) "sakin" ayar (0.8 / 0.4) perde
+// oynaklığında fark vermedi (yarım ton std 3,47 / 3,51), hızı da aynıydı (0,190 / 0,194 sn/hece); buna karşılık daha çok
+// tekrar uyarısı (4/10 aday, B 1/9), daha dalgalı tempo (CV 0,17 / 0,10) ve daha bozuk ondalık okuma verdi.
+// Uzun anlatımdaki sakinlik SES_HIZ (1,04) ve vuruş arası boşluklarla sağlanır. Ortam değişkeniyle değiştirilebilir.
 const CB_KILIT = process.env.CB_KILIT || '/tmp/claude-0/s/139681778161/scratchpad/cb/chatterbox.lock';
-const CB_AYAR = { exaggeration: +(process.env.CB_EX || 0.8), cfg_weight: +(process.env.CB_CFG || 0.4), temperature: +(process.env.CB_TEMP || 0.8) };
+const CB_AYAR = { exaggeration: +(process.env.CB_EX || 1.1), cfg_weight: +(process.env.CB_CFG || 0.3), temperature: +(process.env.CB_TEMP || 0.8) };
 function seslendir(metinler) {
   const motor = (process.env.TTS_MOTOR || 'chatterbox').toLowerCase();
   const ayar = motor === 'chatterbox' ? `v2|${JSON.stringify(CB_AYAR)}` : process.env.TTS_KOMUT;
@@ -68,7 +71,10 @@ function seslendir(metinler) {
       const lst = resolve(OUT, 'tts', 'liste-cb.json');
       writeFileSync(lst, JSON.stringify(eksik.map((i) => ({ metin: i.metin, cikti: i.cikti, hece: hece(i.metin) }))));
       // Ortak bellek kilidi (Chatterbox ~5 GB, STT ~1 GB; makine 15 GB, Mert de kullanıyor): aynı anda tek Chatterbox süreci
-      execFileSync('flock', [CB_KILIT, CB_PY, resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1' } });
+      const kf = resolve(OUT, 'tts', 'kilit-alindi.txt'), bekBas = Date.now();
+      execFileSync('flock', [CB_KILIT, 'bash', '-c', 'date +%s%3N > "$KF"; exec "$@"', '_', CB_PY, resolve(HERE, 'chatterbox_toplu.py'), lst, JSON.stringify(CB_AYAR), resolve(HERE, 'cikti', '_cb-ham')], { stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, TQDM_DISABLE: '1', KF: kf } });
+      // Kilit bekleme süresi ölçümden ayrı tutulur (üretim süresi tahmini için)
+      SURE.kilit_bekleme = +((+readFileSync(kf, 'utf8') - bekBas) / 1000).toFixed(1);
     } else if (motor === 'komut') {
       if (!process.env.TTS_KOMUT) throw new Error('TTS_KOMUT gerekli');
       for (const i of eksik) run('bash', ['-c', process.env.TTS_KOMUT], { env: { ...process.env, METIN: i.metin, CIKTI: i.cikti } });
@@ -126,7 +132,7 @@ const V = B.vuruslar;
 const konusan = V.filter((v) => v.ses);
 for (const v of konusan) if (/\d/.test(v.ses)) throw new Error(`vuruş ${v.id}: 'ses' içinde rakam var, yazıyla yaz: ${v.ses}`);
 const hamlar = seslendir(konusan.map((v) => v.ses));
-asama('ses_tts');
+asama('ses_tts'); if (SURE.kilit_bekleme) SURE.ses_tts = +(SURE.ses_tts - SURE.kilit_bekleme).toFixed(1);
 const ttsOlcum = konusan.map((v, i) => (existsSync(hamlar[i] + '.json') ? { id: v.id, ...JSON.parse(readFileSync(hamlar[i] + '.json', 'utf8')) } : null)).filter(Boolean);
 if (ttsOlcum.length) {
   console.table(ttsOlcum.map((o) => ({ id: o.id, seed: o.secilen_seed, temiz: o.temiz, hece: o.hece, sn: o.konusma_sn, oran: o.oran, medyana: o.oran_medyana, kuyruk: o.kuyruk_kirpildi, deneme: o.denemeler.length, stt: o.stt?.benzerlik })));
