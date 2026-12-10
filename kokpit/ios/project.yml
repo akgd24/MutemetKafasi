@@ -15,13 +15,11 @@ targets:
   Kokpit:
     type: application
     platform: iOS
+    # Klasörlerdeki .swift dosyaları derlenir; görseller, videolar ve sesler kaynak olarak paketlenir.
     sources:
       - path: App
-        excludes: ["Scenes/**"]
+        excludes: ["Info.plist", "*.entitlements"]
       - Shared
-    resources:
-      - path: App/Assets.xcassets
-      - path: App/Scenes
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mutemetkafasi.kokpit
@@ -41,7 +39,8 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - Widgets
+      - path: Widgets
+        excludes: ["Info.plist", "*.entitlements"]
       - Shared
     settings:
       base:

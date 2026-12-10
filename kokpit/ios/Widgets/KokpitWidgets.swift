@@ -6,6 +6,7 @@ import WidgetKit
 @main
 struct KokpitWidgetBundle: WidgetBundle {
     var body: some Widget {
+        DesignWidget()
         ClockWidget()
         WeatherWidget()
         TripWidget()
@@ -228,3 +229,49 @@ struct TripWidgetView: View {
 
 #Preview(as: .systemSmall) { WeatherWidget() } timeline: { KokpitEntry.preview }
 #Preview(as: .systemMedium) { TripWidget() } timeline: { KokpitEntry.preview }
+
+// MARK: - Kendi tasarımın (CarPlay'de de görünür)
+
+struct DesignEntry: TimelineEntry {
+    let date: Date
+    let design: WidgetDesign?
+    let weather: WeatherSnapshot?
+    let car: CarProfile?
+}
+
+struct DesignProvider: TimelineProvider {
+    func placeholder(in context: Context) -> DesignEntry {
+        DesignEntry(date: .now, design: DesignTemplates.all.first?.build(), weather: .preview, car: nil)
+    }
+    func getSnapshot(in context: Context, completion: @escaping (DesignEntry) -> Void) {
+        completion(entry())
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<DesignEntry>) -> Void) {
+        // Saat sistem tarafından canlı çizilir; gün değişince geri sayım için yenile.
+        let midnight = Calendar.current.startOfDay(for: .now.addingTimeInterval(86_400))
+        completion(Timeline(entries: [entry()], policy: .after(min(midnight, .now.addingTimeInterval(30 * 60)))))
+    }
+    private func entry() -> DesignEntry {
+        DesignEntry(date: .now, design: SharedStore.activeDesign ?? DesignTemplates.all.first?.build(),
+                    weather: SharedStore.weather, car: SharedStore.activeCar)
+    }
+}
+
+struct DesignWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "KokpitDesign", provider: DesignProvider()) { e in
+            Group {
+                if let d = e.design {
+                    DesignView(design: d, weather: e.weather, car: e.car, date: e.date)
+                } else {
+                    Text("Kokpit'te bir widget tasarla.").font(.footnote).foregroundStyle(K.muted)
+                }
+            }
+            .containerBackground(for: .widget) { Color.black }
+        }
+        .configurationDisplayName("Kokpit · Widget'ım")
+        .description("Kokpit'te tasarladığın widget")
+        .supportedFamilies([.systemSmall, .systemLarge])
+        .contentMarginsDisabled()
+    }
+}

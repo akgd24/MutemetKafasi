@@ -25,6 +25,69 @@ final class AppModel: NSObject, CLLocationManagerDelegate {
     var accent: Accent = SharedStore.accent {
         didSet { SharedStore.accent = accent; SharedStore.reloadWidgets() }
     }
+    // MARK: Araçlar, widget tasarımları, park
+
+    var cars: [CarProfile] = SharedStore.cars
+    var activeCarId: String? = SharedStore.activeCarId
+    var designs: [WidgetDesign] = SharedStore.designs
+    var activeDesignId: String? = SharedStore.activeDesignId
+    var parkSpot: ParkSpot? = SharedStore.parkSpot
+
+    var activeCar: CarProfile? { cars.first { $0.id == activeCarId } ?? cars.first }
+    var activeDesign: WidgetDesign? { designs.first { $0.id == activeDesignId } ?? designs.first }
+
+    /// Kestirmeler eylemleri depoyu değiştirmiş olabilir; ekrana dönünce yeniden oku.
+    func reloadShared() {
+        cars = SharedStore.cars; activeCarId = SharedStore.activeCarId
+        designs = SharedStore.designs; activeDesignId = SharedStore.activeDesignId
+        parkSpot = SharedStore.parkSpot
+    }
+
+    func ensureDefaultCar() {
+        guard cars.isEmpty else { return }
+        upsertCar(CarProfile(name: String(localized: "Aracım")))
+    }
+
+    func upsertCar(_ c: CarProfile) {
+        if let i = cars.firstIndex(where: { $0.id == c.id }) { cars[i] = c } else { cars.append(c) }
+        if activeCarId == nil { activeCarId = c.id }
+        SharedStore.cars = cars; SharedStore.activeCarId = activeCarId
+        SharedStore.reloadWidgets()
+    }
+
+    func removeCar(_ id: String) {
+        if let f = cars.first(where: { $0.id == id })?.photo { try? FileManager.default.removeItem(at: SharedStore.folder.appending(path: f)) }
+        cars.removeAll { $0.id == id }
+        if activeCarId == id { activeCarId = cars.first?.id }
+        SharedStore.cars = cars; SharedStore.activeCarId = activeCarId
+        SharedStore.reloadWidgets()
+    }
+
+    func setActiveCar(_ id: String) {
+        activeCarId = id; SharedStore.activeCarId = id; SharedStore.reloadWidgets()
+    }
+
+    func saveDesign(_ d: WidgetDesign, active: Bool) {
+        if let i = designs.firstIndex(where: { $0.id == d.id }) { designs[i] = d } else { designs.append(d) }
+        if active || activeDesignId == nil { activeDesignId = d.id }
+        SharedStore.designs = designs; SharedStore.activeDesignId = activeDesignId
+        SharedStore.reloadWidgets()
+    }
+
+    func removeDesign(_ id: String) {
+        designs.removeAll { $0.id == id }
+        if activeDesignId == id { activeDesignId = designs.first?.id }
+        SharedStore.designs = designs; SharedStore.activeDesignId = activeDesignId
+        SharedStore.reloadWidgets()
+    }
+
+    func setParkNote(_ note: String) {
+        guard var s = parkSpot else { return }
+        s.note = String(note.prefix(80)); parkSpot = s; SharedStore.parkSpot = s
+    }
+
+    func clearPark() { parkSpot = nil; SharedStore.parkSpot = nil }
+
     var theme: ThemeMode = SharedStore.theme {
         didSet { SharedStore.theme = theme }
     }

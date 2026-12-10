@@ -36,6 +36,30 @@ Ekranda hızın kaynağı küçük bir etiketle gösterilir (GPS / ARAÇ / OBD).
 > iOS'ta devir şimdilik yok: iPhone, Bluetooth Classic adaptörlere bağlanamaz; BLE (Bluetooth 4.0) adaptör
 > desteği ayrı bir adım olarak eklenebilir.
 
+## Widget editörü, Garaj, Park ve sesler
+
+**Widget editörü (Widget sekmesi):** Araç fotoğrafı, plaka, yazı, saat, tarih, konum, hava, geri sayım ve
+sticker öğeleriyle kendi widget'ını tasarla. Öğeleri parmakla sürükle, iki parmakla büyüt; renk, yazı biçimi
+ve arka plan (renk geçişi, canlı sahne karesi ya da kendi fotoğrafın) seç. 12 hazır şablon var: araç, saat,
+geri sayım, yıl dönümü, Yılbaşı, 23 Nisan, 29 Ekim, 14 Şubat. Etkin tasarım şurada görünür:
+- Android: ana ekrandaki "Kokpit · Widget'ım" widget'ı ve Android Auto ana ızgarası
+- iPhone: "Kokpit · Widget'ım" widget'ı; iOS 26+'da CarPlay panosu
+
+**Garaj:** Birden çok araç profili. Fotoğrafını seçtiğin aracın arka planı telefonda otomatik silinir
+(Android: ML Kit, iPhone: Vision; fotoğraf hiçbir yere gönderilmez). Her araç için plaka, aracın
+Bluetooth'u, OBD-II adaptörü, başlangıç ve bitiş sesi.
+
+**Sesler:** 6 hazır ses (Kokpit için sentezlendi, telifsiz), sesli karşılama (yazdığın metin okunur) ya da
+kendi ses dosyan.
+- Android: telefon aracın Bluetooth'una bağlanınca başlangıç sesi araç hoparlöründen çalar; o araç etkin olur.
+- iPhone: iOS, uygulamaların CarPlay bağlantısını algılamasına izin vermez. Kestirmeler → Otomasyon →
+  CarPlay → "Bağlandığında" → **Başlangıç sesini çal** eylemini ekle (bir kez).
+
+**Park:** Araç Bluetooth'u kopunca ya da sürüş bitince park yeri kendiliğinden kaydedilir (Android).
+iPhone'da Kestirmeler → Otomasyon → CarPlay → "Bağlantı kesildiğinde" → **Park yerini kaydet**.
+Uzaklık, park süresi, not, yürüyüş yol tarifi ve paylaşım. Kokpit arka planda konum istemez; Android'de
+otomatik kayıt, son 15 dakikada sürüş takibi açıksa çalışır.
+
 ## Kişiselleştirme
 
 Başlıktaki ayar düğmesi veya ana ekrandaki *Kişiselleştir* kartı:
