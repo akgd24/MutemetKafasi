@@ -15,7 +15,8 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.mutemetkafasi.kokpit.data.ObdClient
-import com.mutemetkafasi.kokpit.data.SettingsStore
+import com.mutemetkafasi.kokpit.data.CarLink
+import com.mutemetkafasi.kokpit.data.GarageStore
 import com.mutemetkafasi.kokpit.data.TripTracker
 import com.mutemetkafasi.kokpit.data.Vehicle
 import kotlinx.coroutines.launch
@@ -54,9 +55,12 @@ class KokpitSession : Session() {
                 }
                 // Kayıtlı OBD-II adaptörü varsa devir için otomatik bağlan.
                 lifecycleScope.launch {
-                    val s = SettingsStore(carContext).current()
-                    if (s.obdAddress != null && !ObdClient.isRunning) {
-                        ObdClient.start(carContext, s.obdAddress, s.obdName)
+                    val car = GarageStore(carContext).current().active ?: return@launch
+                    // Bluetooth bağlantısıyla zaten çaldıysa CarLink ikinci kez çalmaz.
+                    CarLink.playStart(carContext, car)
+                    val addr = car.obdAddress
+                    if (addr != null && !ObdClient.isRunning) {
+                        ObdClient.start(carContext, addr, car.obdName)
                         startedObd = true
                     }
                 }

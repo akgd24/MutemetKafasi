@@ -4,6 +4,15 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.res.stringResource
+import com.mutemetkafasi.kokpit.R
+import com.mutemetkafasi.kokpit.data.CarProfile
+import com.mutemetkafasi.kokpit.data.DesignStore
+import com.mutemetkafasi.kokpit.data.Garage
+import com.mutemetkafasi.kokpit.data.GarageStore
+import com.mutemetkafasi.kokpit.data.ParkStore
+import com.mutemetkafasi.kokpit.data.WidgetDesign
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -88,18 +97,33 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Ana ekranın üstünde açılan tam ekran sayfalar. */
+private sealed interface Overlay {
+    data object Customize : Overlay
+    data class Design(val design: WidgetDesign, val isNew: Boolean) : Overlay
+    data class Car(val car: CarProfile, val isNew: Boolean) : Overlay
+}
+
 @Composable
 fun KokpitRoot() {
     val ctx = LocalContext.current
     val app = ctx.applicationContext
     val store = remember { SettingsStore(app) }
+    val garageStore = remember { GarageStore(app) }
+    val designStore = remember { DesignStore(app) }
+    val parkStore = remember { ParkStore(app) }
     val settings by store.settings.collectAsStateWithLifecycle(UserSettings())
     val weather by store.weather.collectAsStateWithLifecycle(null)
     val lastTrip by store.lastTrip.collectAsStateWithLifecycle(null)
+    val garage by garageStore.garage.collectAsStateWithLifecycle(Garage(emptyList(), null))
+    val designs by designStore.state.collectAsStateWithLifecycle(DesignStore.State(emptyList(), null))
+    val parkSpot by parkStore.spot.collectAsStateWithLifecycle(null)
     val trip by TripTracker.state.collectAsStateWithLifecycle()
     val vehicle by Vehicle.state.collectAsStateWithLifecycle()
+    val car = garage.active
     var showObd by remember { mutableStateOf(false) }
-    var customizing by rememberSaveable { mutableStateOf(false) }
+    var overlay by remember { mutableStateOf<Overlay?>(null) }
+    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     val systemDark = isSystemInDarkTheme()
     val now = rememberMinute()
     val night = remember(settings.theme, weather, now, systemDark) { isNight(settings.theme, weather, systemDark) }
@@ -111,6 +135,8 @@ fun KokpitRoot() {
         activity?.enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
     }
     val scope = rememberCoroutineScope()
+    val defaultCarName = stringResource(R.string.garage_default_name)
+    LaunchedEffect(Unit) { garageStore.ensureDefault(defaultCarName) }
 
     var hasLocation by remember { mutableStateOf(Locator.hasPermission(app)) }
     var loading by remember { mutableStateOf(false) }
@@ -144,10 +170,10 @@ fun KokpitRoot() {
         ) btPermission.launch(Manifest.permission.BLUETOOTH_CONNECT) else showObd = true
     }
 
-    // Telefonda sürüş başlarken kayıtlı adaptör varsa devir için bağlan.
-    LaunchedEffect(trip.active, settings.obdAddress) {
-        val addr = settings.obdAddress
-        if (trip.active && addr != null) ObdClient.start(app, addr, settings.obdName)
+    // Telefonda sürüş başlarken etkin aracın OBD adaptörü varsa devir için bağlan.
+    LaunchedEffect(trip.active, car?.obdAddress) {
+        val addr = car?.obdAddress
+        if (trip.active && addr != null) ObdClient.start(app, addr, car.obdName)
     }
 
     LaunchedEffect(hasLocation, settings.imperial) {
@@ -162,69 +188,118 @@ fun KokpitRoot() {
         onSceneDim = { scope.launch { store.setSceneDim(it) } },
         onImperial = { scope.launch { store.setImperial(it) } },
     )
-    BackHandler(enabled = customizing) { customizing = false }
+    BackHandler(enabled = overlay != null) { overlay = null }
+    BackHandler(enabled = overlay == null && tab != Tab.HOME) { tab = Tab.HOME }
 
     KokpitTheme(accent = Color(settings.accent.colorInt), night = night) {
       val background = scene != null && settings.sceneBackground
-      K.translucent = background
-      if (customizing) {
-        CustomizeScreen(settings, actions, onBack = { customizing = false })
-      } else Box(Modifier.fillMaxSize().background(K.bg)) {
-        if (background && scene != null) {
-            androidx.compose.foundation.Image(
-                androidx.compose.ui.res.painterResource(scene.posterRes), null,
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
-            )
-            VideoLoop(scene.uri(ctx), Modifier.fillMaxSize(), playing = rememberMotionEnabled())
-            Box(Modifier.fillMaxSize().background(K.bg.copy(alpha = settings.sceneDim)))
-        }
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = 16.dp, end = 16.dp,
-                top = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() + 8.dp,
-                bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 24.dp,
-            ),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item { Header(onCustomize = { customizing = true }) }
-            // Sahne arka plandaysa üstte ikinci kez göstermeye gerek yok.
-            item { CarMediaCard(scene = if (background) null else scene, onPickScene = { customizing = true }) }
-            item { ClockCard(weather) }
-            if (!hasLocation) item { LocationCard(onAllow = askLocation) }
-            item {
-                WeatherCard(
-                    weather = weather,
-                    imperial = settings.imperial,
-                    loading = loading,
-                    failed = failed,
-                    onRefresh = { refresh(force = true) },
+      K.translucent = background && tab == Tab.HOME
+      when (val o = overlay) {
+        Overlay.Customize -> CustomizeScreen(settings, actions, onBack = { overlay = null })
+        is Overlay.Design -> DesignEditor(
+            initial = o.design,
+            isActive = designs.activeId == o.design.id || designs.designs.isEmpty(),
+            weather = weather, car = car,
+            onSave = { d, active ->
+                scope.launch {
+                    designStore.upsert(d)
+                    if (active) designStore.setActive(d.id)
+                    com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app)
+                }
+                overlay = null
+            },
+            onDelete = if (o.isNew) null else ({
+                scope.launch { designStore.remove(o.design.id); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) }
+                overlay = null
+            }),
+            onBack = { overlay = null },
+        )
+        is Overlay.Car -> CarEditor(
+            initial = o.car,
+            canDelete = !o.isNew && garage.cars.size > 1,
+            onSave = { c ->
+                scope.launch { garageStore.upsert(c); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) }
+                overlay = null
+            },
+            onDelete = { scope.launch { garageStore.remove(o.car.id) }; overlay = null },
+            onBack = { overlay = null },
+        )
+        null -> Column(Modifier.fillMaxSize().background(K.bg)) {
+          Box(Modifier.weight(1f)) {
+            if (tab == Tab.HOME && background && scene != null) {
+                androidx.compose.foundation.Image(
+                    androidx.compose.ui.res.painterResource(scene.posterRes), null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
                 )
+                VideoLoop(scene.uri(ctx), Modifier.fillMaxSize(), playing = rememberMotionEnabled())
+                Box(Modifier.fillMaxSize().background(K.bg.copy(alpha = settings.sceneDim)))
             }
-            item {
-                DriveCard(
-                    trip = trip,
-                    lastTrip = lastTrip,
-                    imperial = settings.imperial,
-                    canTrack = hasLocation,
-                    onToggle = { if (hasLocation) TripTracker.togglePhone(app) else askLocation() },
-                    vehicle = vehicle,
-                    obdName = settings.obdName,
-                    onObd = openObd,
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    start = 16.dp, end = 16.dp,
+                    top = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() + 8.dp,
+                    bottom = 24.dp,
+                ),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+              when (tab) {
+                Tab.HOME -> {
+                    item { Header(onCustomize = { overlay = Overlay.Customize }) }
+                    // Sahne arka plandaysa üstte ikinci kez göstermeye gerek yok.
+                    item { CarMediaCard(scene = if (background) null else scene, onPickScene = { overlay = Overlay.Customize }) }
+                    item { ClockCard(weather) }
+                    if (!hasLocation) item { LocationCard(onAllow = askLocation) }
+                    item {
+                        WeatherCard(
+                            weather = weather,
+                            imperial = settings.imperial,
+                            loading = loading,
+                            failed = failed,
+                            onRefresh = { refresh(force = true) },
+                        )
+                    }
+                    item {
+                        DriveCard(
+                            trip = trip,
+                            lastTrip = lastTrip,
+                            imperial = settings.imperial,
+                            canTrack = hasLocation,
+                            onToggle = { if (hasLocation) TripTracker.togglePhone(app) else askLocation() },
+                            vehicle = vehicle,
+                            obdName = car?.obdName,
+                            onObd = openObd,
+                        )
+                    }
+                    item { CarCard() }
+                    item { CustomizeEntryCard(settings, night, onOpen = { overlay = Overlay.Customize }) }
+                    item { Footer() }
+                }
+                Tab.WIDGETS -> designsTab(
+                    designs, weather, car,
+                    onOpen = { overlay = Overlay.Design(it, isNew = false) },
+                    onNewFromTemplate = { overlay = Overlay.Design(it, isNew = true) },
                 )
+                Tab.PARK -> parkTab(parkSpot, car, hasLocation, askLocation)
+                Tab.GARAGE -> garageTab(
+                    garage,
+                    onActivate = { c -> scope.launch { garageStore.setActive(c.id); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) } },
+                    onEdit = { overlay = Overlay.Car(it, isNew = false) },
+                    onAdd = { overlay = Overlay.Car(CarProfile(name = ""), isNew = true) },
+                )
+              }
             }
-            item { CarCard() }
-            item { CustomizeEntryCard(settings, night, onOpen = { customizing = true }) }
-            item { Footer() }
+          }
+          BottomBar(tab, WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()) { tab = it }
         }
       }
-        if (showObd) {
+        if (showObd && car != null) {
             ObdPickerDialog(
-                connectedName = settings.obdName,
+                connectedName = car.obdName,
                 onPick = { d ->
                     showObd = false
                     scope.launch {
-                        store.setObd(d.address, d.name)
+                        garageStore.upsert(car.copy(obdAddress = d.address, obdName = d.name))
                         ObdClient.stop()
                         ObdClient.start(app, d.address, d.name)
                     }
@@ -232,7 +307,7 @@ fun KokpitRoot() {
                 onForget = {
                     showObd = false
                     ObdClient.stop()
-                    scope.launch { store.setObd(null, null) }
+                    scope.launch { garageStore.upsert(car.copy(obdAddress = null, obdName = null)) }
                 },
                 onDismiss = { showObd = false },
             )

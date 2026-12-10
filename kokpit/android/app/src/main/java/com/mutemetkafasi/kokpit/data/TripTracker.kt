@@ -40,6 +40,7 @@ object TripTracker {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var holders = 0
     private var lastFix: Location? = null
+    private var lastPersist = 0L
     private var manager: LocationManager? = null
     private var appContext: Context? = null
 
@@ -79,6 +80,13 @@ object TripTracker {
         val s = _state.value
         val ctx = appContext
         _state.value = TripState()
+        // Sürüş bitti: araç park edildi sayılır; son iyi konumu park yeri olarak kaydet.
+        if (ctx != null && s.distanceMeters >= 200) {
+            scope.launch {
+                val car = GarageStore(ctx).current().active
+                if (car?.autoPark != false) ParkStore(ctx).saveFromLastFix(car)
+            }
+        }
         // 200 m altındaki "yolculuklar" (ör. uygulamayı açıp kapatmak) kaydedilmez.
         if (ctx != null && s.distanceMeters >= 200) {
             scope.launch {
@@ -104,6 +112,12 @@ object TripTracker {
                 if (dt > 0 && d / dt < 70 && d > 2) added = d
             }
             lastFix = loc
+            val now = SystemClock.elapsedRealtime()
+            val ctx = appContext
+            if (ctx != null && now - lastPersist > 20_000) {
+                lastPersist = now
+                scope.launch { ParkStore(ctx).rememberFix(loc) }
+            }
         }
         val speed = if (loc.hasSpeed()) loc.speed else 0f
         _state.value = s.copy(

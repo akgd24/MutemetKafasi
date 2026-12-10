@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-private val Context.dataStore by preferencesDataStore(name = "kokpit")
+internal val Context.dataStore by preferencesDataStore(name = "kokpit")
 
 /** Kullanıcının seçebildiği vurgu renkleri. Telefon, widget ve araç ekranı aynı rengi kullanır. */
 enum class Accent(val argb: Long, val labelRes: Int) {

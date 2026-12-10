@@ -18,6 +18,7 @@ object Widgets {
         runCatching { ClockWidget().updateAll(context) }
         runCatching { WeatherWidget().updateAll(context) }
         runCatching { TripWidget().updateAll(context) }
+        runCatching { DesignWidget.updateAll(context) }
     }
 }
 

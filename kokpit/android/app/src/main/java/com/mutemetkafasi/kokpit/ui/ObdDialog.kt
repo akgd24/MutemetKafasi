@@ -39,16 +39,18 @@ fun ObdPickerDialog(
     onPick: (BtDevice) -> Unit,
     onForget: () -> Unit,
     onDismiss: () -> Unit,
+    title: String? = null,
+    help: String? = null,
 ) {
     val ctx = LocalContext.current
     val devices = remember { bondedDevices(ctx) }
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = K.surface,
-        title = { Text(stringResource(R.string.obd_title), color = K.text) },
+        title = { Text(title ?: stringResource(R.string.obd_title), color = K.text) },
         text = {
             Column {
-                Text(stringResource(R.string.obd_help), color = K.muted, fontSize = 14.sp, lineHeight = 20.sp)
+                Text(help ?: stringResource(R.string.obd_help), color = K.muted, fontSize = 14.sp, lineHeight = 20.sp)
                 if (devices.isEmpty()) {
                     Text(
                         stringResource(R.string.obd_no_devices), color = K.text, fontSize = 14.sp,
@@ -72,7 +74,7 @@ fun ObdPickerDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.close), color = LocalAccent.current) }
         },
         dismissButton = if (connectedName != null) {
-            { TextButton(onClick = onForget) { Text(stringResource(R.string.obd_forget), color = K.muted) } }
+            { TextButton(onClick = onForget) { Text(stringResource(R.string.forget), color = K.muted) } }
         } else null,
     )
 }

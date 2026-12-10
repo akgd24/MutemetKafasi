@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
@@ -189,6 +191,90 @@ class ScreenshotTest {
         }
         repeat(10) { Thread.sleep(100); compose.waitForIdle() }
         save("phone_day", compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    private fun shot(name: String, night: Boolean = true, content: @androidx.compose.runtime.Composable () -> Unit) {
+        compose.setContent {
+            KokpitTheme(Color(Accent.AMBER.colorInt), night = night) {
+                Box(Modifier.width(411.dp).background(K.bg)) { content() }
+            }
+        }
+        repeat(5) { Thread.sleep(60); compose.waitForIdle() }
+        save(name, compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    /** Test için kesilmiş araç fotoğrafı yerine yarı saydam bir PNG (silüet) üretir. */
+    private fun fakeCar(): com.mutemetkafasi.kokpit.data.CarProfile {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val d = androidx.core.content.ContextCompat.getDrawable(ctx, com.mutemetkafasi.kokpit.R.drawable.ic_car_silhouette)!!.mutate()
+        d.setTint(0xFFD8DEE8.toInt())
+        val b = Bitmap.createBitmap(880, 400, Bitmap.Config.ARGB_8888)
+        d.setBounds(0, 0, 880, 400); d.draw(android.graphics.Canvas(b))
+        val f = java.io.File(ctx.filesDir, "car-test.png")
+        f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return com.mutemetkafasi.kokpit.data.CarProfile(name = "Clio", plate = "34 KKP 34", photoPath = f.path, carBtName = "MEDIA-NAV")
+    }
+
+    @Test
+    fun designEditor() {
+        val design = com.mutemetkafasi.kokpit.design.Templates.all.first().build()
+        shot("editor") {
+            DesignEditor(design, true, weather, fakeCar(), { _, _ -> }, null, {})
+        }
+    }
+
+    @Test
+    fun widgetsTab() {
+        val car = fakeCar()
+        shot("tab_widgets") {
+            androidx.compose.foundation.lazy.LazyColumn(
+                Modifier.fillMaxWidth().padding(16.dp).height(2400.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                designsTab(com.mutemetkafasi.kokpit.data.DesignStore.State(emptyList(), null), weather, car, {}, {})
+            }
+        }
+    }
+
+    @Test
+    fun parkTab() {
+        val spot = com.mutemetkafasi.kokpit.data.ParkSpot(41.0, 29.0, 8f, System.currentTimeMillis() - 154 * 60_000L,
+            null, "Clio", "B2 kat, 14 numara", "Kadıköy", auto = true)
+        shot("tab_park") {
+            androidx.compose.foundation.lazy.LazyColumn(
+                Modifier.fillMaxWidth().padding(16.dp).height(1400.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { parkTab(spot, null, hasLocation = false) {} }
+        }
+    }
+
+    @Test
+    fun garage() {
+        val car = fakeCar()
+        shot("tab_garage") {
+            androidx.compose.foundation.lazy.LazyColumn(
+                Modifier.fillMaxWidth().padding(16.dp).height(1000.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { garageTab(com.mutemetkafasi.kokpit.data.Garage(listOf(car), car.id), {}, {}, {}) }
+        }
+    }
+
+    @Test
+    fun carEditor() {
+        val car = fakeCar()
+        shot("car_editor") { CarEditor(car.copy(startSound = com.mutemetkafasi.kokpit.data.SoundChoice.Speech("Hoş geldin Ahmet")), true, {}, {}, {}) }
+    }
+
+    @Test
+    fun templatesRender() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val r = com.mutemetkafasi.kokpit.design.WidgetRenderer(ctx)
+        val data = com.mutemetkafasi.kokpit.design.RenderData(weather = weather, car = fakeCar())
+        val tiles = com.mutemetkafasi.kokpit.design.Templates.all.map { r.render(it.build(), 300, data) }
+        val sheet = Bitmap.createBitmap(4 * 310, ((tiles.size + 3) / 4) * 310, Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(sheet); c.drawColor(0xFF0A0C10.toInt())
+        tiles.forEachIndexed { i, b -> c.drawBitmap(b, (i % 4) * 310f, (i / 4) * 310f, null) }
+        save("templates", sheet)
     }
 
     @Test

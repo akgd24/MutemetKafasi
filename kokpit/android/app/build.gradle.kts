@@ -78,6 +78,9 @@ dependencies {
     // Canlı sahneler ve kullanıcı videoları için kesintisiz döngü oynatıcı
     implementation("androidx.media3:media3-exoplayer:1.11.1")
 
+    // Araç fotoğrafından arka planı silme (cihaz üzerinde)
+    implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
+
     // Ana ekran widget'ları
     implementation("androidx.glance:glance-appwidget:1.2.0")
 

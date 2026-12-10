@@ -1,5 +1,6 @@
 package com.mutemetkafasi.kokpit.car
 
+import androidx.lifecycle.repeatOnLifecycle
 import android.Manifest
 import androidx.car.app.CarContext
 import androidx.car.app.model.Action
@@ -19,9 +20,33 @@ import java.time.LocalTime
 
 class HomeScreen(carContext: CarContext) : CarScreenBase(carContext) {
 
+    private var designBitmap: android.graphics.Bitmap? = null
+    private var designName: String? = null
+
     init {
         lifecycleScope.launch {
             if (Locator.hasPermission(carContext)) WeatherRepository.ensureFresh(carContext)
+        }
+        // Tasarım widget'ını dakikada bir yeniden çiz (saat öğesi için).
+        lifecycleScope.launch {
+            repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+                val renderer = com.mutemetkafasi.kokpit.design.WidgetRenderer(carContext)
+                while (true) {
+                    val d = com.mutemetkafasi.kokpit.data.DesignStore(carContext).current().active
+                    designName = d?.name
+                    designBitmap = d?.let {
+                        renderer.render(
+                            it, 480,
+                            com.mutemetkafasi.kokpit.design.RenderData(
+                                weather = weather,
+                                car = com.mutemetkafasi.kokpit.data.GarageStore(carContext).current().active,
+                            ),
+                        )
+                    }
+                    invalidate()
+                    kotlinx.coroutines.delay(60_000 - System.currentTimeMillis() % 60_000)
+                }
+            }
         }
     }
 
@@ -82,6 +107,17 @@ class HomeScreen(carContext: CarContext) : CarScreenBase(carContext) {
                 .setImage(renderer.sunTile(w, accent, now.hour * 60 + now.minute).carIcon(), GridItem.IMAGE_TYPE_LARGE)
                 .build()
         )
+
+        // Kullanıcının tasarladığı widget
+        designBitmap?.let { bmp ->
+            items.addItem(
+                GridItem.Builder()
+                    .setTitle(c.getString(R.string.car_my_widget))
+                    .setText(designName ?: "")
+                    .setImage(bmp.carIcon(), GridItem.IMAGE_TYPE_LARGE)
+                    .build()
+            )
+        }
 
         return builder.setSingleList(items.build()).build()
     }
