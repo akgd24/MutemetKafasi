@@ -32,24 +32,3 @@ jobs:
             kokpit/android/app/build/outputs/apk/debug/app-debug.apk
             kokpit/android/app/build/outputs/bundle/release/app-release.aab
             kokpit/android/app/build/screenshots/
-
-  ios:
-    runs-on: macos-15
-    defaults:
-      run:
-        working-directory: kokpit/ios
-    steps:
-      - uses: actions/checkout@v4
-      - name: En yeni Xcode'u seç
-        run: |
-          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
-          sudo xcode-select -s "$X/Contents/Developer"
-          xcodebuild -version
-      - name: XcodeGen
-        run: brew install xcodegen && xcodegen
-      - name: Derle (imzasız, simülatör)
-        run: |
-          xcodebuild -project Kokpit.xcodeproj -scheme Kokpit \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -50
-          exit ${PIPESTATUS[0]}
