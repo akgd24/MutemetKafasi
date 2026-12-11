@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kokpit tanıtım</title>
+<style>
+  :root {
+    --bg: #0A0C10; --surface: #13161C; --hi: #1B1F27; --outline: #262B35;
+    --text: #F2F4F7; --muted: #8A93A3; --faint: #4A5261; --accent: #FFB547;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Inter", sans-serif; color: var(--text); position: relative; }
+  .glow { position: absolute; inset: 0;
+    background: radial-gradient(900px 600px at 78% 12%, rgba(255,181,71,.10), transparent 70%),
+                radial-gradient(800px 700px at 10% 100%, rgba(108,198,255,.06), transparent 70%); }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  .display { font-family: "Inter Display", "Inter", sans-serif; }
+  .eyebrow { font-size: 22px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 14px; }
+  .eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  h2 { font-family: "Inter Display", sans-serif; font-size: 84px; line-height: 1; font-weight: 700; letter-spacing: -.02em; margin-top: 22px; }
+  .sub { font-size: 30px; color: var(--muted); margin-top: 22px; line-height: 1.35; max-width: 760px; }
+  .bullets { margin-top: 44px; display: grid; gap: 22px; }
+  .bullet { font-size: 32px; display: flex; gap: 18px; align-items: center; opacity: 0; }
+  .bullet b { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,181,71,.14); color: var(--accent);
+    display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+
+  /* Telefon */
+  .phone { position: absolute; width: 420px; height: 880px; border-radius: 62px; background: #050608;
+    border: 2px solid #2A2F39; padding: 15px; box-shadow: 0 60px 140px -40px rgba(255,181,71,.28), 0 30px 80px rgba(0,0,0,.6); }
+  .screen { position: relative; width: 390px; height: 850px; border-radius: 48px; overflow: hidden; background: var(--bg); }
+  .screen > img.shot { position: absolute; left: 0; top: 54px; width: 390px; }
+  .screen::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 54px; background: var(--bg); z-index: 4; }
+  .statusbar { position: absolute; top: 18px; left: 34px; right: 30px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; z-index: 6; }
+  .island { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 112px; height: 32px; border-radius: 20px; background: #000; z-index: 5; }
+
+  /* Araç ekranı */
+  .headunit { position: absolute; border-radius: 34px; background: #000; padding: 16px; border: 2px solid #2A2F39;
+    box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+  .aa { display: grid; grid-template-columns: 92px 1fr; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: #0F1114; }
+  .rail { background: #16181C; display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 24px 0; }
+  .rail .clock { font-weight: 600; font-size: 20px; }
+  .rail span { width: 38px; height: 38px; border-radius: 50%; background: #23262C; }
+  .rail span.on { background: var(--accent); }
+  .aamain { padding: 20px 26px; display: flex; flex-direction: column; gap: 14px; }
+  .aabar { display: flex; align-items: center; gap: 12px; font-size: 24px; }
+  .aabar img { width: 36px; height: 36px; border-radius: 9px; }
+
+  /* Sahneler */
+  .scenes { position: absolute; left: 120px; top: 300px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .scene { position: relative; aspect-ratio: 16/9; border-radius: 26px; overflow: hidden; border: 1px solid var(--outline); opacity: 0; }
+  .scene video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .scene .lbl { position: absolute; left: 22px; bottom: 16px; font-size: 28px; font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .big { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .big video { width: 100%; height: 100%; object-fit: cover; }
+
+  .finger { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.28);
+    border: 3px solid rgba(255,255,255,.85); box-shadow: 0 6px 20px rgba(0,0,0,.4); z-index: 6; transform: translate(-50%,-50%); }
+  .caption-sm { font-size: 22px; color: var(--muted); margin-top: 14px; }
+  .chip { display: inline-block; font-size: 24px; padding: 10px 18px; border-radius: 14px; background: var(--hi); border: 1px solid var(--outline); margin: 0 10px 10px 0; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- 1. Giriş -->
+<div class="layer" id="s1">
+  <svg id="logoGauge" width="360" height="360" viewBox="0 0 108 108" style="position:absolute;left:780px;top:170px">
+    <path d="M33.22,66A24,24 0 1,1 74.78,66" stroke="#262B35" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path id="logoArc" d="M33.22,66A24,24 0 1,1 74.78,66" stroke="#FFB547" stroke-width="7" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="0 100"/>
+    <g id="needle" style="transform-origin:54px 54px"><path d="M54,54L54,38" stroke="#F2F4F7" stroke-width="4" stroke-linecap="round"/></g>
+    <circle cx="54" cy="54" r="3.5" fill="#F2F4F7"/>
+  </svg>
+  <div id="logoText" class="display" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:150px;font-weight:700;letter-spacing:-.02em">Kokpit</div>
+  <div id="logoTag" style="position:absolute;left:0;right:0;top:740px;text-align:center;font-size:36px;color:var(--muted)">Arabanın kokpiti, telefonunda.</div>
+</div>
+
+<!-- 2. Pano -->
+<div class="layer" id="s2">
+  <div class="phone" style="left:300px;top:100px"><div class="screen"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div><img class="shot" id="dashShot" src="assets/phone_amber.png"></div></div>
+  <div style="position:absolute;left:920px;top:250px">
+    <div class="eyebrow">Pano</div>
+    <h2>Her şey tek bakışta</h2>
+    <div class="sub">Gece sürüşüne uygun grafit tasarım, büyük ve sabit genişlikli rakamlar.</div>
+    <div class="bullets" id="b2">
+      <div class="bullet"><b>1</b>Saat ve gün ışığı</div>
+      <div class="bullet"><b>2</b>Konumuna göre hava ve saatlik tahmin</div>
+      <div class="bullet"><b>3</b>Canlı sürüş göstergesi ve yolculuk kaydı</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Sürüş -->
+<div class="layer" id="s3">
+  <div style="position:absolute;left:120px;top:84px">
+    <div class="eyebrow">Sürüş</div>
+    <h2 style="font-size:64px">Hız ve devir, telefonda ve arabada</h2>
+  </div>
+  <div class="phone" style="left:140px;top:250px;height:780px"><div class="screen" style="height:750px"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div>
+    <img class="shot" id="driveShot" src="frames/drive_0000.png" style="top:80px"></div></div>
+  <div class="headunit" style="left:660px;top:300px;width:1140px;height:560px">
+    <div class="aa">
+      <div class="rail"><div class="clock" id="aaClock">18:31</div><span></span><span class="on"></span><span></span><span></span></div>
+      <div class="aamain">
+        <div class="aabar"><img src="assets/play-icon-512.png"><span style="flex:1">Sürüş</span></div>
+        <img id="carShot" src="frames/car_0000.png" style="width:680px;border-radius:18px;align-self:center">
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:660px;top:892px;font-size:26px;color:var(--muted)">Android Auto · hız aracın sensöründen ya da OBD-II'den, devir OBD-II adaptöründen</div>
+</div>
+
+<!-- 4. Canlı sahneler -->
+<div class="layer" id="s4">
+  <div style="position:absolute;left:120px;top:84px">
+    <div class="eyebrow">Canlı sahneler</div>
+    <h2 style="font-size:64px">Gerçek video, kesintisiz döngü</h2>
+  </div>
+  <div class="scenes">
+    <div class="scene"><video muted src="assets/scene_fire.webm"></video><div class="lbl">Kamp ateşi</div></div>
+    <div class="scene"><video muted src="assets/scene_sky.webm"></video><div class="lbl">Gökyüzü</div></div>
+    <div class="scene"><video muted src="assets/scene_sunset.webm"></video><div class="lbl">Gün batımı</div></div>
+    <div class="scene"><video muted src="assets/scene_birds.webm"></video><div class="lbl">Kuş sürüsü</div></div>
+    <div class="scene"><video muted src="assets/scene_fish.webm"></video><div class="lbl">Akvaryum</div></div>
+    <div class="scene"><video muted src="assets/scene_aurora.webm"></video><div class="lbl">Kuzey ışıkları</div></div>
+  </div>
+  <div class="big" id="bigScene"><video muted src="assets/scene_aurora.webm"></video>
+    <div style="position:absolute;left:120px;bottom:110px">
+      <div class="eyebrow">Arka plan</div>
+      <h2 style="font-size:72px;text-shadow:0 4px 30px rgba(0,0,0,.5)">Uygulamanın arkasında akar</h2>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Widget editörü -->
+<div class="layer" id="s5">
+  <div class="phone" style="left:300px;top:100px"><div class="screen"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div>
+    <img class="shot" src="assets/editor.png">
+    <img id="editorFrame" src="frames/editor_0000.png" style="position:absolute;left:15.2px;top:111px;width:359.6px;height:359.6px;border-radius:12px">
+    <div class="finger" id="finger"></div>
+  </div></div>
+  <div style="position:absolute;left:920px;top:150px;width:900px">
+    <div class="eyebrow">Widget editörü</div>
+    <h2>Kendi widget'ını tasarla</h2>
+    <div class="sub">Araç, plaka, saat, hava, geri sayım, sticker… Sürükle, büyüt, renk ve yazı biçimi seç.</div>
+    <img id="tplWall" src="assets/templates.png" style="width:700px;border-radius:22px;margin-top:34px;opacity:0">
+    <div class="caption-sm" id="tplCap" style="opacity:0">12 hazır şablon · telefonda, Android Auto'da ve CarPlay'de</div>
+  </div>
+</div>
+
+<!-- 6. Garaj · Park · Ses -->
+<div class="layer" id="s6">
+  <div style="position:absolute;left:0;right:0;top:70px;text-align:center">
+    <div class="eyebrow" style="justify-content:center">Garaj · Park · Ses</div>
+    <h2 style="font-size:60px">Her aracın kendi profili</h2>
+  </div>
+  <div class="phone" id="p6a" style="left:170px;top:220px;height:800px"><div class="screen" style="height:770px"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div><img class="shot" src="assets/tab_garage.png"></div></div>
+  <div class="phone" id="p6b" style="left:750px;top:220px;height:800px"><div class="screen" style="height:770px"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div><img class="shot" id="carEdShot" src="assets/car_editor.png"></div></div>
+  <div class="phone" id="p6c" style="left:1330px;top:220px;height:800px"><div class="screen" style="height:770px"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div><img class="shot" src="assets/tab_park.png"></div></div>
+</div>
+
+<!-- 7. Gündüz / gece -->
+<div class="layer" id="s7">
+  <div class="phone" style="left:300px;top:100px"><div class="screen"><div class="island"></div><div class="statusbar"><span>18:37</span><span>5G ▮</span></div>
+    <img class="shot" src="assets/customize_night.png">
+    <img class="shot" id="dayShot" src="assets/phone_day.png" style="opacity:0">
+  </div></div>
+  <div style="position:absolute;left:920px;top:280px;width:900px">
+    <div class="eyebrow">Kişiselleştir</div>
+    <h2>Gündüz, gece ve sekiz renk</h2>
+    <div class="sub">Otomatik modda gün doğumunda gündüz, gün batımında gece görünümüne geçer.</div>
+    <div style="display:flex;gap:18px;margin-top:44px" id="dots">
+      <div style="width:56px;height:56px;border-radius:50%;background:#FFB547"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#3EE0A1"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#6CC6FF"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#FF6B8B"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#B79CFF"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#C6F432"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#FF8A5B"></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:#E6EBF2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. Kapanış -->
+<div class="layer" id="s8">
+  <img src="assets/play-icon-512.png" style="position:absolute;left:870px;top:250px;width:180px;border-radius:44px;border:1px solid var(--outline)">
+  <div class="display" style="position:absolute;left:0;right:0;top:470px;text-align:center;font-size:130px;font-weight:700">Kokpit</div>
+  <div style="position:absolute;left:0;right:0;top:640px;text-align:center">
+    <span class="chip">Android</span><span class="chip">Android Auto</span><span class="chip">iPhone</span><span class="chip">CarPlay</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:760px;text-align:center;font-size:24px;color:var(--faint)">Tanıtım, uygulamanın kendi ekran çizimlerinden hazırlanmıştır · Sahneler: Wikimedia Commons (kamu malı / CC0)</div>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+/** [a,b] aralığında 0→1, kenarlarda f sn'lik yumuşak geçişli görünürlük. */
+function vis(t, a, b, f = 0.6) { return clamp(Math.min((t - a) / f, (b - t) / f)); }
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(4, '0');
+
+const T = { s1: [0, 4.6], s2: [4.2, 11.2], s3: [10.8, 22.8], s4: [22.4, 30.4], s5: [30, 37.6], s6: [37.2, 42.8], s7: [42.4, 46.8], s8: [46.4, 51] };
+const DURATION = 51;
+const DRIVE_FRAMES = 349, EDITOR_FRAMES = 90;
+let editorPath = [];
+
+function setLayer(id, t) {
+  const [a, b] = T[id];
+  const v = vis(t, a, b, 0.5);
+  const el = $(id);
+  el.style.opacity = v;
+  el.style.transform = `scale(${1.03 - 0.03 * v})`;
+  el.style.visibility = v > 0 ? 'visible' : 'hidden';
+  return v;
+}
+
+const pending = [];
+function seekVideo(v, time) {
+  const dur = v.duration || 10;
+  const target = ((time % dur) + dur) % dur;
+  if (Math.abs(v.currentTime - target) < 0.001) return;
+  pending.push(new Promise(r => { v.addEventListener('seeked', r, { once: true }); }));
+  v.currentTime = target;
+}
+function setImg(img, src) {
+  if (img.getAttribute('src') === src) return;
+  pending.push(new Promise(r => { img.onload = r; img.onerror = r; }));
+  img.src = src;
+}
+
+async function render(t) {
+  pending.length = 0;
+  // 1. Giriş: gösterge süpürmesi
+  if (setLayer('s1', t) > 0) {
+    const p = clamp((t - 0.3) / 1.2), back = clamp((t - 1.6) / 1.0);
+    const fill = ease(p) * 100 - ease(back) * 33;
+    $('logoArc').setAttribute('stroke-dasharray', `${fill} 100`);
+    $('needle').style.transform = `rotate(${-120 + fill * 2.4}deg)`;
+    $('logoText').style.opacity = clamp((t - 1.4) / 0.8);
+    $('logoText').style.transform = `translateY(${(1 - ease(clamp((t - 1.4) / 0.8))) * 30}px)`;
+    $('logoTag').style.opacity = clamp((t - 2.1) / 0.8);
+  }
+  // 2. Pano: ekran yavaşça kayar, maddeler sırayla gelir
+  if (setLayer('s2', t) > 0) {
+    const k = ease(clamp((t - 5.4) / 5.2));
+    $('dashShot').style.transform = `translateY(${-k * 760}px)`;
+    [...$('b2').children].forEach((b, i) => {
+      const v = clamp((t - 5.6 - i * 0.9) / 0.5);
+      b.style.opacity = v; b.style.transform = `translateX(${(1 - v) * 30}px)`;
+    });
+  }
+  // 3. Sürüş: uygulamanın kendi kareleri (30 fps)
+  if (setLayer('s3', t) > 0) {
+    const f = clamp(Math.floor((t - 11.0) * 30), 0, DRIVE_FRAMES - 1);
+    setImg($('driveShot'), `frames/drive_${pad(f)}.png`);
+    setImg($('carShot'), `frames/car_${pad(f)}.png`);
+  }
+  // 4. Sahneler
+  if (setLayer('s4', t) > 0) {
+    [...document.querySelectorAll('.scene')].forEach((s, i) => {
+      const v = clamp((t - 22.8 - i * 0.18) / 0.5);
+      s.style.opacity = v; s.style.transform = `translateY(${(1 - v) * 40}px)`;
+      seekVideo(s.querySelector('video'), t - 22.4);
+    });
+    const bv = clamp((t - 26.6) / 0.8);
+    $('bigScene').style.opacity = bv;
+    $('bigScene').style.transform = `scale(${1.08 - 0.08 * ease(bv)})`;
+    if (bv > 0) seekVideo($('bigScene').querySelector('video'), t - 26.6 + 3);
+  }
+  // 5. Editör: sticker sürükleme kareleri + parmak imleci
+  if (setLayer('s5', t) > 0) {
+    const f = clamp(Math.floor((t - 31.0) * 30), 0, EDITOR_FRAMES - 1);
+    setImg($('editorFrame'), `frames/editor_${pad(f)}.png`);
+    const [x, y] = editorPath[f] || [0.8, 0.2];
+    const fing = $('finger');
+    fing.style.left = (15.2 + x * 359.6) + 'px';
+    fing.style.top = (111 + y * 359.6) + 'px';
+    fing.style.opacity = (t > 30.8 && t < 34.3) ? 1 : 0;
+    const w = clamp((t - 34.2) / 0.8);
+    $('tplWall').style.opacity = w; $('tplWall').style.transform = `translateY(${(1 - ease(w)) * 50}px)`;
+    $('tplCap').style.opacity = clamp((t - 34.8) / 0.6);
+  }
+  // 6. Garaj · Park
+  if (setLayer('s6', t) > 0) {
+    ['p6a', 'p6b', 'p6c'].forEach((id, i) => {
+      const v = ease(clamp((t - 37.4 - i * 0.25) / 0.7));
+      $(id).style.transform = `translateY(${(1 - v) * 120}px)`; $(id).style.opacity = v;
+    });
+    $('carEdShot').style.transform = `translateY(${-ease(clamp((t - 39) / 3.4)) * 900}px)`;
+  }
+  // 7. Gündüz / gece
+  if (setLayer('s7', t) > 0) {
+    $('dayShot').style.opacity = ease(clamp((t - 44.0) / 0.8));
+    [...$('dots').children].forEach((d, i) => {
+      const v = clamp((t - 43.0 - i * 0.1) / 0.4);
+      d.style.transform = `scale(${v})`;
+    });
+  }
+  setLayer('s8', t);
+  await Promise.all(pending);
+}
+window.render = render;
+window.DURATION = DURATION;
+fetch('frames/editor_path.csv').then(r => r.text()).then(s => {
+  editorPath = s.trim().split('\n').map(l => l.split(',').map(Number));
+  window.ready = true;
+}).catch(() => { window.ready = true; });
+</script>
+</body>
+</html>
