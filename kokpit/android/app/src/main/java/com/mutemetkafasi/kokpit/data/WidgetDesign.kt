@@ -18,7 +18,7 @@ const val FONT_COUNT = 4
 
 /**
  * Tasarımdaki tek öğe. Konum ve boyut tuvale göre orandır (0..1), böylece tasarım
- * telefon widget'ında, Android Auto'da ve CarPlay'de aynı görünür.
+ * telefon widget'ında ve Android Auto'da aynı görünür.
  */
 data class WElement(
     val id: String = UUID.randomUUID().toString(),

@@ -1,19 +1,17 @@
 # Kokpit — Araç widget uygulaması
 
-Saat, hava durumu, anlık hız ve yolculuk özeti gösteren; **Android Auto**, **Apple CarPlay**,
-Android ana ekranı ve iPhone ana/kilit ekranında çalışan widget uygulaması.
+Saat, hava durumu, anlık hız ve yolculuk özeti gösteren; Android telefonda, ana ekranda ve
+**Android Auto**'da çalışan araç widget uygulaması.
 
 | Platform | Nerede görünür | Teknoloji |
 |---|---|---|
 | Android telefon | Uygulama + 3 ana ekran widget'ı (Saat, Hava, Son yolculuk) | Kotlin, Jetpack Compose, Glance |
 | Android Auto | Uygulama listesinde **Kokpit** (Hava kategorisi): hava, hız ve gün ışığı kartları | Car App Library 1.7 |
-| iPhone | Uygulama + widget'lar (ana ekran, kilit ekranı) | Swift, SwiftUI, WidgetKit |
-| CarPlay (iOS 26+) | CarPlay panosunun widget sayfası | WidgetKit (`systemSmall`) |
 
 ## Tasarım
 
 - **Gece sürüşüne uygun grafit zemin** (`#0A0C10`), göz yormayan kartlar (`#13161C`, 28 pt köşe).
-- **Tek vurgu rengi**: Kehribar (varsayılan; gösterge ışığı gibi geceleri okunur), Nane, Buz, Gül.
+- **Tek vurgu rengi**: Kehribar (varsayılan; gösterge ışığı gibi geceleri okunur) ve 7 renk daha.
   Seçilen renk telefon, widget ve araç ekranında aynıdır.
 - **Büyük, sabit genişlikli rakamlar** (tabular numerals): değer değişirken titremez, tek bakışta okunur.
 - **İbresiz gösterge**: 240°'lik dolan yay; Android Auto'nun şablon kısıtlarına rağmen aynı görünüm
@@ -27,38 +25,30 @@ Android ana ekranı ve iPhone ana/kilit ekranında çalışan widget uygulaması
 | Hız | 1) OBD-II adaptörü → 2) aracın hız sensörü (Android Auto) → 3) telefonun GPS'i | Hiçbiri (GPS her zaman var) |
 | Motor devri | OBD-II adaptörü (PID `010C`) | ELM327 uyumlu Bluetooth OBD-II adaptörü (~200–500 TL) |
 
-Android Auto ve CarPlay, üçüncü taraf uygulamalara motor devrini **vermez**; Android Auto yalnızca hızı,
+Android Auto, üçüncü taraf uygulamalara motor devrini **vermez**; Android Auto yalnızca hızı,
 yakıt seviyesini ve kilometreyi açar. Bu yüzden devir göstergesi için adaptör gerekir: direksiyonun altındaki
 OBD soketine takılır, telefonla bir kez eşleştirilir, sonra Kokpit'te *Sürüş → Devir* satırından seçilir.
 Android Auto açılınca veya telefonda sürüş başlayınca adaptöre kendiliğinden bağlanılır.
 Ekranda hızın kaynağı küçük bir etiketle gösterilir (GPS / ARAÇ / OBD).
-
-> iOS'ta devir şimdilik yok: iPhone, Bluetooth Classic adaptörlere bağlanamaz; BLE (Bluetooth 4.0) adaptör
-> desteği ayrı bir adım olarak eklenebilir.
 
 ## Widget editörü, Garaj, Park ve sesler
 
 **Widget editörü (Widget sekmesi):** Araç fotoğrafı, plaka, yazı, saat, tarih, konum, hava, geri sayım ve
 sticker öğeleriyle kendi widget'ını tasarla. Öğeleri parmakla sürükle, iki parmakla büyüt; renk, yazı biçimi
 ve arka plan (renk geçişi, canlı sahne karesi ya da kendi fotoğrafın) seç. 12 hazır şablon var: araç, saat,
-geri sayım, yıl dönümü, Yılbaşı, 23 Nisan, 29 Ekim, 14 Şubat. Etkin tasarım şurada görünür:
-- Android: ana ekrandaki "Kokpit · Widget'ım" widget'ı ve Android Auto ana ızgarası
-- iPhone: "Kokpit · Widget'ım" widget'ı; iOS 26+'da CarPlay panosu
+geri sayım, yıl dönümü, Yılbaşı, 23 Nisan, 29 Ekim, 14 Şubat. Etkin tasarım ana ekrandaki
+"Kokpit · Widget'ım" widget'ında ve Android Auto ana ızgarasında görünür.
 
 **Garaj:** Birden çok araç profili. Fotoğrafını seçtiğin aracın arka planı telefonda otomatik silinir
-(Android: ML Kit, iPhone: Vision; fotoğraf hiçbir yere gönderilmez). Her araç için plaka, aracın
+(ML Kit, cihaz üzerinde; fotoğraf hiçbir yere gönderilmez). Her araç için plaka, aracın
 Bluetooth'u, OBD-II adaptörü, başlangıç ve bitiş sesi.
 
 **Sesler:** 6 hazır ses (Kokpit için sentezlendi, telifsiz), sesli karşılama (yazdığın metin okunur) ya da
 kendi ses dosyan.
-- Android: telefon aracın Bluetooth'una bağlanınca başlangıç sesi araç hoparlöründen çalar; o araç etkin olur.
-- iPhone: iOS, uygulamaların CarPlay bağlantısını algılamasına izin vermez. Kestirmeler → Otomasyon →
-  CarPlay → "Bağlandığında" → **Başlangıç sesini çal** eylemini ekle (bir kez).
+Telefon aracın Bluetooth'una bağlanınca başlangıç sesi araç hoparlöründen çalar; o araç etkin olur.
 
-**Park:** Araç Bluetooth'u kopunca ya da sürüş bitince park yeri kendiliğinden kaydedilir (Android).
-iPhone'da Kestirmeler → Otomasyon → CarPlay → "Bağlantı kesildiğinde" → **Park yerini kaydet**.
-Uzaklık, park süresi, not, yürüyüş yol tarifi ve paylaşım. Kokpit arka planda konum istemez; Android'de
-otomatik kayıt, son 15 dakikada sürüş takibi açıksa çalışır.
+**Park:** Araç Bluetooth'u kopunca ya da sürüş bitince park yeri kendiliğinden kaydedilir.
+Uzaklık, park süresi, not, yürüyüş yol tarifi ve paylaşım. Kokpit arka planda konum istemez; otomatik kayıt, son 15 dakikada sürüş takibi açıksa çalışır.
 
 ## Kişiselleştirme
 
@@ -87,8 +77,8 @@ Videolar 720p H.264, 10–19 sn; uçları 1 sn'lik geçişle birleştirildiği i
 
 ## Hareketli görseller hakkında
 
-Widget'lara GIF/video koymak platformlarca engellenir: Android ana ekran widget'ları ve iOS widget'ları
-yalnızca durağan görsel çizer; Android Auto ve CarPlay ise sürüş güvenliği nedeniyle hareketli içeriğe izin vermez
+Widget'lara GIF/video koymak platformca engellenir: Android ana ekran widget'ları yalnızca durağan
+görsel çizer; Android Auto ise sürüş güvenliği nedeniyle hareketli içeriğe izin vermez
 (Google'ın araç uygulaması kalitesi kuralları animasyonlu görselleri açıkça yasaklar). Telefon uygulamasının
 kendi içinde animasyon serbesttir (göstergeler zaten animasyonlu dolar).
 
@@ -130,25 +120,6 @@ Android Studio'da `kokpit/android` klasörünü açmanız yeterli. Gereken: JDK 
    Google, araç uygulamalarını ayrıca inceler; [Araç uygulama kalitesi yönergeleri](https://developer.android.com/docs/quality-guidelines/car-app-quality)
    ile uyumludur (şablon tabanlı, sürüş sırasında metin girişi yok).
 
-## iOS / CarPlay
-
-Mac ve Xcode 26 gerekir.
-
-```bash
-brew install xcodegen
-cd kokpit/ios
-xcodegen            # Kokpit.xcodeproj oluşturur
-open Kokpit.xcodeproj
-```
-
-1. `project.yml` içindeki `DEVELOPMENT_TEAM` alanına Apple Developer Team ID'nizi yazın, `xcodegen`'i tekrar çalıştırın.
-2. Apple Developer hesabında **App Group** oluşturun: `group.com.mutemetkafasi.kokpit`
-   (uygulama ile widget bu grup üzerinden veri paylaşır).
-3. Xcode → Product → Archive → App Store Connect'e yükleyin.
-4. **CarPlay:** iOS 26'dan itibaren `systemSmall` widget'lar CarPlay panosunda otomatik gösterilir;
-   ayrı bir CarPlay yetkisi (entitlement) başvurusu gerekmez. Kullanıcı widget'ı iPhone'a ekler,
-   arabada CarPlay ekranını sola kaydırıp widget sayfasından Kokpit'i seçer.
-
 ## Veri ve gizlilik
 
 - Hava durumu: [Open-Meteo](https://open-meteo.com) — API anahtarı yok. Ücretsiz katman **ticari olmayan** kullanım içindir;
@@ -165,9 +136,5 @@ kokpit/
 │   ├── widget/    ana ekran widget'ları (Glance)
 │   ├── car/       Android Auto ekranları ve kart çizici
 │   └── work/      30 dakikada bir arka plan yenileme
-├── ios/
-│   ├── Shared/    tema, hava durumu, paylaşılan depo (uygulama + widget)
-│   ├── App/       SwiftUI uygulaması ve yolculuk takibi
-│   └── Widgets/   WidgetKit widget'ları (iPhone + CarPlay)
 └── store/         mağaza simgesi ve ekran görüntüleri
 ```

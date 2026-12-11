@@ -195,7 +195,7 @@
     <string name="tab_widgets">Widgets</string>
     <string name="tab_park">Park</string>
     <string name="tab_garage">Garage</string>
-    <string name="widgets_subtitle">Design your own widget for your phone, Android Auto and CarPlay.</string>
+    <string name="widgets_subtitle">Design your own widget for your home screen and Android Auto.</string>
     <string name="widgets_mine">My widgets</string>
     <string name="widgets_on_widget">On widget</string>
     <string name="widgets_templates">Templates</string>

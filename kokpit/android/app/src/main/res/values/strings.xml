@@ -197,7 +197,7 @@
     <string name="tab_widgets">Widget</string>
     <string name="tab_park">Park</string>
     <string name="tab_garage">Garaj</string>
-    <string name="widgets_subtitle">Kendi widget\'ını tasarla; telefonda, Android Auto\'da ve CarPlay\'de görünür.</string>
+    <string name="widgets_subtitle">Kendi widget\'ını tasarla; ana ekranda ve Android Auto\'da görünür.</string>
     <string name="widgets_mine">Widget\'larım</string>
     <string name="widgets_on_widget">Widget\'ta</string>
     <string name="widgets_templates">Şablonlar</string>
