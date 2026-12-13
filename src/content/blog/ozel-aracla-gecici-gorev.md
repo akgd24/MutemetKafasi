@@ -4,7 +4,6 @@ description: "Özel araçla geçici göreve gitmek mümkün mü? Benzin parası 
 date: 2026-12-13T13:30:00Z
 tags: ["Harcırah", "Yolluk", "Geçici Görev", "Mutat Taşıt"]
 category: "Yolluk ve Harcırah"
-draft: true
 ---
 
 "Otobüsle gitmek yerine kendi arabamla gitsem, benzin paramı alabilir miyim?" Bu yazı Yolluk ve Harcırah serisinin dördüncü bölümü.

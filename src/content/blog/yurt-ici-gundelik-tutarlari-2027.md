@@ -4,7 +4,6 @@ description: "Geçici görevde ödenecek gündelik tutarları her yıl bütçe k
 date: 2026-12-13T13:00:00Z
 tags: ["Harcırah", "Gündelik", "Yolluk", "Bütçe Kanunu"]
 category: "Yolluk ve Harcırah"
-draft: true
 ---
 
 Geçici göreve giden her memurun ilk sorusu: "Günlüğüm ne kadar?" Bu yazı **Yolluk ve Harcırah serisinin** ilk bölümü.

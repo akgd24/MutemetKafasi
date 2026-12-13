@@ -4,7 +4,6 @@ description: "Harcırah Kanunu'na göre ödenen yolluk ve gündelikler gelir ver
 date: 2026-12-13T13:10:00Z
 tags: ["Harcırah", "Vergi", "Gündelik", "Gelir Vergisi"]
 category: "Yolluk ve Harcırah"
-draft: true
 ---
 
 Yolluk bildiriminizi verdiniz, ödeme hesabınıza geçti. Peki bu tutardan vergi kesildi mi? Bu yazı Yolluk ve Harcırah serisinin ikinci bölümü.

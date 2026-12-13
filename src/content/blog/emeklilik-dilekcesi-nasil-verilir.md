@@ -4,7 +4,6 @@ description: "Emekliliğe karar verdiniz. Dilekçeyi kime, ne zaman, hangi belge
 date: 2026-12-13T12:00:00Z
 tags: ["Emeklilik", "SGK", "Memur", "Dilekçe"]
 category: "Emeklilik ve SGK"
-draft: true
 ---
 
 Emekliliğe karar vermek kolay, süreci yürütmek ise çoğu kişinin ilk kez yaşadığı bir iş. Bu yazı **Emeklilik serisinin** ilk bölümü. Dilekçeden ilk emekli aylığına kadar yolu adım adım anlatıyoruz.

@@ -4,7 +4,6 @@ description: "Uzun bir geçici göreve çıkmadan önce yolluğunuzu avans olara
 date: 2026-12-13T13:20:00Z
 tags: ["Harcırah", "Avans", "Mutemet", "Yolluk"]
 category: "Yolluk ve Harcırah"
-draft: true
 ---
 
 Görev yerine gidiş, otel ve günlük masraflar başta cebinizden çıkar. Uzun görevlerde bu yük ağırlaşabilir. Çözüm: **yolluk avansı**. Bu yazı Yolluk ve Harcırah serisinin üçüncü bölümü.

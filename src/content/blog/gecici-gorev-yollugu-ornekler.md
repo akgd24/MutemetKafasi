@@ -4,7 +4,6 @@ description: "Kısa görev, uzun görev, aynı gün dönüş, kendi aracıyla gi
 date: 2026-12-13T13:40:00Z
 tags: ["Harcırah", "Yolluk", "Geçici Görev", "Örnek"]
 category: "Yolluk ve Harcırah"
-draft: true
 ---
 
 Kuralları okumak bir şey, kendi görevinize uygulamak başka. Bu yazı Yolluk ve Harcırah serisinin son bölümü. Beş örnekle hesabı somutlaştırıyoruz.

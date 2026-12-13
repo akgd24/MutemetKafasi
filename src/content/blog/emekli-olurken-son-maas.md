@@ -4,7 +4,6 @@ description: "Memur maaşı peşin ödendiği için emeklilik tarihi maaşınız
 date: 2026-12-13T12:20:00Z
 tags: ["Emeklilik", "Kıst Maaş", "Memur Maaşı", "Bordro"]
 category: "Emeklilik ve SGK"
-draft: true
 ---
 
 Emekli olacak memurların en sık sorduğu sorulardan biri: "Son ay maaşımı geri öder miyim?" Cevap **ayrılış tarihinize** bağlı. Bu yazı Emeklilik serisinin üçüncü bölümü.

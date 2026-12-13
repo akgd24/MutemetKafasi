@@ -4,7 +4,6 @@ description: "İşçi emekli olunca kullanmadığı izinlerin ücretini alır. M
 date: 2026-12-13T12:30:00Z
 tags: ["Emeklilik", "Yıllık İzin", "Memur", "İşçi"]
 category: "Emeklilik ve SGK"
-draft: true
 ---
 
 Emekliliğe yaklaşan memurların birçoğu biriken izinlerini düşünür: "Kullanmadığım izinlerin parasını alır mıyım?" Bu yazı Emeklilik serisinin dördüncü bölümü.

@@ -4,7 +4,6 @@ description: "Emekli olduktan sonra özel sektörde çalışmak, esnaf olmak ya 
 date: 2026-12-13T12:40:00Z
 tags: ["Emeklilik", "SGK", "SGDP", "Memur"]
 category: "Emeklilik ve SGK"
-draft: true
 ---
 
 Emekli olmak çalışmayı bırakmak anlamına gelmek zorunda değil. Ama nerede çalıştığınıza göre emekli aylığınız farklı etkilenir. Bu yazı Emeklilik serisinin son bölümü.

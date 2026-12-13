@@ -4,7 +4,6 @@ description: "Memuriyete giriş tarihinize göre emeklilik şartlarınız deği�
 date: 2026-12-13T12:10:00Z
 tags: ["Emeklilik", "SGK", "5434", "5510"]
 category: "Emeklilik ve SGK"
-draft: true
 ---
 
 "Ne zaman emekli olurum?" sorusunun tek bir cevabı yok. Cevap, **ilk sigorta girişinizin tarihine** göre değişir. Bu yazı Emeklilik serisinin ikinci bölümü.
