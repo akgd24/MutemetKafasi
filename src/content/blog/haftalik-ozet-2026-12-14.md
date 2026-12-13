@@ -16,9 +16,11 @@ Yeni bir köşeye başlıyoruz: her pazartesi, bir önceki hafta maaşınızı e
 **Ne yapmalısınız?** Bir şey yapmanız gerekmiyor. Aralık enflasyonu ocak ayının ilk günlerinde açıklandığında zam kesinleşecek. Senaryolar için: [Ocak 2027 zammı: son tablo](/blog/ocak-2027-zammi-son-tablo)
 Kaynak: TÜİK, Kasım 2026 TÜFE bülteni (3 Aralık 2026)
 
-## 2. Bu hafta maaşları doğrudan değiştiren bir düzenleme yok
+## 2. Aralık maaşı 15 Aralık'ta
 
-Resmî Gazete'de bu hafta memur aylıklarını, tazminatları ya da kesintileri doğrudan değiştiren bir düzenleme yayımlanmadı. Aralık maaşınızın 15 Aralık'ta her zamanki gibi yatması beklenir. Bakınız: [Maaş ve mevzuat takvimi](/maas-takvimi)
+**Ne oldu?** Aralık maaşı, Temmuz–Aralık 2026 katsayılarıyla ödenecek son maaş. Ödeme 15 Aralık Salı günü yapılır.
+**Kimi etkiliyor?** Bütün memurlar.
+**Ne yapmalısınız?** Yıl sonunda vergi dilimi yükseldiyse netiniz önceki aylardan düşük olabilir; bu normaldir ve ocakta düzelir. Bakınız: [Yıl sonunda maaş neden düşüyor?](/blog/yil-sonunda-maas-neden-dusuyor) · [Maaş ve mevzuat takvimi](/maas-takvimi)
 
 ## Beklenen: yıl sonuna kadar takip edilecekler
 
