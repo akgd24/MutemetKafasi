@@ -31,7 +31,7 @@ Ayrılış tarihini maaş dönemine göre seçerseniz kıst iadeden de kurtulurs
 
 ## Sık karıştırılanlar
 
-- **Mazeret izni ve hastalık raporu** yıllık izinden düşmez. Bakınız: [İzin türleri](/blog/izin-turleri)
+- **Mazeret izni ve hastalık raporu** yıllık izinden düşmez. Bakınız: [Raporlu günlerde maaş](/blog/raporlu-gunlerde-maas)
 - **Sözleşmeli personel** (4/B) için kendi sözleşme esasları uygulanır; kurumunuza sorun.
 
 Önceki bölüm: [Emekli olurken son maaş](/blog/emekli-olurken-son-maas) · Sonraki bölüm: [Emekli olduktan sonra çalışmak](/blog/emekli-olduktan-sonra-calismak)
