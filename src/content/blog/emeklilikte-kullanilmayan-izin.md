@@ -1,6 +1,6 @@
 ---
 title: "Emekli Olurken Kullanılmayan Yıllık İzin Parası Ödenir mi?"
-description: "İşçi emekli olunca kullanmadığı izinlerin ücretini alır. Memurda durum farklıdır. 657 ile 4857 arasındaki farkı ve memurun izinlerini nasıl değerlendirebileceğini anlattık."
+description: "Memur emekli olunca kullanmadığı yıllık iznin parasını alır mı? İşçiyle memur arasındaki fark ve biriken izinleri değerlendirmenin yolu."
 date: 2026-12-13T12:30:00Z
 tags: ["Emeklilik", "Yıllık İzin", "Memur", "İşçi"]
 category: "Emeklilik ve SGK"

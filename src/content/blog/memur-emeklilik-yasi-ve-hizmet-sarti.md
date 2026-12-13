@@ -1,6 +1,6 @@
 ---
 title: "Memur Ne Zaman Emekli Olur? Yaş ve Hizmet Şartını 3 Grupta Anlattık"
-description: "Memuriyete giriş tarihinize göre emeklilik şartlarınız değişir. 1999 öncesi, 1999–2008 arası ve 2008 sonrası girenler için temel kurallar ve kendi tarihinizi öğrenme yolu."
+description: "Memuriyete giriş tarihine göre emeklilik şartları: 1999 öncesi, 1999–2008 arası ve 2008 sonrası girenler için kurallar ve kendi tarihinizi öğrenme yolu."
 date: 2026-12-13T12:10:00Z
 tags: ["Emeklilik", "SGK", "5434", "5510"]
 category: "Emeklilik ve SGK"

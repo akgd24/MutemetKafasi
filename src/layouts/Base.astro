@@ -13,7 +13,8 @@ import { SITE, ANALYTICS } from '../site.config';
 
 interface Props { title?: string; description?: string; image?: string; type?: string; jsonld?: object | object[]; noindex?: boolean }
 const { title, description = SITE.description, image = '/og/site.png', type = 'website', jsonld, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+// Uzun başlıklarda site adı eklenmez; arama sonuçlarında başlık kesilmesin.
+const fullTitle = title ? (title.length > 48 ? title : `${title} · ${SITE.title}`) : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Site geneli yapılandırılmış veri: arama kutusu ve yayıncı bilgisi (Google)
 const siteLd = Astro.url.pathname === '/' ? [

@@ -5,7 +5,7 @@ import { getNews } from '../../utils';
 const news = await getNews();
 const categories = [...new Set(news.map((n) => n.data.category))];
 ---
-<Base title="Haberler" description="Takip ettiğim güncel gelişmeler ve kısa notlar">
+<Base title="Haberler" description="Memur maaşı, zam, enflasyon, vergi ve kamu personelini ilgilendiren güncel gelişmeler ve kısa notlar; rakamlar ve grafiklerle.">
   <div class="narrow section">
     <h1>Güncel Haberler</h1>
     <p class="muted">Dikkatimi çeken gelişmeler, kısa özetler ve yorumlarım.</p>

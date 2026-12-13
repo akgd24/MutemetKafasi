@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
+import MaasKartim from '../components/MaasKartim.astro';
 import ZiyaretSayaci from '../components/ZiyaretSayaci.astro';
 import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES } from '../site.config';
@@ -76,6 +77,9 @@ const stats = [
       {PROFILLER.map((p) => <a href={`/rehber?durum=${p.id}`}>{p.ad}<small>{p.alt}</small></a>)}
     </div>
   </section>
+
+  <!-- Kişisel maaş kartı (yalnızca tarayıcıda) -->
+  <MaasKartim />
 
   <!-- Güncel rakamlar -->
   <GuncelRakamlar zamHref="/hesaplamalar" />
