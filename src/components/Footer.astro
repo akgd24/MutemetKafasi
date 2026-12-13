@@ -1,7 +1,6 @@
 ---
-import { SITE, NAV, CATEGORIES, RESMI, ANALYTICS } from '../site.config';
+import { SITE, NAV, NAV_ALT, CATEGORIES, RESMI, ANALYTICS } from '../site.config';
 import LogoMark from './LogoMark.astro';
-import { ARACLAR } from '../data/araclar';
 // Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)
 const yazarVar = Object.keys(import.meta.glob('../content/yazarlar/*.md')).length > 0;
 const year = new Date().getFullYear();
@@ -11,12 +10,14 @@ const social = [
   ['E-posta', s.email && `mailto:${s.email}`], ['RSS', '/rss.xml'],
 ].filter(([, href]) => href);
 const tools = [
-  ...ARACLAR.map((a) => [a.title, a.href]),
+  ['Hesaplamalar ve Veriler', '/hesaplamalar'],
+  ['Size Uygun Rehber', '/rehber'],
   ['Maaş Sözlüğü', '/blog/maas-sozlugu'],
   ['Sık Sorulan Sorular', '/blog/maas-gunu-sss'],
 ];
 const site = [
-  ...NAV.filter((n) => n.href !== '/' && n.href !== '/araclar' && (n.href !== '/kose-yazarlari' || yazarVar)),
+  ...NAV.filter((n) => n.href !== '/' && n.href !== '/hesaplamalar'),
+  ...NAV_ALT.filter((n) => n.href !== '/kose-yazarlari' || yazarVar),
   ...(yazarVar ? [] : [{ href: '/kose-yazarlari/yaz', label: 'Köşe yazarı olun' }]),
   { href: '/oyun', label: 'Oyun: Evrak Yağmuru' },
 ];
@@ -28,7 +29,7 @@ const site = [
       <p>Kamu maaşları, haklar, emeklilik ve mali işlemler üzerine sahadan, dayanaklı ve anlaşılır rehberler.</p>
       <div class="social">{social.map(([label, href]) => <a href={href}>{label}</a>)}</div>
       {ANALYTICS.goatcounter && (
-        <div class="ziyaret" id="ziyaret" data-gc={ANALYTICS.goatcounter} hidden aria-live="polite">
+        <div class="ziyaret" id="ziyaret-alt" data-gc={ANALYTICS.goatcounter} hidden aria-live="polite">
           <div><strong data-k="bugun">–</strong><span>Bugün ziyaret</span></div>
           <div><strong data-k="ay">–</strong><span>Bu ay ziyaret</span></div>
         </div>
@@ -38,8 +39,8 @@ const site = [
       <h4>Kategoriler</h4>
       <ul>{CATEGORIES.map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul>
     </nav>
-    <nav aria-label="Araçlar">
-      <h4>Araçlar ve kaynaklar</h4>
+    <nav aria-label="Kaynaklar">
+      <h4>Kaynaklar</h4>
       <ul>
         {tools.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
         <li><a href={RESMI.gazete.href} target="_blank" rel="noopener">Resmî Gazete ↗</a></li>
@@ -61,7 +62,7 @@ const site = [
 <script>
   // Ziyaret sayacı: GoatCounter'ın herkese açık sayaç verisi (yalnızca toplam sayılar).
   // Veri alınamazsa (ayar kapalıysa ya da engellenirse) kutu gizli kalır.
-  const kutu = document.getElementById('ziyaret');
+  const kutu = document.getElementById('ziyaret-alt');
   if (kutu) {
     const kod = kutu.dataset.gc;
     const gun = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' }); // YYYY-AA-GG
