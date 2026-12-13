@@ -24,7 +24,7 @@ Kaynak: TÜİK, Kasım 2026 TÜFE bülteni (3 Aralık 2026)
 
 ## Beklenen: yıl sonuna kadar takip edilecekler
 
-Bunlar henüz yayımlanmadı; yayımlandığında özetleyeceğiz.
+Bu yazının hazırlandığı tarihte takip ettiğimiz başlıklar; yayımlandıklarında özetleyeceğiz.
 
 - **2027 bütçe kanunu:** Yurt içi gündelikler dahil birçok tutarı belirler. Genellikle aralık sonunda Resmî Gazete'de yayımlanır. Bakınız: [Yurt içi gündelik tutarları 2027](/blog/yurt-ici-gundelik-tutarlari-2027)
 - **2027 gelir vergisi dilimleri:** Gelir İdaresi tebliğiyle yıl sonunda ilan edilir. Ocak bordrosunu doğrudan etkiler.
