@@ -5,7 +5,6 @@ date: 2026-12-13T13:00:00Z
 tags: ["657 Sayılı Kanun", "Memur Hakları", "Ek Gelir"]
 category: "Haklar ve İzinler"
 guncellik: false
-draft: true
 ---
 
 Maaş yetmeyince akla ilk gelen soru şu: "Memur olarak ek iş yapabilir miyim?"

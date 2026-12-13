@@ -5,7 +5,6 @@ date: 2026-12-13T11:00:00Z
 tags: ["Bordro", "e-Devlet", "Memur Maaşı"]
 category: "Maaş ve Bütçe"
 guncellik: false
-draft: true
 ---
 
 Kâğıt bordro dönemi kapandı. Kamu personelinin maaş bordroları uzun süredir yalnızca e-Devlet üzerinden sunuluyor. Mutemede "bordromu çıkarır mısın?" diye gitmeden önce kendi bordronuza birkaç adımda ulaşabilirsiniz.

@@ -4,7 +4,6 @@ description: "Ocak bordrosu yılın en çok değişen bordrosudur. Zam, vergi ma
 date: 2026-12-13T10:00:00Z
 tags: ["Bordro", "Maaş", "Vergi", "Memur Maaşı"]
 category: "Maaş ve Bütçe"
-draft: true
 ---
 
 Ocak bordrosu, yılın en çok soru alan bordrosudur. Çünkü aynı ay içinde birkaç şey birden değişir. Bazıları netinizi artırır, bazıları azaltır.

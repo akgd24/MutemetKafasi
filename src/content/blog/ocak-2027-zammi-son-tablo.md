@@ -4,7 +4,6 @@ description: "Beş aylık enflasyon belli oldu. Memur, memur emeklisi ve SSK/Ba�
 date: 2026-12-13T09:00:00Z
 tags: ["Zam", "Enflasyon", "Memur Maaşı", "Emekli"]
 category: "Maaş ve Bütçe"
-draft: true
 ---
 
 TÜİK kasım enflasyonunu 3 Aralık'ta açıkladı. Böylece ocak zammının altı ayından beşi belli oldu. Geriye tek bir veri kaldı: Ocak 2027'nin ilk günlerinde açıklanacak aralık enflasyonu.

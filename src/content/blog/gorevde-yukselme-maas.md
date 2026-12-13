@@ -5,7 +5,6 @@ date: 2026-12-13T12:00:00Z
 tags: ["Görevde Yükselme", "Ek Gösterge", "Tazminat", "Memur Maaşı"]
 category: "Haklar ve İzinler"
 guncellik: false
-draft: true
 ---
 
 Görevde yükselme sınavını kazandınız, yeni unvanınızla atandınız. İlk soru genellikle şu oluyor: "Maaşım ne kadar artacak?"
