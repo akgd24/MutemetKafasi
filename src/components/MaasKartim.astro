@@ -1,0 +1,86 @@
+---
+// Kişisel maaş kartı: memur maaşı hesaplayıcısında "bu cihazda kaydet" denilen bilgilerle
+// bu ayın tahmini netini ve ocak zammı tahminini gösterir. Bilgiler yalnızca localStorage'da durur.
+---
+<section class="container mk" id="maas-kartim" aria-labelledby="h-mk">
+  <div class="mk-kart" id="mkBos">
+    <div>
+      <p class="eyebrow">Maaş kartım</p>
+      <h2 id="h-mk">Kendi maaşınızı her girişte görün</h2>
+      <p class="muted">Bilgilerinizi memur maaşı hesaplayıcısına bir kez girip "bu cihazda kaydet" deyin. Burada bu ayki tahmini netinizi ve ocak zammıyla brütünüzün ne kadar artacağını görürsünüz. Üyelik yok; bilgiler yalnızca sizin tarayıcınızda kalır.</p>
+    </div>
+    <a class="btn" href="/maas-ve-butce/memur-maasi-hesaplayici">Bilgilerimi gir →</a>
+  </div>
+  <div class="mk-kart dolu" id="mkDolu" hidden>
+    <div class="mk-bas">
+      <p class="eyebrow">Maaş kartım</p>
+      <button type="button" class="mk-sil" id="mkSil" title="Kaydı bu cihazdan sil">Kaydı sil</button>
+    </div>
+    <div class="mk-grid">
+      <div><small id="mkAyAd">Bu ay</small><strong id="mkNet">–</strong><span class="muted">tahmini net</span></div>
+      <div><small>Brüt</small><strong id="mkBrut">–</strong><span class="muted" id="mkDilim"></span></div>
+      <div><small>Ocak 2027 zammı</small><strong id="mkZam">–</strong><span class="muted" id="mkArtis"></span></div>
+    </div>
+    <p class="muted mk-not" id="mkNot"></p>
+    <div class="mk-lnk">
+      <a href="/maas-ve-butce/memur-maasi-hesaplayici" id="mkAc">Hesaplayıcıda aç</a>
+      <a href="/maas-ve-butce/bordromu-anlat" id="mkAnlat">Bordromu satır satır anlat</a>
+      <a href="/maas-ve-butce/ocak-2027-zam-hesaplayici">Zam hesaplayıcı</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { yillik, fromQuery, ORNEK, AYLAR, VERGI } from '../data/memur';
+  import { zamHesabi } from '../data/guncel';
+  const KAYIT = 'mk-maasim';
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const $ = (id: string) => document.getElementById(id)!;
+  function goster() {
+    let q: string | null = null;
+    try { q = localStorage.getItem(KAYIT); } catch {}
+    if (!q) { $('mkBos').hidden = false; $('mkDolu').hidden = true; return; }
+    const simdi = new Date();
+    const ay = simdi.getFullYear() === VERGI.yil ? simdi.getMonth() : 11;
+    const g = fromQuery('?' + q, { ...ORNEK, ay });
+    g.ay = ay;
+    const m = yillik(g)[ay];
+    const z = zamHesabi();
+    $('mkAyAd').textContent = `${AYLAR[ay]} ${VERGI.yil}`;
+    $('mkNet').textContent = TL(m.net);
+    $('mkBrut').textContent = TL(m.brut);
+    $('mkDilim').textContent = `vergi dilimi %${Math.round(m.dilim * 100)}`;
+    $('mkZam').textContent = `en az %${z.memur.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}`;
+    $('mkArtis').textContent = `brüte yaklaşık +${TL(m.brut * z.memur / 100)}`;
+    $('mkNot').textContent = 'Zam tahmini açıklanan aylık enflasyonlara göredir; aralık enflasyonu 5 Ocak\'ta açıklanınca kesinleşir. Ocakta vergi dilimi %15\'e döndüğü için net artış zamdan fazla görünebilir. Sonuçlar yaklaşıktır.';
+    const lnk = '?' + q + '&ay=' + ay;
+    ($('mkAc') as HTMLAnchorElement).href = '/maas-ve-butce/memur-maasi-hesaplayici' + lnk;
+    ($('mkAnlat') as HTMLAnchorElement).href = '/maas-ve-butce/bordromu-anlat' + lnk;
+    $('mkBos').hidden = true; $('mkDolu').hidden = false;
+  }
+  $('mkSil').addEventListener('click', () => {
+    if (!confirm('Kayıtlı maaş bilgileriniz bu cihazdan silinsin mi?')) return;
+    try { localStorage.removeItem(KAYIT); } catch {}
+    goster();
+  });
+  goster();
+</script>
+
+<style>
+  .mk { margin-top: 8px; margin-bottom: 8px; }
+  .mk-kart { border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; background: var(--bg-soft, var(--bg)); display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .mk-kart > div:first-child { flex: 1 1 420px; }
+  .mk-kart h2 { margin: 2px 0 6px; font-size: 1.25rem; }
+  .mk-kart p { margin: 0; }
+  .mk-kart.dolu { display: block; border-color: var(--accent); }
+  .mk-bas { display: flex; justify-content: space-between; align-items: center; }
+  .mk-sil { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--muted, #78716c); cursor: pointer; text-decoration: underline; }
+  .mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 10px 0 12px; }
+  .mk-grid div { display: flex; flex-direction: column; gap: 2px; }
+  .mk-grid small { font-size: .8rem; color: var(--muted, #78716c); }
+  .mk-grid strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .mk-grid span { font-size: .82rem; }
+  .mk-not { font-size: .82rem; }
+  .mk-lnk { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .9rem; }
+  .mk [hidden] { display: none !important; }
+</style>

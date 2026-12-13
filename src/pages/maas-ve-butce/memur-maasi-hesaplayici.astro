@@ -127,6 +127,10 @@ const buAy = new Date().getMonth();
           <button type="button" id="yazdir">Yazdır / PDF</button>
           <a id="anlat" href="/maas-ve-butce/bordromu-anlat">Bu bordroyu satır satır anlat →</a>
         </div>
+        <div class="kaydet">
+          <button type="button" id="kaydet">⭐ Bilgilerimi bu cihazda kaydet</button>
+          <span class="muted small" id="kaydetDurum">Kaydederseniz ana sayfada "Maaş kartım" bölümünde kendi netinizi görürsünüz. Bilgiler yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</span>
+        </div>
       </section>
     </div>
 
@@ -234,7 +238,21 @@ const buAy = new Date().getMonth();
     $('gosterge').value = String(GOSTERGE[d][k]);
   }
 
-  yaz(fromQuery(location.search, { ...ORNEK, ay: new Date().getMonth() }));
+  const KAYIT = 'mk-maasim';
+  const kayitli = localStorage.getItem(KAYIT);
+  // Bağlantıda değer yoksa ve kayıt varsa kayıtlı bilgilerle aç
+  yaz(fromQuery(location.search || (kayitli ? '?' + kayitli : ''), { ...ORNEK, ay: new Date().getMonth() }));
+  const kaydetBtn = $<HTMLButtonElement>('kaydet');
+  if (kayitli) kaydetBtn.textContent = '⭐ Kaydımı bu bilgilerle güncelle';
+  kaydetBtn.addEventListener('click', () => {
+    const g = oku();
+    const q = new URLSearchParams(toQuery(g)); q.delete('ay');
+    try {
+      localStorage.setItem(KAYIT, q.toString());
+      kaydetBtn.textContent = '✓ Kaydedildi';
+      $('kaydetDurum').innerHTML = 'Ana sayfadaki <a href="/#maas-kartim">Maaş kartım</a> bölümünde görebilirsiniz. Kaydı oradan silebilirsiniz.';
+    } catch { kaydetBtn.textContent = 'Bu tarayıcı kaydetmeye izin vermiyor'; }
+  });
   $('derece').addEventListener('change', () => { tablodan(); hesapla(); });
   $('kademe').addEventListener('change', () => { tablodan(); hesapla(); });
   $('form').addEventListener('input', hesapla);
@@ -245,3 +263,9 @@ const buAy = new Date().getMonth();
   $('yazdir').addEventListener('click', () => print());
   hesapla();
 </script>
+
+<style>
+  .kaydet { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+  .kaydet button { font: inherit; font-size: .9rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .kaydet .small { font-size: .82rem; flex: 1 1 260px; }
+</style>
