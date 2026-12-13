@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { DILEKCELER, KONTROL_LISTELERI } from '../data/belgeler';
+import Newsletter from '../components/Newsletter.astro';
+const ACIK: Record<string, string> = {
+  'emeklilik-dilekcesi': 'Kendi isteğiyle emekliye ayrılacak personelin kuruma vereceği dilekçe.',
+  'yolluk-avansi-talep': 'Geçici göreve çıkmadan önce yolluk avansı istemek için.',
+  'ayliksiz-izin-talep': '657 md. 108 kapsamında aylıksız izin talebi.',
+  'aile-durum-degisikligi': 'Eşin işe başlaması, çocuk doğumu gibi değişiklikleri bildirmek için.',
+  'kist-maas-iade-bildirimi': 'Dönem ortasında ayrılan personele fazla ödenen günlerin bildirimi.',
+  'kisi-borcu-bildirimi': 'Tespit edilen kişi borcunun personele tebliği.',
+  'maas-nakil-bildirimi-talep': 'Naklen gelen personelin eski kurumundan nakil bildirimi istemek için.',
+};
+---
+<Base title="Dilekçe ve Yazı Örnekleri, Kontrol Listeleri" description="Mutemetler ve kamu personeli için ücretsiz Word dilekçe ve yazı örnekleri ile yazdırılabilir PDF kontrol listeleri.">
+  <div class="container section">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Ücretsiz indirmeler</p>
+    <h1>Dilekçe ve yazı örnekleri, kontrol listeleri</h1>
+    <p class="muted lede">Her ay elle yazılan belgeleri hazır şablon olarak indirin. Word dosyalarında köşeli parantez içindeki alanları doldurmanız yeterli. Kontrol listelerini yazdırıp bordro ve personel işlemlerinde işaretleyerek kullanın.</p>
+
+    <h2 id="dilekce">Word dilekçe ve yazı örnekleri</h2>
+    <div class="grid">
+      {DILEKCELER.map((d) => (
+        <a class="kart" href={`/indirmeler/belgeler/${d.slug}.docx`} download>
+          <span class="tag">{d.tur === 'dilekce' ? 'Dilekçe · personel' : 'Resmî yazı · mutemet'}</span>
+          <strong>{d.baslik}</strong>
+          <span class="muted">{ACIK[d.slug]}</span>
+          <span class="dl">Word indir ↓</span>
+        </a>
+      ))}
+    </div>
+
+    <h2 id="kontrol">Yazdırılabilir kontrol listeleri (PDF)</h2>
+    <div class="grid">
+      {KONTROL_LISTELERI.map((k) => (
+        <a class="kart" href={`/indirmeler/kontrol/${k.slug}.pdf`} target="_blank" rel="noopener">
+          <span class="tag">Kontrol listesi · {k.madde} madde</span>
+          <strong>{k.baslik}</strong>
+          <span class="dl">PDF aç ↓</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="muted not">Belgeler örnek niteliğindedir. Kurumunuzun yazışma kurallarına ve güncel mevzuata göre uyarlayın. Eklenmesini istediğiniz bir belge varsa <a href="/iletisim">yazın</a>. Yeni şablonlardan haberdar olmak için aşağıdan abone olabilirsiniz.</p>
+    <div class="nl"><Newsletter /></div>
+  </div>
+</Base>
+<style>
+  .back { display: inline-block; margin-bottom: 16px; text-decoration: none; font-size: .9rem; }
+  .lede { max-width: 720px; font-size: 1.05rem; }
+  h2 { margin-top: 36px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .kart { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--text); }
+  .kart:hover { border-color: var(--accent); }
+  .kart .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .kart .muted { font-size: .9rem; }
+  .kart .dl { margin-top: auto; padding-top: 6px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+  .nl { max-width: 640px; margin-top: 20px; }
+  .not { margin-top: 32px; font-size: .9rem; }
+</style>
