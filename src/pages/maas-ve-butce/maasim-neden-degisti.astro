@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/tool.css';
+import { ODEMELER, KESINTILER } from '../../data/karsilastir';
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const satir = (k: string, ad: string, not: string) => ({ k, ad, not });
+---
+<Base title="Maaşım Neden Değişti? Bordro Karşılaştırma Aracı" description="Geçen ayki ve bu ayki bordronuzu girin; netinizin neden arttığını ya da azaldığını kalem kalem görün: zam, vergi dilimi, aile yardımı, kesintiler.">
+  <div class="container section tool-page">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Hesap aracı · Memur</p>
+    <h1>Maaşım neden değişti?</h1>
+    <p class="muted lede">İki bordronuzdaki tutarları yan yana girin. Araç farkı kalem kalem çıkarır ve netinizin neden değiştiğini en büyük etkiden başlayarak açıklar. Boş bıraktığınız kalemler sıfır sayılır.</p>
+
+    <form class="panel" id="form" onsubmit="return false" aria-labelledby="h-g">
+      <h2 id="h-g">Bordrolarınız</h2>
+      <label class="ay">Bu ayki bordro hangi aya ait?
+        <select id="ay">{AYLAR.map((a, i) => <option value={i}>{a}</option>)}</select>
+      </label>
+      <div class="table-wrap">
+        <table class="giris">
+          <thead><tr><th>Kalem</th><th>Önceki ay (TL)</th><th>Bu ay (TL)</th><th>Fark</th></tr></thead>
+          <tbody>
+            <tr class="ara"><td colspan="4">Ödemeler</td></tr>
+            {ODEMELER.map(([k, ad, not]) => (
+              <tr><td>{ad}{not && <small>{not}</small>}</td>
+                <td><input type="number" min="0" step="0.01" inputmode="decimal" data-k={k} data-t="a" aria-label={`${ad}, önceki ay`} /></td>
+                <td><input type="number" min="0" step="0.01" inputmode="decimal" data-k={k} data-t="b" aria-label={`${ad}, bu ay`} /></td>
+                <td class="fark" data-f={k}></td></tr>
+            ))}
+            <tr class="top"><td>Brüt</td><td id="brutA"></td><td id="brutB"></td><td id="brutF" class="fark"></td></tr>
+            <tr class="ara"><td colspan="4">Kesintiler</td></tr>
+            {KESINTILER.map(([k, ad, not]) => (
+              <tr><td>{ad}{not && <small>{not}</small>}</td>
+                <td><input type="number" min="0" step="0.01" inputmode="decimal" data-k={k} data-t="a" aria-label={`${ad}, önceki ay`} /></td>
+                <td><input type="number" min="0" step="0.01" inputmode="decimal" data-k={k} data-t="b" aria-label={`${ad}, bu ay`} /></td>
+                <td class="fark" data-f={k} data-kes="1"></td></tr>
+            ))}
+            <tr class="top"><td>Net</td><td id="netA"></td><td id="netB"></td><td id="netF" class="fark"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="ornek">Örnek bordrolarla doldur</button>
+        <button type="button" id="temizle">Temizle</button>
+      </div>
+      <p class="muted small">Bordronuzdaki gösterge, ek gösterge, taban ve kıdem aylıklarını "Aylıklar" satırında toplayın. Kurumunuza özel tazminatları (makam, görev, eğitim-öğretim ödeneği vb.) "Diğer ödemeler"e yazın. Bilgiler hiçbir yere gönderilmez.</p>
+    </form>
+
+    <section class="panel result" aria-live="polite" aria-labelledby="h-s">
+      <h2 id="h-s">Neden değişti?</h2>
+      <p class="ozet" id="ozet">Tutarları girdiğinizde açıklamalar burada görünür.</p>
+      <ol class="sebep" id="sebepler"></ol>
+      <p class="muted small">Açıklamalar olası sebeplerdir; aracın bordronuzu bilmesi mümkün değildir. Anlayamadığınız bir fark varsa kurumunuzun mutemedine sorun ya da <a href="/bordro-sorusu">sorunuzu isim vermeden gönderin</a>.</p>
+      <p class="muted small">İlgili: <a href="/blog/onceki-ayla-karsilastirma">Bordroyu önceki ayla karşılaştırma</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşüyor?</a> · <a href="/blog/maasim-neden-eksik-yatti">Maaşım neden eksik yattı?</a> · <a href="/maas-ve-butce/bordromu-anlat">Bordromu anlat</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { karsilastir, toplam, BOS, ODEMELER, KESINTILER, type Bordro } from '../../data/karsilastir';
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const isaret = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + TL(Math.abs(n));
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const girdiler = [...document.querySelectorAll<HTMLInputElement>('input[data-k]')];
+  const ay = document.getElementById('ay') as HTMLSelectElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const ORNEK = {
+    a: { aylik: 27593.56, yan: 352.11, oht: 8976.43, ekOdeme: 7963.2, ilave: 22156.91, aile: 3848.53, digerOdeme: 0, emeklilik: 2483.42, gss: 1379.68, gv: 1210.5, dv: 164.22, sendika: 0, digerKesinti: 0 },
+    b: { aylik: 31324.97, yan: 399.72, oht: 10190.13, ekOdeme: 9040.04, ilave: 25153.05, aile: 4368.89, digerOdeme: 0, emeklilik: 2819.25, gss: 1566.25, gv: 2689.4, dv: 186.42, sendika: 412.5, digerKesinti: 0 },
+  };
+
+  function oku(t: 'a' | 'b'): Bordro {
+    const b: any = { ...BOS };
+    for (const i of girdiler) if (i.dataset.t === t) b[i.dataset.k!] = Math.max(0, parseFloat(i.value) || 0);
+    return b;
+  }
+  function hesapla() {
+    const a = oku('a'), b = oku('b');
+    const ta = toplam(a), tb = toplam(b);
+    for (const td of document.querySelectorAll<HTMLElement>('[data-f]')) {
+      const k = td.dataset.f as keyof Bordro; const f = Math.round(((b[k] || 0) - (a[k] || 0)) * 100) / 100;
+      td.textContent = f ? isaret(f) : '';
+      td.className = 'fark ' + (f === 0 ? '' : (td.dataset.kes ? f > 0 : f < 0) ? 'kotu' : 'iyi');
+    }
+    $('brutA').textContent = TL(ta.brut); $('brutB').textContent = TL(tb.brut); $('brutF').textContent = isaret(tb.brut - ta.brut);
+    $('netA').textContent = TL(ta.net); $('netB').textContent = TL(tb.net);
+    const netF = $('netF'); netF.textContent = isaret(tb.net - ta.net); netF.className = 'fark ' + (tb.net >= ta.net ? 'iyi' : 'kotu');
+    if (!ta.brut || !tb.brut) { $('ozet').textContent = 'İki bordronun da tutarlarını girin.'; $('sebepler').innerHTML = ''; return; }
+    const { sebepler, netFark } = karsilastir(a, b, +ay.value);
+    $('ozet').innerHTML = netFark === 0 ? 'Netiniz değişmemiş.' : `Netiniz <strong>${isaret(netFark)}</strong> ${netFark > 0 ? 'arttı' : 'azaldı'}. ${sebepler.length ? 'Olası sebepler, en büyük etkiden başlayarak:' : ''}`;
+    $('sebepler').innerHTML = sebepler.map((s) => `<li><div class="sb"><strong>${esc(s.baslik)}</strong><span class="${s.etki >= 0 ? 'iyi' : 'kotu'}">${isaret(s.etki)}</span></div><p>${esc(s.aciklama)}</p></li>`).join('');
+    const q = new URLSearchParams();
+    q.set('ay', ay.value);
+    for (const i of girdiler) if (i.value) q.set(i.dataset.t! + '_' + i.dataset.k, i.value);
+    history.replaceState(null, '', '?' + q);
+  }
+  function doldur(v: { a: Record<string, number>; b: Record<string, number> }) {
+    for (const i of girdiler) { const x = (v as any)[i.dataset.t!][i.dataset.k!]; i.value = x ? String(x) : ''; }
+  }
+  const q = new URLSearchParams(location.search);
+  if ([...q.keys()].some((k) => k.startsWith('a_') || k.startsWith('b_'))) {
+    for (const i of girdiler) i.value = q.get(i.dataset.t + '_' + i.dataset.k) ?? '';
+    ay.value = q.get('ay') ?? String(new Date().getMonth());
+  } else { ay.value = String(new Date().getMonth()); }
+  $('form').addEventListener('input', hesapla);
+  $('ornek').addEventListener('click', () => { doldur(ORNEK); ay.value = '6'; hesapla(); });
+  $('temizle').addEventListener('click', () => { girdiler.forEach((i) => (i.value = '')); hesapla(); });
+  hesapla();
+</script>
+
+<style>
+  .ay { max-width: 280px; }
+  .giris td small { display: block; font-size: .75rem; color: var(--muted); font-weight: 400; white-space: normal; }
+  .giris td:first-child { white-space: normal; min-width: 150px; }
+  .giris input { width: 120px; font: inherit; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-align: right; }
+  .giris tr.ara td { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 16px; text-align: left; }
+  .giris tr.top td { font-weight: 700; }
+  .fark.iyi, .sb .iyi { color: #15803d; }
+  .fark.kotu, .sb .kotu { color: #b42318; }
+  :root[data-theme='dark'] .fark.iyi, :root[data-theme='dark'] .sb .iyi { color: #4ade80; }
+  :root[data-theme='dark'] .fark.kotu, :root[data-theme='dark'] .sb .kotu { color: #fda29b; }
+  .ozet { font-size: 1.05rem; }
+  .sebep { padding-left: 20px; margin: 0 0 12px; }
+  .sebep li { margin: 0 0 14px; }
+  .sebep .sb { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .sebep .sb span { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sebep p { margin: 4px 0 0; font-size: .92rem; color: var(--muted); }
+</style>
