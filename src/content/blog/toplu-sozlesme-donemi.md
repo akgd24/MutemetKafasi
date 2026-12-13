@@ -72,3 +72,9 @@ Toplu sözleşmenin en önemli hükümlerinden biri **enflasyon farkı** hükmü
 Toplu sözleşme, kamu görevlilerinin haklarının iki yıllık yol haritasıdır. Mutemet için bu yol haritasını doğru okumak ve bordroya eksiksiz yansıtmak, personelin kazanılmış haklarını zamanında almasını sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel toplu sözleşme hükümleri için yürürlükteki sözleşme veya hakem kurulu kararı metnini esas alın.*
+
+## Kaynaklar
+
+- [4688 sayılı Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4688&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 12.07.2001, sayı 24460)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

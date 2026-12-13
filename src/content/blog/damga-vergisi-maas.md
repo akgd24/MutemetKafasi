@@ -86,3 +86,9 @@ Damga vergisi sadece maaşlarda değil, kamu kurumlarının yaptığı **sözle�
 Damga vergisi bordronuzdaki en küçük kalemlerden biri olabilir, ama her ay düzenli olarak kesilir. Oranının sabit olduğunu ve asgari ücret istisnasından yararlandığını bilmek, bordronuzu daha kolay okumanızı sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel oran ve istisnalar için 488 sayılı Kanun'u ve ilgili tebliğleri esas alın.*
+
+## Kaynaklar
+
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 23/18 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

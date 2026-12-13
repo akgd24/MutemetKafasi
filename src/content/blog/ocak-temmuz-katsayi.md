@@ -104,3 +104,10 @@ Katsayı değişiklikleri, emekli ikramiyesini doğrudan etkiler. Emekliliğe ha
 Ocak ve temmuz ayları, mutemetin hem teknik hem de iletişim becerilerinin en çok sınandığı dönemlerdir. Hazırlıklı olmak, kontrolleri sistemli yapmak ve personeli önceden bilgilendirmek, bu yoğun dönemleri sorunsuz geçirmenin anahtarıdır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel katsayılar için Hazine ve Maliye Bakanlığının mali ve sosyal haklara ilişkin genelgesini esas alın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 154 (Resmî Gazete: 23.07.1965, sayı 12056)
+- [4688 sayılı Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4688&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 12.07.2001, sayı 24460)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

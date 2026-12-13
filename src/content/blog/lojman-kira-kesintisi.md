@@ -83,3 +83,9 @@ Başka bir kuruma veya şehre atandığınızda, eski lojmanınızı belirli sü
 Lojman, memurlar için değerli bir imkân. Bu imkânın kurallarını bilmek, hem kira kesintilerinin doğru yapılmasını hem de çıkışta sorun yaşamamanızı sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kurumunuzun lojman uygulamaları için ilgili birime danışın.*
+
+## Kaynaklar
+
+- [2946 sayılı Kamu Konutları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2946&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 11.11.1983, sayı 18218)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

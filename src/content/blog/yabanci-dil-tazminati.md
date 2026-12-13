@@ -84,3 +84,9 @@ Yabancı dil tazminatından gelir vergisi ve damga vergisi kesilir. Prime esas k
 Yabancı dil tazminatı, sınavda gösterdiğiniz başarının her ay maaşınıza yansımasıdır. Şartları taşıyorsanız başvurmayı ertelemeyin; taşımıyorsanız bile dil belgenizin kariyerinizde kapı açacağını unutmayın.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kurumunuzdaki uygulama ve güncel tutarlar için personel biriminize danışın.*
+
+## Kaynaklar
+
+- [375 sayılı Kanun Hükmünde Kararname](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=375&MevzuatTur=4&MevzuatTertip=5), md. 2 (Resmî Gazete: 30.06.1989, sayı 20211)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

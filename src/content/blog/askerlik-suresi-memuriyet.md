@@ -74,3 +74,10 @@ Borçlanılan askerlik süreleri, **emekli ikramiyesi hesabında genellikle dikk
 Askerlikte geçen süre, memuriyette boşa geçmiş bir süre değildir. Ama değerlendirilmesi için belgenizi teslim etmeniz ve gerekiyorsa borçlanma yapmanız gerekir. Bu adımları atmazsanız, hem bugünkü maaşınızda hem de emekliliğinizde kayıp yaşayabilirsiniz.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi durumunuz için personel biriminize ve SGK'ya danışın.*
+
+## Kaynaklar
+
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5), md. 41 (Resmî Gazete: 16.06.2006, sayı 26200)
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import Guncellik from '../../components/Guncellik.astro';
+import '../../styles/tool.css';
+import { DONEMLER, GUNCEL, VERGI } from '../../data/memur';
+---
+<Base title="Ek Ders Ücreti Hesaplayıcı" description={`Gündüz, gece ve artırımlı ek ders saatlerinizi girin; ${GUNCEL.ad} katsayısıyla brüt ücret, gelir ve damga vergisi ile net ek ders ücretinizi görün.`}>
+  <div class="container section tool-page">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Hesap aracı · Öğretmen ve öğretim elemanı</p>
+    <h1>Ek ders ücreti hesaplayıcı</h1>
+    <p class="muted lede">Ek ders saat ücreti, gösterge rakamının aylık katsayıyla çarpılmasıyla bulunur: gündüz 140, gece 150 gösterge. Saatlerinizi girin, brüt ve net ek ders ücretinizi görün.</p>
+    <Guncellik donem={GUNCEL.ad} until={GUNCEL.bit} konu="Katsayılar" />
+
+    <div class="grid2">
+      <form class="panel" id="form" onsubmit="return false" aria-labelledby="h-b">
+        <h2 id="h-b">Ders saatleri</h2>
+        <div class="row">
+          <label>Dönem<select id="donem">{DONEMLER.map((d, i) => <option value={i} selected={d === GUNCEL}>{d.ad}</option>)}</select></label>
+          <label>Gelir vergisi diliminiz<select id="dilim">{VERGI.dilim.map(([, o]) => <option value={o} selected={o === 0.15}>%{Math.round(o * 100)}</option>)}</select></label>
+        </div>
+        <h3>Normal ücretli</h3>
+        <div class="row">
+          <label>Gündüz (saat)<input id="g" type="number" min="0" step="1" inputmode="numeric" /></label>
+          <label>Gece (saat) <small>18.00 sonrası, hafta sonu</small><input id="n" type="number" min="0" step="1" inputmode="numeric" /></label>
+        </div>
+        <h3>%100 artırımlı <small>(ör. DYK, İYEP)</small></h3>
+        <div class="row">
+          <label>Gündüz (saat)<input id="g100" type="number" min="0" step="1" inputmode="numeric" /></label>
+          <label>Gece (saat)<input id="n100" type="number" min="0" step="1" inputmode="numeric" /></label>
+        </div>
+        <h3>%25 artırımlı <small>(ör. özel eğitim)</small></h3>
+        <div class="row">
+          <label>Gündüz (saat)<input id="g25" type="number" min="0" step="1" inputmode="numeric" /></label>
+          <label>Gece (saat)<input id="n25" type="number" min="0" step="1" inputmode="numeric" /></label>
+        </div>
+        <p class="muted small">Hangi dersin hangi oranla artırımlı ödeneceği ek ders kararına ve görev yerinize göre değişir; emin değilseniz okul mutemedinize sorun.</p>
+      </form>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-s">
+        <h2 id="h-s">Sonuç</h2>
+        <dl>
+          <div><dt>Gündüz saat ücreti<small id="fG"></small></dt><dd id="oG"></dd></div>
+          <div><dt>Gece saat ücreti<small id="fN"></small></dt><dd id="oN"></dd></div>
+          <div class="sum"><dt>Toplam saat</dt><dd id="oSaat"></dd></div>
+          <div class="sum"><dt>Brüt ek ders ücreti</dt><dd id="oBrut"></dd></div>
+          <div><dt>Gelir vergisi<small id="fGv"></small></dt><dd id="oGv"></dd></div>
+          <div><dt>Damga vergisi<small>binde 7,59</small></dt><dd id="oDv"></dd></div>
+          <div class="big"><dt>Net ek ders ücreti</dt><dd id="oNet"></dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" onclick="print()">Yazdır / PDF</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel how" aria-labelledby="h-n">
+      <h2 id="h-n">Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li><strong>Saat ücreti:</strong> gündüz 140 × aylık katsayı, gece 150 × aylık katsayı. Artırımlı derslerde bu tutar %100 ya da %25 artırılır.</li>
+        <li><strong>Brüt ücret:</strong> her türün saat sayısı × saat ücreti toplanır.</li>
+        <li><strong>Kesintiler:</strong> kadrolu öğretmenlerde ek ders ücretinden SGK primi kesilmez; gelir vergisi bulunduğunuz dilimden, damga vergisi binde 7,59 oranında kesilir.</li>
+      </ol>
+      <p class="muted small">Sonuç yaklaşıktır. Ek ders ücreti kümülatif vergi matrahınıza eklenir; ay içinde bir üst dilime geçerseniz vergi kısmen yüksek oranla kesilir. Ücretli öğretmenler ve sözleşmeli personelde SGK kesintisi de yapılır. Ayrıntı: <a href="/blog/ek-ders-ucreti-hesaplama">Ek ders ücreti nasıl hesaplanır?</a> · <a href="/blog/ek-ders-puantaj-kontrolu">Ek ders puantajı kontrolü</a> · <a href="/blog/kumulatif-vergi-matrahi">Kümülatif vergi matrahı</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { DONEMLER, VERGI } from '../../data/memur';
+  import { ekDers } from '../../data/ek-ders';
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const ALAN = ['g', 'n', 'g100', 'n100', 'g25', 'n25'] as const;
+  const n = (id: string) => Math.max(0, parseFloat($(id).value) || 0);
+
+  function hesapla() {
+    const d = DONEMLER[+$<HTMLSelectElement>('donem').value];
+    const dilim = +$<HTMLSelectElement>('dilim').value;
+    const r = ekDers({ g: n('g'), n: n('n'), g100: n('g100'), n100: n('n100'), g25: n('g25'), n25: n('n25') }, d.aylik, dilim, VERGI.damga);
+    const k = d.aylik.toLocaleString('tr-TR', { maximumFractionDigits: 6 });
+    $('fG').textContent = `140 × ${k}`; $('fN').textContent = `150 × ${k}`;
+    $('oG').textContent = TL(r.gunduz); $('oN').textContent = TL(r.gece);
+    $('oSaat').textContent = `${r.saat} saat`;
+    $('oBrut').textContent = TL(r.brut);
+    $('fGv').textContent = `%${Math.round(dilim * 100)}`;
+    $('oGv').textContent = (r.gv ? '−' : '') + TL(r.gv); $('oDv').textContent = (r.dv ? '−' : '') + TL(r.dv);
+    $('oNet').textContent = TL(r.net);
+    const q = new URLSearchParams({ donem: $<HTMLSelectElement>('donem').value, dilim: String(dilim) });
+    for (const a of ALAN) if (n(a)) q.set(a, String(n(a)));
+    history.replaceState(null, '', '?' + q);
+  }
+  const q = new URLSearchParams(location.search);
+  if (q.get('donem')) $<HTMLSelectElement>('donem').value = q.get('donem')!;
+  if (q.get('dilim')) $<HTMLSelectElement>('dilim').value = q.get('dilim')!;
+  for (const a of ALAN) $(a).value = q.get(a) ?? (a === 'g' ? '20' : a === 'n' ? '4' : '0');
+  $('form').addEventListener('input', hesapla);
+  $('form').addEventListener('change', hesapla);
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
+  hesapla();
+</script>

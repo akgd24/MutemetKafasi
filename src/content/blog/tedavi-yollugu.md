@@ -80,3 +80,9 @@ Tedavi masrafları önceden yapılması gereken masraflar olduğu için, belirli
 Sağlık sorunları yaşarken evrak işleriyle uğraşmak kimsenin istediği şey değil. Ama sevk belgesini ve gerekli raporları baştan doğru almak, sonradan hakkınızı kaybetmenizi önler. Tedavi için başka bir şehre gitmeden önce mutemedinizle kısa bir görüşme yapmanızı öneririm.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi durumunuz için kurumunuzun mutemedine danışın.*
+
+## Kaynaklar
+
+- [6245 sayılı Harcırah Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3) (Resmî Gazete: 18.02.1954, sayı 8637)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

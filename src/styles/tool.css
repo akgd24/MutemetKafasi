@@ -41,5 +41,6 @@
 .tool-page .small { font-size: .85rem; }
 .tool-page .how ol { margin: 0 0 12px; padding-left: 20px; }
 .tool-page .how li { margin: 6px 0; }
-@media (max-width: 900px) { .tool-page .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .tool-page .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.tool-page input, .tool-page select { min-width: 0; max-width: 100%; }
 .tool-page [hidden] { display: none !important; }

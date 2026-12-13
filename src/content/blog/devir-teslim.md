@@ -116,3 +116,9 @@ Bakınız: [Ödenek yoksa ödeme yok](/blog/butce-odenek).
 İyi bir devir teslim, devredenin işini düzgün kapatması ve devralanın işe sağlam başlaması demektir. Bir saatlik dikkatli bir devir, aylarca sürecek sorunları önler.
 
 > *Bu yazı kişisel deneyimlere dayanır. Kurumunuzun devir teslim prosedürlerini de esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -89,3 +89,9 @@ Kredi mutemedi, tıpkı avans mutemedi gibi, kredinin harcanmasından ve süresi
 Kredi mutemetliği, avans mutemetliğinden daha büyük tutarlar ve daha uzun süreler içerebilir. Bu da daha fazla sorumluluk demektir. Düzenli kayıt ve zamanında kapatma, bu sorumluluğu güvenle taşımanın yoludur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel kredi sınırları ve kapatma süreleri için ilgili yönetmelikleri esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5), md. 35 (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

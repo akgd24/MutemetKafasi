@@ -72,3 +72,9 @@ Kısa cevap: Hayır. Bu, yasal ve herkes için geçerli bir sistemdir. Ama bilme
 Yıl sonunda maaşın düşmesi, vergi sisteminin en çok yanlış anlaşılan ama en öngörülebilir yanıdır. Bordronuzdaki tek bir satırı (kümülatif vergi matrahı) takip ederek bu düşüşü aylar öncesinden görebilirsiniz.
 
 > *Bu yazıdaki rakamlar örnek amaçlıdır. Güncel dilim sınırları ve oranlar için ilgili yılın Gelir Vergisi Genel Tebliği'ni esas alın.*
+
+## Kaynaklar
+
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

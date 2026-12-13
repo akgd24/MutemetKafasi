@@ -88,3 +88,9 @@ Mutemet için önemli olan:
 Aylıktan kesme cezası, disiplin sisteminin maaşa en doğrudan dokunan halkasıdır. Haklarınızı bilmek, hem cezanın doğru uygulanmasını hem de varsa itiraz yollarını zamanında kullanmanızı sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Disiplin süreçlerinde bir avukattan veya sendikanızdan destek almanızı öneririm.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 125 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

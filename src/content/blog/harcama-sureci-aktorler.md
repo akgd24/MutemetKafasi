@@ -97,3 +97,9 @@ Bu sistemde her aktör, **kendi aşamasının** sorumluluğunu taşır. Bir kamu
 Harcama sürecindeki aktörlerin görevlerini bilmek, mutemet için iki açıdan önemlidir: Birincisi, kendi sorumluluğunun sınırlarını bilmek; ikincisi, hazırladığı belgelerin hangi kontrol aşamalarından geçeceğini öngörmek. İyi hazırlanmış bir belge, zincirin her halkasından sorunsuz geçer.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Görevlerin ayrıntıları için 5018 sayılı Kanun ve ilgili yönetmelikleri esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5), md. 32, 33, 61, 62 (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

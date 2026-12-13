@@ -125,3 +125,10 @@ Bu tabloyu her ayın başında 15 dakika gözden geçirmek, yukarıdaki hatalar�
 Mutemetlikte hata, insan doğasının bir parçası. Ama sistemli çalışmak, bu hataların sayısını en aza indirir. Ve unutmayın: Hatanızı kendiniz bulmak, denetçinin bulmasından her zaman daha iyidir.
 
 > *Bu yazı kişisel deneyimlere dayanır. Kurumunuzun iç kontrol prosedürlerini de esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5), md. 71 (Resmî Gazete: 24.12.2003, sayı 25326)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

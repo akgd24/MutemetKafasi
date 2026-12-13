@@ -95,3 +95,10 @@ Daha fazla veri, daha fazla risk demek. Kişisel verilerin korunması daha da ö
 Dijitalleşme, mutemetin işini kolaylaştırdı ama mutemedi gereksiz kılmadı. Aksine, rutin hesaplamalar sistemlere devredildikçe, mutemetin **kontrol, yorum ve iletişim** rolü daha da öne çıkıyor. Geleceğin mutemedi, hesap makinesi değil, sistemi anlayan, sorgulayan ve insanlarla bağ kuran biri olacak.
 
 > *Bu yazı kişisel görüşlere dayanır.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+- [6698 sayılı Kişisel Verilerin Korunması Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 07.04.2016, sayı 29677)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

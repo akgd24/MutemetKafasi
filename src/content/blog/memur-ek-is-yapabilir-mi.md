@@ -47,3 +47,9 @@ Kurum görüşleri ve uygulamada genel kabul gören faaliyetler şunlar:
 Bu alanda kurum görüşleri ve yargı kararları zaman içinde değişebiliyor. Ek bir gelir işine girmeden önce kurumunuzun personel birimine yazılı olarak sorun. Yazılı cevap, ileride çıkabilecek bir disiplin soruşturmasında sizi korur.
 
 *Bu yazı genel bilgilendirme amaçlıdır, hukuki görüş yerine geçmez. Somut durumunuz için kurumunuza ya da bir hukukçuya danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 28, 125 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

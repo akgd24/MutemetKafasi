@@ -86,3 +86,9 @@ Katkı payının geç aktarılması gibi durumlar çalışanın aleyhine sonuç 
 BES kesintisi, maaşınızdan habersizce kesilen bir para gibi görünse de aslında sizin adınıza biriken bir tasarruftur. Önemli olan, sistemi tanıyıp bilinçli bir karar vermektir. Cayma süresini kaçırmamak için bordronuzu her ay kontrol edin.
 
 > *Bu yazı genel bilgilendirme amaçlıdır, yatırım tavsiyesi değildir. Güncel oranlar ve kurallar için emeklilik şirketinizi ve mevzuatı esas alın.*
+
+## Kaynaklar
+
+- [4632 sayılı Bireysel Emeklilik Tasarruf ve Yatırım Sistemi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4632&MevzuatTur=1&MevzuatTertip=5), ek md. 2 (Resmî Gazete: 07.04.2001, sayı 24366)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

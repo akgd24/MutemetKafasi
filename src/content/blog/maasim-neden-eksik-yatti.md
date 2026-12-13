@@ -78,3 +78,10 @@ Bu yöntemle [bordronuzu kendiniz okumayı](/blog/maas-bordrosu-nasil-okunur) ö
 "Maaşım eksik yattı" cümlesi, mutemet için bir suçlama değil, bir sorudur. Ve her sorunun bir cevabı vardır. Önemli olan, kesintinin nedenini anlamak ve gerçek bir hata varsa vakit kaybetmeden düzeltilmesini sağlamaktır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi durumunuza ilişkin kesin bilgi için kurumunuzun mutemedine başvurun.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 23.07.1965, sayı 12056)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

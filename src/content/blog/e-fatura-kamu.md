@@ -85,3 +85,10 @@ e-Faturaların **elektronik ortamda** saklanması zorunludur. Kâğıt çıktıs
 e-Fatura, kâğıt yükünü azaltan ve işlemleri hızlandıran bir dönüşüm. Ama elektronik olması, kontrol gerektirmediği anlamına gelmez. Mükerrer ödeme ve hatalı fatura risklerine karşı dikkatli olmak, dijital çağda da mutemetin temel görevidir.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel uygulamalar için GİB düzenlemelerini ve kurumunuzun muhasebe birimini esas alın.*
+
+## Kaynaklar
+
+- [213 sayılı Vergi Usul Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&MevzuatTur=1&MevzuatTertip=4), mükerrer md. 242 (Resmî Gazete: 10.01.1961, sayı 10705)
+- [3065 sayılı Katma Değer Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 02.11.1984, sayı 18563)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -65,3 +65,9 @@ Hesabı kendi bilgisayarınızda yapmak isterseniz ücretsiz Excel tablomuzu ind
 Aralık enflasyonu açıklandığında bu yazıyı kesin rakamlarla güncelleyeceğiz.
 
 *Rakamlar TÜİK'in 3 Aralık 2026 itibarıyla açıkladığı verilere dayanır. Kesin zam oranları aralık enflasyonu açıklandıktan sonra belli olur.*
+
+## Kaynaklar
+
+- [4688 sayılı Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4688&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 12.07.2001, sayı 24460)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

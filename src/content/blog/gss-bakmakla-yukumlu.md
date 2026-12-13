@@ -80,3 +80,9 @@ Eşlerin ikisi de sigortalıysa, çocuklar **her iki eşin** de bakmakla yüküm
 Bakmakla yükümlü olunan kişiler, ailenizin sağlık güvencesinin temelidir. Aile durumunuzdaki her değişikliği zamanında bildirmek, hem aile yardımınızın hem de ailenizin sağlık güvencesinin doğru işlemesini sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel şartlar ve gelir sınırları için SGK'ya danışın.*
+
+## Kaynaklar
+
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

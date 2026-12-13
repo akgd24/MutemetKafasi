@@ -79,3 +79,9 @@ Bir kademe ilerlemesinin maaşa etkisi, gösterge farkı ile aylık katsayının
 Derece ve kademe, memur maaşının sessiz ama en kalıcı belirleyicisidir. Bir yıllık gecikme ya da eksik değerlendirilmiş bir hizmet, emekliliğe kadar sürecek bir fark yaratabilir. Bu yüzden bu iki rakamı, bordronuzdaki en önemli bilgiler arasında görün.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi derece/kademe durumunuz için personel biriminize ve mutemedinize danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 64, 68 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

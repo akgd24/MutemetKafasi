@@ -104,3 +104,9 @@ Her alımın hangi bent kapsamında yapıldığı doğru belirlenmelidir.
 Doğrudan temin, kamuda pratikliği sağlayan önemli bir yöntem. Ama "ihalesiz" olması, kurallarının daha az önemli olduğu anlamına gelmez. Denetimlerde en çok incelenen alımlardan biridir.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel limitler ve uygulama için Kamu İhale Kurumu'nun tebliğlerini ve Doğrudan Temin Uygulama Yönetmeliği'ni esas alın.*
+
+## Kaynaklar
+
+- [4734 sayılı Kamu İhale Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5), md. 22 (Resmî Gazete: 22.01.2002, sayı 24648)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

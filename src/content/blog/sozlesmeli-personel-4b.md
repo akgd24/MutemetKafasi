@@ -86,3 +86,9 @@ Sözleşmeli personelin sözleşmesi, ilgili esaslarda belirtilen hâllerde fesh
 4/B sözleşmeli personel, kamunun önemli bir parçası. Ücret sisteminin memurlardan farklı olduğunu bilmek, bordronuzu doğru okumanızı ve haklarınızı takip etmenizi sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel ücret tavanları ve özel durumlar için kurumunuzun mutemedine danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 4/B (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -86,3 +86,9 @@ Günümüzde icra yazılarının önemli bir kısmı **UYAP** üzerinden veya **
 İcra yazılarına süresinde ve doğru cevap vermek, mutemetliğin en "hukuki" görevlerinden biridir. Basit bir kayıt ve takip sistemi, bu sorumluluğu güvenle yerine getirmenizi sağlar. Bu konu, [mutemetlikte en sık yapılan hatalar](/blog/mutemetlikte-sik-hatalar) listesinde de yer alıyor.
 
 > *Bu yazı genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Güncel süreler ve özel durumlar için İcra ve İflas Kanunu'nu ve kurumunuzun hukuk birimini esas alın.*
+
+## Kaynaklar
+
+- [2004 sayılı İcra ve İflas Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3), md. 83 (Resmî Gazete: 19.06.1932, sayı 2128)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

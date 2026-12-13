@@ -82,3 +82,9 @@ Mal bildirimi doğrudan mutemetin görev alanında olmasa da, kurumlarda bu konu
 Mal bildirimi, beş yılda bir hatırlanan bir yükümlülük gibi görünse de, yasal sonuçları olan ciddi bir sorumluluktur. Mal varlığınızda önemli bir değişiklik olduğunda bildirmeyi ve periyodik yenileme tarihlerini unutmayın.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel tutar sınırları ve özel durumlar için kurumunuzun personel birimine danışın.*
+
+## Kaynaklar
+
+- [3628 sayılı Mal Bildiriminde Bulunulması, Rüşvet ve Yolsuzluklarla Mücadele Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3628&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 04.05.1990, sayı 20508)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

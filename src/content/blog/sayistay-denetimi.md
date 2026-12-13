@@ -99,3 +99,10 @@ Uygunluk denetimi sonucunda bir **kamu zararı** tespit edilirse, ilgili görevl
 Sayıştay denetimi, kamu mali yönetiminin olmazsa olmaz bir parçasıdır. İyi bir mutemet için denetim, yılın geri kalanında yaptığı düzenli işin doğal bir sonucudur: Belgeler hazır, dayanaklar sağlam, arşiv düzenli.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Somut bir sorgu sürecinde hukuki destek almanızı öneririm.*
+
+## Kaynaklar
+
+- [6085 sayılı Sayıştay Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6085&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 19.12.2010, sayı 27790)
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

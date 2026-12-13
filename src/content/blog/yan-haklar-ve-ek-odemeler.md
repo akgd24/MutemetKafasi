@@ -80,3 +80,10 @@ Aynı brüt maaşta bu cevaplar, ay sonunda cebine giren parayı ve olası bir t
 ---
 
 *Bu yazı bilgi amaçlıdır; kendi bordron için işvereninin muhasebe birimine danış. Kaynaklar: Gelir Vergisi Kanunu md. 23 ve 332 Seri No.lu Gelir Vergisi Genel Tebliği (2026 tutarları), 5510 sayılı Kanun md. 80, SGK'nın 2026 tarihli yemek bedeli genelgesi.*
+
+## Kaynaklar
+
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 61 (Resmî Gazete: 06.01.1961, sayı 10700)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

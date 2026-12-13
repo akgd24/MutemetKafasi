@@ -85,3 +85,9 @@ Mutemetlik, dışarıdan rakamlarla dolu sıkıcı bir iş gibi görünebilir. A
 Bu sitede, bu masada edindiğim deneyimleri, mevzuattaki değişiklikleri ve pratik bilgileri paylaşmaya devam edeceğim. Aklınıza takılan bir konu ya da yazı önerisi varsa [iletişim sayfasından](/iletisim) bana yazabilirsiniz.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Somut işlemlerinizde güncel mevzuatı ve kurumunuzun muhasebe biriminin görüşünü esas almanızı öneririm.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5), md. 62 (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

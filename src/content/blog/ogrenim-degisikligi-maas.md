@@ -82,3 +82,9 @@ Bakınız: [Emekli ikramiyesi nasıl hesaplanır?](/blog/emekli-ikramiyesi-hesap
 Öğrenim değişikliği, emeğinizin maaşınıza yansımasının yoludur. Ama bu yansıma otomatik değildir. Mezuniyet sevincinin arasında başvuru yapmayı unutmayın; her geçen ay, alamayacağınız bir fark demektir.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Öğrenim değişikliğinin size etkisi hizmet sınıfınıza ve kurumunuza göre değişir; kesin bilgi için personel biriminize danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 36, 64 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

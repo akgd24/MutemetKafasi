@@ -86,3 +86,9 @@ Süresinde kapatılmayan avanslar için yaptırımlar söz konusudur. Bakınız:
 İş avansı, kurumların günlük işleyişini kolaylaştıran pratik bir araçtır. Ama aynı zamanda mutemetin kişisel sorumluluğunu doğrudan doğuran bir görevdir. Düzenli kayıt tutmak ve süreleri kaçırmamak, bu sorumluluğu sorunsuz taşımanın anahtarıdır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel avans sınırları ve kapatma süreleri için ilgili yönetmelikleri ve bütçe kanununu esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5), md. 35 (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

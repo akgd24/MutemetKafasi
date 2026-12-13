@@ -82,3 +82,9 @@ Bir memur, eşi ve iki çocuğuyla 500 km uzaklıktaki bir ile atanıyor. Günde
 Tayin, hem duygusal hem de maddi olarak zorlu bir süreç. Sürekli görev yolluğu, bu sürecin maddi yükünü hafifletmek için vardır. Haklarınızı bilmek ve gerekli belgeleri zamanında hazırlamak, taşınma telaşı içinde bu hakkı kaybetmemenizi sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel tutarlar ve özel durumlar için 6245 sayılı Harcırah Kanunu'nu ve kurumunuzun mutemedini esas alın.*
+
+## Kaynaklar
+
+- [6245 sayılı Harcırah Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3), md. 10, 33 (Resmî Gazete: 18.02.1954, sayı 8637)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

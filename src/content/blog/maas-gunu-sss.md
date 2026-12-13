@@ -107,3 +107,9 @@ Kimlik bilgileri, ödemeler ve kesintiler olmak üzere üç bölüme ayırarak. 
 Bu 20 soru, mutemet masasına gelen soruların büyük çoğunluğunu kapsıyor. Ama her durum farklıdır. Listede olmayan bir sorunuz varsa [iletişim sayfasından](/iletisim) yazabilirsiniz; belki bir sonraki yazının konusu olur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi durumunuz için kurumunuzun mutemedine danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 164 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

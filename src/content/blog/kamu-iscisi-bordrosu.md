@@ -100,3 +100,11 @@ dikkat gerektirir.
 Memur ve kamu işçisi aynı çatı altında çalışsa da, bordroları farklı dünyalara aittir. Hangi kanuna tabi olduğunuzu bilmek, haklarınızı doğru takip etmenin ilk adımıdır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel ücretler ve haklar için kurumunuzdaki toplu iş sözleşmesini ve mutemedinizi esas alın.*
+
+## Kaynaklar
+
+- [4857 sayılı İş Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 10.06.2003, sayı 25134)
+- [4447 sayılı İşsizlik Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 08.09.1999, sayı 23810)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

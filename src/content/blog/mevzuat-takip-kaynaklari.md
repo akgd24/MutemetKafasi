@@ -103,3 +103,10 @@ Bu sitede de önemli değişiklikleri ve uygulamaları yazmaya devam edeceğim. 
 Mevzuat takibi, mutemetliğin "görünmeyen" ama en önemli işlerinden biridir. Her gün birkaç dakikalık bir okuma alışkanlığı, sizi hatalı işlemlerden ve onların sonuçlarından korur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kaynakların güncel adresleri ve yapıları zaman içinde değişebilir.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.
