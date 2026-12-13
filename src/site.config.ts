@@ -45,14 +45,18 @@ export const ANALYTICS = {
 export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/', label: 'Ana Sayfa' },
   { href: '/blog', label: 'Blog' },
-  { href: '/araclar', label: 'Araçlar' },
+  { href: '/hesaplamalar', label: 'Hesaplamalar ve Veriler' },
   { href: '/haberler', label: 'Haberler' },
-  { href: '/forum', label: 'Forum' },
-  { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
-  { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
+  { href: '/forum', label: 'Forum' },
   { href: '/iletisim', label: 'İletişim' },
+  { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
+];
+
+// Üst menüde olmayan, alt bilgide (Footer.astro) listelenen sayfalar.
+export const NAV_ALT: { href: string; label: string }[] = [
+  { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
 ];
 
 // Blog kategorileri (renk ve simgeleriyle): yazının başına `category: "Maaş ve Bütçe"` yazınca o kategoriye girer.

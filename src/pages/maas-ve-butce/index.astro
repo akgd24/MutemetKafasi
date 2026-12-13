@@ -15,68 +15,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
     <h1 class="cat-h1"><CategoryIcon name={cat.name} size={52} />{cat.name}</h1>
     <p class="muted lede">{cat.description} Hepsi 2026 parametreleriyle hazırlandı.</p>
 
-    <a class="tool" href="/maas-ve-butce/memur-maasi-hesaplayici">
-      <div>
-        <span class="kicker">Yeni · Hesap aracı</span>
-        <h2>Memur Maaşı Hesaplayıcı</h2>
-        <p class="muted">Derece, kademe, ek gösterge, kıdem ve aile durumunuzla maaşınızı kalem kalem görün; kümülatif vergi matrahıyla 12 ayın netini izleyin. Sonucu bağlantıyla paylaşın.</p>
-      </div>
-      <span class="btn">Hesapla →</span>
-    </a>
-
-    <a class="tool" href="/maas-ve-butce/bordromu-anlat">
-      <div>
-        <span class="kicker">Yeni · Etkileşimli rehber</span>
-        <h2>Bordromu Anlat</h2>
-        <p class="muted">Örnek bir memur bordrosunda her satıra tıklayın; ne olduğunu, nasıl hesaplandığını ve neden değiştiğini öğrenin.</p>
-      </div>
-      <span class="btn">Aç →</span>
-    </a>
-
-    <a class="tool" href="/maas-ve-butce/ayliksiz-izin-kisi-borcu">
-      <div>
-        <span class="kicker">Yeni · Hesap aracı</span>
-        <h2>Aylıksız İzin Kişi Borcu Hesaplayıcı</h2>
-        <p class="muted">Aylıksız izne ayrılan memurun peşin aldığı aylıktan doğan net kişi borcunu, SGK prim ve kesenek düzeltmesini ve vergi etkisini kalem kalem çıkarın. Adım adım işlem listesi ve Excel şablonuyla.</p>
-      </div>
-      <span class="btn">Hesapla →</span>
-    </a>
-
-    <a class="tool" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
-      <div>
-        <span class="kicker">Hesap aracı</span>
-        <h2>Ocak 2027 Zam Hesaplayıcı</h2>
-        <p class="muted">Kasım enflasyonuyla memur, memur emeklisi ve SSK/Bağ-Kur emeklisinin ocak zammı. Aralık tahminini girin, yeni maaşınızı görün.</p>
-      </div>
-      <span class="btn">Hesapla →</span>
-    </a>
-
-    <a class="tool" href="/maas-ve-butce/hesaplayici">
-      <div>
-        <span class="kicker">Hesap aracı</span>
-        <h2>Maaş ve Bütçe Hesaplayıcı</h2>
-        <p class="muted">Brüt maaşını yaz, 12 ayın netini ve kesintilerin nereye gittiğini gör. Bütçe planlayıcıyla netini kalemlere böl, 50/30/20 kuralıyla karşılaştır.</p>
-      </div>
-      <span class="btn">Hesapla →</span>
-    </a>
-
-    <a class="tool" href="/maas-ve-butce/hesaplayici#netten-brute">
-      <div>
-        <span class="kicker">Hesap aracı</span>
-        <h2>Netten Brüte Hesaplama</h2>
-        <p class="muted">Eline geçmesini istediğin net ücreti yaz; bunu sağlayan brüt ücreti, SGK ve vergi kesintileriyle birlikte gör.</p>
-      </div>
-      <span class="btn">Hesapla →</span>
-    </a>
-
-    <a class="tool" href="/maas-ve-butce/tazminat-hesaplayici">
-      <div>
-        <span class="kicker">Hesap aracı</span>
-        <h2>Tazminat ve İzin Hesaplayıcı</h2>
-        <p class="muted">Kıdem ve ihbar tazminatı, fazla mesai ücreti ve kullanılmayan yıllık izin ücreti. Her sonucun altında adım adım hesap dökümü.</p>
-      </div>
-      <span class="btn">Hesapla →</span>
-    </a>
+    <a class="hub" href="/hesaplamalar"><span><strong>Hesaplamalar ve Veriler</strong><small>Maaş, ikramiye, zam, tazminat hesaplayıcıları ve güncel rakamlar tek sayfada</small></span><span aria-hidden="true">→</span></a>
 
     <section id="sablonlar" aria-labelledby="h-sablon">
       <div class="section-head"><h2 id="h-sablon">Ücretsiz Excel şablonları</h2></div>
@@ -113,11 +52,13 @@ const posts = (await getPosts()).filter((p) => p.data.category === cat.name);
         : <p class="muted">Yakında burada yazılar olacak.</p>}
     </section>
 
-    <p class="muted small">Maaş ve Bütçe Hesaplayıcı ile Excel bordro şablonu özel sektör ücretlileri içindir; memurlar için <a href="/maas-ve-butce/memur-maasi-hesaplayici">Memur Maaşı Hesaplayıcı</a>yı kullanın. Rakamlar bilgi amaçlıdır.</p>
   </div>
 </Base>
 
 <style>
+  .hub { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; }
+  .hub small { display: block; font-weight: 400; color: var(--muted); font-size: .88rem; margin-top: 2px; }
+  .hub:hover { border-color: var(--accent); }
   .cat-h1 { display: flex; align-items: center; gap: 14px; }
   .eyebrow { color: var(--k) !important; }
   .eyebrow { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }

@@ -2,6 +2,7 @@
 // Ana sayfadaki "Güncel rakamlar" paneli. Rakamlar src/data/guncel.ts dosyasından gelir.
 import MiniBars from './MiniBars.astro';
 import { GUNCELLEME, AYLIK_TUFE, YILLIK_TUFE, KATSAYI, ASGARI_UCRET, zamHesabi } from '../data/guncel';
+const { zamHref = '/maas-ve-butce/ocak-2027-zam-hesaplayici' } = Astro.props as { zamHref?: string };
 const z = zamHesabi();
 const yuzde = (n: number) => '%' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
@@ -29,7 +30,7 @@ const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, 
       </div>
       <span class="g-s">Sütunlar: Temmuz–Kasım aylık oranları</span>
     </div>
-    <a class="g-tile g-link" href="/maas-ve-butce/ocak-2027-zam-hesaplayici">
+    <a class="g-tile g-link" href={zamHref}>
       <span class="g-l">Ocak 2027 memur zammı (şimdilik)</span>
       <strong class="g-v">{yuzde(z.memur)}</strong>
       <span class="g-s">SSK/Bağ-Kur emeklisi: {yuzde(z.ssk)} · Hesapla →</span>

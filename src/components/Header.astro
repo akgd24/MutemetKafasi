@@ -1,10 +1,17 @@
 ---
-import { NAV, CATEGORIES, RESMI } from '../site.config';
+import { NAV, NAV_ALT, CATEGORIES, RESMI } from '../site.config';
 import LogoMark from './LogoMark.astro';
 // Köşe yazarları bölümü, ilk yazar eklenene kadar menüde gösterilmez (boş sayfaya yönlendirmemek için).
 // Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)
 const yazarVar = Object.keys(import.meta.glob('../content/yazarlar/*.md')).length > 0;
 const nav = NAV.filter((n) => n.href !== '/kose-yazarlari' || yazarVar);
+// "⋯" menüsü: üst menüde olmayan bütün alt başlıklar burada toplanır.
+const diger = [
+  ...NAV_ALT.filter((n) => n.href !== '/kose-yazarlari' || yazarVar),
+  { href: '/etiketler', label: 'Etiketler' },
+  { href: '/rehber', label: 'Size Uygun Rehber' },
+  { href: '/oyun', label: 'Oyun: Evrak Yağmuru' },
+];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const active = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
@@ -17,6 +24,23 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
           {n.highlight && <span class="dot" aria-hidden="true"></span>}{n.label}
         </a>
       ))}
+      <details class="more" id="more">
+        <summary aria-label="Diğer başlıklar" title="Diğer başlıklar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          <span class="more-l">Diğer başlıklar</span>
+        </summary>
+        <div class="more-panel">
+          <p class="more-h">Kategoriler</p>
+          {CATEGORIES.map((c) => (
+            <a href={c.href} class:list={['m-cat', { active: active(c.href) }]} style={`--cc:${c.color};--cc-d:${c.colorDark}`}><span class="cdot" aria-hidden="true"></span>{c.name}</a>
+          ))}
+          <p class="more-h">Resmî kaynaklar</p>
+          <a href={RESMI.gazete.href} target="_blank" rel="noopener" title={RESMI.gazete.title}>{RESMI.gazete.label} <span class="ext" aria-hidden="true">↗</span><span class="sr">(yeni sekmede açılır)</span></a>
+          <a href={RESMI.kanun657.href} target="_blank" rel="noopener" title={RESMI.kanun657.title}>{RESMI.kanun657.label} <span class="ext" aria-hidden="true">↗</span><span class="sr">(yeni sekmede açılır)</span></a>
+          <p class="more-h">Diğer</p>
+          {diger.map((d) => <a href={d.href} class:list={{ active: active(d.href) }}>{d.label}</a>)}
+        </div>
+      </details>
     </nav>
     <div class="actions">
       <a href="/arama" class="icon" aria-label="Ara (Ctrl+K)" title="Ara (Ctrl+K)" data-open-search>
@@ -30,26 +54,6 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
       </button>
     </div>
   </div>
-  <div class="cats">
-    <nav class="container cat-row" aria-label="Kategoriler">
-      <a href="/anit-sayac" class="cat cat-anit"><span class="dot" aria-hidden="true"></span>Anıt Sayaç</a>
-      <span class="resmi">
-        <a href={RESMI.gazete.href} class="cat rg" target="_blank" rel="noopener" title={RESMI.gazete.title}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>
-          {RESMI.gazete.label}<span class="ext" aria-hidden="true">↗</span><span class="sr">(yeni sekmede açılır)</span>
-        </a>
-        <a href={RESMI.kanun657.href} class="cat kn" target="_blank" rel="noopener" title={RESMI.kanun657.title}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>
-          {RESMI.kanun657.label}<span class="ext" aria-hidden="true">↗</span><span class="sr">(yeni sekmede açılır)</span>
-        </a>
-      </span>
-      <span class="cat-label">Kategoriler</span>
-      {CATEGORIES.map((c) => (
-        <a href={c.href} class:list={['cat', 'cat-c', { active: active(c.href) }]} style={`--cc:${c.color};--cc-d:${c.colorDark}`} aria-current={active(c.href) ? 'page' : undefined}><span class="cdot" aria-hidden="true"></span>{c.name}</a>
-      ))}
-      <a href="/etiketler" class:list={['cat', 'cat-muted', { active: active('/etiketler') }]}>Etiketler</a>
-    </nav>
-  </div>
 </header>
 
 <script>
@@ -58,6 +62,10 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch {}
   });
+  // "⋯" menüsü: dışarı tıklayınca ya da Esc ile kapanır
+  const more = document.getElementById('more') as HTMLDetailsElement | null;
+  document.addEventListener('click', (e) => { if (more?.open && !more.contains(e.target as Node)) more.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && more?.open) { more.open = false; more.querySelector('summary')?.focus(); } });
   const menu = document.getElementById('menu');
   menu?.addEventListener('click', () => {
     const open = document.getElementById('nav')!.classList.toggle('open');
@@ -81,51 +89,34 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   .icon:hover { background: var(--accent-soft); }
   .menu-btn { display: none; }
 
-  .cats { border-top: 1px solid var(--border); }
-  .cat-row { display: flex; align-items: center; gap: 6px; height: 46px; overflow-x: auto; scrollbar-width: none; }
-  .cat-row::-webkit-scrollbar { display: none; }
-  .cat-label { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 6px; white-space: nowrap; }
-  .cat { white-space: nowrap; text-decoration: none; color: var(--text); font-size: .88rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
-  .cat:hover, .cat.active { border-color: var(--accent); color: var(--accent); }
-  .cat.active { background: var(--accent-soft); }
-  .cat-muted { color: var(--muted); }
-  .cat-c { display: inline-flex; align-items: center; gap: 7px; }
-  .cat-c .cdot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
-  .cat-c:hover, .cat-c.active { border-color: var(--k); color: var(--k); }
-  .cat-c.active { background: var(--k-soft); }
-  .resmi { order: 99; margin-left: auto; display: inline-flex; gap: 6px; padding-left: 10px; }
-  .resmi .cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-  .rg { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-  .rg:hover { background: #c2410c; border-color: #c2410c; color: #fff; }
-  :root[data-theme='dark'] .rg { background: #1d3a5f; border-color: #2c4c75; }
-  .kn { color: var(--text); }
-  .kn:hover { border-color: var(--brand); color: var(--brand); }
-  :root[data-theme='dark'] .kn:hover { border-color: #93c5fd; color: #93c5fd; }
-  .ext { font-size: .8em; opacity: .75; }
+  /* ⋯ Diğer başlıklar */
+  .more { position: relative; }
+  .more summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 38px; padding: 0 8px; border-radius: 8px; color: var(--muted); cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary:hover, .more[open] summary { color: var(--text); background: var(--accent-soft); }
+  .more-l { display: none; }
+  .more-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 250px; max-height: calc(100vh - 90px); overflow-y: auto; display: flex; flex-direction: column; gap: 1px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / .12); z-index: 20; }
+  .more-h { margin: 8px 10px 4px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .more-h:first-child { margin-top: 2px; }
+  .nav .more-panel a { padding: 7px 10px; font-size: .92rem; color: var(--text); }
+  .m-cat .cdot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
+  .ext { font-size: .8em; opacity: .7; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .cat-anit { display: none; align-items: center; gap: 6px; font-weight: 600; color: var(--anit); background: var(--anit-soft); border-color: var(--anit); }
 
-  /* İkinci satır, resmî kaynak butonlarıyla birlikte tek satıra sığsın */
-  .cat-label { display: none; }
-  .cat-row { gap: 5px; }
-  .cat { padding: 4px 10px; font-size: .86rem; }
-  .resmi { padding-left: 4px; gap: 5px; }
-  @media (max-width: 1240px) and (min-width: 1001px) {
-    .resmi svg, .resmi .ext { display: none; }
-    .cat-c .cdot { display: none; }
-  }
-  @media (max-width: 1080px) and (min-width: 1001px) { .cat-muted { display: none; } }
+
   /* Üst menü dar masaüstünde sıkışmasın */
-  @media (max-width: 1160px) and (min-width: 1001px) { .nav a { padding: 6px 7px; font-size: .9rem; } }
-  @media (max-width: 1060px) and (min-width: 1001px) { .nav a { padding: 6px 5px; font-size: .86rem; } .nav a.hl { gap: 5px; } }
+  @media (min-width: 1001px) { .bar { gap: 12px; } .nav a { padding: 6px 8px; font-size: .9rem; } }
+  @media (max-width: 1280px) and (min-width: 1001px) { .nav a { padding: 6px 6px; font-size: .86rem; } .nav a.hl { gap: 5px; } .actions { gap: 0; } }
+  @media (max-width: 1180px) and (min-width: 1001px) { .logo > span { display: none; } }
+  @media (max-width: 1080px) and (min-width: 1001px) { .nav a { padding: 6px 4px; font-size: .82rem; } .more summary { min-width: 30px; padding: 0 4px; } }
   @media (max-width: 1000px) {
     .menu-btn { display: grid; }
     .actions { margin-left: auto; }
     .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 2px; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 20px; box-shadow: 0 8px 20px rgb(0 0 0 / .06); }
     .nav.open { display: flex; }
     .nav a { padding: 10px 12px; }
-    .cat-label { display: none; }
-    .cat-anit { display: inline-flex; order: -2; }
-    .resmi { order: -1; margin-left: 0; padding-left: 0; }
+    .more summary { justify-content: flex-start; gap: 10px; height: auto; padding: 10px 12px; }
+    .more-l { display: inline; }
+    .more-panel { position: static; box-shadow: none; border: 0; padding: 0 0 0 12px; max-height: none; background: none; }
   }
 </style>
