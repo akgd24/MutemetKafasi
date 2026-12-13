@@ -61,6 +61,8 @@ Yine de ocak ayının ilk bordrosunda netiniz zam oranı kadar artmayabilir. Ç�
 
 Aralık tahmininizi girip yeni maaşınızı görmek için [Hesaplamalar ve Veriler](/hesaplamalar) sayfasındaki Ocak 2027 zam hesaplayıcısını kullanabilirsiniz.
 
+Hesabı kendi bilgisayarınızda yapmak isterseniz ücretsiz Excel tablomuzu indirin: [Enflasyonla Zam Hesaplama (Excel)](/indirmeler/enflasyon-zam-hesaplama.xlsx). Aylık enflasyon oranlarını kendiniz girersiniz; zam oranları ve yeni maaşınız formüllerle hesaplanır. Aynı tablo temmuz zammı için de kullanılabilir.
+
 Aralık enflasyonu açıklandığında bu yazıyı kesin rakamlarla güncelleyeceğiz.
 
 *Rakamlar TÜİK'in 3 Aralık 2026 itibarıyla açıkladığı verilere dayanır. Kesin zam oranları aralık enflasyonu açıklandıktan sonra belli olur.*
