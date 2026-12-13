@@ -2,6 +2,8 @@
 // Yeni bir şablon ya da kart eklemek için dosyayı public/ altına koyup buraya bir satır ekle.
 
 export const TEMPLATES = [
+  { href: '/indirmeler/enflasyon-zam-hesaplama.xlsx', title: 'Enflasyonla Zam Hesaplama',
+    desc: 'Altı aylık enflasyonu kendin gir; memur, memur emeklisi ve SSK/Bağ-Kur emeklisinin zammı, yeni maaşın ve aralık senaryoları formüllerle hesaplanır.' },
   { href: '/indirmeler/bordro-hesaplama-2026.xlsx', title: 'Bordro Hesaplama 2026',
     desc: 'Brüt ücretten SGK, işsizlik, gelir ve damga vergisini ay ay hesaplar. Kümülatif matrah ve asgari ücret istisnası dahil.' },
   { href: '/indirmeler/aylik-butce-2026.xlsx', title: 'Aylık Bütçe Planı',
