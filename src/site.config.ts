@@ -38,7 +38,7 @@ export const FORUM = {
 // Ziyaretçi istatistikleri (GoatCounter — ücretsiz, çerezsiz). https://www.goatcounter.com
 // 'mutemetkafasi' gibi kod girildiğinde aktif olur.
 export const ANALYTICS = {
-  goatcounter: '',
+  goatcounter: 'mutemetkafasi',
 };
 
 // Üst menü (ilk sıra). Oyun sayfası alt bilgide (Footer.astro) yer alır. `highlight: true` olan bağlantı menüde ayrı renkle öne çıkar.
