@@ -47,6 +47,7 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/blog', label: 'Blog' },
   { href: '/hesaplamalar', label: 'Hesaplamalar ve Veriler' },
   { href: '/haberler', label: 'Haberler' },
+  { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
   { href: '/forum', label: 'Forum' },
@@ -55,9 +56,7 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
 ];
 
 // Üst menüde olmayan, alt bilgide (Footer.astro) listelenen sayfalar.
-export const NAV_ALT: { href: string; label: string }[] = [
-  { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
-];
+export const NAV_ALT: { href: string; label: string }[] = [];
 
 // Blog kategorileri (renk ve simgeleriyle): yazının başına `category: "Maaş ve Bütçe"` yazınca o kategoriye girer.
 // Üst menünün ikinci sırasında tek tek listelenir. Yeni kategori eklemek için buraya bir satır ekle;
