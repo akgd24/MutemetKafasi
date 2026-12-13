@@ -1,6 +1,6 @@
 ---
 title: "Yurt İçi Gündelik Tutarları 2027: Nerede Açıklanır, Nasıl Okunur?"
-description: "Geçici görevde ödenecek gündelik tutarları her yıl bütçe kanunuyla belirlenir. 2027 tutarlarının nerede yayımlanacağını ve kendi gündeliğinizi tabloda nasıl bulacağınızı anlattık."
+description: "2027 geçici görev gündelikleri bütçe kanunuyla belirlenir. Tutarların nerede yayımlanacağını ve kendi gündeliğinizi (H) cetvelinde nasıl bulacağınızı anlattık."
 date: 2026-12-13T13:00:00Z
 tags: ["Harcırah", "Gündelik", "Yolluk", "Bütçe Kanunu"]
 category: "Yolluk ve Harcırah"

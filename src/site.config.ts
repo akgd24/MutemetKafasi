@@ -3,7 +3,7 @@ export const SITE = {
   title: 'MutemetKafası',
   author: 'MutemetKafası',          // Kendi adınla değiştirebilirsin
   tagline: 'Hesabı kitabı tutulmuş yazılar, güncel gelişmeler.',
-  description: 'MutemetKafası — yazılar, düşünceler ve güncel haberler.',
+  description: 'Kamu maaşları, bordro, emeklilik, yolluk ve mutemetlik üzerine sahadan, dayanaklı ve anlaşılır rehberler; ücretsiz hesap araçları ve şablonlar.',
   lang: 'tr',
   postsPerPage: 6,
   // Yazar fotoğrafı: kare bir fotoğrafı public/images/ altına koyup yolunu yaz (ör. '/images/abdulkadir.jpg').

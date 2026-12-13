@@ -10,7 +10,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 const { page } = Astro.props;
 ---
-<Base title="Blog" description="Tüm blog yazıları">
+<Base title={page.currentPage > 1 ? `Blog — Sayfa ${page.currentPage}` : 'Blog'} description={`Memur maaşı, bordro, emeklilik, yolluk, vergi ve mutemetlik üzerine tüm yazılar${page.currentPage > 1 ? ` (sayfa ${page.currentPage} / ${page.lastPage})` : ''}. Sahadan, kaynaklı ve sade anlatım.`}>
   <div class="container section">
     <h1>Blog</h1>
     <p class="muted">Toplam {page.total} yazı</p>
