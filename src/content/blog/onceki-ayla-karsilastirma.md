@@ -93,3 +93,9 @@ Bu karşılaştırmayı elle yapmak, büyük kurumlarda saatler alabilir. Excel 
 Bir önceki ayla karşılaştırma, mutemetin en basit ama en güçlü iç kontrol aracıdır. "Değişen her şey açıklanabilir olmalı" ilkesini benimsediğinizde, hataların büyük çoğunluğunu muhasebe biriminden ya da personelden önce siz bulursunuz. Bakınız: [İç kontrol ve mutemet](/blog/ic-kontrol).
 
 > *Bu yazı kişisel deneyimlere dayanır. Kurumunuzun iç kontrol prosedürlerini de esas alın.*
+
+## Kaynaklar
+
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

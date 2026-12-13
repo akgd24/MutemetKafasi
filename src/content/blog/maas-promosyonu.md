@@ -85,3 +85,9 @@ Bu nedenle kurum değişikliği, emeklilik veya uzun süreli ücretsiz izin gibi
 Maaş promosyonu, kamu çalışanının hakkı olan ve kurumların şeffaf bir şekilde yönetmesi gereken bir süreçtir. Teklifleri, anlaşma süresini ve iade şartlarını bilmek hem hakkınızı korumanızı hem de ileride doğabilecek borçlardan kaçınmanızı sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Promosyon uygulamaları ilgili genelgeler ve kurumunuzun bankayla imzaladığı protokole göre değişir.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

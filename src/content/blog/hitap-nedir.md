@@ -86,3 +86,10 @@ Emekliliğe yakın dönemde hata bulmak, düzeltme sürecinin uzunluğu nedeniyl
 HİTAP, emekliliğinizin dijital dosyasıdır. Bu dosyanın doğru olması, yıllarca verdiğiniz emeğin karşılığını eksiksiz almanızı sağlar. Yılda bir kez birkaç dakika ayırıp kontrol etmek, emeklilikte yaşanabilecek büyük sorunları önler.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. HİTAP ile ilgili işlemler için kurumunuzun personel birimine ve SGK'ya danışın.*
+
+## Kaynaklar
+
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+- [5434 sayılı T.C. Emekli Sandığı Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&MevzuatTur=1&MevzuatTertip=3) (Resmî Gazete: 17.06.1949, sayı 7235)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

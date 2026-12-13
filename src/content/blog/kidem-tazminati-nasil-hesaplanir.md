@@ -129,3 +129,10 @@ Gelir vergisi ve SGK primi kesilmez; yalnızca damga vergisi düşülür. Giydir
 ---
 
 *Bu yazı bilgi amaçlıdır; uyuşmazlık halinde bir iş hukuku avukatına danış. Kaynaklar: 1475 sayılı İş Kanunu md. 14 (yürürlükteki hükmü), Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri (Ocak ve Temmuz 2026).*
+
+## Kaynaklar
+
+- [1475 sayılı (eski) İş Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1475&MevzuatTur=1&MevzuatTertip=5), md. 14 (Resmî Gazete: 01.09.1971, sayı 13943)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 25/7 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

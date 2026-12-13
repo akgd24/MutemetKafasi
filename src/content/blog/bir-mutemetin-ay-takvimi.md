@@ -83,3 +83,11 @@ Bu basit tablo, [en sık yapılan hataların](/blog/mutemetlikte-sik-hatalar) ç
 Mutemetlik, düzensiz bir telaş değil, düzenli bir ritimdir. Bu ritmi bir kez oturttuğunuzda, sürprizler azalır ve maaş günü stresli bir gün olmaktan çıkar.
 
 > *Bu yazı kişisel deneyimlere dayanır. Tarihler kurumdan kuruma ve mevzuat değişikliklerine göre farklılık gösterebilir.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 94 (Resmî Gazete: 06.01.1961, sayı 10700)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

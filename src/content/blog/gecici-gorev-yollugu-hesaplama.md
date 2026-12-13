@@ -94,3 +94,9 @@ Harcırah Kanunu'na göre ödenen gündelikler, kanunda belirtilen sınırlar da
 Geçici görev yolluğu, görevli personelin cebinden harcadığı parayı karşılamak için vardır. Görevlendirme onayını önceden almak, tüm belgeleri saklamak ve yolluk bildirimini doğru doldurmak, hakkınızı eksiksiz almanızın anahtarıdır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel gündelik tutarları ve özel durumlar için 6245 sayılı Kanun ile yürürlükteki bütçe kanununu esas alın.*
+
+## Kaynaklar
+
+- [6245 sayılı Harcırah Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6245&MevzuatTur=1&MevzuatTertip=3), md. 14, 33 (Resmî Gazete: 18.02.1954, sayı 8637)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

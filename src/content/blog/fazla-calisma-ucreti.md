@@ -82,3 +82,9 @@ sık karşılaşılan sorunlardır. Bakınız: [Kamu zararı nedir?](/blog/kamu-
 Memurlar için fazla çalışma ücreti, kanunda açıkça öngörülmüş durumlarla sınırlıdır. Kurumunuzda bu ücret ödenmiyorsa, en azından fazla çalışma karşılığı izin hakkınızı araştırın. Ödeniyorsa, çizelgelerinizin doğru tutulduğundan emin olun.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kurumunuza özgü düzenlemeler için mutemedinize ve personel biriminize danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 178 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

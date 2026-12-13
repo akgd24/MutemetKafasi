@@ -78,3 +78,9 @@ Sendikadan çekildiğinizde:
 Sendika üyeliği, toplu sözleşmeyle elde edilen hakların bir parçasıdır. Bordronuzda aidat ve ikramiye kalemlerini görmek, üyeliğinizin maddi yansımasını anlamanızı sağlar. Üyelik değişikliği yapacaksanız, bordroya yansıma süresini hesaba katın.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel tutarlar ve uygulamalar için yürürlükteki toplu sözleşme hükümlerini esas alın.*
+
+## Kaynaklar
+
+- [4688 sayılı Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4688&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 12.07.2001, sayı 24460)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

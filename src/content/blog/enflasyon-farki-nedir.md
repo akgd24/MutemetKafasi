@@ -73,3 +73,9 @@ SSK ve Bağ-Kur emeklileri ise ayrı kurala tabidir: aylıkları önceki altı a
 Enflasyon farkı, memur maaşının enflasyona karşı en önemli korumasıdır. Nasıl hesaplandığını bilmek, hem zam beklentilerinizi gerçekçi tutmanızı hem de haberlerde verilen rakamları doğru yorumlamanızı sağlar.
 
 > *Bu yazıdaki rakamlar örnek amaçlıdır. Güncel uygulama için yürürlükteki toplu sözleşme hükümlerini esas alın.*
+
+## Kaynaklar
+
+- [4688 sayılı Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4688&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 12.07.2001, sayı 24460)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

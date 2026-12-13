@@ -92,3 +92,10 @@ kontrol edebilir. Bordrodaki bilgilerle SGK kayıtları arasında fark varsa mut
 MUHSGK, maaş sürecinin "görünmeyen" son adımıdır. Ama doğru ve zamanında yapılmazsa, hem kuruma cezalar hem de personele prim kaybı olarak geri döner. Bordroyu hazırlarken gösterdiğiniz özeni, bildirimde de gösterin.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel uygulama ve tarihler için GİB ve SGK düzenlemelerini esas alın.*
+
+## Kaynaklar
+
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 94 (Resmî Gazete: 06.01.1961, sayı 10700)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -89,3 +89,9 @@ Analık izni bittikten sonra, talep hâlinde, kanunda belirtilen süreye kadar *
 Doğum ve bebek bakımı dönemi, hem aile hem de iş hayatı için önemli bir geçiş süreci. Haklarınızı bilmek, bu dönemi maddi kaygılar olmadan planlamanızı sağlar. Hangi izni ne zaman kullanacağınıza karar vermeden önce personel biriminizle ve mutemedinizle görüşün.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Süreler ve şartlar mevzuat değişiklikleriyle güncellenebilir; güncel düzenlemeyi kurumunuzdan teyit edin.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 104 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

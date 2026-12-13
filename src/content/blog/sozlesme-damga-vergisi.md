@@ -88,3 +88,9 @@ Damga vergisi, **her nüsha için ayrı ayrı** hesaplanabilir. Ancak kanunda be
 Sözleşme damga vergisi, unutulduğunda sonradan cezalı olarak tahsil edilebilen bir kalemdir. Her sözleşmede bu kontrolü yapmak, hem kurumu hem de yükleniciyi korur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel oranlar, üst sınır ve istisnalar için 488 sayılı Kanun'u ve ilgili tebliğleri esas alın.*
+
+## Kaynaklar
+
+- [4734 sayılı Kamu İhale Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 22.01.2002, sayı 24648)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

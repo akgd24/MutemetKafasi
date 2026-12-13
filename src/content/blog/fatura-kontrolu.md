@@ -95,3 +95,11 @@ Hatalı bir faturayı "nasılsa küçük bir hata" diyerek ödemeye bağlamayın
 Fatura kontrolü, birkaç dakikalık bir iştir ama ödemenin sorunsuz ilerlemesini sağlar. Bu listeyi yazdırıp masanızda tutun; her faturada hızlıca kontrol edin.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel uygulama için Vergi Usul Kanunu ve ilgili tebliğleri esas alın.*
+
+## Kaynaklar
+
+- [213 sayılı Vergi Usul Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&MevzuatTur=1&MevzuatTertip=4) (Resmî Gazete: 10.01.1961, sayı 10705)
+- [3065 sayılı Katma Değer Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 02.11.1984, sayı 18563)
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -85,3 +85,10 @@ Borçlanma, emeklilik yaşınızı veya prim gün sayınızı tamamlamak için �
 Ücretsiz izin, hayatınızın önemli bir dönemine zaman ayırmanızı sağlayan değerli bir hak. Ama etkileri sadece "maaş almamak" ile sınırlı değil. Kararınızı vermeden önce tüm sonuçları bilmek, ileride sürprizlerle karşılaşmamanızı sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. İzin türleri ve şartları için 657 sayılı Kanun'u ve kurumunuzun personel birimini esas alın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 108 (Resmî Gazete: 23.07.1965, sayı 12056)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5), md. 41 (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -74,3 +74,9 @@ Bu süreçte mutemetin görevi sadece hesap yapmak değil; aileye anlaşılır b
 Hiç kimse bu yazıya ihtiyaç duymak istemez. Ama bir gün ihtiyacınız olursa, haklarınızın neler olduğunu bilmek, en azından bu zor zamanda bir yükünüzü hafifletir.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi durumunuz için kurumunuzun personel birimine ve SGK'ya danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 209 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

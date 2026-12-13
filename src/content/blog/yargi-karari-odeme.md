@@ -86,3 +86,9 @@ Mahkeme kararıyla yapılan ödemeler de, niteliklerine göre **gelir vergisi, d
 Mahkeme kararını almak sürecin yarısıdır; diğer yarısı kararın doğru ve zamanında uygulanmasıdır. Kararın tebliğinden sonra kurumunuzun hukuk birimi ve mutemedinizle iletişimde kalmanız, süreci hızlandırır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Kendi davanız için avukatınıza danışın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

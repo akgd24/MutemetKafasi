@@ -85,3 +85,9 @@ Ek ödeme iki sistemde de prime ya da keseneğe esas alınmaz; farklılaşan, pr
 Ek ödeme, kamu maaş sisteminde adalet sağlamak için getirilmiş bir kalem. Ama rapor ve izin dönemlerinde kesintiye uğrayabilen hassas bir kalem de. Bordronuzda bu kalemdeki değişiklikleri takip etmek, maaşınızdaki dalgalanmaların büyük kısmını açıklar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kurumunuza ve unvanınıza özgü oranlar için mutemedinize danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 152 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -73,3 +73,9 @@ Bu üç adım, hem hakkınızı zamanında almanızı hem de ileride borç çık
 Doğum yardımı tek seferlik küçük bir destek olsa da, ailenin yeni üyesini karşılarken gelen her katkı değerlidir. Başvurunuzu geciktirmeyin.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel tutarlar ve şartlar için kurumunuzun mutemedine danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 207 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

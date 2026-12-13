@@ -83,3 +83,9 @@ Engellilik indirimi ve asgari ücret istisnası **birlikte uygulanabilir.** İnd
 Engellilik vergi indirimi, ailelerin bütçesine her ay somut bir katkı sağlayan önemli bir hak. Başvuru süreci birkaç adımdan ibaret, ama bu adımları atmadan hiçbir indirim kendiliğinden uygulanmaz.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel indirim tutarları ve özel durumlar için vergi dairenize ve kurumunuzun mutemedine danışın.*
+
+## Kaynaklar
+
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 31 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

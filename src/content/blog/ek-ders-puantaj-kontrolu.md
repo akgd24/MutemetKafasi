@@ -85,3 +85,9 @@ Puantajda bir tutarsızlık bulduğunuzda, doğrudan düzeltmek yerine **puantaj
 Ek ders puantajı kontrolü zahmetli ama kritik bir iştir. Raporlu bir günün gözden kaçması, aylar sonra öğretmen için hoş olmayan bir borç yazısına dönüşebilir. Sistemli bir kontrol, hem öğretmenleri hem de kurumu korur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Ek ders mevzuatı kurumdan kuruma farklılık gösterir; kurumunuzun güncel düzenlemelerini esas alın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 176 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

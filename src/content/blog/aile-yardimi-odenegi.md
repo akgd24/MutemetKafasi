@@ -69,3 +69,9 @@ Bu tarihler kurumunuzun uygulamasına ve olayın niteliğine göre değişebilir
 Aile yardımı, küçük ama düzenli bir destek. Ama yanlış bildirimle aldığınız her lira, ileride faiziyle birlikte borç olarak karşınıza çıkabilir. Bu yüzden aile durumunuzda bir değişiklik olduğunda ilk işiniz mutemedinize haber vermek olsun.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel tutarlar ve özel durumlar için yürürlükteki mevzuatı ve kurumunuzun mutemedini esas alın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 202–206 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

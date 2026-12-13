@@ -67,3 +67,9 @@ Gerçek vergi, ödendiği aydaki kümülatif matraha göre değişir; bu yüzden
 ---
 
 *Bu yazı bilgi amaçlıdır. Kaynaklar: 4857 sayılı İş Kanunu md. 53–60 ve Yıllık Ücretli İzin Yönetmeliği.*
+
+## Kaynaklar
+
+- [4857 sayılı İş Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5), md. 53, 59 (Resmî Gazete: 10.06.2003, sayı 25134)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

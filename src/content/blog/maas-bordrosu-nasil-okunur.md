@@ -117,3 +117,11 @@ Kamu personeli, maaş bordrosuna çoğunlukla **e-Devlet** üzerinden "Maaş Bor
 Bordro, sadece bir maaş bilgisi değil; kadronuzun, aile durumunuzun, vergi durumunuzun ve borçlarınızın bir özetidir. Ayda bir kez beş dakika ayırıp göz atmak, yanlış bir derece-kademe ya da eksik bir aile yardımını aylar sonra değil, hemen fark etmenizi sağlar. Bir mutemet olarak söyleyebilirim: Bordrosunu kontrol eden çalışan, mutemedin en büyük yardımcısıdır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kalemlerin adları ve sırası kurumdan kuruma farklılık gösterebilir; kendi durumunuz için kurumunuzun mutemedine danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 43, 152 (Resmî Gazete: 23.07.1965, sayı 12056)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

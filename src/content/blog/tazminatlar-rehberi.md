@@ -105,3 +105,9 @@ Vekâleten bir göreve atanan memur, kanunda belirtilen şartlarla vekâlet etti
 Tazminatlar, memur maaşının unvana ve göreve göre farklılaşan kısmıdır. Özellikle yönetici kadrolara atanmayı düşünüyorsanız, hangi tazminatları alacağınızı ve bunların emekliliğinize etkisini bilmek, kariyer kararlarınızı etkileyebilir.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kadronuza özgü tazminatlar ve tutarlar için mutemedinize danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 152 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

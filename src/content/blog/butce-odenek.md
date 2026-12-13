@@ -90,3 +90,9 @@ Kullanılmayan ödenekler, kural olarak **yıl sonunda iptal edilir.** Bakınız
 Bu kuralın ev bütçesine uyarlanmış hâli için: [Bir mutemetten ev bütçesi dersleri](/blog/mutemetten-ev-butcesi-dersleri).
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel uygulama için yürürlükteki bütçe kanunu ve ilgili düzenlemeleri esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

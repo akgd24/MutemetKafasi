@@ -160,3 +160,10 @@ Katsayılar Ocak 2027'de yeniden güncellenecek. Yeni genelge yayımlandığınd
 *Bu yazı, sitedeki "Memur Maaş Zammı Nasıl Hesaplanır?" yazısıyla birleştirildi.*
 
 *Kaynaklar: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklara İlişkin Genelgeler (Ocak ve Temmuz 2026), 657 sayılı Kanun md. 152 ve 375 sayılı KHK ek md. 4, 9, 40 ([mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/4.5.375.pdf)), Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı (RG 27.08.2025/32999), [alomaliye.com memur maaş katsayıları](https://www.alomaliye.com/memur-maas-katsayisi/), [Habertürk: Temmuz 2026 zamlı maaşlar](https://www.haberturk.com/bilgi/foto/temmuz-2026-zamli-maaslar-belli-oldu-en-dusuk-memur-maasi-ne-kadar-oldu-en-dusuk-emekli-memur-ayligi-ne-kadar-oldu-3896798). Bu yazı bilgi amaçlıdır; kesin hesap için kurumunun mutemetliğine ya da personel birimine danış.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 43, 152 (Resmî Gazete: 23.07.1965, sayı 12056)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

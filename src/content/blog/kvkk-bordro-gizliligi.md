@@ -92,3 +92,9 @@ KVKK'ya aykırı veri işleme, kurumu **idari para cezasıyla** karşı karşıy
 Mutemet kelimesi "güvenilen kişi" demektir. Bu güvenin en önemli parçası, size emanet edilen bilgileri korumaktır. KVKK, bu ahlaki sorumluluğu hukuki bir çerçeveye oturtur. Bakınız: [Mutemetliğin görünmeyen yüzü](/blog/mutemetligin-gorunmeyen-yuzu).
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kurumunuzun KVKK politikalarını ve prosedürlerini esas alın.*
+
+## Kaynaklar
+
+- [6698 sayılı Kişisel Verilerin Korunması Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5), md. 10, 12 (Resmî Gazete: 07.04.2016, sayı 29677)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

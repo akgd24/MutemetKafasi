@@ -98,3 +98,10 @@ Emeklilik başvurunuz onaylandıktan ve emekli aylığınız bağlandıktan sonr
 Emekli ikramiyesi, yılların emeğinin toplu bir karşılığıdır. Nasıl hesaplandığını bilmek, emekliliğinizi daha bilinçli planlamanızı sağlar. Emeklilik başvurusundan önce hizmet dökümünüzü ve emeklilik derece/kademenizi mutlaka kontrol edin.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Emekli ikramiyesi hesaplaması kişisel hizmet geçmişinize göre değişir; kesin bilgi için SGK'ya ve kurumunuza danışın.*
+
+## Kaynaklar
+
+- [5434 sayılı T.C. Emekli Sandığı Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&MevzuatTur=1&MevzuatTertip=3), md. 89 (Resmî Gazete: 17.06.1949, sayı 7235)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

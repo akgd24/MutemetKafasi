@@ -66,3 +66,9 @@ Bu anlar, bu işin görünmeyen ödülleridir.
 Mutemetlik, bana rakamların ötesini görmeyi öğretti. Her bordro bir insanın hikâyesinin bir sayfası. Ve ben, o sayfaların doğru yazılmasından sorumlu olan kişiyim. Bu sorumluluğu taşımak bazen ağır, ama çoğu zaman onurlu.
 
 Siteye adını veren "MutemetKafası" da biraz buradan geliyor: Her şeyi hesaplı, düzenli ve dikkatli düşünmek, ama rakamların arkasındaki insanı unutmamak.
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

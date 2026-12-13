@@ -102,3 +102,10 @@ Arşivdeki belgeler, personelin kişisel verilerini içerir. Arşive erişim **y
 Düzenli bir arşiv, mutemetin geçmişteki işlerinin kanıtıdır. Her ay belgeleri düzenli dosyalamak için harcanan birkaç saat, yıllar sonra bir denetimde günlerce aramaktan sizi kurtarır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Saklama süreleri ve arşiv işlemleri için kurumunuzun arşiv birimini ve ilgili mevzuatı esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 24.12.2003, sayı 25326)
+- [213 sayılı Vergi Usul Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&MevzuatTur=1&MevzuatTertip=4), md. 253 (Resmî Gazete: 10.01.1961, sayı 10705)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -97,3 +97,11 @@ Emekli aylığınız, SGK tarafından **emeklilik tarihinizi izleyen** dönemde 
 Emeklilik, yılların emeğinin ödüllendirildiği bir dönem. Bu dönemi iyi bir başlangıçla açmak için birkaç ay öncesinden planlama yapın. Mutemedinizle ve personel biriminizle görüşmek, sürecin sorunsuz geçmesini sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Emeklilik süreçleri kişisel durumunuza göre değişir; kesin bilgi için SGK'ya ve kurumunuza danışın.*
+
+## Kaynaklar
+
+- [5434 sayılı T.C. Emekli Sandığı Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&MevzuatTur=1&MevzuatTertip=3), md. 89 (Resmî Gazete: 17.06.1949, sayı 7235)
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5) (Resmî Gazete: 16.06.2006, sayı 26200)
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 164 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

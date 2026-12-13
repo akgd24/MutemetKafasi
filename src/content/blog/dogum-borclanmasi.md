@@ -98,3 +98,9 @@ Başvuru **SGK'ya** yapılır, e-Devlet üzerinden de mümkündür. Gerekli belg
 Doğum borçlanması, çocuklarınız için ara verdiğiniz yılları emekliliğinize kazandırmanın yasal yoludur. Ama her durumda en avantajlı seçenek olmayabilir. Emeklilik hesabınızı yapmadan karar vermeyin.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Borçlanma tutarı ve şartları için SGK'ya başvurun.*
+
+## Kaynaklar
+
+- [5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5), md. 41 (Resmî Gazete: 16.06.2006, sayı 26200)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

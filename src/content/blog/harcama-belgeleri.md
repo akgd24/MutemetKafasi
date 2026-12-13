@@ -130,3 +130,9 @@ Kurumunuzda sık yaptığınız ödemeler için bu listeleri uyarlayın, yazdır
 Harcama belgeleri, mutemetin "dayanak" sorusuna verdiği cevaptır. Doğru belgeler, doğru sırayla, eksiksiz eklendiğinde; ödemeniz hem hızlı yapılır hem de yıllar sonraki bir denetimde sorun çıkarmaz.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel belge listeleri için Merkezi Yönetim Harcama Belgeleri Yönetmeliği'ni esas alın.*
+
+## Kaynaklar
+
+- [5018 sayılı Kamu Malî Yönetimi ve Kontrol Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5018&MevzuatTur=1&MevzuatTertip=5), md. 33, 61, 62 (Resmî Gazete: 24.12.2003, sayı 25326)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

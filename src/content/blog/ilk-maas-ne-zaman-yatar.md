@@ -75,3 +75,9 @@ Aday memurlar da asil memurlar gibi maaş alır. Adaylık süresinin maaş mikta
 Memuriyetin ilk ayı, evrakların, kayıtların ve yeni bir düzenin oturduğu bir dönemdir. İlk maaşın biraz gecikmesi ya da eksik görünmesi çoğu zaman normaldir. Belgelerinizi eksiksiz ve zamanında teslim etmek, bu süreci en kısa sürede tamamlamanın en etkili yoludur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Kendi durumunuz için kurumunuzun mutemedine veya personel birimine danışın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 164 (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

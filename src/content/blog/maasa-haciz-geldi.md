@@ -87,3 +87,9 @@ Haciz bilgisi kişisel ve hassas bir veridir. Mutemet bu bilgiyi yalnızca işin
 Maaş haczi kimsenin yaşamak istemeyeceği bir durum. Ama kuralları bilmek hem haklarınızı korumanızı hem de süreci daha kısa sürede kapatmanızı sağlar. Borcunuzu yapılandırmak veya kapatmak için alacaklıyla iletişime geçmek ve icra dosyanızı düzenli takip etmek, en etkili adımlardır.
 
 > *Bu yazı genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Kendi dosyanız için bir avukata veya ilgili icra dairesine danışın.*
+
+## Kaynaklar
+
+- [2004 sayılı İcra ve İflas Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3), md. 83 (Resmî Gazete: 19.06.1932, sayı 2128)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

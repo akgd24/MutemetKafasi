@@ -90,3 +90,9 @@ yer alır. Firmalardan alınan teklif mektupları tutanağa eklenir.
 Piyasa fiyat araştırması, mutemetin "Bu fiyatı neden ödedik?" sorusuna verdiği belgeli cevaptır. Gerçek ve karşılaştırılabilir tekliflerle yapılmış bir araştırma, hem kamu kaynağını korur hem de denetimde sizi korur.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel uygulama için ilgili mevzuatı ve kurumunuzun prosedürlerini esas alın.*
+
+## Kaynaklar
+
+- [4734 sayılı Kamu İhale Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4734&MevzuatTur=1&MevzuatTertip=5), md. 22 (Resmî Gazete: 22.01.2002, sayı 24648)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

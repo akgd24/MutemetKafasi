@@ -103,3 +103,9 @@ Kurum, tevkif ettiği KDV'yi **KDV 2 Beyannamesi** ile vergi dairesine beyan ede
 KDV tevkifatı, ilk bakışta karmaşık görünse de mantığı basittir: Kurum, KDV'nin bir kısmını satıcı yerine kendisi öder. Hangi alımların kapsamda olduğunu ve oranlarını bilmek, hem ödemelerin doğru yapılmasını hem de vergi sorumluluğunun yerine getirilmesini sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Tevkifat kapsamı, oranlar ve sınırlar için güncel KDV Genel Uygulama Tebliği'ni esas alın.*
+
+## Kaynaklar
+
+- [3065 sayılı Katma Değer Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5), md. 9 (Resmî Gazete: 02.11.1984, sayı 18563)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

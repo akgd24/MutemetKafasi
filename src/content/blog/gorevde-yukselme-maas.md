@@ -59,3 +59,10 @@ Emekli ikramiyesinin ek göstergeyle nasıl değiştiğini [Hesaplamalar ve Veri
 - SGK ve emeklilik kayıtlarında (HİTAP) yeni unvan işlendi mi? Bakınız: [HİTAP nedir?](/blog/hitap-nedir)
 
 *Tutarlar kuruma ve kadroya göre değiştiği için bu yazıda rakam vermedik. Kesin bilgi için kurumunuzun görevde yükselme yönetmeliğine ve personel birimine başvurun.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 43, 152 (Resmî Gazete: 23.07.1965, sayı 12056)
+- [5434 sayılı T.C. Emekli Sandığı Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&MevzuatTur=1&MevzuatTertip=3), md. 89 (Resmî Gazete: 17.06.1949, sayı 7235)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

@@ -79,3 +79,9 @@ Zaman zaman yapılan yasal düzenlemelerle, belirli şartları taşıyan 4/C per
 4/C geçici personel, kamu istihdamının özel bir statüsüdür. Ücret ve haklar diğer gruplardan farklı olduğu için, kendi statünüze özgü düzenlemeleri takip etmeniz önemlidir.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel ücretler ve haklar için ilgili Cumhurbaşkanı kararlarını ve kurumunuzun mutemedini esas alın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 4/C (Resmî Gazete: 23.07.1965, sayı 12056)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.

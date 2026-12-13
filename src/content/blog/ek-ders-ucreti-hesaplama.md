@@ -98,3 +98,10 @@ Puantajda yapılan hatalar doğrudan ücretinize yansır. Mutemetin bu cetveller
 Ek ders ücreti, öğretmenler için gelirin önemli bir bölümü. Hesaplamanın temel mantığını bilmek, puantajınızı kontrol etmenizi ve ödemelerinizdeki olası hataları erkenden fark etmenizi sağlar.
 
 > *Bu yazı genel bilgilendirme amaçlıdır. Güncel katsayılar, artırım oranları ve özel durumlar için kurumunuzun mevzuatını ve mutemedini esas alın.*
+
+## Kaynaklar
+
+- [657 sayılı Devlet Memurları Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&MevzuatTur=1&MevzuatTertip=5), md. 176 (Resmî Gazete: 23.07.1965, sayı 12056)
+- [193 sayılı Gelir Vergisi Kanunu](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&MevzuatTur=1&MevzuatTertip=4), md. 103 (Resmî Gazete: 06.01.1961, sayı 10700)
+
+Mevzuatın güncel hâlini [mevzuat.gov.tr](https://www.mevzuat.gov.tr) ve [Resmî Gazete](https://www.resmigazete.gov.tr) üzerinden kontrol edebilirsiniz. Kanun maddeleri zaman içinde değişebilir; işlem yapmadan önce güncel metni esas alın.
