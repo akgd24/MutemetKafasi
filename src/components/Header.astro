@@ -8,6 +8,7 @@ const nav = NAV;
 // "⋯" menüsü: üst menüde olmayan bütün alt başlıklar burada toplanır.
 const diger = [
   ...NAV_ALT.filter((n) => n.href !== '/kose-yazarlari' || yazarVar),
+  { href: '/bordro-sorusu', label: 'Bordro Sorunuzu Sorun' },
   { href: '/etiketler', label: 'Etiketler' },
   { href: '/rehber', label: 'Size Uygun Rehber' },
   { href: '/oyun', label: 'Oyun: Evrak Yağmuru' },
