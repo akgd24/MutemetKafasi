@@ -4,7 +4,6 @@ description: "Bu hafta maaşınızı ne etkiledi? Ocak zammında son durum, yıl
 date: 2026-12-14T08:00:00Z
 tags: ["Haftalık Özet", "Mevzuat", "Memur Maaşı", "Zam"]
 category: "Maaş ve Bütçe"
-draft: true
 ---
 
 Yeni bir köşeye başlıyoruz: her pazartesi, bir önceki hafta maaşınızı etkileyen gelişmeleri **en fazla beş maddede** özetliyoruz. Yalnızca resmî kaynakta yayımlananları yazıyoruz; beklentileri ayrı başlıkta açıkça belirtiyoruz.
