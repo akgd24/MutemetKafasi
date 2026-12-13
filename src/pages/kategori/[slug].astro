@@ -23,9 +23,11 @@ const { cat, posts } = Astro.props;
     {posts.length
       ? <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
       : <p class="muted">Bu kategoride henüz yazı yok.</p>}
+    {cat.slug === 'okur-sorulari' && <p class="soru-cta"><a class="btn" href="/bordro-sorusu">Bordro sorunuzu sorun →</a> <span class="muted">İsim ve e-posta istemiyoruz.</span></p>}
   </div>
 </Base>
 <style>
+  .soru-cta { margin-top: 28px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .cat-h1 { display: flex; align-items: center; gap: 14px; }
   .eyebrow { color: var(--k) !important; }
   .eyebrow { color: var(--accent); font-weight: 600; margin: 0 0 6px; }

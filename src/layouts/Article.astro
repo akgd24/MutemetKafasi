@@ -139,6 +139,12 @@ if (p.faq?.length) jsonld.push({
     {p.kind === 'kisisel' && (
       <p class="kisisel-not muted">Bu yazı <a href="/kisisel-alanim">Kişisel Alanım</a>'dan: mesleki rehber değil, kişisel görüş ve deneyimdir.</p>
     )}
+    {p.kind === 'blog' && (
+      <aside class="soru-kutu" aria-label="Okur sorusu">
+        <p><strong>Bordronuzda anlamadığınız bir şey mi var?</strong> Sorunuzu isim vermeden gönderin; seçilen sorular her ay <a href="/kategori/okur-sorulari">Okur Soruları</a> yazısında yanıtlanır.</p>
+        <a class="btn" href="/bordro-sorusu">Soru sor</a>
+      </aside>
+    )}
     {(p.kind === 'blog' || p.kind === 'kisisel') && (
       <aside class="yazar" aria-label="Yazar hakkında">
         <LogoMark size={52} />
@@ -293,6 +299,8 @@ if (p.faq?.length) jsonld.push({
   }
 </script>
 <style>
+  .soru-kutu { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px dashed var(--border, #d6d3d1); border-radius: 12px; padding: 14px 18px; margin: 28px 0 8px; }
+  .soru-kutu p { margin: 0; flex: 1 1 320px; font-size: .95rem; }
   .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20; pointer-events: none; }
   .progress span { display: block; height: 100%; background: var(--k, var(--accent)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .1s linear; }
   .dl { text-decoration: none; }

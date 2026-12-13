@@ -102,6 +102,14 @@ export const CATEGORIES = [
     href: '/kategori/mutemet-rehberi',
     description: 'Mutemetler için harcama süreci, avans, belgeler, denetim, kontrol ve meslek üzerine rehber yazılar.',
   },
+  {
+    name: 'Okur Soruları',
+    slug: 'okur-sorulari',
+    color: '#0f766e', colorDark: '#5eead4',   // açık / koyu tema rengi
+    icon: '<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.5 1.9c-.3.1-.5.4-.5.7V12M12 14.5v.01"/>',
+    href: '/kategori/okur-sorulari',
+    description: 'Okurlarımızın isim vermeden gönderdiği maaş, bordro, emeklilik ve yolluk sorularına her ay verilen yanıtlar.',
+  },
 ];
 export const categoryOf = (name?: string) => CATEGORIES.find((c) => c.name === name);
 export const categoryHref = (name?: string) => categoryOf(name)?.href;
