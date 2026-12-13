@@ -42,6 +42,16 @@ K = {
 
 # yazı → [(kanun, madde)]  (madde boşsa yalnızca kanun gösterilir)
 M = {
+    'emeklilik-dilekcesi-nasil-verilir': [('5434', 'md. 39'), ('5510', 'md. 28, 29, 30')],
+    'memur-emeklilik-yasi-ve-hizmet-sarti': [('5434', 'md. 39'), ('5510', 'md. 28')],
+    'emekli-olurken-son-maas': [('657', 'md. 164')],
+    'emeklilikte-kullanilmayan-izin': [('657', 'md. 102'), ('4857', 'md. 59')],
+    'emekli-olduktan-sonra-calismak': [('5510', 'md. 30')],
+    'yurt-ici-gundelik-tutarlari-2027': [('6245', 'md. 33')],
+    'harcirah-vergi-istisnasi': [('193', 'md. 24'), ('6245', '')],
+    'yolluk-avansi': [('5018', 'md. 35'), ('6245', '')],
+    'ozel-aracla-gecici-gorev': [('6245', 'md. 33')],
+    'gecici-gorev-yollugu-ornekler': [('6245', 'md. 33')],
     '5018-mutemet-gozuyle': [('5018', 'md. 32, 33, 35, 60–62, 71')],
     '5434-mu-5510-mu': [('5434', ''), ('5510', 'md. 4')],
     'aile-durum-bildirimi': [('657', 'md. 202–206')],
