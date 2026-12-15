@@ -67,18 +67,19 @@
 </script>
 
 <style>
-  .mk { margin-top: 8px; margin-bottom: 8px; }
-  .mk-kart { border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; background: var(--bg-soft, var(--bg)); display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .mk { margin-top: 36px; margin-bottom: 8px; }
+  .mk-kart { border: 2px dashed var(--ink); border-radius: var(--radius); padding: 22px 24px; background: var(--surface); display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .mk-kart > div:first-child { flex: 1 1 420px; }
-  .mk-kart h2 { margin: 2px 0 6px; font-size: 1.25rem; }
+  .mk-kart h2 { margin: 2px 0 6px; font-size: 1.45rem; letter-spacing: -0.02em; }
+  :root[data-theme='dark'] .mk-kart { border-color: var(--border); }
   .mk-kart p { margin: 0; }
-  .mk-kart.dolu { display: block; border-color: var(--accent); }
+  .mk-kart.dolu { display: block; border-style: solid; box-shadow: var(--shadow); }
   .mk-bas { display: flex; justify-content: space-between; align-items: center; }
   .mk-sil { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--muted, #78716c); cursor: pointer; text-decoration: underline; }
   .mk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 10px 0 12px; }
   .mk-grid div { display: flex; flex-direction: column; gap: 2px; }
-  .mk-grid small { font-size: .8rem; color: var(--muted, #78716c); }
-  .mk-grid strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .mk-grid small { font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; color: var(--muted, #78716c); }
+  .mk-grid strong { font-family: var(--mono); font-size: 1.5rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .mk-grid span { font-size: .82rem; }
   .mk-not { font-size: .82rem; }
   .mk-lnk { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .9rem; }
