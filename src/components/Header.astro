@@ -1,6 +1,19 @@
 ---
 import { NAV, NAV_ALT, CATEGORIES, RESMI } from '../site.config';
 import LogoMark from './LogoMark.astro';
+import { KATSAYI, zamHesabi, YILLIK_TUFE, ASGARI_UCRET } from '../data/guncel';
+const z = zamHesabi();
+const tr = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+// Üst şerit: bordro fişi gibi akan güncel rakamlar
+const serit = [
+  ['Aylık katsayı', tr(KATSAYI.aylik, 6)],
+  ['Taban aylık katsayısı', tr(KATSAYI.taban, 6)],
+  ['Yan ödeme katsayısı', tr(KATSAYI.yanOdeme, 6)],
+  ['Ocak 2027 memur zammı', `en az %${tr(z.memur)}`],
+  ['Temmuz\'dan bu yana enflasyon', `%${tr(z.birikimli)}`],
+  [`Yıllık TÜFE (${YILLIK_TUFE.ay})`, `%${tr(YILLIK_TUFE.oran)}`],
+  ['Net asgari ücret', `${tr(ASGARI_UCRET.net)} TL`],
+];
 // Köşe yazarları bölümü, ilk yazar eklenene kadar menüde gösterilmez (boş sayfaya yönlendirmemek için).
 // Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)
 const yazarVar = Object.keys(import.meta.glob('../content/yazarlar/*.md')).length > 0;
@@ -17,6 +30,16 @@ const diger = [
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const active = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
 ---
+<div class="ticker" aria-label="Güncel rakamlar">
+  <a href="/hesaplamalar" class="tk-label">Güncel</a>
+  <div class="tk-track"><div class="tk-move">
+    {[0, 1].map((k) => (
+      <ul aria-hidden={k === 1 ? 'true' : undefined}>
+        {serit.map(([l, v]) => <li><span>{l}</span><b>{v}</b></li>)}
+      </ul>
+    ))}
+  </div></div>
+</div>
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="logo"><LogoMark size={34} /><span>Mutemet<span class="acc">Kafası</span></span></a>
@@ -76,29 +99,47 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
 </script>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  .bar { display: flex; align-items: center; gap: 20px; height: 64px; position: relative; }
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; flex-shrink: 0; }
-  .logo .acc { color: var(--accent); }
+  /* Kayan rakam şeridi */
+  .ticker { display: flex; align-items: stretch; background: var(--brand); color: var(--on-brand); font-family: var(--mono); font-size: .74rem; height: 32px; overflow: hidden; }
+  .tk-label { display: flex; align-items: center; padding: 0 14px; background: var(--mark); color: #14211b; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; flex-shrink: 0; position: relative; z-index: 1; }
+  .tk-track { flex: 1; overflow: hidden; display: flex; align-items: center; mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 30px), transparent); }
+  .tk-move { display: flex; width: max-content; animation: kay 55s linear infinite; }
+  .ticker:hover .tk-move { animation-play-state: paused; }
+  .tk-move ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .tk-move li { display: flex; gap: 8px; align-items: center; padding: 0 22px; white-space: nowrap; border-right: 1px dashed rgb(255 255 255 / .2); }
+  .tk-move li span { color: var(--on-brand-muted); }
+  .tk-move li b { color: var(--mark); font-weight: 700; }
+  @keyframes kay { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tk-track { overflow-x: auto; } .tk-move { animation: none; } }
+
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 2px solid var(--ink); }
+  :root[data-theme='dark'] .site-header { border-bottom-color: var(--border); }
+  .bar { display: flex; align-items: center; gap: 20px; height: 66px; position: relative; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; flex-shrink: 0; }
+  .logo .acc { font-style: italic; background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 90%, transparent 90%); padding: 0 2px; }
+  :root[data-theme='dark'] .logo .acc { background: none; color: var(--mark); }
   .nav { display: flex; gap: 2px; margin-left: auto; }
-  .nav a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--muted); text-decoration: none; padding: 6px 11px; border-radius: 8px; font-size: .94rem; }
-  .nav a:hover, .nav a.active { color: var(--text); background: var(--accent-soft); }
+  .nav a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--text); text-decoration: none; padding: 6px 11px; border-radius: 4px; font-size: .94rem; font-weight: 500; position: relative; }
+  .nav > a:hover { background: var(--mark-soft); }
+  .nav > a.active { background: var(--ink); color: var(--bg); }
+  :root[data-theme='dark'] .nav > a.active { background: var(--mark); color: #14211b; }
+  .nav .more-panel a:hover, .nav .more-panel a.active { background: var(--mark-soft); }
   .nav a.hl { color: var(--anit); font-weight: 600; background: var(--anit-soft); }
   .nav a.hl:hover, .nav a.hl.active { color: var(--anit); background: var(--anit-soft); box-shadow: inset 0 0 0 1px var(--anit); }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--anit); flex-shrink: 0; }
   .actions { display: flex; gap: 4px; flex-shrink: 0; }
-  .icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; border: 0; background: none; color: var(--text); cursor: pointer; }
-  .icon:hover { background: var(--accent-soft); }
+  .icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 4px; border: 1.5px solid transparent; background: none; color: var(--text); cursor: pointer; }
+  .icon:hover { border-color: var(--ink); background: var(--mark); color: #14211b; }
   .menu-btn { display: none; }
 
   /* ⋯ Diğer başlıklar */
   .more { position: relative; }
   .more summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 38px; padding: 0 8px; border-radius: 8px; color: var(--muted); cursor: pointer; }
   .more summary::-webkit-details-marker { display: none; }
-  .more summary:hover, .more[open] summary { color: var(--text); background: var(--accent-soft); }
+  .more summary:hover, .more[open] summary { color: #14211b; background: var(--mark); }
   .more-l { display: none; }
-  .more-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 250px; max-height: calc(100vh - 90px); overflow-y: auto; display: flex; flex-direction: column; gap: 1px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / .12); z-index: 20; }
-  .more-h { margin: 8px 10px 4px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .more-panel { position: absolute; right: 0; top: calc(100% + 8px); min-width: 250px; max-height: calc(100vh - 90px); overflow-y: auto; display: flex; flex-direction: column; gap: 1px; padding: 8px; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--ink); z-index: 20; }
+  .more-h { margin: 8px 10px 4px; font-family: var(--mono); font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .more-h:first-child { margin-top: 2px; }
   .nav .more-panel a { padding: 7px 10px; font-size: .92rem; color: var(--text); }
   .m-cat .cdot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); }
@@ -113,7 +154,7 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
   @media (max-width: 1000px) {
     .menu-btn { display: grid; }
     .actions { margin-left: auto; }
-    .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 2px; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 20px; box-shadow: 0 8px 20px rgb(0 0 0 / .06); }
+    .nav { display: none; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; gap: 2px; background: var(--bg); border-bottom: 2px solid var(--ink); padding: 12px 20px; box-shadow: 0 10px 0 rgb(0 0 0 / .04); }
     .nav.open { display: flex; }
     .nav a { padding: 10px 12px; }
     .more summary { justify-content: flex-start; gap: 10px; height: auto; padding: 10px 12px; }

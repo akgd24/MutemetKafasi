@@ -15,6 +15,7 @@ import { getPosts, getNews, formatDate } from '../utils';
 const posts = await getPosts();
 const news = await getNews();
 const latest = posts.slice(0, 6);
+const [featured, ...rest] = latest;
 const popular = ['maas-bordrosu-nasil-okunur', 'maasim-neden-eksik-yatti', 'yil-sonunda-maas-neden-dusuyor', 'emekli-ikramiyesi-hesaplama']
   .map((id) => posts.find((p) => p.id === id)).filter(Boolean);
 const anit = news.find((n) => n.data.tags.includes('Anıt Sayaç'));
@@ -30,31 +31,37 @@ const stats = [
 
 ---
 <Base description="Kamu maaşları, bordro, haklar, emeklilik, yolluk ve mutemetlik üzerine dayanaklı ve anlaşılır rehberler; hesap araçları ve ücretsiz şablonlar.">
-  <!-- Hero -->
+  <!-- Hero: kâğıt zemin, fosforlu vurgu, sağda bordro fişi -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="hero-kicker">Kamu mali işlemleri için güvenilir rehber</p>
-        <h1>Maaşınızı, haklarınızı ve kamu mali işlemlerini <span>anlaşılır</span> kılıyoruz.</h1>
+        <p class="hero-kicker"><span class="stamp">Sahadan</span><span>Kamu mali işlemleri için dayanaklı rehber</span></p>
+        <h1>Maaşınızı, haklarınızı ve kamu mali işlemlerini <span class="mark">anlaşılır</span> kılıyoruz.</h1>
         <p class="hero-lead">Bordrodan vergi dilimine, yolluktan emekliliğe kadar kamu çalışanlarının ve mutemetlerin en çok sorduğu soruların dayanaklı cevapları; hesap araçları ve ücretsiz şablonlarla bir arada.</p>
-        <div class="hero-cta">
-          <a class="btn" href="/rehber">Size uygun rehberi bulun</a>
-          <a class="btn outline-light" href="/hesaplamalar">Hesaplamalar ve Veriler</a>
-        </div>
         <form class="hero-search" action="/arama" method="get" role="search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input name="q" type="search" placeholder="Ne arıyorsunuz? Örn. aile yardımı, kıst maaş, yolluk…" aria-label="Sitede ara" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input name="q" type="search" placeholder="Örn. aile yardımı, kıst maaş, yolluk…" aria-label="Sitede ara" />
           <button type="submit">Ara</button>
         </form>
+        <div class="hero-cta">
+          <a class="btn" href="/rehber">Size uygun rehberi bulun →</a>
+          <a class="btn ghost" href="/hesaplamalar">Hesaplamalar ve Veriler</a>
+        </div>
       </div>
-      <aside class="hero-panel" aria-label="En çok okunanlar">
-        <p class="panel-title">En çok merak edilenler</p>
+      <aside class="fis" aria-label="En çok okunanlar">
+        <div class="fis-head">
+          <span>Bordro No: MK-{new Date().getFullYear()}</span>
+          <strong>En çok merak edilenler</strong>
+        </div>
         <ol>
           {popular.map((p, i) => (
-            <li><a href={`/blog/${p!.id}`}><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{p!.data.title}</span></a></li>
+            <li><a href={`/blog/${p!.id}`}><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="t">{p!.data.title}</span><span class="go" aria-hidden="true">→</span></a></li>
           ))}
         </ol>
-        <a class="panel-more" href="/blog/maas-gunu-sss">Maaş günü sık sorulan 20 soru →</a>
+        <div class="fis-foot">
+          <a href="/blog/maas-gunu-sss">Maaş günü sık sorulan 20 soru →</a>
+          <span class="stamp fis-stamp" aria-hidden="true">Kontrol edildi</span>
+        </div>
       </aside>
     </div>
   </section>
@@ -72,9 +79,12 @@ const stats = [
 
   <!-- Yönlendirici -->
   <section class="container yon" aria-labelledby="h-yon">
-    <h2 id="h-yon">Siz kimsiniz? <span>Size uygun yazıları ve araçları gösterelim.</span></h2>
+    <div class="yon-head">
+      <p class="eyebrow">Kısa yol</p>
+      <h2 id="h-yon">Siz kimsiniz? <span>Size uygun yazıları ve araçları gösterelim.</span></h2>
+    </div>
     <div class="yon-row">
-      {PROFILLER.map((p) => <a href={`/rehber?durum=${p.id}`}>{p.ad}<small>{p.alt}</small></a>)}
+      {PROFILLER.map((p, i) => <a href={`/rehber?durum=${p.id}`}><span class="yi">{String.fromCharCode(65 + i)}</span><span class="yt">{p.ad}<small>{p.alt}</small></span></a>)}
     </div>
   </section>
 
@@ -84,16 +94,20 @@ const stats = [
   <!-- Güncel rakamlar -->
   <GuncelRakamlar zamHref="/hesaplamalar" />
 
-  <!-- Kategoriler -->
+  <!-- Kategoriler: numaralı dizin -->
   <section class="container section">
-    <div class="head">
-      <p class="eyebrow">Kategoriler</p>
-      <h2>Aradığınız konuya doğrudan ulaşın</h2>
+    <div class="head row">
+      <div>
+        <p class="eyebrow">Kategoriler</p>
+        <h2>Aradığınız konuya <em>doğrudan</em> ulaşın</h2>
+      </div>
+      <a class="all" href="/blog">Tüm yazılar →</a>
     </div>
     <div class="cat-grid">
-      {CATEGORIES.map((c) => (
+      {CATEGORIES.map((c, i) => (
         <a class="cat-card" href={c.href} style={`--cc:${c.color};--cc-d:${c.colorDark}`}>
-          <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} /></span>
+          <span class="cat-no">{String(i + 1).padStart(2, '0')}</span>
+          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} /></span>
           <h3>{c.name}</h3>
           <p>{c.description}</p>
           <span class="cat-foot"><span>{count(c.name)} yazı</span><span class="arrow">→</span></span>
@@ -102,8 +116,7 @@ const stats = [
     </div>
   </section>
 
-
-  <!-- Son yazılar -->
+  <!-- Son yazılar: biri öne çıkan -->
   <section class="container section">
     <div class="head row">
       <div>
@@ -112,7 +125,17 @@ const stats = [
       </div>
       <a class="all" href="/blog">Tüm yazılar →</a>
     </div>
-    <div class="post-grid">{latest.map((p) => <PostCard post={p} />)}</div>
+    <div class="post-grid">
+      {featured && (
+        <a class="feat" href={`/blog/${featured.id}`}>
+          <span class="feat-top"><span class="stamp">Yeni</span><span class="feat-cat">{featured.data.category}</span></span>
+          <h3>{featured.data.title}</h3>
+          <p>{featured.data.description}</p>
+          <span class="feat-foot"><time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time><span>Yazıyı oku →</span></span>
+        </a>
+      )}
+      {rest.map((p) => <PostCard post={p} />)}
+    </div>
   </section>
 
   <!-- Anıt Sayaç -->
@@ -142,6 +165,7 @@ const stats = [
       {otherNews.length ? otherNews.map((n) => <NewsItem item={n} />) : <p class="muted">Henüz haber eklenmedi.</p>}
     </div>
     <aside class="author card">
+      <span class="au-label">Yazar</span>
       <div class="au-top">
         <AuthorAvatar size={56} />
         <div>
@@ -158,6 +182,7 @@ const stats = [
   <section class="container">
     <div class="nl">
       <div>
+        <p class="nl-k">Bülten</p>
         <h2>Mevzuat değiştiğinde ilk siz haberdar olun</h2>
         <p>Yeni rehberler ve önemli değişiklikler e-postanıza gelsin. İsterseniz <a href="/rss.xml">RSS</a> ile de takip edebilirsiniz.</p>
       </div>
@@ -165,7 +190,7 @@ const stats = [
         <input type="hidden" name="form-name" value="bulten" />
         <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
         <input type="email" name="email" placeholder="e-posta adresiniz" required aria-label="E-posta adresiniz" />
-        <button class="btn" type="submit">Abone ol</button>
+        <button class="btn nl-btn" type="submit">Abone ol</button>
         <label class="nl-ok"><input type="checkbox" name="riza" value="evet" required /> E-posta adresimin yeni yazı duyuruları için kullanılmasına izin veriyorum. <a href="/gizlilik">Aydınlatma metni</a></label>
       </form>
     </div>
@@ -174,127 +199,161 @@ const stats = [
 
 <style>
   /* Hero */
-  .hero { background: radial-gradient(1200px 500px at 85% -10%, var(--brand-2), transparent 60%), var(--brand); color: var(--on-brand); }
-  .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-top: 80px; padding-bottom: 80px; }
-  .hero-kicker { color: #fdba74; font-weight: 600; font-size: .9rem; letter-spacing: .04em; margin: 0 0 14px; }
-  .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; }
-  .hero h1 span { color: #fb923c; }
-  .hero-lead { color: var(--on-brand-muted); font-size: 1.12rem; margin: 0 0 28px; max-width: 600px; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero-search { display: flex; align-items: center; gap: 10px; margin-top: 28px; max-width: 560px; padding: 6px 6px 6px 14px; border-radius: 12px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); color: var(--on-brand-muted); }
-  .hero-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--on-brand); padding: 8px 0; }
-  .hero-search input::placeholder { color: var(--on-brand-muted); }
-  .hero-search input:focus { outline: none; }
-  .hero-search:focus-within { border-color: rgb(255 255 255 / .45); }
-  .hero-search button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 8px 16px; background: #fff; color: var(--brand); cursor: pointer; }
-  .hero-panel { background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; padding: 24px; }
-  .panel-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-brand-muted); margin: 0 0 8px; }
-  .hero-panel ol { list-style: none; margin: 0; padding: 0; }
-  .hero-panel li a { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / .1); color: var(--on-brand); text-decoration: none; font-weight: 600; line-height: 1.4; }
-  .hero-panel li a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
-  .num { color: #fb923c; font-variant-numeric: tabular-nums; }
-  .panel-more { display: inline-block; margin-top: 16px; color: #fdba74; font-weight: 600; text-decoration: none; }
+  .hero { border-bottom: 2px solid var(--ink); position: relative; overflow: hidden; }
+  :root[data-theme='dark'] .hero { border-bottom-color: var(--border); }
+  .hero::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--stamp); opacity: .0; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+  .hero-kicker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .02em; margin: 0 0 22px; }
+  .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 22px; }
+  .hero-lead { color: var(--muted); font-size: 1.14rem; margin: 0 0 28px; max-width: 600px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+  .hero-search { display: flex; align-items: center; gap: 10px; max-width: 580px; padding: 6px 6px 6px 16px; border-radius: var(--radius); background: var(--surface); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); color: var(--text); }
+  :root[data-theme='dark'] .hero-search { border-color: var(--border); }
+  .hero-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); padding: 10px 0; box-shadow: none !important; }
+  .hero-search input::placeholder { color: var(--muted); }
+  .hero-search:focus-within { box-shadow: 5px 5px 0 var(--mark), 5px 5px 0 2px var(--ink); }
+  .hero-search button { font: inherit; font-weight: 700; border: 0; border-radius: 4px; padding: 10px 20px; background: var(--ink); color: var(--mark); cursor: pointer; }
+  :root[data-theme='dark'] .hero-search button { background: var(--mark); color: #14211b; }
+
+  /* Bordro fişi */
+  .fis { position: relative; background: var(--surface); border: 1.5px solid var(--ink); border-top: 0; border-bottom: 0; padding: 22px 26px 26px; font-family: var(--mono); transform: rotate(1.2deg); box-shadow: 8px 8px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
+  :root[data-theme='dark'] .fis { border-color: var(--border); }
+  .fis::before, .fis::after { content: ''; position: absolute; left: -1.5px; right: -1.5px; height: 12px; background: radial-gradient(circle at 8px 0, transparent 7px, var(--surface) 7.5px) 0 0 / 16px 12px repeat-x; }
+  .fis::before { top: -11px; transform: scaleY(-1); }
+  .fis::after { bottom: -11px; }
+  .fis-head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; border-bottom: 2px dashed var(--border); }
+  .fis-head span { font-size: .7rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .fis-head strong { font-family: var(--display); font-size: 1.35rem; letter-spacing: -0.015em; }
+  .fis ol { list-style: none; margin: 0; padding: 0; }
+  .fis li a { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px dashed var(--border); color: var(--text); text-decoration: none; font-family: var(--font); font-weight: 600; line-height: 1.4; }
+  .fis .num { font-family: var(--mono); color: var(--stamp); font-weight: 700; font-size: .85rem; }
+  .fis .go { font-family: var(--mono); color: var(--muted); transition: transform .15s; }
+  .fis li a:hover .t { background: linear-gradient(transparent 60%, var(--mark) 60%); }
+  :root[data-theme='dark'] .fis li a:hover .t { background: none; color: var(--mark); }
+  .fis li a:hover .go { transform: translateX(4px); color: var(--text); }
+  .fis-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: .8rem; }
+  .fis-foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .fis-stamp { transform: rotate(-9deg); font-size: .66rem; opacity: .85; flex-shrink: 0; }
 
   /* Rakamlar */
-  .stats { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .stats { background: var(--brand); color: var(--on-brand); border-bottom: 2px solid var(--ink); }
   .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
-  .stat { padding: 26px 16px; text-align: center; border-right: 1px solid var(--border); }
+  .stat { padding: 24px 16px; text-align: left; border-right: 1px dashed rgb(255 255 255 / .18); display: flex; flex-direction: column; gap: 2px; }
   .stat:last-child { border-right: 0; }
-  .stat strong { display: block; font-size: 1.9rem; color: var(--brand-2); letter-spacing: -0.02em; line-height: 1.1; }
-  :root[data-theme='dark'] .stat strong { color: #93c5fd; }
-  .stat span { color: var(--muted); font-size: .9rem; }
+  .stat strong { display: block; font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--mark); letter-spacing: -0.04em; line-height: 1.1; }
+  .stat span { color: var(--on-brand-muted); font-size: .88rem; }
 
   /* Bölüm başlıkları */
   .head { margin-bottom: 28px; }
-  .head h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; letter-spacing: -0.015em; }
-  .head.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-  .all { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0; letter-spacing: -0.025em; }
+  .head h2 em { font-style: italic; color: var(--accent); }
+  .head.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  :root[data-theme='dark'] .head.row { border-bottom-color: var(--border); }
+  .all { font-family: var(--mono); font-size: .85rem; font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--text); padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 4px; }
+  .all:hover { background: var(--mark); color: #14211b; }
+  :root[data-theme='dark'] .all { border-color: var(--border); }
+
+  /* Yönlendirici */
+  .yon { margin-top: 44px; }
+  .yon-head h2 { font-size: 1.5rem; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .yon-head h2 span { font-family: var(--font); font-weight: 400; color: var(--muted); font-size: 1rem; letter-spacing: 0; }
+  .yon-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+  :root[data-theme='dark'] .yon-row { border-color: var(--border); }
+  .yon-row a { display: flex; gap: 10px; align-items: flex-start; padding: 16px; border-right: 1.5px solid var(--border); color: var(--text); text-decoration: none; font-weight: 700; font-size: .95rem; line-height: 1.3; transition: background .15s; }
+  .yon-row a:last-child { border-right: 0; }
+  .yon-row a:hover { background: var(--mark); color: #14211b; }
+  .yon-row a:hover small { color: #3d3a20; }
+  .yi { font-family: var(--mono); font-size: .75rem; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 50%; flex-shrink: 0; }
+  .yt { display: flex; flex-direction: column; gap: 2px; }
+  .yon-row small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+  @media (max-width: 1000px) { .yon-row { grid-template-columns: repeat(3, 1fr); } .yon-row a:nth-child(3n) { border-right: 0; } .yon-row a:nth-child(n+4) { border-top: 1.5px solid var(--border); } }
+  @media (max-width: 560px) { .yon-row { grid-template-columns: 1fr 1fr; } .yon-row a { border-right: 1.5px solid var(--border) !important; border-top: 1.5px solid var(--border); } .yon-row a:nth-child(2n) { border-right: 0 !important; } .yon-row a:nth-child(-n+2) { border-top: 0; } }
 
   /* Kategoriler */
-  .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .cat-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
-  .cat-card:hover { transform: translateY(-3px); border-color: var(--k); }
-  .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--k-soft); color: var(--k); margin-bottom: 6px; }
-  .cat-card h3 { margin: 0; font-size: 1.05rem; }
-  .cat-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; flex: 1; }
-  .cat-foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
-  .arrow { color: var(--k); font-weight: 700; }
-
-  /* Araçlar */
-  .tools-band { background: color-mix(in srgb, var(--brand) 5%, var(--bg)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .yon { margin-top: 36px; }
-  .yon h2 { font-size: 1.25rem; margin: 0 0 14px; }
-  .yon h2 span { font-weight: 400; color: var(--muted); font-size: 1rem; }
-  .yon-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .yon-row a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.3; transition: border-color .15s, transform .15s; }
-  .yon-row a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .yon-row small { font-weight: 400; color: var(--muted); font-size: .8rem; }
-  @media (max-width: 1000px) { .yon-row { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 560px) { .yon-row { grid-template-columns: 1fr 1fr; } }
-  .tools-all { margin: 20px 0 0; font-weight: 600; }
-  .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .tool { display: flex; flex-direction: column; gap: 8px; padding: 26px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .15s, border-color .15s; }
-  .tool:hover { transform: translateY(-3px); border-color: var(--brand-2); }
-  .tool-tag { align-self: flex-start; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-2); background: color-mix(in srgb, var(--brand-2) 10%, transparent); padding: 3px 10px; border-radius: 6px; }
-  :root[data-theme='dark'] .tool-tag { color: #93c5fd; }
-  .tool h3 { margin: 4px 0 0; font-size: 1.2rem; }
-  .tool p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
-  .tool-go { font-weight: 700; color: var(--accent); margin-top: 6px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cat-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1.5px solid var(--ink); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .15s, box-shadow .15s; overflow: hidden; }
+  .cat-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--k); }
+  :root[data-theme='dark'] .cat-card { border-color: var(--border); }
+  .cat-card:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
+  .cat-no { position: absolute; right: 14px; top: 14px; font-family: var(--mono); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.04em; color: color-mix(in srgb, var(--k) 22%, transparent); line-height: 1; }
+  .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--k-soft); color: var(--k); margin: 6px 0 4px; border: 1.5px solid var(--k); }
+  .cat-card h3 { margin: 0; font-family: var(--display); font-size: 1.15rem; letter-spacing: -0.01em; }
+  .cat-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; flex: 1; }
+  .cat-foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--border); font-family: var(--mono); font-size: .76rem; color: var(--muted); }
+  .arrow { color: var(--k); font-weight: 700; transition: transform .15s; }
+  .cat-card:hover .arrow { transform: translateX(4px); }
 
   /* Yazılar */
-  .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .feat { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; gap: 14px; padding: 34px; border-radius: var(--radius); background: var(--brand); color: var(--on-brand); text-decoration: none; border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--mark); position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+  .feat::after { content: '§'; position: absolute; right: 24px; bottom: -40px; font-family: var(--display); font-size: 16rem; line-height: 1; color: rgb(255 255 255 / .05); pointer-events: none; }
+  .feat:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--mark); }
+  .feat-top { display: flex; align-items: center; gap: 14px; }
+  .feat .stamp { color: var(--mark); border-color: var(--mark); }
+  .feat-cat { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-brand-muted); }
+  .feat h3 { margin: auto 0 0; font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; max-width: 640px; }
+  .feat p { margin: 0; color: var(--on-brand-muted); font-size: 1.05rem; max-width: 560px; }
+  .feat-foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px dashed rgb(255 255 255 / .2); font-family: var(--mono); font-size: .8rem; color: var(--on-brand-muted); }
+  .feat-foot span { color: var(--mark); font-weight: 700; }
 
   /* Anıt Sayaç */
-  .anit-band { background: linear-gradient(135deg, #3b0764, #6b21a8); color: #fff; }
-  .anit-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 44px; padding-bottom: 44px; }
-  .anit-kicker { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #e9d5ff; margin: 0 0 8px; }
+  .anit-band { background: #2a0a4a; background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / .03) 0 12px, transparent 12px 24px); color: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .anit-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+  .anit-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 500; font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: #e9d5ff; margin: 0 0 8px; }
   .anit-kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: #e9d5ff; }
-  .anit-band h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+  .anit-band h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-style: italic; }
   .anit-band p { margin: 0; color: #f3e8ff; max-width: 720px; }
   .muted-on { color: #d8b4fe; }
-  .anit-btn { background: #fff; color: #581c87; white-space: nowrap; flex-shrink: 0; }
+  .anit-btn { background: #fff; color: #3b0764; white-space: nowrap; flex-shrink: 0; border-color: #000; }
 
   /* Haberler + yazar */
   .two-col { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; }
-  .author { gap: 14px; position: sticky; top: 140px; }
+  .author { gap: 14px; position: sticky; top: 140px; padding-top: 30px; }
+  .au-label { position: absolute; top: -12px; left: 18px; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--mark); color: #14211b; padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 3px; }
+  .author { position: sticky; overflow: visible; }
   .au-top { display: flex; align-items: center; gap: 14px; }
   .au-top div { display: flex; flex-direction: column; line-height: 1.35; }
-  .au-avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-family: var(--serif); font-size: 1.3rem; flex-shrink: 0; }
+  .au-top strong { font-family: var(--display); font-size: 1.15rem; }
   .author .btn { align-self: flex-start; }
 
   /* Bülten */
-  .nl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding: 40px; border-radius: 18px; background: var(--brand); color: var(--on-brand); }
-  .nl h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
-  .nl p { margin: 0; color: var(--on-brand-muted); }
-  .nl p a { color: #fdba74; }
-  .nl-form { display: flex; flex-wrap: wrap; gap: 8px; }
-  .nl-ok { flex-basis: 100%; display: flex; gap: 8px; align-items: flex-start; font-size: .8rem; opacity: .85; }
-  .nl-ok input { width: auto; margin-top: 3px; }
-  .nl-ok a { color: inherit; }
-  .nl-form input[type=email] { flex: 1; min-width: 0; border-color: transparent; }
+  .nl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding: 44px; border-radius: var(--radius); background: var(--mark); color: #14211b; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .nl-k { font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px !important; }
+  .nl h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: -0.025em; }
+  .nl p { margin: 0; color: #3a3720; }
+  .nl p a, .nl-ok a { color: #14211b; font-weight: 700; }
+  .nl-form { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nl-ok { flex-basis: 100%; display: flex; gap: 8px; align-items: flex-start; font-size: .8rem; color: #3a3720; }
+  .nl-ok input { width: auto; margin-top: 3px; accent-color: #14211b; }
+  .nl-form input[type=email] { flex: 1; min-width: 0; border: 2px solid #14211b; background: #fffdf6; color: #14211b; }
+  .nl-btn { background: #14211b; color: var(--mark); box-shadow: 3px 3px 0 rgb(0 0 0 / .35); }
 
   @media (max-width: 1100px) {
     .cat-grid { grid-template-columns: repeat(3, 1fr); }
     .stats-grid { grid-template-columns: repeat(3, 1fr); }
     .stat:nth-child(3) { border-right: 0; }
-    .stat:nth-child(n+4) { border-top: 1px solid var(--border); }
+    .stat:nth-child(n+4) { border-top: 1px dashed rgb(255 255 255 / .18); }
   }
   @media (max-width: 900px) {
     .hero-grid, .two-col, .nl { grid-template-columns: 1fr; }
-    .hero-grid { gap: 32px; padding-top: 48px; padding-bottom: 48px; }
-    .tool-grid, .post-grid { grid-template-columns: 1fr 1fr; }
+    .hero-grid { gap: 48px; padding-top: 44px; padding-bottom: 56px; }
+    .fis { transform: none; }
+    .post-grid { grid-template-columns: 1fr 1fr; }
+    .feat { grid-row: auto; }
     .anit-inner { flex-direction: column; align-items: flex-start; }
-    .author { position: static; }
+    .author { position: relative; top: 0; }
   }
   @media (max-width: 600px) {
-    .cat-grid, .tool-grid, .post-grid { grid-template-columns: 1fr; }
+    .cat-grid, .post-grid { grid-template-columns: 1fr; }
+    .feat { grid-column: auto; padding: 24px; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
-    .stat { border-right: 0; border-top: 1px solid var(--border); }
-    .stat:nth-child(odd) { border-right: 1px solid var(--border); }
+    .stat { border-right: 0; border-top: 1px dashed rgb(255 255 255 / .18); }
+    .stat:nth-child(odd) { border-right: 1px dashed rgb(255 255 255 / .18); }
     .stat:nth-child(-n+2) { border-top: 0; }
     .stat:last-child { grid-column: 1 / -1; border-right: 0; }
-    .nl { padding: 28px 20px; }
+    .nl { padding: 28px 20px; box-shadow: 5px 5px 0 var(--ink); }
     .nl-form { flex-direction: column; }
     .head.row { flex-direction: column; align-items: flex-start; }
+    .hero-search { box-shadow: 4px 4px 0 var(--ink); }
   }
 </style>
