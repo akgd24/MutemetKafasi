@@ -136,8 +136,17 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--i
 .prose h2 { font-family: var(--display); font-size: 1.75rem; letter-spacing: -0.02em; padding-top: 18px; border-top: 2px solid var(--ink); position: relative; }
 .prose h2::before { content: ''; position: absolute; top: -2px; left: 0; width: 64px; height: 6px; background: var(--mark); }
 :root[data-theme='dark'] .prose h2 { border-top-color: var(--border); }
-.prose blockquote { margin: 1.5em 0; padding: .6em 1.2em; border-left: 4px solid var(--mark); background: var(--mark-soft); color: var(--text); border-radius: 0 var(--radius) var(--radius) 0; }
+/* Alıntılar: masaya bantlanmış "Mutemetin notu" kâğıdı */
+.prose blockquote { position: relative; margin: 2.2em 6px 1.8em; padding: 1.5em 1.3em .9em; background: var(--mark-soft); color: var(--text);
+  border: 1.5px solid var(--ink); border-radius: 2px 2px 14px 2px; box-shadow: 3px 4px 0 var(--ink); transform: rotate(-.6deg); }
+.prose blockquote:nth-of-type(2n) { transform: rotate(.5deg); }
+.prose blockquote::before { content: 'Mutemetin notu'; position: absolute; top: -.85em; left: 1.1em; padding: .18em .7em; font-family: var(--mono); font-size: .68rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: rgb(255 210 63 / .85); border: 1px dashed rgb(20 33 27 / .35); transform: rotate(-2.5deg); }
+.prose blockquote::after { content: ''; position: absolute; right: -1.5px; bottom: -1.5px; width: 22px; height: 22px; background: linear-gradient(315deg, var(--bg) 50%, rgb(20 33 27 / .18) 50%); border-radius: 0 0 14px 0; }
 .prose blockquote p { margin: .4em 0; }
+:root[data-theme='dark'] .prose blockquote { border-color: var(--border); box-shadow: 3px 4px 0 rgb(0 0 0 / .5); }
+:root[data-theme='dark'] .prose blockquote::before { color: #14211b; }
+@media print { .prose blockquote { transform: none; box-shadow: none; } }
 .prose pre { padding: 16px; border-radius: var(--radius); overflow-x: auto; font-size: .9rem; }
 .prose code { font-size: .9em; }
 .prose code { font-family: var(--mono); }

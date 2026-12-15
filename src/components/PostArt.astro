@@ -1,0 +1,136 @@
+---
+// Her yazının kendine özgü kapak çizimi ("parmak izi"). Yazının adından türetilen bir tohumla,
+// kategorisine göre motif seçilir; riso baskı gibi iki renk hafif kaydırılarak basılır.
+// Aynı yazı her derlemede aynı çizimi alır; iki yazının çizimi aynı olmaz.
+import { CATEGORIES } from '../site.config';
+interface Props { seed: string; category?: string; date?: Date; variant?: 'card' | 'wide' | 'mini' }
+const { seed, category, date, variant = 'card' } = Astro.props;
+const W = variant === 'wide' ? 1200 : 400, H = variant === 'wide' ? 300 : variant === 'mini' ? 140 : 190;
+
+let h = 2166136261;
+for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+let s = h >>> 0;
+const rnd = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const r = (a: number, b: number) => a + rnd() * (b - a);
+const ri = (a: number, b: number) => Math.floor(r(a, b + 1));
+const f = (n: number) => n.toFixed(1);
+
+const slug = CATEGORIES.find((c) => c.name === category)?.slug ?? 'genel';
+// Motif, çizimin sağ ya da sol yarısına yerleşir; geniş varyantta biraz büyür.
+const sag = rnd() > 0.45;
+const cx = sag ? W * r(0.62, 0.74) : W * r(0.26, 0.38), cy = variant === 'mini' ? H * 0.55 : H * r(0.5, 0.58), k = variant === 'wide' ? 1.25 : variant === 'mini' ? 0.6 : 1;
+
+function motif(): string {
+  const p: string[] = [];
+  if (slug === 'maas-ve-butce') {
+    const n = ri(3, 5);
+    for (let i = 0; i < n; i++) {
+      const w = 150 * k, hh = 72 * k, a = r(-18, 18);
+      p.push(`<g transform="translate(${f(cx + r(-30, 30) * k)} ${f(cy + (i - n / 2) * 14 * k)}) rotate(${f(a)})"><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="6" class="c"/><circle r="${f(18 * k)}" class="p"/><rect x="${-w / 2 + 8}" y="${-hh / 2 + 8}" width="${w - 16}" height="${hh - 16}" rx="3" class="ln"/></g>`);
+    }
+    for (let i = 0; i < ri(2, 4); i++) p.push(`<circle cx="${f(cx + r(-110, 110) * k)}" cy="${f(cy + r(30, 70) * k)}" r="${f(r(14, 22) * k)}" class="y"/>`);
+  } else if (slug === 'haklar-ve-izinler') {
+    const cw = 22 * k, x0 = cx - 3.5 * cw, y0 = cy - 2.6 * cw;
+    p.push(`<rect x="${f(x0 - 10)}" y="${f(y0 - 34 * k)}" width="${f(7 * cw + 20)}" height="${f(5.6 * cw + 44 * k)}" rx="8" class="p st"/><rect x="${f(x0 - 10)}" y="${f(y0 - 34 * k)}" width="${f(7 * cw + 20)}" height="${f(26 * k)}" rx="8" class="c"/>`);
+    const sec = new Set(Array.from({ length: ri(3, 7) }, () => ri(0, 34)));
+    for (let i = 0; i < 35; i++) {
+      const x = x0 + (i % 7) * cw + cw / 2, y = y0 + Math.floor(i / 7) * cw + cw / 2;
+      p.push(sec.has(i) ? `<circle cx="${f(x)}" cy="${f(y)}" r="${f(cw * 0.42)}" class="y"/>` : `<circle cx="${f(x)}" cy="${f(y)}" r="${f(2.2 * k)}" class="c"/>`);
+    }
+  } else if (slug === 'emeklilik-ve-sgk') {
+    const gh = 88 * k, gw = 58 * k;
+    p.push(`<circle cx="${f(cx + r(-40, 40) * k)}" cy="${f(cy - 30 * k)}" r="${f(r(48, 64) * k)}" class="y"/>`);
+    p.push(`<path d="M${f(cx - gw)} ${f(cy - gh)}H${f(cx + gw)}L${f(cx + 6)} ${f(cy)}L${f(cx + gw)} ${f(cy + gh)}H${f(cx - gw)}L${f(cx - 6)} ${f(cy)}Z" class="c"/>`);
+    p.push(`<path d="M${f(cx - gw * 0.55)} ${f(cy + gh)}L${f(cx)} ${f(cy + gh * r(0.35, 0.6))}L${f(cx + gw * 0.55)} ${f(cy + gh)}Z" class="p"/>`);
+    p.push(`<rect x="${f(cx - gw - 10)}" y="${f(cy - gh - 10)}" width="${f(2 * gw + 20)}" height="12" class="c"/><rect x="${f(cx - gw - 10)}" y="${f(cy + gh - 2)}" width="${f(2 * gw + 20)}" height="12" class="c"/>`);
+  } else if (slug === 'yolluk-ve-harcirah') {
+    const x1 = W * 0.12, x2 = W * 0.88, y1 = H * r(0.62, 0.8), y2 = H * r(0.25, 0.45);
+    const c1 = W * r(0.3, 0.45), c2 = W * r(0.55, 0.7);
+    p.push(`<path d="M${f(x1)} ${f(y1)} C${f(c1)} ${f(H * r(0, 0.3))}, ${f(c2)} ${f(H * r(0.7, 1))}, ${f(x2)} ${f(y2)}" class="yol"/>`);
+    for (const [x, y] of [[x1, y1], [x2, y2]]) p.push(`<g transform="translate(${f(x)} ${f(y - 18 * k)})"><path d="M0 ${f(18 * k)}C-14 0 -14 ${f(-16 * k)} 0 ${f(-16 * k)}S14 0 0 ${f(18 * k)}Z" class="c"/><circle cy="${f(-4 * k)}" r="${f(5 * k)}" class="p"/></g>`);
+    const tx = cx - 70 * k, ty = cy - 30 * k;
+    p.push(`<g transform="rotate(${f(r(-12, 12))} ${f(cx)} ${f(cy)})"><rect x="${f(tx)}" y="${f(ty)}" width="${f(140 * k)}" height="${f(64 * k)}" rx="5" class="y"/><line x1="${f(tx + 100 * k)}" y1="${f(ty + 6)}" x2="${f(tx + 100 * k)}" y2="${f(ty + 64 * k - 6)}" class="kesik"/><rect x="${f(tx + 12)}" y="${f(ty + 14 * k)}" width="${f(70 * k)}" height="${f(8 * k)}" class="c"/><rect x="${f(tx + 12)}" y="${f(ty + 30 * k)}" width="${f(50 * k)}" height="${f(6 * k)}" class="c" opacity=".5"/></g>`);
+  } else if (slug === 'mutemet-rehberi') {
+    for (let i = 0; i < 3; i++) {
+      const w = 160 * k, hh = 110 * k, x = cx - w / 2 + (i - 1) * 16 * k, y = cy - hh / 2 + (1 - i) * 12 * k;
+      p.push(`<path d="M${f(x)} ${f(y)}h${f(w * 0.38)}l${f(10 * k)} ${f(-12 * k)}h${f(w * 0.62 - 10 * k)}v${f(hh + 12 * k)}h${f(-w)}Z" class="${i === 2 ? 'c' : i === 1 ? 'y' : 'p st'}"/>`);
+    }
+    const sx = cx + (sag ? -1 : 1) * 95 * k, sy = cy + 40 * k;
+    p.push(`<g transform="rotate(${f(r(-25, 15))} ${f(sx)} ${f(sy)})"><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(34 * k)}" class="dmg"/><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(26 * k)}" class="dmg"/><path d="M${f(sx - 12 * k)} ${f(sy)}l${f(8 * k)} ${f(8 * k)} ${f(16 * k)} ${f(-16 * k)}" class="dmg"/></g>`);
+  } else if (slug === 'okur-sorulari') {
+    for (let i = 0; i < 3; i++) {
+      const x = cx + (i - 1) * 70 * k + r(-10, 10), y = cy + (i % 2 ? -26 : 22) * k, w = r(90, 130) * k, hh = r(52, 66) * k;
+      p.push(`<path d="M${f(x - w / 2)} ${f(y - hh / 2)}h${f(w)}v${f(hh)}h${f(-w * 0.6)}l${f(-16 * k)} ${f(16 * k)}v${f(-16 * k)}h${f(-w * 0.4 + 16 * k)}Z" class="${['c', 'y', 'p st'][i]}"/>`);
+    }
+    p.push(`<text x="${f(cx + 70 * k)}" y="${f(cy - 4)}" class="soru" font-size="${f(46 * k)}">?</text>`);
+  } else {
+    p.push(`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(60 * k)}" class="c"/>`);
+  }
+  return p.join('');
+}
+
+// Defter çizgileri, dağınık işaretler ve tarih damgası
+const cizgi = Array.from({ length: Math.ceil(H / 18) }, (_, i) => `<line x1="0" y1="${i * 18 + 9}" x2="${W}" y2="${i * 18 + 9}" class="df"/>`).join('');
+const isaret = Array.from({ length: ri(5, 9) }, () => {
+  const x = r(16, W - 16), y = r(16, H - 16), t = ri(0, 3), z = r(5, 9);
+  return t === 0 ? `<path d="M${f(x - z)} ${f(y)}h${f(2 * z)}M${f(x)} ${f(y - z)}v${f(2 * z)}" class="is"/>`
+    : t === 1 ? `<circle cx="${f(x)}" cy="${f(y)}" r="${f(z / 2.4)}" class="c" opacity=".55"/>`
+    : t === 2 ? `<text x="${f(x)}" y="${f(y)}" class="tl" font-size="${f(z * 2.2)}">₺</text>`
+    : `<path d="M${f(x - z)} ${f(y)}h${f(2 * z)}" class="is"/>`;
+}).join('');
+const tarih = date ? date.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+const dx = sag ? W * 0.17 : W * 0.83, dy = H * 0.3;
+const art = motif();
+---
+<div class={`pa pa-${variant}`} aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" focusable="false">
+    <rect width={W} height={H} class="bg" />
+    <Fragment set:html={cizgi} />
+    <g class="kay" set:html={art} />
+    <g class="ana" set:html={art} />
+    <Fragment set:html={isaret} />
+    {variant !== 'mini' && tarih && (
+      <g transform={`rotate(${f(r(-14, 10))} ${f(dx)} ${f(dy)})`}>
+        <rect x={dx - 58} y={dy - 15} width="116" height="30" rx="3" class="tarih-k" />
+        <text x={dx} y={dy + 5} class="tarih">{tarih}</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style is:global>
+  .pa { position: relative; overflow: hidden; background: color-mix(in srgb, var(--k, var(--accent)) 12%, var(--surface)); }
+  .pa svg { display: block; width: 100%; height: 100%; }
+  .pa-card { aspect-ratio: 400 / 190; }
+  .pa-wide { aspect-ratio: 1200 / 300; }
+  .pa-mini { aspect-ratio: 400 / 140; }
+  /* Kâğıt grenli yüzey */
+  .pa::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  :root[data-theme='dark'] .pa::after { mix-blend-mode: screen; opacity: .12; }
+  .pa .bg { fill: transparent; }
+  .pa .df { stroke: var(--k, var(--accent)); stroke-opacity: .12; stroke-width: 1; }
+  .pa .c { fill: var(--k, var(--accent)); }
+  .pa .y { fill: var(--mark); }
+  .pa .p { fill: var(--surface); }
+  .pa .st { stroke: var(--k, var(--accent)); stroke-width: 2.5; }
+  .pa .ln { fill: none; stroke: var(--surface); stroke-opacity: .45; stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .pa .yol { fill: none; stroke: var(--k, var(--accent)); stroke-width: 5; stroke-dasharray: 2 12; stroke-linecap: round; }
+  .pa .kesik { stroke: var(--k, var(--accent)); stroke-width: 2; stroke-dasharray: 4 4; }
+  .pa .dmg { fill: none; stroke: var(--stamp); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+  .pa .soru { font-family: var(--display); font-weight: 700; fill: var(--ink); }
+  .pa .is { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; opacity: .55; }
+  .pa .tl { font-family: var(--display); font-weight: 700; fill: var(--ink); opacity: .35; }
+  .pa .tarih-k { fill: none; stroke: var(--stamp); stroke-width: 2.5; }
+  .pa .tarih { font-family: var(--mono); font-weight: 700; font-size: 15px; fill: var(--stamp); text-anchor: middle; letter-spacing: .08em; }
+  /* Riso baskı: aynı motif ikinci renkte, hafif kaymış olarak altta */
+  .pa .kay { transform: translate(5px, 4px); opacity: .9; }
+  .pa .kay * { fill: var(--mark) !important; stroke: none !important; }
+  .pa .ana { mix-blend-mode: multiply; }
+  :root[data-theme='dark'] .pa .ana { mix-blend-mode: normal; }
+  :root[data-theme='dark'] .pa .kay { opacity: .35; }
+  /* Üzerine gelince baskı kayması oynar */
+  .pa .kay { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  a:hover .pa .kay, .card:hover .pa .kay, .pa:hover .kay { transform: translate(-4px, 6px); }
+  @media (prefers-reduced-motion: reduce) { .pa .kay { transition: none; } }
+</style>

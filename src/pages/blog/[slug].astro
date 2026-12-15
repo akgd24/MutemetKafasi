@@ -14,9 +14,9 @@ const { post, next, prev, related } = Astro.props;
 const { Content, headings } = await render(post);
 const glossary = await getGlossary();
 const link = (p: any) => p && { href: `/blog/${p.id}`, title: p.data.title };
-const rel = related.map((r: any) => ({ href: `/blog/${r.id}`, title: r.data.title, description: r.data.description, category: r.data.category }));
+const rel = related.map((r: any) => ({ href: `/blog/${r.id}`, title: r.data.title, description: r.data.description, category: r.data.category, id: r.id }));
 ---
-<Article kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}
+<Article kind="blog" {...post.data} seed={post.id} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}
   headings={headings} related={rel} glossary={glossary} faq={extractFaq(post.body)}>
   <Content />
 </Article>

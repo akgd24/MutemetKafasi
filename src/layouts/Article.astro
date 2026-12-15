@@ -7,12 +7,14 @@ import { categoryHref, categoryStyle, SITE, CATEGORIES } from '../site.config';
 import { DONEMLER } from '../data/memur';
 import HelpLines from '../components/HelpLines.astro';
 import LogoMark from '../components/LogoMark.astro';
+import PostArt from '../components/PostArt.astro';
 interface Props {
   title: string; description: string; date: Date; updated?: Date; tags: string[];
   minutes?: number; cover?: string; kind: 'blog' | 'haber' | 'kose' | 'kisisel'; author?: { name: string; href: string }; source?: string; sourceUrl?: string;
   category?: string; prev?: { href: string; title: string }; next?: { href: string; title: string };
   headings?: { depth: number; slug: string; text: string }[];
-  related?: { href: string; title: string; description: string; category?: string }[];
+  related?: { href: string; title: string; description: string; category?: string; id?: string; date?: Date }[];
+  seed?: string;
   glossary?: { term: string; def: string; href?: string }[];
   guncellik?: boolean;
   faq?: { q: string; a: string }[];
@@ -95,7 +97,7 @@ if (p.faq?.length) jsonld.push({
       </details>
     )}
     <slot name="ust" />
-    {p.cover && <img src={p.cover} alt="" class="cover" />}
+    {p.cover ? <img src={p.cover} alt="" class="cover" /> : p.seed && <figure class="art-kapak"><PostArt seed={p.seed} category={p.category} date={p.date} variant="wide" /><figcaption>Bu yazının parmak izi · başlığından çizildi, başka hiçbir yazıda aynısı yok</figcaption></figure>}
     <div class="prose" data-glossary={p.glossary?.length ? 'on' : undefined}><slot /></div>
     {p.kind === 'haber' && p.category === 'Kadına Şiddet' && (
       <HelpLines />
@@ -162,6 +164,7 @@ if (p.faq?.length) jsonld.push({
         <div class="rel-grid">
           {p.related.map((r) => (
             <a class="rel" href={r.href}>
+              {r.id && <span class="rel-art" style={categoryStyle(r.category)}><PostArt seed={r.id} category={r.category} variant="mini" /></span>}
               {r.category && <span class="tag">{r.category}</span>}
               <strong>{r.title}</strong>
               <span class="muted">{r.description}</span>
@@ -366,6 +369,12 @@ if (p.faq?.length) jsonld.push({
   :root[data-theme='dark'] .rel { border-color: var(--border); }
   .rel:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
   .rel .tag { align-self: flex-start; }
+  .rel-art { display: block; margin: -16px -16px 4px; border-bottom: 1.5px solid var(--ink); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+  .rel { overflow: hidden; }
+  .art-kapak { margin: 6px 0 28px; border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  :root[data-theme='dark'] .art-kapak, :root[data-theme='dark'] .rel-art { border-color: var(--border); }
+  .art-kapak figcaption { font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; color: var(--muted); padding: 7px 12px; border-top: 1.5px dashed var(--border); background: var(--surface); }
+  @media (max-width: 700px) { .art-kapak .pa-wide { aspect-ratio: 2 / 1; } }
   .rel strong { font-size: .95rem; line-height: 1.35; }
   .rel .muted { font-size: .82rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   @media (max-width: 700px) { .rel-grid { grid-template-columns: 1fr; } }

@@ -2,10 +2,12 @@
 import { formatDate, readingTime } from '../utils';
 import { categoryHref, categoryStyle } from '../site.config';
 import CategoryIcon from './CategoryIcon.astro';
+import PostArt from './PostArt.astro';
 const { post } = Astro.props;
 const catHref = categoryHref(post.data.category);
 ---
 <article class="card post-card" style={categoryStyle(post.data.category)}>
+  <a class="pc-art" href={`/blog/${post.id}`} tabindex="-1" aria-hidden="true"><PostArt seed={post.id} category={post.data.category} date={post.data.date} /></a>
   {post.data.category && (
     <div class="pc-top">
       <CategoryIcon name={post.data.category} size={30} />
@@ -25,6 +27,8 @@ const catHref = categoryHref(post.data.category);
 <style>
   .post-card { gap: 10px; position: relative; overflow: hidden; }
   .post-card[style] { border-top: 3px solid var(--k); }
+  .pc-art { display: block; margin: -22px -22px 4px; border-bottom: 1.5px solid var(--ink); }
+  :root[data-theme='dark'] .pc-art { border-color: var(--border); }
   .post-card[style]:hover { border-color: var(--k); }
   .pc-top { display: flex; align-items: center; gap: 10px; }
   .pc-cat { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--k, var(--accent)); text-decoration: none; }
