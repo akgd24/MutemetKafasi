@@ -75,5 +75,16 @@ const ld = [...siteLd, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) 
   <main id="icerik" tabindex="-1"><slot /></main>
   <Footer />
   <SearchModal />
+  <button class="top-btn" id="topBtn" type="button" aria-label="Sayfanın başına dön" title="Başa dön">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <script>
+    const tb = document.getElementById('topBtn');
+    if (tb) {
+      const kontrol = () => tb.classList.toggle('on', scrollY > 900);
+      addEventListener('scroll', kontrol, { passive: true }); kontrol();
+      tb.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    }
+  </script>
 </body>
 </html>

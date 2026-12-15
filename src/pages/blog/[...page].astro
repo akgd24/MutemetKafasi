@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPosts } from '../../utils';
-import { SITE } from '../../site.config';
+import { SITE, CATEGORIES } from '../../site.config';
 
 export const getStaticPaths = (async ({ paginate }) => {
   return paginate(await getPosts(), { pageSize: SITE.postsPerPage });
@@ -12,12 +12,19 @@ const { page } = Astro.props;
 ---
 <Base title={page.currentPage > 1 ? `Blog — Sayfa ${page.currentPage}` : 'Blog'} description={`Memur maaşı, bordro, emeklilik, yolluk, vergi ve mutemetlik üzerine tüm yazılar${page.currentPage > 1 ? ` (sayfa ${page.currentPage} / ${page.lastPage})` : ''}. Sahadan, kaynaklı ve sade anlatım.`}>
   <div class="container section">
-    <h1>Blog</h1>
-    <p class="muted">Toplam {page.total} yazı</p>
-    <div class="grid" style="margin-top:24px">{page.data.map((p) => <PostCard post={p} />)}</div>
-    <nav class="pagination">
-      {page.url.prev ? <a href={page.url.prev}>← Daha yeni</a> : <span />}
-      {page.url.next ? <a href={page.url.next}>Daha eski →</a> : <span />}
+    <div class="page-head">
+      <p class="eyebrow">Arşiv · Sayfa {page.currentPage} / {page.lastPage}</p>
+      <h1>Blog <span class="ph-count">{page.total} yazı</span></h1>
+      <nav class="chips" aria-label="Kategoriler">
+        {CATEGORIES.map((c) => <a href={c.href} style={`--cc:${c.color};--cc-d:${c.colorDark}`}><span class="cdot" aria-hidden="true"></span>{c.name}</a>)}
+        <a href="/etiketler">Etiketler</a>
+      </nav>
+    </div>
+    <div class="grid">{page.data.map((p) => <PostCard post={p} />)}</div>
+    <nav class="pagination" aria-label="Sayfalar">
+      {page.url.prev ? <a class="btn ghost" href={page.url.prev}>← Daha yeni</a> : <span />}
+      <span class="pg-no">{String(page.currentPage).padStart(2, '0')} / {String(page.lastPage).padStart(2, '0')}</span>
+      {page.url.next ? <a class="btn ghost" href={page.url.next}>Daha eski →</a> : <span />}
     </nav>
   </div>
 </Base>
