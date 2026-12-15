@@ -106,6 +106,15 @@ const buAy = new Date().getMonth();
       </form>
 
       <section class="panel result" aria-live="polite" aria-labelledby="h-sonuc">
+        <dialog id="fisDlg" class="fis-dlg" aria-labelledby="fisBaslik">
+          <p class="fis-dlg-h" id="fisBaslik">Maaş fişiniz <small>Bu cihazda oluşturuldu, hiçbir yere gönderilmedi.</small></p>
+          <img id="fisImg" alt="Hesaplanan maaşın yazarkasa fişi görünümünde özeti" />
+          <div class="fis-dlg-b">
+            <a class="btn" id="fisIndir" download="maas-fisim.png">İndir</a>
+            <button type="button" class="btn ghost" id="fisPaylas" hidden>Paylaş</button>
+            <button type="button" class="btn ghost" id="fisKapat">Kapat</button>
+          </div>
+        </dialog>
         <h2 id="h-sonuc">Sonuç · <span id="ayAd"></span></h2>
         <dl id="kalemler"></dl>
         <dl>
@@ -125,6 +134,8 @@ const buAy = new Date().getMonth();
         <div class="actions">
           <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
           <button type="button" id="yazdir">Yazdır / PDF</button>
+          <button type="button" id="fisBtn">🧾 Maaş fişimi oluştur</button>
+          <button type="button" id="sesBtn" hidden>🔊 Sesli oku</button>
           <a id="anlat" href="/maas-ve-butce/bordromu-anlat">Bu bordroyu satır satır anlat →</a>
         </div>
         <div class="kaydet">
@@ -194,10 +205,12 @@ const buAy = new Date().getMonth();
     }
   }
 
+  let son: { g: Girdi; m: ReturnType<typeof yillik>[number] } | null = null;
   function hesapla() {
     const g = oku();
     const yil = yillik(g);
     const m = yil[g.ay];
+    son = { g, m };
     $('ayAd').textContent = `${AYLAR[g.ay]} ${VERGI.yil}`;
     $('kalemler').innerHTML = m.kalemler.map((k) => `<div><dt>${esc(k.ad)}<small>${esc(k.formul)}</small></dt><dd>${TL(k.tutar)}</dd></div>`).join('');
     $('brut').textContent = TL(m.brut);
@@ -261,10 +274,112 @@ const buAy = new Date().getMonth();
     try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
   });
   $('yazdir').addEventListener('click', () => print());
+
+  // ---- Yazarkasa fişi (tamamen tarayıcıda çizilir) ----
+  async function fisCiz(): Promise<HTMLCanvasElement> {
+    const { g, m } = son!;
+    try { await Promise.all([document.fonts.load('700 26px "JetBrains Mono"'), document.fonts.load('400 20px "JetBrains Mono"')]); } catch {}
+    const W = 600, P = 40, sat: [string, string, string?][] = [];
+    m.kalemler.filter((k) => k.tutar > 0).forEach((k) => sat.push([k.ad, TL(k.tutar)]));
+    const kes: [string, number][] = [['Emeklilik kesintisi', m.emeklilik + m.ek67], ['Genel sağlık sig.', m.gss], ['Gelir vergisi', m.gv], ['Damga vergisi', m.dv], ['Sendika aidatı', m.sendika]];
+    const kesS = kes.filter(([, t]) => t > 0);
+    const H = 470 + sat.length * 34 + kesS.length * 34;
+    const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
+    const x = c.getContext('2d')!; x.scale(2, 2);
+    const ink = '#1a1a1a', mono = (w: number, px: number) => `${w} ${px}px "JetBrains Mono", ui-monospace, monospace`;
+    // kâğıt + tırtıklı kenarlar
+    x.fillStyle = '#f3efe3'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#fffdf6';
+    x.beginPath(); x.moveTo(0, 12);
+    for (let i = 0; i <= W; i += 20) { x.lineTo(i + 10, 0); x.lineTo(i + 20, 12); }
+    x.lineTo(W, H - 12);
+    for (let i = W; i >= 0; i -= 20) { x.lineTo(i - 10, H); x.lineTo(i - 20, H - 12); }
+    x.closePath(); x.fill();
+    let y = 62;
+    const orta = (t: string, f: string, renk = ink) => { x.font = f; x.fillStyle = renk; x.textAlign = 'center'; x.fillText(t, W / 2, y); };
+    const cizgi = () => { x.strokeStyle = '#999'; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(P, y); x.lineTo(W - P, y); x.stroke(); x.setLineDash([]); };
+    const satir = (a: string, b: string, f = mono(400, 18), renk = ink) => {
+      x.font = f; x.fillStyle = renk; x.textAlign = 'left';
+      let ad = a; while (x.measureText(ad).width > W - 2 * P - 190 && ad.length > 4) ad = ad.slice(0, -2);
+      x.fillText(ad === a ? a : ad + '…', P, y); x.textAlign = 'right'; x.fillText(b, W - P, y);
+    };
+    orta('MUTEMETKAFASI', mono(700, 30)); y += 30;
+    orta(`MAAŞ FİŞİ · ${AYLAR[g.ay].toLocaleUpperCase('tr')} ${VERGI.yil}`, mono(400, 18)); y += 24;
+    orta(`Gösterge ${g.gosterge} · Ek gösterge ${g.ekGosterge} · ${g.yil} yıl`, mono(400, 14), '#555'); y += 22; cizgi(); y += 34;
+    sat.forEach(([a, b]) => { satir(a, b); y += 34; });
+    y -= 10; cizgi(); y += 32;
+    satir('BRÜT TOPLAM', TL(m.brut), mono(700, 19)); y += 36;
+    kesS.forEach(([a, t]) => { satir(a, '−' + TL(t), mono(400, 18), '#b3261e'); y += 34; });
+    y -= 10; cizgi(); y += 46;
+    const netY = y;
+    x.font = mono(700, 22); x.fillStyle = ink; x.textAlign = 'left'; x.fillText('NET', P, y);
+    x.font = mono(700, 34); x.textAlign = 'right'; x.fillText(TL(m.net), W - P, y + 2); y += 30; cizgi(); y += 34;
+    // süs barkod (rakamlardan türetilir)
+    const tohum = String(Math.round(m.net * 100));
+    let bx = P + 60;
+    for (let i = 0; bx < W - P - 60; i++) { const w = 1 + (+tohum[i % tohum.length] % 4); x.fillStyle = i % 2 ? '#fffdf6' : ink; x.fillRect(bx, y, w, 54); bx += w; }
+    y += 78;
+    orta('YAKLAŞIK HESAPTIR · RESMÎ BORDRO DEĞİLDİR', mono(700, 13), '#555'); y += 22;
+    orta('mutemetkafasi.netlify.app', mono(400, 14), '#555');
+    // damga
+    x.save(); x.translate(180, netY - 8); x.rotate(-0.2);
+    x.strokeStyle = 'rgba(210,63,42,.85)'; x.lineWidth = 3.5; x.strokeRect(-72, -21, 144, 42);
+    x.font = mono(700, 18); x.fillStyle = 'rgba(210,63,42,.85)'; x.textAlign = 'center'; x.fillText('HESAPLANDI', 0, 7);
+    x.restore();
+    return c;
+  }
+  const fisDlg = $<HTMLDialogElement>('fisDlg');
+  let fisBlob: Blob | null = null;
+  $('fisBtn').addEventListener('click', async () => {
+    const c = await fisCiz();
+    const url = c.toDataURL('image/png');
+    $<HTMLImageElement>('fisImg').src = url;
+    $<HTMLAnchorElement>('fisIndir').href = url;
+    fisBlob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    const dosya = fisBlob && new File([fisBlob], 'maas-fisim.png', { type: 'image/png' });
+    $('fisPaylas').hidden = !(dosya && navigator.canShare?.({ files: [dosya] }));
+    fisDlg.showModal();
+  });
+  $('fisPaylas').addEventListener('click', async () => {
+    if (!fisBlob) return;
+    try { await navigator.share({ files: [new File([fisBlob], 'maas-fisim.png', { type: 'image/png' })], text: 'Maaşımı MutemetKafası ile hesapladım: ' + location.href }); } catch {}
+  });
+  $('fisKapat').addEventListener('click', () => fisDlg.close());
+  fisDlg.addEventListener('click', (e) => { if (e.target === fisDlg) fisDlg.close(); });
+
+  // ---- Sesli oku (tarayıcının Türkçe sesi varsa) ----
+  if ('speechSynthesis' in window) {
+    const sesBtn = $<HTMLButtonElement>('sesBtn');
+    sesBtn.hidden = false;
+    const lira = (n: number) => { const t = Math.floor(n), k = Math.round((n - t) * 100); return `${t.toLocaleString('tr-TR')} lira${k ? ` ${k} kuruş` : ''}`; };
+    sesBtn.addEventListener('click', () => {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); sesBtn.textContent = '🔊 Sesli oku'; return; }
+      const { g, m } = son!;
+      const metin = `${AYLAR[g.ay]} ${VERGI.yil} maaşınız. Brüt toplam ${lira(m.brut)}. ` +
+        `Emeklilik kesintisi ${lira(m.emeklilik + m.ek67)}. ` + (m.gss ? `Genel sağlık sigortası ${lira(m.gss)}. ` : '') +
+        (m.gv ? `Gelir vergisi ${lira(m.gv)}. ` : 'Bu ay gelir vergisi kesilmiyor. ') + `Damga vergisi ${lira(m.dv)}. ` +
+        `Hesabınıza yatacak net tutar yaklaşık ${lira(m.net)}.`;
+      const u = new SpeechSynthesisUtterance(metin);
+      u.lang = 'tr-TR'; u.rate = 0.95;
+      const tr = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('tr'));
+      if (tr) u.voice = tr;
+      u.onend = () => { sesBtn.textContent = '🔊 Sesli oku'; };
+      sesBtn.textContent = '⏹ Durdur';
+      speechSynthesis.speak(u);
+    });
+  }
   hesapla();
 </script>
 
 <style>
+  .fis-dlg { border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px; background: var(--surface); color: var(--text); box-shadow: 10px 10px 0 var(--ink); max-width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 40px); }
+  .fis-dlg::backdrop { background: rgb(10 15 12 / .6); }
+  .fis-dlg-h { margin: 0 0 12px; font-weight: 700; display: flex; flex-direction: column; }
+  .fis-dlg-h small { font-weight: 400; font-size: .8rem; color: var(--muted); }
+  .fis-dlg img { display: block; width: 100%; border-radius: 0; max-height: calc(100vh - 220px); object-fit: contain; animation: fisCik .9s steps(10) both; }
+  @keyframes fisCik { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .fis-dlg img { animation: none; } }
+  .fis-dlg-b { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .kaydet { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
   .kaydet button { font: inherit; font-size: .9rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
   .kaydet .small { font-size: .82rem; flex: 1 1 260px; }

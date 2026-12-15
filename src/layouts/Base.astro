@@ -75,5 +75,33 @@ const ld = [...siteLd, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) 
   <main id="icerik" tabindex="-1"><slot /></main>
   <Footer />
   <SearchModal />
+  <button class="top-btn" id="topBtn" type="button" aria-label="Sayfanın başına dön" title="Başa dön">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <script>
+    // Hesaplayıcılarda sonuç her değiştiğinde "HESAPLANDI" damgası iner
+    document.querySelectorAll<HTMLElement>('.tool-page .result').forEach((r) => {
+      const d = document.createElement('span');
+      d.className = 'hesap-damga'; d.setAttribute('aria-hidden', 'true'); d.textContent = 'Hesaplandı';
+      r.prepend(d);
+      let t = 0, ilk = true;
+      new MutationObserver((ms) => {
+        if (ms.every((m) => m.target === d || d.contains(m.target as Node))) return;
+        clearTimeout(t);
+        t = window.setTimeout(() => {
+          if (ilk) { ilk = false; return; } // sayfa açılışındaki ilk hesap damgasız
+          d.classList.remove('vur'); r.classList.remove('sarsil'); void d.offsetWidth;
+          d.classList.add('vur'); r.classList.add('sarsil');
+        }, 450);
+      }).observe(r, { childList: true, subtree: true, characterData: true });
+      setTimeout(() => { ilk = false; }, 1200);
+    });
+    const tb = document.getElementById('topBtn');
+    if (tb) {
+      const kontrol = () => tb.classList.toggle('on', scrollY > 900);
+      addEventListener('scroll', kontrol, { passive: true }); kontrol();
+      tb.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    }
+  </script>
 </body>
 </html>

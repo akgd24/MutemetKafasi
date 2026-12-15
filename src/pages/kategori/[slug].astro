@@ -16,10 +16,11 @@ const { cat, posts } = Astro.props;
 ---
 <Base title={cat.name} description={cat.description}>
   <div class="container section" style={`--cc:${cat.color};--cc-d:${cat.colorDark}`}>
-    <p class="eyebrow">Kategori</p>
-    <h1 class="cat-h1"><CategoryIcon name={cat.name} size={52} />{cat.name}</h1>
-    <p class="muted lede">{cat.description}</p>
-    <p class="count muted">{posts.length} yazı</p>
+    <div class="page-head cat-head">
+      <p class="eyebrow">Kategori</p>
+      <h1 class="cat-h1"><CategoryIcon name={cat.name} size={52} />{cat.name}<span class="ph-count">{posts.length} yazı</span></h1>
+      <p class="muted lede">{cat.description}</p>
+    </div>
     {posts.length
       ? <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
       : <p class="muted">Bu kategoride henüz yazı yok.</p>}
@@ -30,7 +31,7 @@ const { cat, posts } = Astro.props;
   .soru-cta { margin-top: 28px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .cat-h1 { display: flex; align-items: center; gap: 14px; }
   .eyebrow { color: var(--k) !important; }
-  .eyebrow { color: var(--accent); font-weight: 600; margin: 0 0 6px; }
   .lede { font-size: 1.1rem; max-width: 640px; margin: 0 0 8px; }
-  .count { font-size: .9rem; margin: 0 0 28px; }
+  .cat-head { position: relative; border-bottom-color: var(--k); border-bottom-width: 4px; }
+  .cat-h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem) !important; }
 </style>

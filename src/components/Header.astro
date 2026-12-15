@@ -149,7 +149,8 @@ const active = (href: string) => href === '/' ? path === '/' : path === href || 
 
   /* Üst menü dar masaüstünde sıkışmasın */
   @media (min-width: 1001px) { .bar { gap: 10px; } .nav { gap: 0; } .nav a { padding: 6px 6px; font-size: .86rem; } .nav a.hl { gap: 5px; } .actions { gap: 0; } }
-  @media (max-width: 1300px) and (min-width: 1001px) { .logo > span { display: none; } }
+  @media (max-width: 1300px) and (min-width: 1001px) { .logo { font-size: 1.05rem; gap: 8px; } .logo :global(svg) { width: 30px; height: 30px; } }
+  @media (max-width: 1220px) and (min-width: 1001px) { .logo > span { display: none; } }
   @media (max-width: 1080px) and (min-width: 1001px) { .nav a { padding: 6px 4px; font-size: .82rem; } .more summary { min-width: 30px; padding: 0 4px; } }
   @media (max-width: 1000px) {
     .menu-btn { display: grid; }
