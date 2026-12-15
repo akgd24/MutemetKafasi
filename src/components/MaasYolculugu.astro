@@ -61,7 +61,7 @@ const birikim = adimlar.map((a) => (a.tur === 'o' ? (top += a.tutar) : a.tur ===
         ))}
       </ol>
     </div>
-    <p class="yol-son"><a class="btn" href="/maas-ve-butce/memur-maasi-hesaplayici">Kendi maaşınızın yolculuğunu hesaplayın →</a></p>
+    <p class="yol-son"><a class="btn" href="/maas-ve-butce/memur-maasi-hesaplayici">Kendi maaşınızın yolculuğunu hesaplayın →</a> <a class="btn ghost" href="/maas-ve-butce/maasinizin-saati">Bu kesintiler mesainizin kaç dakikası? ⏱</a></p>
   </div>
 </section>
 
@@ -144,7 +144,7 @@ const birikim = adimlar.map((a) => (a.tur === 'o' ? (top += a.tutar) : a.tur ===
   .t-n { background: var(--mark); color: #14211b; }
   .t-n .a-f { color: #3d3a20; }
   .t-n .a-t { font-size: 1.3rem; }
-  .yol-son { margin: 8px 0 0; text-align: center; }
+  .yol-son { margin: 8px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
 
   @media (max-width: 860px) {
     .yol-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
