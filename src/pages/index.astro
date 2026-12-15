@@ -4,6 +4,8 @@ import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
 import MaasKartim from '../components/MaasKartim.astro';
+import MaasPanosu from '../components/MaasPanosu.astro';
+import MaasYolculugu from '../components/MaasYolculugu.astro';
 import ZiyaretSayaci from '../components/ZiyaretSayaci.astro';
 import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES } from '../site.config';
@@ -48,6 +50,8 @@ const stats = [
           <a class="btn ghost" href="/hesaplamalar">Hesaplamalar ve Veriler</a>
         </div>
       </div>
+      <div class="yazici">
+      <div class="yazici-agiz" aria-hidden="true"><span></span></div>
       <aside class="fis" aria-label="En çok okunanlar">
         <div class="fis-head">
           <span>Bordro No: MK-{new Date().getFullYear()}</span>
@@ -63,13 +67,17 @@ const stats = [
           <span class="stamp fis-stamp" aria-hidden="true">Kontrol edildi</span>
         </div>
       </aside>
+      </div>
     </div>
   </section>
+
+  <!-- Havalimanı panosu gibi dönen maaş günü sayacı -->
+  <MaasPanosu />
 
   <!-- Rakamlar -->
   <section class="stats" aria-label="Sitede neler var">
     <div class="container stats-grid">
-      {stats.map(([n, l]) => <div class="stat"><strong>{n}</strong><span>{l}</span></div>)}
+      {stats.map(([n, l]) => <div class="stat"><strong data-say={n}>{n}</strong><span>{l}</span></div>)}
       <div class="stat"><strong>4,5 yıl</strong><span>sahadan mutemetlik deneyimi</span></div>
     </div>
   </section>
@@ -93,6 +101,9 @@ const stats = [
 
   <!-- Güncel rakamlar -->
   <GuncelRakamlar zamHref="/hesaplamalar" />
+
+  <!-- Kaydırdıkça oluşan örnek maaş -->
+  <MaasYolculugu />
 
   <!-- Kategoriler: numaralı dizin -->
   <section class="container section">
@@ -197,6 +208,28 @@ const stats = [
   </section>
 </Base>
 
+<script>
+  // Rakamlar ekrana girince sıfırdan sayarak yükselir
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = [...document.querySelectorAll<HTMLElement>('[data-say]')];
+  if (!az && els.length) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const el = e.target as HTMLElement, son = Number(el.dataset.say), t0 = performance.now();
+        const adim = (t: number) => {
+          const p = Math.min(1, (t - t0) / 1100), k = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(son * k));
+          if (p < 1) requestAnimationFrame(adim);
+        };
+        el.textContent = '0'; requestAnimationFrame(adim);
+      });
+    }, { threshold: .6 });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
+
 <style>
   /* Hero */
   .hero { border-bottom: 2px solid var(--ink); position: relative; overflow: hidden; }
@@ -204,6 +237,10 @@ const stats = [
   .hero::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--stamp); opacity: .0; }
   .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
   .hero-kicker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: .02em; margin: 0 0 22px; }
+  .hero h1 .mark { background-size: 0% 100%; background-repeat: no-repeat; background-image: linear-gradient(transparent 55%, var(--mark) 55%, var(--mark) 92%, transparent 92%); animation: kalem .9s 1s cubic-bezier(.6, 0, .2, 1) forwards; }
+  :root[data-theme='dark'] .hero h1 .mark { background-image: linear-gradient(transparent 55%, color-mix(in srgb, var(--mark) 45%, transparent) 55%, color-mix(in srgb, var(--mark) 45%, transparent) 92%, transparent 92%); }
+  @keyframes kalem { to { background-size: 100% 100%; } }
+  @media (prefers-reduced-motion: reduce) { .hero h1 .mark { background-size: 100% 100%; } }
   .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 22px; }
   .hero-lead { color: var(--muted); font-size: 1.14rem; margin: 0 0 28px; max-width: 600px; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
@@ -216,10 +253,25 @@ const stats = [
   :root[data-theme='dark'] .hero-search button { background: var(--mark); color: #14211b; }
 
   /* Bordro fişi */
-  .fis { position: relative; background: var(--surface); border: 1.5px solid var(--ink); border-top: 0; border-bottom: 0; padding: 22px 26px 26px; font-family: var(--mono); transform: rotate(1.2deg); box-shadow: 8px 8px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
+  /* Yazarkasa: fiş yarıktan yazdırılarak çıkar */
+  .yazici { position: relative; padding-top: 18px; }
+  .yazici-agiz { position: absolute; top: 0; left: -14px; right: -14px; height: 26px; border-radius: 8px; background: var(--ink); z-index: 2; box-shadow: 0 6px 0 rgb(0 0 0 / .12); }
+  .yazici-agiz span { position: absolute; left: 14px; right: 14px; top: 11px; height: 4px; border-radius: 4px; background: #000; }
+  :root[data-theme='dark'] .yazici-agiz { background: #26302b; }
+  .yazici .fis { animation: yazdir 2.4s steps(14, end) .3s both; transform-origin: top; }
+  .yazici .fis li, .yazici .fis-foot, .yazici .fis-head { animation: belir .3s both; }
+  .yazici .fis-head { animation-delay: .5s; }
+  .yazici .fis li:nth-child(1) { animation-delay: .9s; } .yazici .fis li:nth-child(2) { animation-delay: 1.3s; }
+  .yazici .fis li:nth-child(3) { animation-delay: 1.7s; } .yazici .fis li:nth-child(4) { animation-delay: 2.1s; }
+  .yazici .fis-foot { animation-delay: 2.5s; }
+  .yazici .fis-stamp { animation: damga .45s 2.9s cubic-bezier(.5, 1.8, .5, 1) both; }
+  @keyframes yazdir { from { clip-path: inset(0 -20px 100% -20px); } to { clip-path: inset(0 -20px -30px -20px); } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes damga { from { opacity: 0; transform: rotate(-9deg) scale(3); } to { opacity: .85; transform: rotate(-9deg) scale(1); } }
+  .fis { position: relative; background: var(--surface); border: 1.5px solid var(--ink); border-top: 0; border-bottom: 0; padding: 22px 26px 26px; font-family: var(--mono); box-shadow: 8px 8px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
   :root[data-theme='dark'] .fis { border-color: var(--border); }
   .fis::before, .fis::after { content: ''; position: absolute; left: -1.5px; right: -1.5px; height: 12px; background: radial-gradient(circle at 8px 0, transparent 7px, var(--surface) 7.5px) 0 0 / 16px 12px repeat-x; }
-  .fis::before { top: -11px; transform: scaleY(-1); }
+  .fis::before { display: none; }
   .fis::after { bottom: -11px; }
   .fis-head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px; border-bottom: 2px dashed var(--border); }
   .fis-head span { font-size: .7rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
@@ -337,7 +389,7 @@ const stats = [
   @media (max-width: 900px) {
     .hero-grid, .two-col, .nl { grid-template-columns: 1fr; }
     .hero-grid { gap: 48px; padding-top: 44px; padding-bottom: 56px; }
-    .fis { transform: none; }
+    .yazici { margin: 0 14px; }
     .post-grid { grid-template-columns: 1fr 1fr; }
     .feat { grid-row: auto; }
     .anit-inner { flex-direction: column; align-items: flex-start; }

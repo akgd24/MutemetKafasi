@@ -1,0 +1,161 @@
+---
+// "Bir maaşın yolculuğu": sayfa kaydırıldıkça örnek bir memur maaşı kalem kalem oluşur,
+// sonra kesintiler düşer ve net maaş damgalanır. Rakamlar hesap motorundan (src/data/memur.ts) gelir.
+import { yillik, ORNEK, AYLAR, PRIM, VERGI } from '../data/memur';
+const pr = PRIM[ORNEK.statu];
+const yz = (n: number) => '%' + (n * 100).toLocaleString('tr-TR');
+const r = yillik(ORNEK)[11];
+const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const renk = ['#14211b', '#1f3a2e', '#0b6b52', '#2f8f6f', '#6fb59a', '#ffd23f', '#f2b705', '#c9a227'];
+const odeme = r.kalemler.filter((k) => k.tutar > 0).map((k, i) => ({ ad: k.ad, tutar: k.tutar, formul: k.formul, renk: renk[i % renk.length] }));
+const kesinti = [
+  { ad: 'Emeklilik kesintisi', tutar: r.emeklilik, formul: `Prime esas kazancın ${yz(pr.emeklilik)}’u (${ORNEK.statu})` },
+  { ad: 'Genel sağlık sigortası', tutar: r.gss, formul: `Prime esas kazancın ${yz(pr.gss)}’i` },
+  { ad: 'Gelir vergisi', tutar: r.gv, formul: r.gv === 0 ? 'Asgari ücret istisnası bu ay vergiyi sıfırladı' : 'Kümülatif matraha göre' },
+  { ad: 'Damga vergisi', tutar: r.dv, formul: `Binde ${(VERGI.damga * 1000).toLocaleString('tr-TR')}; asgari ücret kısmı istisna` },
+  ...(r.sendika ? [{ ad: 'Sendika aidatı', tutar: r.sendika, formul: 'Üye olunan sendikanın aidatı' }] : []),
+].filter((k) => k.tutar > 0);
+const adimlar = [
+  ...odeme.map((k) => ({ tur: 'o', ...k })),
+  ...kesinti.map((k) => ({ tur: 'k', renk: '#d23f2a', ...k })),
+  { tur: 'n', ad: 'Hesabınıza yatan', tutar: r.net, formul: `${AYLAR[r.ay]} 2026 · net ödenen`, renk: '#ffd23f' },
+];
+let top = 0;
+const birikim = adimlar.map((a) => (a.tur === 'o' ? (top += a.tutar) : a.tur === 'k' ? (top -= a.tutar) : r.net));
+---
+<section class="yol" aria-labelledby="yol-h">
+  <div class="container">
+    <div class="yol-head">
+      <p class="eyebrow">Bir maaşın yolculuğu</p>
+      <h2 id="yol-h">Bir memur maaşı <em>kalem kalem</em> nasıl oluşur?</h2>
+      <p class="muted">Aşağı kaydırın: {AYLAR[r.ay]} 2026 için örnek bir bordro (gösterge {ORNEK.gosterge}, ek gösterge {ORNEK.ekGosterge}, {ORNEK.yil} yıl hizmet, evli, {ORNEK.c06 + ORNEK.c6} çocuk) önce kurulur, sonra kesintiler düşer.</p>
+    </div>
+    <div class="yol-grid">
+      <div class="sahne" aria-hidden="true">
+        <div class="sahne-ic">
+          <p class="s-l" id="yolEt">Brüt birikiyor</p>
+          <p class="s-v" id="yolV">0,00 TL</p>
+          <div class="kule">
+            {adimlar.filter((a) => a.tur === 'o').map((a) => (
+              <span class="blok" style={`flex-grow:${a.tutar};background:${a.renk}`}></span>
+            ))}
+            <div class="kesik">
+              {adimlar.filter((a) => a.tur === 'k').map((a) => (
+                <span class="kblok" style={`height:${Math.max(1.2, (a.tutar / r.brut) * 100)}%`}></span>
+              ))}
+            </div>
+          </div>
+          <span class="stamp yol-damga" id="yolDamga">Ödendi</span>
+        </div>
+      </div>
+      <ol class="adimlar">
+        {adimlar.map((a, i) => (
+          <li class={`adim t-${a.tur}`} data-i={i} data-top={birikim[i].toFixed(2)} data-tur={a.tur}>
+            <span class="a-no">{a.tur === 'n' ? '=' : a.tur === 'k' ? '−' : '+'}</span>
+            <div>
+              <h3><span class="a-renk" style={`background:${a.renk}`}></span>{a.ad}</h3>
+              <p class="a-f">{a.formul}</p>
+            </div>
+            <strong class="a-t">{a.tur === 'k' ? '−' : ''}{tl(a.tutar)} TL</strong>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="yol-son"><a class="btn" href="/maas-ve-butce/memur-maasi-hesaplayici">Kendi maaşınızın yolculuğunu hesaplayın →</a></p>
+  </div>
+</section>
+
+<script>
+  const kok = document.querySelector<HTMLElement>('.yol');
+  if (kok) {
+    const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const adimlar = [...kok.querySelectorAll<HTMLElement>('.adim')];
+    const bloklar = [...kok.querySelectorAll<HTMLElement>('.blok')];
+    const kbloklar = [...kok.querySelectorAll<HTMLElement>('.kblok')];
+    const v = document.getElementById('yolV')!, et = document.getElementById('yolEt')!, damga = document.getElementById('yolDamga')!;
+    const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+    let simdi = 0, hedef = 0, raf = 0;
+    const say = () => {
+      simdi += (hedef - simdi) * (az ? 1 : 0.14);
+      if (Math.abs(hedef - simdi) < 0.5) simdi = hedef;
+      v.textContent = tl(simdi);
+      if (simdi !== hedef) raf = requestAnimationFrame(say);
+    };
+    let aktif = -1;
+    const goster = (i: number) => {
+      if (i === aktif) return;
+      aktif = i;
+      const nOdeme = bloklar.length, nKes = kbloklar.length;
+      adimlar.forEach((a, j) => a.classList.toggle('on', j <= i));
+      bloklar.forEach((b, j) => b.classList.toggle('on', j <= i));
+      kbloklar.forEach((b, j) => b.classList.toggle('on', j <= i - nOdeme));
+      const tur = adimlar[i].dataset.tur;
+      et.textContent = tur === 'o' ? 'Brüt birikiyor' : tur === 'k' ? 'Kesintiler düşüyor' : 'Net maaş';
+      kok.classList.toggle('net', tur === 'n');
+      damga.classList.toggle('on', tur === 'n');
+      hedef = Number(adimlar[i].dataset.top);
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(say);
+      void nKes;
+    };
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) goster(Number((e.target as HTMLElement).dataset.i));
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    adimlar.forEach((a) => io.observe(a));
+  }
+</script>
+
+<style>
+  .yol { padding: 72px 0 40px; }
+  .yol-head { max-width: 760px; margin-bottom: 36px; }
+  .yol-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin: 0 0 10px; letter-spacing: -0.03em; line-height: 1.08; }
+  .yol-head h2 em { color: var(--accent); }
+  .yol-head p { margin: 0; }
+  .yol-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+
+  .sahne { position: sticky; top: 120px; }
+  .sahne-ic { position: relative; padding: 26px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); box-shadow: 8px 8px 0 var(--ink); }
+  :root[data-theme='dark'] .sahne-ic { border-color: var(--border); box-shadow: 8px 8px 0 #000; }
+  .s-l { margin: 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .s-v { margin: 2px 0 18px; font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; transition: color .3s; }
+  .yol.net .s-v { color: var(--accent); }
+  .kule { position: relative; height: 360px; display: flex; flex-direction: column-reverse; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(0deg, transparent 0 35px, var(--grid-line) 35px 36px), var(--bg); }
+  :root[data-theme='dark'] .kule { border-color: var(--border); }
+  .blok { flex-basis: 0; min-height: 4px; transform: scaleY(0); transform-origin: bottom; opacity: 0; transition: transform .55s cubic-bezier(.2, 1.4, .4, 1), opacity .2s; border-top: 1px solid rgb(0 0 0 / .25); }
+  .blok.on { transform: scaleY(1); opacity: 1; }
+  .kesik { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
+  .kblok { display: block; background: repeating-linear-gradient(-45deg, var(--stamp) 0 6px, color-mix(in srgb, var(--stamp) 60%, #fff) 6px 12px); transform: translateX(110%); transition: transform .5s cubic-bezier(.5, 0, .3, 1); border-bottom: 1px solid rgb(0 0 0 / .2); }
+  .kblok.on { transform: translateX(0); }
+  .yol-damga { position: absolute; right: 26px; top: 30px; font-size: 1.1rem; padding: 6px 14px; border-width: 3px; transform: rotate(-12deg) scale(2.4); opacity: 0; transition: transform .35s cubic-bezier(.5, 1.8, .5, 1), opacity .15s; color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--surface) 85%, transparent); }
+  .yol-damga.on { opacity: 1; transform: rotate(-12deg) scale(1); }
+
+  .adimlar { list-style: none; margin: 0; padding: 30vh 0 30vh; display: flex; flex-direction: column; gap: 14px; }
+  .adim { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--surface); opacity: .35; transform: translateX(14px); transition: opacity .3s, transform .3s, border-color .3s, box-shadow .3s; }
+  .adim.on { opacity: 1; transform: none; border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  :root[data-theme='dark'] .adim.on { border-color: var(--border); box-shadow: 4px 4px 0 #000; }
+  .a-no { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); font-family: var(--mono); font-weight: 700; font-size: 1.1rem; }
+  .t-k .a-no { color: var(--stamp); border-color: var(--stamp); }
+  .t-n .a-no { background: var(--mark); color: #14211b; }
+  .adim h3 { margin: 0; font-size: 1.02rem; display: flex; align-items: center; gap: 8px; }
+  .a-renk { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgb(0 0 0 / .3); flex-shrink: 0; }
+  .t-k .a-renk { background: repeating-linear-gradient(-45deg, var(--stamp) 0 3px, #f5b6a8 3px 6px) !important; }
+  .a-f { margin: 2px 0 0; font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+  .a-t { font-family: var(--mono); font-size: 1.02rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .t-k .a-t { color: var(--stamp); }
+  .t-n { background: var(--mark); color: #14211b; }
+  .t-n .a-f { color: #3d3a20; }
+  .t-n .a-t { font-size: 1.3rem; }
+  .yol-son { margin: 8px 0 0; text-align: center; }
+
+  @media (max-width: 860px) {
+    .yol-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .sahne { top: 66px; z-index: 2; background: var(--bg); padding: 10px 0 12px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+    .sahne-ic { padding: 14px 16px; display: grid; grid-template-columns: 1fr 64px; gap: 2px 14px; align-items: center; box-shadow: 5px 5px 0 var(--ink); }
+    .s-v { margin: 0; font-size: 1.6rem; grid-column: 1; }
+    .s-l { grid-column: 1; }
+    .kule { grid-column: 2; grid-row: 1 / span 2; height: 110px; }
+    .yol-damga { right: 90px; top: 10px; font-size: .8rem; }
+    .adimlar { padding: 24vh 0 30vh; }
+    .adim { grid-template-columns: auto 1fr; padding: 14px; }
+    .a-t { grid-column: 2; }
+  }
+</style>

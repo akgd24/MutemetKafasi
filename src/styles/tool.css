@@ -46,3 +46,13 @@
 @media (max-width: 900px) { .tool-page .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .tool-page input, .tool-page select { min-width: 0; max-width: 100%; }
 .tool-page [hidden] { display: none !important; }
+
+/* Sonuç güncellenince inen "HESAPLANDI" damgası */
+.tool-page .result { position: relative; }
+.hesap-damga { position: absolute; top: 18px; right: 18px; z-index: 3; pointer-events: none; font-family: var(--mono); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stamp); border: 2.5px solid var(--stamp); border-radius: 4px; padding: 3px 10px; opacity: 0; transform: rotate(-10deg) scale(2.6); background: color-mix(in srgb, var(--surface) 70%, transparent); mix-blend-mode: multiply; }
+:root[data-theme='dark'] .hesap-damga { mix-blend-mode: normal; }
+.hesap-damga.vur { animation: hdamga 1.9s cubic-bezier(.5, 1.6, .5, 1) forwards; }
+@keyframes hdamga { 0% { opacity: 0; transform: rotate(-10deg) scale(2.6); } 14% { opacity: .9; transform: rotate(-10deg) scale(1); } 80% { opacity: .9; transform: rotate(-10deg) scale(1); } 100% { opacity: 0; transform: rotate(-10deg) scale(1); } }
+.tool-page .result.sarsil { animation: sarsil .25s .27s; }
+@keyframes sarsil { 30% { transform: translate(1px, 2px); } 60% { transform: translate(-1px, -1px); } }
+@media (prefers-reduced-motion: reduce) { .hesap-damga.vur { animation: none; opacity: 0; } .tool-page .result.sarsil { animation: none; } }

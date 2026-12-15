@@ -1,0 +1,162 @@
+---
+// Havalimanı kalkış panosu (split-flap) gibi dönen maaş günü sayacı.
+// Maaş günleri maaş takvimiyle aynı kuraldan gelir (src/data/takvim.ts).
+const HUCRE = 15; // üst satırdaki harf sayısı
+---
+<section class="pano-band" aria-labelledby="pano-h">
+  <div class="container pano-wrap">
+    <div class="pano-yan">
+      <p class="pano-k">Maaş günü panosu</p>
+      <h2 id="pano-h">Bir sonraki maaşa<br /><em>ne kadar kaldı?</em></h2>
+      <p class="pano-not" id="pano-tarih">Memur maaşları her ayın 15'inde, peşin ödenir.</p>
+      <a class="pano-lnk" href="/maas-takvimi">Maaş ve mevzuat takvimi →</a>
+    </div>
+    <div class="pano" id="pano" role="timer" aria-live="off">
+      <div class="pano-vida" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="pano-baslik" aria-hidden="true"><span>KALKIŞ</span><span>DEPARTURE</span></p>
+      <div class="satir yazi" data-satir="yazi" aria-hidden="true">
+        {Array.from({ length: HUCRE }).map(() => <span class="flap" data-c=" "><b class="u"><i>&nbsp;</i></b><b class="a"><i>&nbsp;</i></b></span>)}
+      </div>
+      <div class="satir sayac" aria-hidden="true">
+        {['gun', 'saat', 'dk', 'sn'].map((k, i) => (
+          <div class="grup">
+            <div class="ciftli" data-k={k}>
+              <span class="flap" data-c="0"><b class="u"><i>0</i></b><b class="a"><i>0</i></b></span>
+              <span class="flap" data-c="0"><b class="u"><i>0</i></b><b class="a"><i>0</i></b></span>
+            </div>
+            <small>{['GÜN', 'SAAT', 'DAKİKA', 'SANİYE'][i]}</small>
+          </div>
+        ))}
+      </div>
+      <p class="sr" id="pano-sr"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { takvim } from '../data/takvim';
+  const pano = document.getElementById('pano');
+  if (pano) {
+    const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HARF = ' ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ0123456789';
+
+    const koy = (b: HTMLElement, c: string) => { b.innerHTML = ''; const i = document.createElement('i'); i.textContent = c === ' ' ? '\u00a0' : c; b.append(i); };
+    // Tek bir kanadı yeni karaktere çevirir: üst yarı düşer, alt yarı gelir.
+    function cevir(el: HTMLElement, yeni: string) {
+      const eski = el.dataset.c ?? ' ';
+      if (eski === yeni) return;
+      el.dataset.c = yeni;
+      const u = el.querySelector<HTMLElement>('.u')!, a = el.querySelector<HTMLElement>('.a')!;
+      if (az) { koy(u, yeni); koy(a, yeni); return; }
+      el.querySelectorAll('.fu, .fa').forEach((n) => n.remove());
+      const fu = document.createElement('b'); fu.className = 'fu'; koy(fu, eski);
+      const fa = document.createElement('b'); fa.className = 'fa'; koy(fa, yeni);
+      koy(u, yeni); // arkada yeni üst yarı hazır bekler
+      el.append(fu, fa);
+      fa.addEventListener('animationend', () => { koy(a, yeni); fu.remove(); fa.remove(); }, { once: true });
+    }
+
+    // Harf satırı: her hücre alfabede birkaç adım dönerek hedef harfe varır (pano efekti).
+    function yaz(metin: string) {
+      const hucreler = [...pano!.querySelectorAll<HTMLElement>('[data-satir="yazi"] .flap')];
+      const hedef = metin.toLocaleUpperCase('tr').padEnd(hucreler.length).slice(0, hucreler.length);
+      hucreler.forEach((h, i) => {
+        const son = hedef[i];
+        if (az) { cevir(h, son); return; }
+        const adim = 4 + ((i * 7) % 6);
+        let n = 0;
+        const t = setInterval(() => {
+          n++;
+          if (n >= adim) { clearInterval(t); cevir(h, son); return; }
+          cevir(h, HARF[(HARF.indexOf(son) + n * 3 + i) % HARF.length]);
+        }, 95 + i * 6);
+      });
+    }
+
+    const gunu = (g: string) => { const [y, m, d] = g.split('-').map(Number); return new Date(y, m - 1, d); };
+    const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+    const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const gunler = takvim(new Date(bugun.getFullYear(), bugun.getMonth() - 1, 1), 4).filter((o) => o.tur === 'maas').map((o) => o.tarih).sort();
+    const bugunMu = gunler.includes(iso(bugun));
+    const sonraki = gunu(gunler.find((g) => g > iso(bugun))!);
+
+    const ayAdi = sonraki.toLocaleDateString('tr-TR', { month: 'long' });
+    yaz(bugunMu ? 'BUGÜN MAAŞ GÜNÜ' : `${sonraki.getDate()} ${ayAdi} MAAŞI`);
+    document.getElementById('pano-tarih')!.textContent = bugunMu
+      ? `Bugün maaş günü. Sayaç bir sonraki ödemeyi gösteriyor: ${sonraki.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })}.`
+      : `Sonraki ödeme: ${sonraki.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' })}, peşin.`;
+
+    const ciftler = Object.fromEntries([...pano.querySelectorAll<HTMLElement>('.ciftli')].map((c) => [c.dataset.k!, [...c.querySelectorAll<HTMLElement>('.flap')]]));
+    const yazSayi = (k: string, v: number) => { const s = String(Math.min(99, v)).padStart(2, '0'); ciftler[k].forEach((f, i) => cevir(f, s[i])); };
+    const sr = document.getElementById('pano-sr')!;
+    let sonDk = -1;
+    const tik = () => {
+      let ms = Math.max(0, sonraki.getTime() - Date.now());
+      const g = Math.floor(ms / 864e5); ms -= g * 864e5;
+      const s = Math.floor(ms / 36e5); ms -= s * 36e5;
+      const d = Math.floor(ms / 6e4); ms -= d * 6e4;
+      const sn = Math.floor(ms / 1e3);
+      yazSayi('gun', g); yazSayi('saat', s); yazSayi('dk', d); yazSayi('sn', sn);
+      if (d !== sonDk) { sonDk = d; sr.textContent = `Sonraki maaşa ${g} gün ${s} saat ${d} dakika var.`; }
+    };
+    // Pano ekrana girince çalışmaya başlar
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      io.disconnect(); tik(); setInterval(tik, 1000);
+    });
+    io.observe(pano);
+  }
+</script>
+
+<style is:global>
+  .pano-band { background: #0b0f0d; color: #f1ece0; border-bottom: 2px solid var(--ink); overflow: hidden; position: relative; }
+  .pano-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(700px 300px at 75% 50%, rgb(255 210 63 / .08), transparent 70%); pointer-events: none; }
+  .pano-wrap { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; padding-top: 52px; padding-bottom: 52px; position: relative; }
+  .pano-k { font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mark); margin: 0 0 10px; }
+  .pano-yan h2 { margin: 0 0 14px; font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.05; letter-spacing: -0.03em; }
+  .pano-yan h2 em { color: var(--mark); }
+  .pano-not { color: #a9b3ab; margin: 0 0 14px; max-width: 380px; font-size: .95rem; }
+  .pano-lnk { font-family: var(--mono); font-size: .82rem; color: var(--mark); font-weight: 700; text-decoration: none; }
+  .pano-lnk:hover { text-decoration: underline; }
+
+  .pano { position: relative; padding: 26px 26px 22px; border-radius: 10px; background: linear-gradient(#1b1f1d, #121513); border: 1px solid #2a2f2c; box-shadow: 0 30px 60px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .06); }
+  .pano-vida i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #6b716d, #2a2e2b); }
+  .pano-vida i:nth-child(1) { top: 9px; left: 9px; } .pano-vida i:nth-child(2) { top: 9px; right: 9px; }
+  .pano-vida i:nth-child(3) { bottom: 9px; left: 9px; } .pano-vida i:nth-child(4) { bottom: 9px; right: 9px; }
+  .pano-baslik { display: flex; justify-content: space-between; margin: 0 0 12px; font-family: var(--mono); font-size: .62rem; letter-spacing: .3em; color: #6e7a72; }
+  .pano .satir { display: flex; gap: 4px; }
+  .pano .satir.yazi { margin-bottom: 18px; }
+  .pano .sayac { gap: 18px; }
+  .pano .grup { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .pano .grup small { font-family: var(--mono); font-size: .6rem; letter-spacing: .2em; color: #8a958d; }
+  .pano .ciftli { display: flex; gap: 4px; }
+
+  /* Bir kanat: üst ve alt yarı ayrı kutular, ortada menteşe çizgisi */
+  .pano .flap { --h: 44px; --w: 30px; position: relative; display: block; width: var(--w); height: var(--h); perspective: 300px; font-family: var(--mono); font-weight: 700; font-size: calc(var(--h) * .72); color: #f4efe2; }
+  .pano .sayac .flap { --h: 64px; --w: 44px; color: var(--mark); }
+  .pano .flap b { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; display: block; text-align: center; background: #232826; backface-visibility: hidden; }
+  .pano .flap b i { display: block; height: var(--h); line-height: var(--h); font-style: normal; }
+  .pano .flap .a i, .pano .flap .fa i { transform: translateY(-50%); }
+  .pano .flap .u, .pano .flap .fu { top: 0; border-radius: 4px 4px 0 0; background: linear-gradient(#2b302d, #232826); }
+  .pano .flap .a, .pano .flap .fa { bottom: 0; border-radius: 0 0 4px 4px; background: linear-gradient(#1f2422, #262b28); }
+  .pano .flap .u::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #0b0d0c; }
+  .pano .flap .fu { transform-origin: 50% 100%; animation: pano-dus .16s ease-in forwards; z-index: 2; }
+  .pano .flap .fa { transform-origin: 50% 0; transform: rotateX(90deg); animation: pano-gel .16s .16s ease-out forwards; z-index: 2; }
+  @keyframes pano-dus { to { transform: rotateX(-90deg); filter: brightness(.6); } }
+  @keyframes pano-gel { from { transform: rotateX(90deg); filter: brightness(1.5); } to { transform: rotateX(0); } }
+  .pano .flap::before, .pano .flap::after { content: ''; position: absolute; top: calc(50% - 3px); width: 3px; height: 6px; background: #0b0d0c; z-index: 3; }
+  .pano .flap::before { left: -1px; } .pano .flap::after { right: -1px; }
+  .pano .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 960px) {
+    .pano-wrap { grid-template-columns: 1fr; gap: 28px; }
+    .pano { justify-self: start; }
+  }
+  @media (max-width: 600px) {
+    .pano { padding: 20px 12px 16px; width: 100%; }
+    .pano .flap { --h: 30px; --w: calc((100vw - 40px - 24px - 14 * 3px) / 15); }
+    .pano .satir { gap: 3px; }
+    .pano .sayac { gap: 10px; justify-content: center; }
+    .pano .sayac .flap { --h: 50px; --w: 34px; }
+  }
+</style>
