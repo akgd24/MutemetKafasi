@@ -78,6 +78,9 @@ class DriveScreensTest {
 
     private fun settle() { repeat(8) { Thread.sleep(60); compose.waitForIdle() } }
 
+    /** Su bardağı sürekli dalgalanır: saati elle ilerletmek gerekir. */
+    private fun settleLive() { repeat(10) { compose.mainClock.advanceTimeBy(400); Thread.sleep(40) } }
+
     @Test
     fun clusterLandscapeRpm() {
         RuntimeEnvironment.setQualifiers("tr-rTR-w891dp-h411dp-land-xhdpi")
@@ -94,13 +97,33 @@ class DriveScreensTest {
 
     @Test
     fun clusterPortraitG() {
+        compose.mainClock.autoAdvance = false
         theme {
             DriveModeScreen(
                 DriveData(trip.copy(speedMs = 128 / 3.6f, overSpeed = true), VehicleState(), g, weather, false, 120, LocalTime.of(18, 42)),
                 hud = false, onHud = {}, onClose = {}, onCalibrate = {}, immersive = false,
             )
         }
-        settle(); save("drive_cluster_port")
+        settleLive(); save("drive_cluster_port")
+    }
+
+    @Test
+    fun clusterCopilot() {
+        RuntimeEnvironment.setQualifiers("tr-rTR-w891dp-h411dp-land-xhdpi")
+        val cp = com.mutemetkafasi.kokpit.data.CopilotLive(
+            ghost = com.mutemetkafasi.kokpit.data.GhostLive("x", 1_765_800_000_000, -14_000, 0.42f, false),
+            fatigue = 62, drivingMin = 128, water = 64, spills = 3, bumps = 2, knownBumps = 41,
+            warning = com.mutemetkafasi.kokpit.data.CopilotWarning(com.mutemetkafasi.kokpit.data.CopilotWarning.Kind.BUMP, 140, 1),
+        )
+        compose.mainClock.autoAdvance = false
+        theme {
+            DriveModeScreen(
+                DriveData(trip.copy(speedMs = 74 / 3.6f), VehicleState(), g.copy(lat = 0.22f, lon = -0.12f), weather, false, 0, LocalTime.of(18, 42),
+                    live = com.mutemetkafasi.kokpit.data.AnalyzerLive(running = true, copilot = cp)),
+                hud = false, onHud = {}, onClose = {}, onCalibrate = {}, immersive = false,
+            )
+        }
+        settleLive(); save("drive_copilot")
     }
 
     @Test
@@ -155,7 +178,8 @@ class DriveScreensTest {
         fun at(i: Int, type: com.mutemetkafasi.kokpit.data.DriveEvent.Type, sig: Boolean? = null, v: Float = 0f) =
             com.mutemetkafasi.kokpit.data.DriveEvent(type, r[i].tMs, r[i].lat, r[i].lon, sig, v)
         return listOf(at(20, ET.TURN_RIGHT, true), at(48, ET.HARD_BRAKE, v = 4.6f), at(80, ET.LANE_LEFT, true), at(105, ET.LANE_RIGHT, false),
-            at(140, ET.LANE_LEFT, true), at(176, ET.HARD_BRAKE, v = 3.8f), at(205, ET.LANE_RIGHT, false), at(230, ET.TURN_LEFT, true))
+            at(140, ET.LANE_LEFT, true), at(176, ET.HARD_BRAKE, v = 3.8f), at(205, ET.LANE_RIGHT, false), at(230, ET.TURN_LEFT, true),
+            at(62, ET.BUMP, v = 5.1f), at(160, ET.BUMP, v = 7.2f))
     }
 
     @Test
@@ -164,7 +188,9 @@ class DriveScreensTest {
         val r = route()
         val t = TripRecord(startedAt = 1_765_900_000_000, endedAt = 1_765_903_000_000, distanceMeters = 48_300.0, durationMs = 41 * 60_000L,
             maxSpeedMs = 131 / 3.6f, points = r, harshAccel = 2, harshBrake = 2, overSpeedSec = 40, carName = "Clio",
-            analysis = analysis, events = events(r))
+            analysis = analysis, events = events(r),
+            copilot = com.mutemetkafasi.kokpit.data.CopilotStats(bumps = 6, hardBumps = 1, roadScore = 71, spills = 2, water = 76, fatigueMax = 34,
+                ghostRefId = "x", ghostDeltaMs = -48_000, warnings = 3))
         theme { Box(Modifier.fillMaxSize()) { TripDetailScreen(t, false, {}, {}) } }
         settle(); save("trip_detail")
     }

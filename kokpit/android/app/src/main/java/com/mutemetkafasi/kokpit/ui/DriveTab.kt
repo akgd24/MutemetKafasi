@@ -51,9 +51,14 @@ fun LazyListScope.driveTab(
     onTrip: (TripRecord) -> Unit,
     signalDetection: Boolean = false,
     onSignalDetection: (Boolean) -> Unit = {},
+    copilot: com.mutemetkafasi.kokpit.data.CopilotPrefs = com.mutemetkafasi.kokpit.data.CopilotPrefs(),
+    knownBumps: Int = 0,
+    onCopilot: (com.mutemetkafasi.kokpit.data.CopilotPrefs) -> Unit = {},
+    onClearRoad: () -> Unit = {},
 ) {
     item { TabTitle(R.string.tab_drive, R.string.drive_tab_subtitle) }
     item { DriveHero(speedKmh, imperial, speedAlert, onDriveMode) }
+    item { CopilotSettingsCard(copilot, knownBumps, onCopilot, onClearRoad) }
     item { PerformanceCard(perf, onPerformance) }
     item { SpeedAlertCard(speedAlert, onSpeedAlert) }
     item { SignalCard(signalDetection, onSignalDetection) }

@@ -100,6 +100,7 @@ fun RouteSketch(
             if (e.lat == 0.0 && e.lon == 0.0) continue
             val col = when {
                 e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> GaugeColors.red
+                e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.BUMP -> BumpColor
                 e.isManeuver && e.signaled == false -> GaugeColors.yellow
                 e.isManeuver && e.signaled == true -> GaugeColors.green
                 else -> continue
@@ -235,6 +236,7 @@ fun TripDetailScreen(t: TripRecord, imperial: Boolean, onDelete: () -> Unit, onB
                     StatBlock(stringResource(R.string.drive_max), "${Fmt.speed(t.maxSpeedMs, imperial)}", Fmt.speedUnit(imperial), Modifier.weight(1f))
                 }
             }
+            CopilotTripCard(t)
             AnalysisCard(t)
             if (t.events.isNotEmpty()) EventTimeline(t.events)
             KCard {
@@ -305,6 +307,9 @@ fun AnalysisCard(t: TripRecord) {
     }
 }
 
+/** Rota üzerinde yol darbesi işareti. */
+val BumpColor = Color(0xFFB98CFF)
+
 fun com.mutemetkafasi.kokpit.data.DriveEvent.labelRes(): Int = when (type) {
     com.mutemetkafasi.kokpit.data.DriveEvent.Type.BRAKE -> R.string.ev_brake
     com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> R.string.ev_hard_brake
@@ -312,6 +317,7 @@ fun com.mutemetkafasi.kokpit.data.DriveEvent.labelRes(): Int = when (type) {
     com.mutemetkafasi.kokpit.data.DriveEvent.Type.TURN_RIGHT -> R.string.ev_turn_right
     com.mutemetkafasi.kokpit.data.DriveEvent.Type.LANE_LEFT -> R.string.ev_lane_left
     com.mutemetkafasi.kokpit.data.DriveEvent.Type.LANE_RIGHT -> R.string.ev_lane_right
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.BUMP -> R.string.ev_bump
 }
 
 /** Olayların zaman çizelgesi (ani frenler ve manevralar). */
@@ -326,6 +332,7 @@ private fun EventTimeline(events: List<com.mutemetkafasi.kokpit.data.DriveEvent>
         shown.forEach { e ->
             val col = when {
                 e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> GaugeColors.red
+                e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.BUMP -> BumpColor
                 e.signaled == false -> GaugeColors.yellow
                 e.signaled == true -> GaugeColors.green
                 else -> K.muted

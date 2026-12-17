@@ -59,11 +59,12 @@ import com.mutemetkafasi.kokpit.data.Vehicle
 import com.mutemetkafasi.kokpit.data.VehicleState
 import com.mutemetkafasi.kokpit.data.WeatherSnapshot
 import kotlinx.coroutines.delay
+import com.mutemetkafasi.kokpit.data.ghostText
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 /** Sürüş Modu'nun sağ göstergesi. */
-enum class RightGauge { AUTO, RPM, G }
+enum class RightGauge { AUTO, RPM, G, GLASS }
 
 /** Sürüş Modu'nda gösterilen anlık veriler (test ve önizleme için dışarıdan verilebilir). */
 data class DriveData(
@@ -122,6 +123,9 @@ fun DriveModeScreen(
         if (hud) HudLayout(data, accent)
         else ClusterLayout(data, accent, right)
 
+        // Yardımcı Pilot uyarısı (üst orta): bilinen çukur, yorgunluk, mola
+        CopilotBanner(data.live.copilot.warning, Modifier.align(Alignment.TopCenter).padding(top = 72.dp), mirrored = hud)
+
         // Sinyal göstergesi ve son olay bildirimi (alt orta)
         LiveBadges(data.live, Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp), mirrored = hud)
 
@@ -140,6 +144,7 @@ fun DriveModeScreen(
                                 RightGauge.AUTO -> R.string.drive_mode_right_auto
                                 RightGauge.RPM -> R.string.rpm_label
                                 RightGauge.G -> R.string.drive_mode_g
+                                RightGauge.GLASS -> R.string.drive_mode_glass
                             }
                         ),
                     ) { right = RightGauge.entries[(right.ordinal + 1) % RightGauge.entries.size]; poke++ }
@@ -182,7 +187,9 @@ private fun ClusterLayout(d: DriveData, accent: Color, right: RightGauge) {
     val max = if (d.imperial) 160f else 260f
     val alert = d.trip.overSpeed
     val rpm = d.vehicle.rpm
-    val showRpm = when (right) { RightGauge.RPM -> true; RightGauge.G -> false; RightGauge.AUTO -> rpm != null }
+    val showRpm = when (right) { RightGauge.RPM -> true; RightGauge.G, RightGauge.GLASS -> false; RightGauge.AUTO -> rpm != null }
+    // OBD yoksa varsayılan sağ gösterge su bardağı
+    val showGlass = right == RightGauge.GLASS || (right == RightGauge.AUTO && rpm == null)
     val gLabels = listOf(
         stringResource(R.string.g_accel), stringResource(R.string.g_brake),
         stringResource(R.string.g_left), stringResource(R.string.g_right),
@@ -204,6 +211,7 @@ private fun ClusterLayout(d: DriveData, accent: Color, right: RightGauge) {
         }
         val rightGauge: @Composable (Modifier) -> Unit = { m ->
             if (showRpm) Tachometer(rpm ?: 0, accent, m, unit = stringResource(R.string.rpm_unit))
+            else if (showGlass) WaterGlass(d.g.lat, d.g.lon, d.live.copilot.water, d.live.copilot.spills, accent, m.padding(vertical = 12.dp))
             else GMeter(d.g.lat, d.g.lon, d.g.trail, listOf(d.g.peakAccel, d.g.peakBrake, d.g.peakLeft, d.g.peakRight), gLabels, accent, m)
         }
         val center: @Composable (Modifier) -> Unit = { m -> CenterStack(d, accent, letters, m) }
@@ -242,10 +250,14 @@ private fun CenterStack(d: DriveData, accent: Color, letters: List<String>, modi
         }
         Spacer(Modifier.height(14.dp))
         HeadingTape(d.trip.bearing, accent, letters, Modifier.fillMaxWidth().height(44.dp))
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(14.dp))
+        val cp = d.live.copilot
         Metric(stringResource(R.string.drive_distance), "${Fmt.distance(d.trip.distanceMeters, d.imperial)} ${Fmt.distanceUnit(d.imperial)}")
         Metric(stringResource(R.string.drive_time), Fmt.duration(d.trip.elapsedMillis()))
-        Metric(stringResource(R.string.drive_max), "${Fmt.speed(d.trip.maxSpeedMs, d.imperial)} ${Fmt.speedUnit(d.imperial)}")
+        val ghost = cp.ghost
+        if (ghost != null) GhostBadge(ghost, Modifier.padding(top = 6.dp))
+        else Metric(stringResource(R.string.drive_max), "${Fmt.speed(d.trip.maxSpeedMs, d.imperial)} ${Fmt.speedUnit(d.imperial)}")
+        if (cp.fatigue >= 40) FatiguePill(cp.fatigue, cp.drivingMin, Modifier.padding(top = 10.dp))
     }
 }
 
@@ -279,6 +291,10 @@ private fun HudLayout(d: DriveData, accent: Color) {
                 d.vehicle.rpm?.let {
                     Spacer(Modifier.width(28.dp))
                     Text("${Fmt.rpm(it)} ${stringResource(R.string.rpm_unit)}", fontSize = 30.sp, color = Color.White, style = K.numeral)
+                }
+                d.live.copilot.ghost?.takeIf { !it.lost }?.let { g ->
+                    Spacer(Modifier.width(28.dp))
+                    Text(ghostText(g.deltaMs), fontSize = 34.sp, style = K.numeral, color = if (g.deltaMs < 0) GaugeColors.green else GaugeColors.red)
                 }
             }
         }

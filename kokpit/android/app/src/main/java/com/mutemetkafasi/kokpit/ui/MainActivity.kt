@@ -145,6 +145,8 @@ fun KokpitRoot() {
     val trip by TripTracker.state.collectAsStateWithLifecycle()
     val trips by com.mutemetkafasi.kokpit.data.TripHistory.trips.collectAsStateWithLifecycle()
     val perfResults by com.mutemetkafasi.kokpit.data.PerfHistory.results.collectAsStateWithLifecycle()
+    val roadBumps by com.mutemetkafasi.kokpit.data.RoadMemory.bumps.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { com.mutemetkafasi.kokpit.data.RoadMemory.load(app) }
     val places by com.mutemetkafasi.kokpit.data.PlaceStore.places.collectAsStateWithLifecycle()
     val navApp by remember { com.mutemetkafasi.kokpit.data.Navigator.appFlow(app) }.collectAsStateWithLifecycle(com.mutemetkafasi.kokpit.data.NavApp.AUTO)
     val installedNavApps = remember { com.mutemetkafasi.kokpit.data.Navigator.installedApps(app) }
@@ -348,6 +350,10 @@ fun KokpitRoot() {
                             micPermission.launch(Manifest.permission.RECORD_AUDIO)
                         } else scope.launch { store.setSignalDetection(on) }
                     },
+                    copilot = settings.copilot,
+                    knownBumps = roadBumps.count { it.trusted },
+                    onCopilot = { c -> scope.launch { store.setCopilot(c) } },
+                    onClearRoad = { scope.launch { com.mutemetkafasi.kokpit.data.RoadMemory.clear(app) } },
                 )
                 Tab.WIDGETS -> designsTab(
                     designs, weather, car,

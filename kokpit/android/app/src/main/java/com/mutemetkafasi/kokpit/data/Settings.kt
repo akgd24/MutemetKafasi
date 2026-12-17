@@ -47,6 +47,7 @@ data class UserSettings(
     val perfAck: Boolean = false,
     /** Mikrofonla sinyal sesi algılama (deneysel, varsayılan kapalı). */
     val signalDetection: Boolean = false,
+    val copilot: CopilotPrefs = CopilotPrefs(),
     val accent: Accent = Accent.AMBER,
     val imperial: Boolean = false,
     /** Eşleştirilmiş OBD-II adaptörünün Bluetooth adresi ve adı. */
@@ -84,6 +85,10 @@ class SettingsStore(private val context: Context) {
         val hud = booleanPreferencesKey("hud")
         val perfAck = booleanPreferencesKey("perf_ack")
         val signalDetection = booleanPreferencesKey("signal_detection")
+        val cpVoice = booleanPreferencesKey("copilot_voice")
+        val cpBumps = booleanPreferencesKey("copilot_bumps")
+        val cpFatigue = booleanPreferencesKey("copilot_fatigue")
+        val cpGhost = booleanPreferencesKey("copilot_ghost")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -100,6 +105,10 @@ class SettingsStore(private val context: Context) {
             hud = p[Keys.hud] ?: false,
             perfAck = p[Keys.perfAck] ?: false,
             signalDetection = p[Keys.signalDetection] ?: false,
+            copilot = CopilotPrefs(
+                voice = p[Keys.cpVoice] ?: true, bumps = p[Keys.cpBumps] ?: true,
+                fatigue = p[Keys.cpFatigue] ?: true, ghost = p[Keys.cpGhost] ?: true,
+            ),
         )
     }
 
@@ -130,6 +139,9 @@ class SettingsStore(private val context: Context) {
     suspend fun setSceneDim(v: Float) = context.dataStore.edit { it[Keys.sceneDim] = v }
     suspend fun setSpeedAlert(kmh: Int) = context.dataStore.edit { it[Keys.speedAlert] = kmh }
     suspend fun setSignalDetection(on: Boolean) = context.dataStore.edit { it[Keys.signalDetection] = on }
+    suspend fun setCopilot(c: CopilotPrefs) = context.dataStore.edit {
+        it[Keys.cpVoice] = c.voice; it[Keys.cpBumps] = c.bumps; it[Keys.cpFatigue] = c.fatigue; it[Keys.cpGhost] = c.ghost
+    }
     suspend fun setPerfAck() = context.dataStore.edit { it[Keys.perfAck] = true }
     suspend fun setHud(on: Boolean) = context.dataStore.edit { it[Keys.hud] = on }
     suspend fun setImperial(imperial: Boolean) = context.dataStore.edit { it[Keys.imperial] = imperial }

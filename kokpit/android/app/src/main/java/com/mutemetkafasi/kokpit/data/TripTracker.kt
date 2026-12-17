@@ -103,7 +103,8 @@ object TripTracker {
         holders--
         if (holders > 0 || !_state.value.active) return
         manager?.removeUpdates(listener)
-        val (analysis, events) = DriveAnalyzer.stop()
+        val res = DriveAnalyzer.stop(_state.value.elapsedMillis())
+        val analysis = res.stats; val events = res.events
         val s = _state.value
         val ctx = appContext
         _state.value = TripState()
@@ -129,7 +130,7 @@ object TripTracker {
                         durationMs = s.elapsedMillis(), maxSpeedMs = s.maxSpeedMs, points = pts,
                         harshAccel = s.harshAccel, harshBrake = maxOf(s.harshBrake, analysis.hardBrakes), overSpeedSec = s.overSpeedSec,
                         carName = GarageStore(ctx).current().active?.name,
-                        analysis = analysis, events = events, dest = dest,
+                        analysis = analysis, events = events, dest = dest, copilot = res.copilot,
                     ),
                 )
                 SettingsStore(ctx).saveTrip(

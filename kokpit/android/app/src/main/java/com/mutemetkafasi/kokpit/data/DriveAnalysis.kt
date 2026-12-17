@@ -11,8 +11,9 @@ import kotlin.math.sqrt
 
 /** Yolculuk sırasında olan bir olay; rotada işaretlenir. */
 data class DriveEvent(val type: Type, val tMs: Long, val lat: Double, val lon: Double, val signaled: Boolean? = null, val value: Float = 0f) {
-    enum class Type { BRAKE, HARD_BRAKE, TURN_LEFT, TURN_RIGHT, LANE_LEFT, LANE_RIGHT }
-    val isManeuver get() = type >= Type.TURN_LEFT
+    /** Sıra JSON'da saklanır: yeni türler yalnızca sona eklenir. */
+    enum class Type { BRAKE, HARD_BRAKE, TURN_LEFT, TURN_RIGHT, LANE_LEFT, LANE_RIGHT, BUMP }
+    val isManeuver get() = type in setOf(Type.TURN_LEFT, Type.TURN_RIGHT, Type.LANE_LEFT, Type.LANE_RIGHT)
 }
 
 /**

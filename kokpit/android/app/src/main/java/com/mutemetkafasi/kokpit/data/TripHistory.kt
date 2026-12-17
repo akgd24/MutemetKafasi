@@ -38,6 +38,8 @@ data class TripRecord(
     val events: List<DriveEvent> = emptyList(),
     /** Varılan yer: navigasyon hedefi ya da durulan yerin adı. */
     val dest: String? = null,
+    /** Yardımcı Pilot: yol, bardak, yorgunluk ve hayalet sonuçları. */
+    val copilot: CopilotStats = CopilotStats(),
 ) {
     val avgSpeedMs: Double get() = if (durationMs > 0) distanceMeters / (durationMs / 1000.0) else 0.0
 
@@ -59,6 +61,11 @@ data class TripRecord(
         put("max", maxSpeedMs.toDouble()); put("ha", harshAccel); put("hb", harshBrake); put("os", overSpeedSec)
         putOpt("car", carName)
         putOpt("dst", dest)
+        if (copilot != CopilotStats()) put("cp", JSONObject().apply {
+            val c = copilot
+            put("b", c.bumps); put("hb", c.hardBumps); put("rs", c.roadScore); put("sp", c.spills); put("w", c.water)
+            put("f", c.fatigueMax); putOpt("gr", c.ghostRefId); c.ghostDeltaMs?.let { put("gd", it) }; put("wn", c.warnings)
+        })
         put("an", JSONObject().apply {
             val a = analysis
             put("bc", a.brakeCount); put("hb", a.hardBrakes); put("bt", a.brakeTimeMs); put("md", a.maxDecel.toDouble())
@@ -103,6 +110,12 @@ data class TripRecord(
                     }
                 } ?: emptyList(),
                 o.optString("dst").ifBlank { null },
+                o.optJSONObject("cp")?.let { c ->
+                    CopilotStats(
+                        c.optInt("b"), c.optInt("hb"), c.optInt("rs", -1), c.optInt("sp"), c.optInt("w", 100), c.optInt("f"),
+                        c.optString("gr").ifBlank { null }, if (c.has("gd")) c.getLong("gd") else null, c.optInt("wn"),
+                    )
+                } ?: CopilotStats(),
             )
         }
     }
