@@ -190,7 +190,7 @@ fun FatiguePill(level: Int, minutes: Int, modifier: Modifier = Modifier) {
 @Composable
 fun CopilotBanner(w: CopilotWarning?, modifier: Modifier = Modifier, mirrored: Boolean = false) {
     var shown by remember { mutableStateOf<CopilotWarning?>(null) }
-    LaunchedEffect(w?.id) { if (w != null) { shown = w; delay(7000); shown = null } }
+    LaunchedEffect(w?.id) { if (w != null) { shown = w; delay(if (w.kind.ordinal >= CopilotWarning.Kind.GHOST_START.ordinal) 4000 else 7000); shown = null } }
     val cur = shown
     AnimatedVisibility(cur != null, modifier.graphicsLayer { if (mirrored) scaleX = -1f },
         enter = slideInVertically { -it } + fadeIn(), exit = slideOutVertically { -it } + fadeOut()) {
@@ -199,6 +199,9 @@ fun CopilotBanner(w: CopilotWarning?, modifier: Modifier = Modifier, mirrored: B
             CopilotWarning.Kind.BUMP -> Quad(GaugeColors.yellow, R.drawable.ic_bump, stringResource(R.string.banner_bump), stringResource(R.string.banner_bump_sub, warn.distanceM))
             CopilotWarning.Kind.FATIGUE -> Quad(GaugeColors.yellow, R.drawable.ic_moon, stringResource(R.string.banner_fatigue), stringResource(R.string.banner_fatigue_sub))
             CopilotWarning.Kind.BREAK -> Quad(GaugeColors.red, R.drawable.ic_moon, stringResource(R.string.banner_break), stringResource(R.string.banner_break_sub))
+            CopilotWarning.Kind.GHOST_START -> Quad(LocalAccent.current, R.drawable.ic_ghost, stringResource(R.string.banner_ghost_start), stringResource(R.string.banner_ghost_start_sub))
+            CopilotWarning.Kind.GHOST_AHEAD -> Quad(GaugeColors.green, R.drawable.ic_ghost, stringResource(R.string.banner_ghost_ahead, ghostText(warn.deltaMs).drop(1)), stringResource(R.string.banner_ghost_progress, warn.distanceM))
+            CopilotWarning.Kind.GHOST_BEHIND -> Quad(GaugeColors.red, R.drawable.ic_ghost, stringResource(R.string.banner_ghost_behind, ghostText(warn.deltaMs).drop(1)), stringResource(R.string.banner_ghost_progress, warn.distanceM))
         }
         Row(
             Modifier.clip(RoundedCornerShape(22.dp)).background(Color(0xEE0B0D11)).border(1.5.dp, col, RoundedCornerShape(22.dp))
@@ -303,7 +306,6 @@ fun CopilotSettingsCard(prefs: CopilotPrefs, knownBumps: Int, onChange: (Copilot
         Toggle(R.drawable.ic_ghost, R.string.copilot_ghost, R.string.copilot_ghost_desc, prefs.ghost) { onChange(prefs.copy(ghost = it)) }
         Toggle(R.drawable.ic_bump, R.string.copilot_bumps_t, R.string.copilot_bumps_desc, prefs.bumps) { onChange(prefs.copy(bumps = it)) }
         Toggle(R.drawable.ic_moon, R.string.copilot_fatigue, R.string.copilot_fatigue_desc, prefs.fatigue) { onChange(prefs.copy(fatigue = it)) }
-        Toggle(R.drawable.ic_voice, R.string.copilot_voice, R.string.copilot_voice_desc, prefs.voice) { onChange(prefs.copy(voice = it)) }
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (knownBumps == 0) stringResource(R.string.copilot_memory_empty) else stringResource(R.string.copilot_memory, knownBumps), color = K.faint, fontSize = 12.sp, modifier = Modifier.weight(1f))

@@ -385,14 +385,6 @@
     <string name="ev_bump">Road bump</string>
 
     <!-- Yardımcı Pilot: sesli uyarılar -->
-    <string name="voice_bump">Caution, rough road in %1$d meters</string>
-    <string name="voice_fatigue">Signs of fatigue. Drive carefully.</string>
-    <string name="voice_break">Time for a break. You\'ve been driving for %1$d minutes.</string>
-    <string name="voice_ghost_start">Ghost race started. You\'re racing your best time on this route.</string>
-    <string name="voice_ghost_ahead">You\'re %1$s ahead of your record.</string>
-    <string name="voice_ghost_behind">You\'re %1$s behind your record.</string>
-    <string name="voice_ghost_record">New record! You finished this route %1$s faster.</string>
-    <string name="voice_ghost_slower">Trip over. You finished %1$s behind your record.</string>
 
     <!-- Yardımcı Pilot: ekran -->
     <string name="glass_label">%1$d%% water left</string>
@@ -406,6 +398,11 @@
     <string name="banner_fatigue">Signs of fatigue</string>
     <string name="banner_fatigue_sub">Your steering corrections slowed down</string>
     <string name="banner_break">Time for a break</string>
+    <string name="banner_ghost_start">Ghost race started</string>
+    <string name="banner_ghost_start_sub">You\'re racing your best time on this route</string>
+    <string name="banner_ghost_ahead">%1$s ahead of your record</string>
+    <string name="banner_ghost_behind">%1$s behind your record</string>
+    <string name="banner_ghost_progress">%1$d%% of the route done</string>
     <string name="banner_break_sub">Rest for 15 minutes somewhere safe</string>
     <string name="copilot_title">Co-pilot</string>
     <string name="copilot_desc">Your road companion that watches with the phone\'s sensors, remembers the road and warns you. Everything runs on your device.</string>
@@ -424,8 +421,6 @@
     <string name="copilot_bumps_desc">Remembers the potholes that jolted you and warns about 10 s ahead next time.</string>
     <string name="copilot_fatigue">Fatigue guard</string>
     <string name="copilot_fatigue_desc">Estimates fatigue from driving time, time of day and steering, and suggests breaks.</string>
-    <string name="copilot_voice">Voice co-pilot</string>
-    <string name="copilot_voice_desc">Speaks alerts and ghost race updates; ducks your music while talking.</string>
     <string name="copilot_memory">%1$d bumps in road memory</string>
     <string name="copilot_memory_empty">Road memory is empty: it fills up as you drive over rough spots</string>
     <string name="copilot_memory_clear">Clear</string>

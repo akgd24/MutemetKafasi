@@ -85,7 +85,6 @@ class SettingsStore(private val context: Context) {
         val hud = booleanPreferencesKey("hud")
         val perfAck = booleanPreferencesKey("perf_ack")
         val signalDetection = booleanPreferencesKey("signal_detection")
-        val cpVoice = booleanPreferencesKey("copilot_voice")
         val cpBumps = booleanPreferencesKey("copilot_bumps")
         val cpFatigue = booleanPreferencesKey("copilot_fatigue")
         val cpGhost = booleanPreferencesKey("copilot_ghost")
@@ -106,7 +105,7 @@ class SettingsStore(private val context: Context) {
             perfAck = p[Keys.perfAck] ?: false,
             signalDetection = p[Keys.signalDetection] ?: false,
             copilot = CopilotPrefs(
-                voice = p[Keys.cpVoice] ?: true, bumps = p[Keys.cpBumps] ?: true,
+                bumps = p[Keys.cpBumps] ?: true,
                 fatigue = p[Keys.cpFatigue] ?: true, ghost = p[Keys.cpGhost] ?: true,
             ),
         )
@@ -140,7 +139,7 @@ class SettingsStore(private val context: Context) {
     suspend fun setSpeedAlert(kmh: Int) = context.dataStore.edit { it[Keys.speedAlert] = kmh }
     suspend fun setSignalDetection(on: Boolean) = context.dataStore.edit { it[Keys.signalDetection] = on }
     suspend fun setCopilot(c: CopilotPrefs) = context.dataStore.edit {
-        it[Keys.cpVoice] = c.voice; it[Keys.cpBumps] = c.bumps; it[Keys.cpFatigue] = c.fatigue; it[Keys.cpGhost] = c.ghost
+        it[Keys.cpBumps] = c.bumps; it[Keys.cpFatigue] = c.fatigue; it[Keys.cpGhost] = c.ghost
     }
     suspend fun setPerfAck() = context.dataStore.edit { it[Keys.perfAck] = true }
     suspend fun setHud(on: Boolean) = context.dataStore.edit { it[Keys.hud] = on }

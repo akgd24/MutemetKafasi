@@ -79,7 +79,7 @@ class DriveScreensTest {
     private fun settle() { repeat(8) { Thread.sleep(60); compose.waitForIdle() } }
 
     /** Su bardağı sürekli dalgalanır: saati elle ilerletmek gerekir. */
-    private fun settleLive() { repeat(10) { compose.mainClock.advanceTimeBy(400); Thread.sleep(40) } }
+    private fun settleLive() { repeat(8) { compose.mainClock.advanceTimeBy(250); Thread.sleep(40) } }
 
     @Test
     fun clusterLandscapeRpm() {
@@ -100,7 +100,10 @@ class DriveScreensTest {
         compose.mainClock.autoAdvance = false
         theme {
             DriveModeScreen(
-                DriveData(trip.copy(speedMs = 128 / 3.6f, overSpeed = true), VehicleState(), g, weather, false, 120, LocalTime.of(18, 42)),
+                DriveData(trip.copy(speedMs = 128 / 3.6f, overSpeed = true), VehicleState(), g, weather, false, 120, LocalTime.of(18, 42),
+                    live = com.mutemetkafasi.kokpit.data.AnalyzerLive(running = true, copilot = com.mutemetkafasi.kokpit.data.CopilotLive(
+                        ghost = com.mutemetkafasi.kokpit.data.GhostLive("x", 1_765_800_000_000, -22_000, 0.5f, false),
+                        warning = com.mutemetkafasi.kokpit.data.CopilotWarning(com.mutemetkafasi.kokpit.data.CopilotWarning.Kind.GHOST_AHEAD, 50, -22_000, 1)))),
                 hud = false, onHud = {}, onClose = {}, onCalibrate = {}, immersive = false,
             )
         }

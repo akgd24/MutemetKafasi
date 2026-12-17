@@ -46,10 +46,10 @@ sunucu, hesap, internet gerekmez. Her biri Sürüş sekmesindeki **Yardımcı Pi
 | Özellik | Nasıl çalışır |
 | --- | --- |
 | **Hayalet yarış** | 500 m sonra geçmiş yolculuklarda aynı yerden başlayıp buradan geçen en hızlı kayıt rakip seçilir. Rota üzerindeki konumun hayaletin o noktaya vardığı anla karşılaştırılır: `−0:14` önde, `+0:08` geride. Rotanın %85'i bitince rekor ya da fark yolculuğa yazılır. |
-| **Yol hafızası** | Dikey ivmedeki kısa, sert darbeler (≥ 20 km/sa, dönüşte değil) çukur olarak işaretlenir ve `road.json`'a konum + yön ile yazılır. İki kez sarsıldığın ya da çok sert olan yer "güvenilir" olur; bir sonraki geçişte aynı yöndeysen ~10 sn önce ekranda ve sesli uyarır. |
+| **Yol hafızası** | Dikey ivmedeki kısa, sert darbeler (≥ 20 km/sa, dönüşte değil) çukur olarak işaretlenir ve `road.json`'a konum + yön ile yazılır. İki kez sarsıldığın ya da çok sert olan yer "güvenilir" olur; bir sonraki geçişte aynı yöndeysen ~10 sn önce ekranda uyarır. |
 | **Yorgunluk bekçisi** | Kesintisiz sürüş süresi, gece 02–05 / öğleden sonra düşüşü ve 50 km/sa üstünde küçük direksiyon düzeltmelerinin sürüşün başındaki düzene göre azalması birleştirilir (0–100). %60'ta mola önerir, %80'de ısrar eder. 15 dk durunca sıfırlanır. Tıbbi bir ölçüm değildir. |
 | **Su bardağı** | Sürüş Modu'nda sağ gösterge (OBD yoksa varsayılan): yanal ivmeyle yatan, frende dalgalanan bir bardak su. 0,3 g'yi aşan her harekette taşar ve eksilir. Yolculuk sonunda kaç kez taştığı ve yol kalitesi puanı (0–100) gösterilir. |
-| **Sesli yardımcı** | Uyarılar ve hayalet farkı Türkçe/İngilizce TTS ile söylenir; navigasyon sesi kanalını kullandığı için müzik o sırada kısılır. |
+| **Ekran uyarıları** | Tüm uyarılar sessizdir: Sürüş Modu'nun üstünde birkaç saniye görünen bir şerit (çukur, yorgunluk, mola, hayalet yarışın başlaması ve her çeyrekteki fark). Müziğe ya da navigasyon sesine karışmaz. |
 
 Android Auto'daki Sürüş ekranı da hayalet farkını ve yüksek yorgunluğu gösterir.
 

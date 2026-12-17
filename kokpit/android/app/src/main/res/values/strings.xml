@@ -386,15 +386,7 @@
     <string name="ago_day">%1$d gün önce</string>
     <string name="ev_bump">Yol darbesi</string>
 
-    <!-- Yardımcı Pilot: sesli uyarılar -->
-    <string name="voice_bump">Dikkat, %1$d metre ileride yol bozuk</string>
-    <string name="voice_fatigue">Yorgunluk belirtileri var. Dikkatli sür.</string>
-    <string name="voice_break">Mola zamanı. %1$d dakikadır direksiyondasın.</string>
-    <string name="voice_ghost_start">Hayalet yarış başladı. Bu rotadaki en iyi derecenle yarışıyorsun.</string>
-    <string name="voice_ghost_ahead">Rekorunun %1$s önündesin.</string>
-    <string name="voice_ghost_behind">Rekorunun %1$s gerisindesin.</string>
-    <string name="voice_ghost_record">Yeni rekor! Bu rotayı %1$s daha hızlı tamamladın.</string>
-    <string name="voice_ghost_slower">Yolculuk bitti. Rekorunun %1$s gerisinde kaldın.</string>
+    <!-- Yardımcı Pilot: ekran uyarıları -->
 
     <!-- Yardımcı Pilot: ekran -->
     <string name="glass_label">Bardakta %%%1$d su</string>
@@ -408,6 +400,11 @@
     <string name="banner_fatigue">Yorgunluk belirtileri</string>
     <string name="banner_fatigue_sub">Direksiyon düzeltmelerin seyrekleşti</string>
     <string name="banner_break">Mola zamanı</string>
+    <string name="banner_ghost_start">Hayalet yarış başladı</string>
+    <string name="banner_ghost_start_sub">Bu rotadaki en iyi derecenle yarışıyorsun</string>
+    <string name="banner_ghost_ahead">Rekorunun %1$s önündesin</string>
+    <string name="banner_ghost_behind">Rekorunun %1$s gerisindesin</string>
+    <string name="banner_ghost_progress">Rotanın %%%1$d kadarı geride kaldı</string>
     <string name="banner_break_sub">Uygun bir yerde 15 dakika dinlen</string>
     <string name="copilot_title">Yardımcı Pilot</string>
     <string name="copilot_desc">Telefonunun sensörleriyle seni izleyen, yolu hatırlayan ve uyaran yol arkadaşın. Her şey cihazında çalışır.</string>
@@ -426,8 +423,6 @@
     <string name="copilot_bumps_desc">Sarsıldığın çukurları hatırlar; bir dahaki geçişte yaklaşık 10 sn önceden uyarır.</string>
     <string name="copilot_fatigue">Yorgunluk bekçisi</string>
     <string name="copilot_fatigue_desc">Sürüş süresi, saat ve direksiyon hareketlerinden yorgunluğu tahmin eder, mola önerir.</string>
-    <string name="copilot_voice">Sesli yardımcı</string>
-    <string name="copilot_voice_desc">Uyarıları ve hayalet yarışını sesli söyler; konuşurken müziği kısar.</string>
     <string name="copilot_memory">Yol hafızasında %1$d çukur</string>
     <string name="copilot_memory_empty">Yol hafızası boş: sarsıntılı bir yoldan geçince burada birikir</string>
     <string name="copilot_memory_clear">Temizle</string>

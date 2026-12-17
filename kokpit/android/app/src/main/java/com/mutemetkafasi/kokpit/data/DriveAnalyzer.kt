@@ -31,8 +31,8 @@ data class AnalyzerLive(
 )
 
 /** Yardımcı Pilot'un ekrana yansıyan uyarısı. */
-data class CopilotWarning(val kind: Kind, val distanceM: Int = 0, val id: Long = SystemClock.elapsedRealtime()) {
-    enum class Kind { BUMP, FATIGUE, BREAK }
+data class CopilotWarning(val kind: Kind, val distanceM: Int = 0, val deltaMs: Long = 0, val id: Long = SystemClock.elapsedRealtime()) {
+    enum class Kind { BUMP, FATIGUE, BREAK, GHOST_START, GHOST_AHEAD, GHOST_BEHIND }
 }
 
 data class CopilotLive(
@@ -110,7 +110,6 @@ object DriveAnalyzer : SensorEventListener {
         warned.clear(); warnings = 0; fatigueAlerted = 0; fatigueMax = 0
         copilot = CopilotLive()
         val p = prefs
-        if (p.voice) Voice.start(context)
         scope.launch {
             RoadMemory.load(context)
             TripHistory.load(context)
@@ -138,22 +137,15 @@ object DriveAnalyzer : SensorEventListener {
             spills = spill.spills, water = spill.water, fatigueMax = fatigueMax,
             ghostRefId = g?.ref?.id, ghostDeltaMs = ghostDelta, warnings = warnings,
         )
-        if (_live.value.running && prefs.voice && ghostDelta != null) {
-            val tr = isTurkish()
-            Voice.say(if (ghostDelta < 0) com.mutemetkafasi.kokpit.R.string.voice_ghost_record else com.mutemetkafasi.kokpit.R.string.voice_ghost_slower,
-                spokenDuration(ghostDelta, tr), urgent = true)
-        }
-        Voice.stop(if (ghostDelta != null) 7000 else 0)
         appCtx?.let { c -> scope.launch { RoadMemory.save(c) } }
         val result = AnalyzerResult(stats, synchronized(events) { events.toList() }, cp)
         _live.value = AnalyzerLive()
         return result
     }
 
-    private fun isTurkish() = (appCtx?.resources?.configuration?.locales?.get(0)?.language ?: "tr") == "tr"
 
     private fun warn(w: CopilotWarning) {
-        warnings++
+        if (w.kind.ordinal <= CopilotWarning.Kind.BREAK.ordinal) warnings++
         copilot = copilot.copy(warning = w)
         _live.value = _live.value.copy(copilot = copilot)
     }
@@ -199,11 +191,9 @@ object DriveAnalyzer : SensorEventListener {
             if (f >= 80 && fatigueAlerted < 80) {
                 fatigueAlerted = 80
                 warn(CopilotWarning(CopilotWarning.Kind.BREAK))
-                if (p.voice) Voice.say(com.mutemetkafasi.kokpit.R.string.voice_break, fatigue.drivingMinutes, urgent = true)
             } else if (f >= 60 && fatigueAlerted < 60) {
                 fatigueAlerted = 60
                 warn(CopilotWarning(CopilotWarning.Kind.FATIGUE))
-                if (p.voice) Voice.say(com.mutemetkafasi.kokpit.R.string.voice_fatigue)
             } else if (f < 45) fatigueAlerted = 0
         }
 
@@ -214,7 +204,6 @@ object DriveAnalyzer : SensorEventListener {
                 warned += key(b)
                 val m = ((d / 10).toInt() * 10).coerceAtLeast(10)
                 warn(CopilotWarning(CopilotWarning.Kind.BUMP, m))
-                if (p.voice) Voice.say(com.mutemetkafasi.kokpit.R.string.voice_bump, m, urgent = true)
             }
         }
 
@@ -226,19 +215,18 @@ object DriveAnalyzer : SensorEventListener {
                     ghostTried = elapsed
                     GhostRace.pick(TripHistory.trips.value, first.latitude, first.longitude, loc.latitude, loc.longitude)?.let { ref ->
                         ghost = GhostRace(ref)
-                        if (p.voice) Voice.say(com.mutemetkafasi.kokpit.R.string.voice_ghost_start)
+                        warn(CopilotWarning(CopilotWarning.Kind.GHOST_START))
                     }
                 }
             } else {
                 val live = g.update(loc.latitude, loc.longitude, elapsed)
                 copilot = copilot.copy(ghost = live)
-                if (live != null && !live.lost && p.voice) {
+                if (live != null && !live.lost) {
+                    // Rotanın her çeyreğinde ekranda kısa bir ara durum
                     val step = (live.progress * 4).toInt()
                     if (step in 1..3 && step > ghostMilestone) {
                         ghostMilestone = step
-                        val tr = isTurkish()
-                        Voice.say(if (live.deltaMs < 0) com.mutemetkafasi.kokpit.R.string.voice_ghost_ahead else com.mutemetkafasi.kokpit.R.string.voice_ghost_behind,
-                            spokenDuration(live.deltaMs, tr))
+                        warn(CopilotWarning(if (live.deltaMs < 0) CopilotWarning.Kind.GHOST_AHEAD else CopilotWarning.Kind.GHOST_BEHIND, distanceM = step * 25, deltaMs = live.deltaMs))
                     }
                 }
             }
