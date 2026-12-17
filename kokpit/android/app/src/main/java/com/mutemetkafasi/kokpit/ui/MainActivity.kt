@@ -170,6 +170,10 @@ fun KokpitRoot() {
         )
     }
 
+    val micPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> if (granted) scope.launch { store.setSignalDetection(true) } }
+
     val btPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted -> if (granted) showObd = true }
@@ -308,6 +312,12 @@ fun KokpitRoot() {
                     onPerformance = { overlay = Overlay.Performance },
                     onSpeedAlert = { v -> scope.launch { store.setSpeedAlert(v) } },
                     onTrip = { overlay = Overlay.Trip(it) },
+                    signalDetection = settings.signalDetection,
+                    onSignalDetection = { on ->
+                        if (on && ContextCompat.checkSelfPermission(app, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                            micPermission.launch(Manifest.permission.RECORD_AUDIO)
+                        } else scope.launch { store.setSignalDetection(on) }
+                    },
                 )
                 Tab.WIDGETS -> designsTab(
                     designs, weather, car,
@@ -378,8 +388,9 @@ private fun DriveModeHost(
     val vehicle by Vehicle.state.collectAsStateWithLifecycle()
     val g by com.mutemetkafasi.kokpit.data.GForce.state.collectAsStateWithLifecycle()
     val minute = rememberMinute()
+    val live by com.mutemetkafasi.kokpit.data.DriveAnalyzer.live.collectAsStateWithLifecycle()
     DriveModeScreen(
-        DriveData(trip, vehicle, g, weather, imperial, speedAlert, now = remember(minute) { LocalTime.now() }),
+        DriveData(trip, vehicle, g, weather, imperial, speedAlert, now = remember(minute) { LocalTime.now() }, live = live),
         hud = hud, onHud = onHud, onClose = onClose,
         onCalibrate = { com.mutemetkafasi.kokpit.data.GForce.calibrate() },
     )

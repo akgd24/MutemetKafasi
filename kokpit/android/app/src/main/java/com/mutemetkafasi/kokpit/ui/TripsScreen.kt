@@ -66,7 +66,10 @@ fun scoreColor(score: Int): Color = when { score >= 85 -> GaugeColors.green; sco
  * hızına göre renklenir; altında yumuşak bir parıltı, başta yeşil, sonda beyaz nokta.
  */
 @Composable
-fun RouteSketch(points: List<RoutePoint>, modifier: Modifier = Modifier, glow: Boolean = true) {
+fun RouteSketch(
+    points: List<RoutePoint>, modifier: Modifier = Modifier, glow: Boolean = true,
+    events: List<com.mutemetkafasi.kokpit.data.DriveEvent> = emptyList(),
+) {
     val pts = remember(points) { TripHistory.simplify(points, 500) }
     Canvas(modifier) {
         if (pts.size < 2) return@Canvas
@@ -91,6 +94,20 @@ fun RouteSketch(points: List<RoutePoint>, modifier: Modifier = Modifier, glow: B
         for (i in 1 until pts.size) {
             val f = ((pts[i - 1].speedMs + pts[i].speedMs) / 2 / vmax).coerceIn(0f, 1f)
             drawLine(speedColor(f), p(i - 1), p(i), w, StrokeCap.Round)
+        }
+        // Olay işaretleri: ani fren kırmızı, sinyalsiz manevra sarı, sinyalli manevra yeşil
+        for (e in events) {
+            if (e.lat == 0.0 && e.lon == 0.0) continue
+            val col = when {
+                e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> GaugeColors.red
+                e.isManeuver && e.signaled == false -> GaugeColors.yellow
+                e.isManeuver && e.signaled == true -> GaugeColors.green
+                else -> continue
+            }
+            val o = Offset((ox + (e.lon * k - minX) * sc).toFloat(), (size.height - oy - (e.lat - minY) * sc).toFloat())
+            drawCircle(col.copy(alpha = 0.25f), w * 3.2f, o)
+            drawCircle(col, w * 1.5f, o)
+            drawCircle(Color.Black, w * 0.6f, o)
         }
         drawCircle(GaugeColors.green, w * 1.6f, p(0)); drawCircle(Color.Black, w * 0.7f, p(0))
         drawCircle(Color.White, w * 1.6f, p(pts.size - 1)); drawCircle(Color.Black, w * 0.7f, p(pts.size - 1))
@@ -184,7 +201,7 @@ fun TripDetailScreen(t: TripRecord, imperial: Boolean, onDelete: () -> Unit, onB
                 Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(30.dp))
                     .background(Brush.radialGradient(listOf(Color(0xFF151922), Color(0xFF07080B)))),
             ) {
-                RouteSketch(t.points, Modifier.fillMaxSize().padding(8.dp))
+                RouteSketch(t.points, Modifier.fillMaxSize().padding(8.dp), events = t.events)
                 Row(Modifier.align(Alignment.BottomStart).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(width = 80.dp, height = 6.dp).clip(RoundedCornerShape(3.dp))
                         .background(Brush.horizontalGradient(listOf(GaugeColors.green, GaugeColors.yellow, GaugeColors.red))))
@@ -215,6 +232,8 @@ fun TripDetailScreen(t: TripRecord, imperial: Boolean, onDelete: () -> Unit, onB
                     StatBlock(stringResource(R.string.drive_max), "${Fmt.speed(t.maxSpeedMs, imperial)}", Fmt.speedUnit(imperial), Modifier.weight(1f))
                 }
             }
+            AnalysisCard(t)
+            if (t.events.isNotEmpty()) EventTimeline(t.events)
             KCard {
                 SectionLabel(stringResource(R.string.trips_speed_chart))
                 Spacer(Modifier.height(12.dp))
@@ -226,12 +245,102 @@ fun TripDetailScreen(t: TripRecord, imperial: Boolean, onDelete: () -> Unit, onB
 }
 
 @Composable
-private fun StatBlock(label: String, value: String, unit: String?, modifier: Modifier) {
+private fun StatBlock(label: String, value: String, unit: String?, modifier: Modifier, size: Int = 28) {
     Column(modifier) {
-        Text(label, color = K.muted, fontSize = 12.sp)
+        Text(label, color = K.muted, fontSize = 12.sp, maxLines = 1)
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(value, style = K.numeral, fontSize = 28.sp, letterSpacing = 0.sp, color = K.text)
+            Text(value, style = K.numeral, fontSize = size.sp, letterSpacing = 0.sp, color = K.text, maxLines = 1)
             if (unit != null) Text(" $unit", color = K.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 4.dp))
+        }
+    }
+}
+
+/** Fren, manevra ve sinyal özeti. */
+@Composable
+fun AnalysisCard(t: TripRecord) {
+    val a = t.analysis
+    val loc = currentLocale()
+    KCard {
+        SectionLabel(stringResource(R.string.an_title))
+        Spacer(Modifier.height(14.dp))
+        Text(stringResource(R.string.an_braking), color = K.muted, fontSize = 12.sp)
+        Spacer(Modifier.height(6.dp))
+        Row {
+            StatBlock(stringResource(R.string.an_brakes), "${a.brakeCount}", null, Modifier.weight(1f), 22)
+            StatBlock(stringResource(R.string.an_hard), "${a.hardBrakes}", null, Modifier.weight(1f), 22)
+            StatBlock(stringResource(R.string.an_brake_time), Fmt.shortDuration(a.brakeTimeMs), null, Modifier.weight(1f), 22)
+            StatBlock(stringResource(R.string.an_max_decel), String.format(loc, "%.2f", a.maxDecel / 9.81f), "g", Modifier.weight(1f), 22)
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.an_maneuvers), color = K.muted, fontSize = 12.sp)
+        Spacer(Modifier.height(6.dp))
+        Row {
+            StatBlock("↰ " + stringResource(R.string.an_left), "${a.turnsLeft}", null, Modifier.weight(1f), 22)
+            StatBlock("↱ " + stringResource(R.string.an_right), "${a.turnsRight}", null, Modifier.weight(1f), 22)
+            StatBlock("⇄ " + stringResource(R.string.an_lane), "${a.laneChanges}", null, Modifier.weight(1f), 22)
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.an_signal), color = K.muted, fontSize = 12.sp)
+        Spacer(Modifier.height(8.dp))
+        val rate = a.signalRate
+        if (!a.signalDetection) {
+            Text(stringResource(R.string.an_signal_off), color = K.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        } else if (rate == null) {
+            Text(stringResource(R.string.an_signal_none), color = K.muted, fontSize = 13.sp)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ScoreRing(rate, Modifier.size(64.dp), "%")
+                Spacer(Modifier.width(14.dp))
+                Column {
+                    Text(stringResource(R.string.an_signal_rate, rate), color = K.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.an_signal_counts, a.signaledManeuvers, a.unsignaledManeuvers), color = K.muted, fontSize = 13.sp)
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Text(stringResource(R.string.an_disclaimer), color = K.faint, fontSize = 11.sp, lineHeight = 15.sp)
+    }
+}
+
+fun com.mutemetkafasi.kokpit.data.DriveEvent.labelRes(): Int = when (type) {
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.BRAKE -> R.string.ev_brake
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> R.string.ev_hard_brake
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.TURN_LEFT -> R.string.ev_turn_left
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.TURN_RIGHT -> R.string.ev_turn_right
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.LANE_LEFT -> R.string.ev_lane_left
+    com.mutemetkafasi.kokpit.data.DriveEvent.Type.LANE_RIGHT -> R.string.ev_lane_right
+}
+
+/** Olayların zaman çizelgesi (ani frenler ve manevralar). */
+@Composable
+private fun EventTimeline(events: List<com.mutemetkafasi.kokpit.data.DriveEvent>) {
+    val shown = events.filter { it.type != com.mutemetkafasi.kokpit.data.DriveEvent.Type.BRAKE }.take(40)
+    if (shown.isEmpty()) return
+    val loc = currentLocale()
+    KCard {
+        SectionLabel(stringResource(R.string.ev_title))
+        Spacer(Modifier.height(8.dp))
+        shown.forEach { e ->
+            val col = when {
+                e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> GaugeColors.red
+                e.signaled == false -> GaugeColors.yellow
+                e.signaled == true -> GaugeColors.green
+                else -> K.muted
+            }
+            Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(String.format(loc, "%02d:%02d", e.tMs / 60_000, e.tMs / 1000 % 60), style = K.numeral, fontSize = 13.sp, letterSpacing = 0.sp, color = K.muted)
+                Spacer(Modifier.width(12.dp))
+                Box(Modifier.size(9.dp).clip(RoundedCornerShape(5.dp)).background(col))
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(e.labelRes()), color = K.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                val tail = when {
+                    e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> String.format(loc, "%.2f g", e.value / 9.81f)
+                    e.signaled == true -> stringResource(R.string.ev_signaled)
+                    e.signaled == false -> stringResource(R.string.ev_unsignaled)
+                    else -> ""
+                }
+                Text(tail, color = col, fontSize = 12.sp)
+            }
         }
     }
 }

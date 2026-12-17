@@ -74,6 +74,7 @@ data class DriveData(
     val imperial: Boolean,
     val speedAlert: Int,
     val now: LocalTime = LocalTime.now(),
+    val live: com.mutemetkafasi.kokpit.data.AnalyzerLive = com.mutemetkafasi.kokpit.data.AnalyzerLive(),
 )
 
 /**
@@ -120,6 +121,9 @@ fun DriveModeScreen(
     ) {
         if (hud) HudLayout(data, accent)
         else ClusterLayout(data, accent, right)
+
+        // Sinyal göstergesi ve son olay bildirimi (alt orta)
+        LiveBadges(data.live, Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp), mirrored = hud)
 
         AnimatedVisibility(controls, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxWidth()) {
             Row(
@@ -277,6 +281,40 @@ private fun HudLayout(d: DriveData, accent: Color) {
                     Text("${Fmt.rpm(it)} ${stringResource(R.string.rpm_unit)}", fontSize = 30.sp, color = Color.White, style = K.numeral)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LiveBadges(live: com.mutemetkafasi.kokpit.data.AnalyzerLive, modifier: Modifier, mirrored: Boolean) {
+    var shown by remember { mutableStateOf<com.mutemetkafasi.kokpit.data.DriveEvent?>(null) }
+    LaunchedEffect(live.lastEvent) {
+        val e = live.lastEvent ?: return@LaunchedEffect
+        if (e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.BRAKE) return@LaunchedEffect
+        shown = e; delay(2500); shown = null
+    }
+    Row(modifier.graphicsLayer { if (mirrored) scaleX = -1f }, verticalAlignment = Alignment.CenterVertically) {
+        if (live.signalDetection) {
+            val on = live.signalActive
+            Text(
+                "◀ " + stringResource(R.string.signal_short) + " ▶", fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                color = if (on) Color.Black else GaugeColors.muted,
+                modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(if (on) GaugeColors.green else Color(0x22FFFFFF))
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+            )
+        }
+        shown?.let { e ->
+            val col = when {
+                e.type == com.mutemetkafasi.kokpit.data.DriveEvent.Type.HARD_BRAKE -> GaugeColors.red
+                e.signaled == false -> GaugeColors.yellow
+                else -> GaugeColors.green
+            }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                stringResource(e.labelRes()) + when (e.signaled) { false -> " · " + stringResource(R.string.ev_unsignaled); true -> " · " + stringResource(R.string.ev_signaled); null -> "" },
+                fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.Black,
+                modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(col).padding(horizontal = 12.dp, vertical = 6.dp),
+            )
         }
     }
 }

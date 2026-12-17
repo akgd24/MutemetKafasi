@@ -91,6 +91,7 @@ object TripTracker {
         prevSpeed = null
         startedWall = System.currentTimeMillis()
         _state.value = TripState(active = true, startedAtElapsed = SystemClock.elapsedRealtime())
+        DriveAnalyzer.start(context.applicationContext, _state.value.startedAtElapsed)
         val provider = if (LocationManager.GPS_PROVIDER in lm.getProviders(true))
             LocationManager.GPS_PROVIDER else LocationManager.NETWORK_PROVIDER
         runCatching { lm.requestLocationUpdates(provider, 1000L, 0f, listener, Looper.getMainLooper()) }
@@ -102,6 +103,7 @@ object TripTracker {
         holders--
         if (holders > 0 || !_state.value.active) return
         manager?.removeUpdates(listener)
+        val (analysis, events) = DriveAnalyzer.stop()
         val s = _state.value
         val ctx = appContext
         _state.value = TripState()
@@ -121,8 +123,9 @@ object TripTracker {
                     TripRecord(
                         startedAt = startedWall, endedAt = System.currentTimeMillis(), distanceMeters = s.distanceMeters,
                         durationMs = s.elapsedMillis(), maxSpeedMs = s.maxSpeedMs, points = pts,
-                        harshAccel = s.harshAccel, harshBrake = s.harshBrake, overSpeedSec = s.overSpeedSec,
+                        harshAccel = s.harshAccel, harshBrake = maxOf(s.harshBrake, analysis.hardBrakes), overSpeedSec = s.overSpeedSec,
                         carName = GarageStore(ctx).current().active?.name,
+                        analysis = analysis, events = events,
                     ),
                 )
                 SettingsStore(ctx).saveTrip(
@@ -156,6 +159,7 @@ object TripTracker {
         }
         val speed = if (loc.hasSpeed()) loc.speed else 0f
         _fixes.tryEmit(loc)
+        DriveAnalyzer.onFix(loc)
 
         // Rota: 25 m'de ya da 15 sn'de bir nokta
         if (loc.accuracy <= 35f) {

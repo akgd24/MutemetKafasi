@@ -38,6 +38,27 @@ sabit ivmeli 0–100'de ±0,02 sn). İlk kullanımda güvenlik uyarısı: yalnı
 hız grafiği ve 0–100 **sürüş skoru** (ani hızlanma/fren 10 km'ye göre, hız uyarısı üstünde geçen süre).
 Son 100 yolculuk cihazda saklanır.
 
+## Sürüş analizi: fren, manevra ve sinyal (2.1)
+
+Fren pedalı ve sinyal kolu Android Auto'ya da standart OBD-II'ye de açık değildir; Kokpit bunları **tahmin eder**:
+
+| Ölçüm | Kaynak | Kural |
+|---|---|---|
+| Fren | GPS hızı | ≥ 1,5 m/s² yavaşlama en az 1 sn sürerse bir fren |
+| Ani fren | GPS hızı | tepe yavaşlama ≥ 3,5 m/s² (≈ 0,36 g) |
+| Dönüş | Jiroskop (yerçekimine izdüşürülmüş sapma hızı) | tek yönde ≥ 50° |
+| Şerit değiştirme | Jiroskop | ≥ 35 km/sa'te 4 sn içinde zıt yönlü iki küçük sapma (1,5–15°) |
+| Sinyal (deneysel) | Mikrofon | 250–1100 ms aralıkla düzenli tıklar (≥ 5 tık, değişkenlik < %15) |
+
+Manevra başlamadan önceki 4 sn içinde sinyal duyulduysa "sinyalli" sayılır. Sinyal algılama **varsayılan kapalıdır**,
+mikrofon izni ister, ses kaydetmez; yalnızca uygulama ya da Sürüş Modu açıkken çalışır. Yüksek müzikte ya da
+sessiz sinyal sesi olan araçlarda tıkları kaçırabilir.
+
+Yolculuk detayında: fren sayısı/süresi/en sert fren, sol-sağ dönüş ve şerit değiştirme, sinyal kullanım oranı,
+rota üzerinde olay işaretleri (kırmızı ani fren, sarı sinyalsiz, yeşil sinyalli) ve olay zaman çizelgesi.
+Sürüş sekmesinde **Alışkanlıkların**: 100 km başına fren, ani fren, şerit değiştirme ve sinyal kullanımı.
+Sinyalsiz manevralar sürüş skorundan düşer.
+
 ## Hız ve devir
 
 | Veri | Kaynak | Gerekli |

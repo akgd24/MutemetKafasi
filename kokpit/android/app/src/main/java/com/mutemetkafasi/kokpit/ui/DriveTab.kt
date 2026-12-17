@@ -49,11 +49,15 @@ fun LazyListScope.driveTab(
     onPerformance: () -> Unit,
     onSpeedAlert: (Int) -> Unit,
     onTrip: (TripRecord) -> Unit,
+    signalDetection: Boolean = false,
+    onSignalDetection: (Boolean) -> Unit = {},
 ) {
     item { TabTitle(R.string.tab_drive, R.string.drive_tab_subtitle) }
     item { DriveHero(speedKmh, imperial, speedAlert, onDriveMode) }
     item { PerformanceCard(perf, onPerformance) }
     item { SpeedAlertCard(speedAlert, onSpeedAlert) }
+    item { SignalCard(signalDetection, onSignalDetection) }
+    if (trips.any { it.analysis.brakeCount + it.analysis.maneuvers > 0 }) item { HabitsCard(trips, imperial) }
     item { Spacer(Modifier.height(4.dp)); SectionLabel(stringResource(R.string.trips_title)) }
     if (trips.isEmpty()) {
         item { Text(stringResource(R.string.trips_empty), color = K.muted, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(horizontal = 4.dp)) }
@@ -155,3 +159,58 @@ private fun SpeedAlertCard(value: Int, onChange: (Int) -> Unit) {
     }
 }
 
+
+@Composable
+private fun SignalCard(on: Boolean, onChange: (Boolean) -> Unit) {
+    KCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                SectionLabel(stringResource(R.string.signal_title))
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.signal_desc), color = K.muted, fontSize = 13.sp, lineHeight = 18.sp)
+            }
+            Spacer(Modifier.width(12.dp))
+            androidx.compose.material3.Switch(
+                checked = on, onCheckedChange = onChange,
+                colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = LocalAccent.current, checkedThumbColor = K.onAccent),
+            )
+        }
+    }
+}
+
+/** Tüm yolculuklardan çıkan alışkanlıklar: 100 km'de fren, ani fren, şerit değiştirme ve sinyal kullanımı. */
+@Composable
+private fun HabitsCard(trips: List<TripRecord>, imperial: Boolean) {
+    val km = trips.sumOf { it.distanceMeters } / 1000.0
+    val per100 = if (km > 0) 100.0 / km else 0.0
+    val brakes = trips.sumOf { it.analysis.brakeCount }
+    val hard = trips.sumOf { it.analysis.hardBrakes }
+    val lanes = trips.sumOf { it.analysis.laneChanges }
+    val sig = trips.filter { it.analysis.signalDetection }
+    val signaled = sig.sumOf { it.analysis.signaledManeuvers }
+    val unsignaled = sig.sumOf { it.analysis.unsignaledManeuvers }
+    val loc = currentLocale()
+    KCard {
+        SectionLabel(stringResource(R.string.habits_title))
+        Spacer(Modifier.height(12.dp))
+        Row {
+            Habit(stringResource(R.string.habits_brakes_100), String.format(loc, "%.0f", brakes * per100), Modifier.weight(1f))
+            Habit(stringResource(R.string.habits_hard_100), String.format(loc, "%.1f", hard * per100), Modifier.weight(1f))
+            Habit(stringResource(R.string.habits_lanes_100), String.format(loc, "%.0f", lanes * per100), Modifier.weight(1f))
+            Habit(
+                stringResource(R.string.habits_signal), if (signaled + unsignaled > 0) "%${signaled * 100 / (signaled + unsignaled)}" else "—",
+                Modifier.weight(1f),
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.habits_based_on, trips.size, Fmt.distance(km * 1000, imperial) + " " + Fmt.distanceUnit(imperial)), color = K.faint, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun Habit(label: String, value: String, modifier: Modifier) {
+    Column(modifier) {
+        Text(value, style = K.numeral, fontSize = 22.sp, letterSpacing = 0.sp, color = K.text)
+        Text(label, color = K.muted, fontSize = 11.sp, lineHeight = 14.sp)
+    }
+}

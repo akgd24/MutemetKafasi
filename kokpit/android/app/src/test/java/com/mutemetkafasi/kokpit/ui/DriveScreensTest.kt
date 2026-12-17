@@ -1,5 +1,6 @@
 package com.mutemetkafasi.kokpit.ui
 
+import com.mutemetkafasi.kokpit.data.DriveEvent.Type as ET
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.foundation.background
@@ -82,7 +83,9 @@ class DriveScreensTest {
         RuntimeEnvironment.setQualifiers("tr-rTR-w891dp-h411dp-land-xhdpi")
         theme {
             DriveModeScreen(
-                DriveData(trip, VehicleState(rpm = 5650, obd = ObdStatus.CONNECTED, obdSpeedMs = 112 / 3.6f), g, weather, false, 120, LocalTime.of(18, 42)),
+                DriveData(trip, VehicleState(rpm = 5650, obd = ObdStatus.CONNECTED, obdSpeedMs = 112 / 3.6f), g, weather, false, 120, LocalTime.of(18, 42),
+                    live = com.mutemetkafasi.kokpit.data.AnalyzerLive(running = true, signalDetection = true, signalActive = true,
+                        lastEvent = com.mutemetkafasi.kokpit.data.DriveEvent(com.mutemetkafasi.kokpit.data.DriveEvent.Type.LANE_LEFT, 0, 0.0, 0.0, true))),
                 hud = false, onHud = {}, onClose = {}, onCalibrate = {}, immersive = false,
             )
         }
@@ -128,24 +131,40 @@ class DriveScreensTest {
 
     @Test
     fun driveTabAndTrip() {
+        RuntimeEnvironment.setQualifiers("tr-rTR-w411dp-h1900dp-xhdpi")
         val trips = listOf(
             TripRecord(startedAt = 1_765_900_000_000, endedAt = 1_765_903_000_000, distanceMeters = 48_300.0, durationMs = 41 * 60_000L,
-                maxSpeedMs = 131 / 3.6f, points = route(), harshAccel = 2, harshBrake = 1, overSpeedSec = 40, carName = "Clio"),
+                maxSpeedMs = 131 / 3.6f, points = route(), harshAccel = 2, harshBrake = 1, overSpeedSec = 40, carName = "Clio", analysis = analysis),
             TripRecord(startedAt = 1_765_800_000_000, endedAt = 1_765_801_000_000, distanceMeters = 12_100.0, durationMs = 22 * 60_000L,
                 maxSpeedMs = 82 / 3.6f, points = route().take(120), harshAccel = 0, harshBrake = 0, carName = "Clio"),
         )
         theme(night = true) {
             LazyColumn(Modifier.fillMaxSize().background(K.bg).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                driveTab(64f, false, trips, listOf(PerfResult(test = PerfTest.ZERO_100, seconds = 7.84)), 120, {}, {}, {}, {})
+                driveTab(64f, false, trips, listOf(PerfResult(test = PerfTest.ZERO_100, seconds = 7.84)), 120, {}, {}, {}, {}, signalDetection = true)
             }
         }
         settle(); save("tab_drive")
     }
 
+    private val analysis = com.mutemetkafasi.kokpit.data.DriveStats(
+        brakeCount = 34, hardBrakes = 2, brakeTimeMs = 151_000, maxDecel = 4.6f, turnsLeft = 7, turnsRight = 9, laneChanges = 11,
+        signalDetection = true, signaledManeuvers = 22, unsignaledManeuvers = 5,
+    )
+
+    private fun events(r: List<RoutePoint>): List<com.mutemetkafasi.kokpit.data.DriveEvent> {
+        fun at(i: Int, type: com.mutemetkafasi.kokpit.data.DriveEvent.Type, sig: Boolean? = null, v: Float = 0f) =
+            com.mutemetkafasi.kokpit.data.DriveEvent(type, r[i].tMs, r[i].lat, r[i].lon, sig, v)
+        return listOf(at(20, ET.TURN_RIGHT, true), at(48, ET.HARD_BRAKE, v = 4.6f), at(80, ET.LANE_LEFT, true), at(105, ET.LANE_RIGHT, false),
+            at(140, ET.LANE_LEFT, true), at(176, ET.HARD_BRAKE, v = 3.8f), at(205, ET.LANE_RIGHT, false), at(230, ET.TURN_LEFT, true))
+    }
+
     @Test
     fun tripDetail() {
+        RuntimeEnvironment.setQualifiers("tr-rTR-w411dp-h1900dp-xhdpi")
+        val r = route()
         val t = TripRecord(startedAt = 1_765_900_000_000, endedAt = 1_765_903_000_000, distanceMeters = 48_300.0, durationMs = 41 * 60_000L,
-            maxSpeedMs = 131 / 3.6f, points = route(), harshAccel = 2, harshBrake = 1, overSpeedSec = 40, carName = "Clio")
+            maxSpeedMs = 131 / 3.6f, points = r, harshAccel = 2, harshBrake = 2, overSpeedSec = 40, carName = "Clio",
+            analysis = analysis, events = events(r))
         theme { Box(Modifier.fillMaxSize()) { TripDetailScreen(t, false, {}, {}) } }
         settle(); save("trip_detail")
     }

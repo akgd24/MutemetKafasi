@@ -12,6 +12,7 @@ class KokpitApp : Application() {
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default).launch {
             com.mutemetkafasi.kokpit.data.SettingsStore(this@KokpitApp).settings.collect {
                 com.mutemetkafasi.kokpit.data.TripTracker.speedAlertKmh = it.speedAlert
+                com.mutemetkafasi.kokpit.data.DriveAnalyzer.signalDetectionEnabled = it.signalDetection
             }
         }
     }

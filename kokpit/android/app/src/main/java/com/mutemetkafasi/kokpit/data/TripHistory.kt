@@ -32,6 +32,10 @@ data class TripRecord(
     /** Hız uyarısı eşiğinin üstünde geçen süre (sn). */
     val overSpeedSec: Int = 0,
     val carName: String? = null,
+    /** Fren, manevra ve sinyal analizi. */
+    val analysis: DriveStats = DriveStats(),
+    /** Rotada işaretlenen olaylar (frenler, dönüşler, şerit değiştirmeler). */
+    val events: List<DriveEvent> = emptyList(),
 ) {
     val avgSpeedMs: Double get() = if (durationMs > 0) distanceMeters / (durationMs / 1000.0) else 0.0
 
@@ -43,13 +47,27 @@ data class TripRecord(
         val per10km = 10.0 / max(distanceMeters / 1000.0, 2.0)
         val events = (harshAccel * 4 + harshBrake * 6) * per10km
         val speeding = if (durationMs > 0) overSpeedSec * 1000.0 / durationMs * 60 else 0.0
-        return (100 - events - speeding).coerceIn(0.0, 100.0).roundToInt()
+        // Sinyal algılama açıksa sinyalsiz her manevra 3 puan (10 km'ye göre)
+        val unsignaled = if (analysis.signalDetection) analysis.unsignaledManeuvers * 3 * per10km else 0.0
+        return (100 - events - speeding - unsignaled).coerceIn(0.0, 100.0).roundToInt()
     }
 
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id); put("s", startedAt); put("e", endedAt); put("d", distanceMeters); put("dur", durationMs)
         put("max", maxSpeedMs.toDouble()); put("ha", harshAccel); put("hb", harshBrake); put("os", overSpeedSec)
         putOpt("car", carName)
+        put("an", JSONObject().apply {
+            val a = analysis
+            put("bc", a.brakeCount); put("hb", a.hardBrakes); put("bt", a.brakeTimeMs); put("md", a.maxDecel.toDouble())
+            put("tl", a.turnsLeft); put("tr", a.turnsRight); put("lc", a.laneChanges)
+            put("sd", a.signalDetection); put("sm", a.signaledManeuvers); put("um", a.unsignaledManeuvers)
+        })
+        put("ev", JSONArray().apply {
+            events.forEach { e ->
+                put(JSONObject().put("y", e.type.ordinal).put("t", e.tMs).put("a", e.lat).put("o", e.lon).put("v", e.value.toDouble())
+                    .apply { e.signaled?.let { put("s", it) } })
+            }
+        })
         // Yer kazanmak için noktalar düz dizi: lat, lon, hız, zaman, lat, …
         put("p", JSONArray().apply {
             points.forEach { put(it.lat); put(it.lon); put(it.speedMs.toDouble()); put(it.tMs) }
@@ -66,6 +84,21 @@ data class TripRecord(
                 o.getString("id"), o.getLong("s"), o.getLong("e"), o.getDouble("d"), o.getLong("dur"),
                 o.getDouble("max").toFloat(), pts, o.optInt("ha"), o.optInt("hb"), o.optInt("os"),
                 o.optString("car").ifBlank { null },
+                o.optJSONObject("an")?.let { a ->
+                    DriveStats(
+                        a.optInt("bc"), a.optInt("hb"), a.optLong("bt"), a.optDouble("md", 0.0).toFloat(),
+                        a.optInt("tl"), a.optInt("tr"), a.optInt("lc"), a.optBoolean("sd"), a.optInt("sm"), a.optInt("um"),
+                    )
+                } ?: DriveStats(),
+                o.optJSONArray("ev")?.let { arr ->
+                    (0 until arr.length()).mapNotNull { i ->
+                        runCatching {
+                            val e = arr.getJSONObject(i)
+                            DriveEvent(DriveEvent.Type.entries[e.getInt("y")], e.getLong("t"), e.getDouble("a"), e.getDouble("o"),
+                                if (e.has("s")) e.getBoolean("s") else null, e.optDouble("v", 0.0).toFloat())
+                        }.getOrNull()
+                    }
+                } ?: emptyList(),
             )
         }
     }

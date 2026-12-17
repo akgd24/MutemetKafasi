@@ -13,10 +13,14 @@ import Base from '../../layouts/Base.astro';
       <ul>
         <li><strong>Hava durumu:</strong> Bulunduğun yerin yaklaşık koordinatı (enlem/boylam) hava tahmini almak için <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a> servisine gönderilir. Open-Meteo bu isteği kişisel verilerle ilişkilendirmez.</li>
         <li><strong>Yer adı:</strong> Koordinatın semt/şehir adına çevrilmesi için işletim sisteminin yerleşik servisi (Android Geocoder) kullanılır.</li>
-        <li><strong>Sürüş kaydı:</strong> Hız ve mesafe, cihazın GPS'i ile yalnızca cihazında hesaplanır. Rota kaydedilmez; yalnızca son yolculuğun toplam mesafesi, süresi ve en yüksek hızı cihazında saklanır.</li>
+        <li><strong>Sürüş kaydı:</strong> Hız, mesafe ve rota cihazın GPS'i ile yalnızca cihazında hesaplanır. Son 100 yolculuğun rotası, özeti ve sürüş analizi yalnızca cihazında saklanır; hiçbir yere gönderilmez.</li>
       </ul>
+      <h2>Hareket sensörleri</h2>
+      <p>Dönüş ve şerit değiştirmeleri tahmin etmek için jiroskop, G-kuvvet ölçer için ivmeölçer kullanılır. Bu ölçümler yalnızca cihazında işlenir.</p>
+      <h2>Mikrofon (isteğe bağlı)</h2>
+      <p>"Sinyal algılama" ayarını açarsan, sinyal kolunun tık sesini fark etmek için mikrofonun anlık ses seviyesi cihazında işlenir. Ses <strong>kaydedilmez, saklanmaz ve hiçbir yere gönderilmez</strong>; yalnızca "sinyal açık/kapalı" sonucu tutulur. Bu ayar varsayılan olarak kapalıdır ve yalnızca uygulama ya da Sürüş Modu açıkken çalışır.</p>
       <h2>Saklama ve silme</h2>
-      <p>Tüm ayarlar ve son yolculuk özeti yalnızca cihazında tutulur. Uygulamayı kaldırdığında bu veriler de silinir.</p>
+      <p>Tüm ayarlar ve yolculuk geçmişi yalnızca cihazında tutulur. Uygulamayı kaldırdığında bu veriler de silinir.</p>
       <h2>Çocuklar</h2>
       <p>Kokpit 13 yaşın altındaki çocuklara yönelik değildir ve bilerek onlardan veri toplamaz.</p>
       <h2>İletişim</h2>
