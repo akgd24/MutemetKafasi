@@ -23,6 +23,11 @@ data class TripState(
     val startedAtElapsed: Long = 0L,
     val maxSpeedMs: Float = 0f,
     val bearing: Float? = null,
+    val harshAccel: Int = 0,
+    val harshBrake: Int = 0,
+    val overSpeedSec: Int = 0,
+    /** Hız uyarısı eşiğinin üstünde mi (km/sa). */
+    val overSpeed: Boolean = false,
 ) {
     fun elapsedMillis(now: Long = SystemClock.elapsedRealtime()): Long =
         if (active) now - startedAtElapsed else 0L
@@ -34,6 +39,10 @@ data class TripState(
  * kaç ekran bağlıysa sayılır, sonuncusu ayrılınca yolculuk kaydedilir.
  */
 object TripTracker {
+    /** Ani hızlanma eşiği ≈ 0,3 g; ani fren ≈ 0,36 g. */
+    private const val HARSH_ACCEL = 3.0
+    private const val HARSH_BRAKE = 3.5
+
     private val _state = MutableStateFlow(TripState())
     val state: StateFlow<TripState> = _state.asStateFlow()
 
@@ -45,6 +54,18 @@ object TripTracker {
     private var appContext: Context? = null
 
     private val listener = LocationListener { onFix(it) }
+
+    /** Ham GPS okumaları (performans testleri bunları dinler). */
+    private val _fixes = kotlinx.coroutines.flow.MutableSharedFlow<Location>(extraBufferCapacity = 16)
+    val fixes: kotlinx.coroutines.flow.SharedFlow<Location> = _fixes
+
+    /** Hız uyarısı eşiği (km/sa, 0 = kapalı). Ayarlardan güncellenir. */
+    @Volatile var speedAlertKmh: Int = 0
+
+    private val route = mutableListOf<RoutePoint>()
+    private var lastRoutePoint: Location? = null
+    private var startedWall = 0L
+    private var prevSpeed: Pair<Float, Long>? = null
 
     /** Telefondaki "Sürüşü başlat" düğmesinin tuttuğu kayıt; araç ekranından bağımsızdır. */
     var phoneHold: Boolean = false
@@ -65,6 +86,10 @@ object TripTracker {
         val lm = context.getSystemService(LocationManager::class.java) ?: return
         manager = lm
         lastFix = null
+        synchronized(route) { route.clear() }
+        lastRoutePoint = null
+        prevSpeed = null
+        startedWall = System.currentTimeMillis()
         _state.value = TripState(active = true, startedAtElapsed = SystemClock.elapsedRealtime())
         val provider = if (LocationManager.GPS_PROVIDER in lm.getProviders(true))
             LocationManager.GPS_PROVIDER else LocationManager.NETWORK_PROVIDER
@@ -89,7 +114,17 @@ object TripTracker {
         }
         // 200 m altındaki "yolculuklar" (ör. uygulamayı açıp kapatmak) kaydedilmez.
         if (ctx != null && s.distanceMeters >= 200) {
+            val pts = synchronized(route) { route.toList() }
             scope.launch {
+                TripHistory.add(
+                    ctx,
+                    TripRecord(
+                        startedAt = startedWall, endedAt = System.currentTimeMillis(), distanceMeters = s.distanceMeters,
+                        durationMs = s.elapsedMillis(), maxSpeedMs = s.maxSpeedMs, points = pts,
+                        harshAccel = s.harshAccel, harshBrake = s.harshBrake, overSpeedSec = s.overSpeedSec,
+                        carName = GarageStore(ctx).current().active?.name,
+                    ),
+                )
                 SettingsStore(ctx).saveTrip(
                     TripSummary(s.distanceMeters, s.elapsedMillis(), s.maxSpeedMs, System.currentTimeMillis())
                 )
@@ -120,11 +155,41 @@ object TripTracker {
             }
         }
         val speed = if (loc.hasSpeed()) loc.speed else 0f
+        _fixes.tryEmit(loc)
+
+        // Rota: 25 m'de ya da 15 sn'de bir nokta
+        if (loc.accuracy <= 35f) {
+            val lr = lastRoutePoint
+            val t = SystemClock.elapsedRealtime() - s.startedAtElapsed
+            if (lr == null || lr.distanceTo(loc) > 25 || (loc.time - lr.time) > 15_000) {
+                synchronized(route) { route += RoutePoint(loc.latitude, loc.longitude, speed, t) }
+                lastRoutePoint = loc
+            }
+        }
+
+        // Ani hızlanma / fren: ardışık okumalar arasındaki hız değişimi (m/s²)
+        var ha = s.harshAccel; var hb = s.harshBrake
+        val nowNs = loc.elapsedRealtimeNanos
+        prevSpeed?.let { (v0, t0) ->
+            val dt = (nowNs - t0) / 1e9
+            if (dt in 0.8..3.0) {
+                val a = (speed - v0) / dt
+                if (a > HARSH_ACCEL) ha++
+                if (a < -HARSH_BRAKE) hb++
+            }
+        }
+        prevSpeed = speed to nowNs
+
+        val limit = speedAlertKmh
+        val over = limit > 0 && speed * 3.6f > limit
         _state.value = s.copy(
             speedMs = speed,
             distanceMeters = s.distanceMeters + added,
             maxSpeedMs = maxOf(s.maxSpeedMs, speed),
             bearing = if (loc.hasBearing() && speed > 1.5f) loc.bearing else s.bearing,
+            harshAccel = ha, harshBrake = hb,
+            overSpeed = over,
+            overSpeedSec = s.overSpeedSec + if (over) 1 else 0,
         )
     }
 }

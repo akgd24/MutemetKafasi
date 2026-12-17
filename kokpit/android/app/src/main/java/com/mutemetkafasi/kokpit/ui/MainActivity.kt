@@ -102,6 +102,9 @@ private sealed interface Overlay {
     data object Customize : Overlay
     data class Design(val design: WidgetDesign, val isNew: Boolean) : Overlay
     data class Car(val car: CarProfile, val isNew: Boolean) : Overlay
+    data class Drive(val hud: Boolean) : Overlay
+    data object Performance : Overlay
+    data class Trip(val trip: com.mutemetkafasi.kokpit.data.TripRecord) : Overlay
 }
 
 @Composable
@@ -119,6 +122,12 @@ fun KokpitRoot() {
     val designs by designStore.state.collectAsStateWithLifecycle(DesignStore.State(emptyList(), null))
     val parkSpot by parkStore.spot.collectAsStateWithLifecycle(null)
     val trip by TripTracker.state.collectAsStateWithLifecycle()
+    val trips by com.mutemetkafasi.kokpit.data.TripHistory.trips.collectAsStateWithLifecycle()
+    val perfResults by com.mutemetkafasi.kokpit.data.PerfHistory.results.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        com.mutemetkafasi.kokpit.data.TripHistory.load(app)
+        com.mutemetkafasi.kokpit.data.PerfHistory.load(app)
+    }
     val vehicle by Vehicle.state.collectAsStateWithLifecycle()
     val car = garage.active
     var showObd by remember { mutableStateOf(false) }
@@ -195,6 +204,22 @@ fun KokpitRoot() {
       val background = scene != null && settings.sceneBackground
       K.translucent = background && tab == Tab.HOME
       when (val o = overlay) {
+        is Overlay.Drive -> DriveModeHost(
+            hud = o.hud,
+            weather = weather, imperial = settings.imperial, speedAlert = settings.speedAlert, car = car,
+            onHud = { on -> scope.launch { store.setHud(on) }; overlay = Overlay.Drive(on) },
+            onClose = { overlay = null },
+        )
+        Overlay.Performance -> PerformanceHost(
+            results = perfResults, carName = car?.name, hasLocation = hasLocation,
+            acknowledged = settings.perfAck, onAcknowledge = { scope.launch { store.setPerfAck() } },
+            onBack = { overlay = null },
+        )
+        is Overlay.Trip -> TripDetailScreen(
+            o.trip, settings.imperial,
+            onDelete = { scope.launch { com.mutemetkafasi.kokpit.data.TripHistory.delete(app, o.trip.id) }; overlay = null },
+            onBack = { overlay = null },
+        )
         Overlay.Customize -> CustomizeScreen(settings, actions, onBack = { overlay = null })
         is Overlay.Design -> DesignEditor(
             initial = o.design,
@@ -269,12 +294,21 @@ fun KokpitRoot() {
                             vehicle = vehicle,
                             obdName = car?.obdName,
                             onObd = openObd,
+                            onFullscreen = { if (hasLocation) overlay = Overlay.Drive(settings.hud) else askLocation() },
                         )
                     }
                     item { CarCard() }
                     item { CustomizeEntryCard(settings, night, onOpen = { overlay = Overlay.Customize }) }
                     item { Footer() }
                 }
+                Tab.DRIVE -> driveTab(
+                    speedKmh = trip.speedMs * 3.6f, imperial = settings.imperial, trips = trips, perf = perfResults,
+                    speedAlert = settings.speedAlert,
+                    onDriveMode = { hud -> if (hasLocation) overlay = Overlay.Drive(hud || settings.hud) else askLocation() },
+                    onPerformance = { overlay = Overlay.Performance },
+                    onSpeedAlert = { v -> scope.launch { store.setSpeedAlert(v) } },
+                    onTrip = { overlay = Overlay.Trip(it) },
+                )
                 Tab.WIDGETS -> designsTab(
                     designs, weather, car,
                     onOpen = { overlay = Overlay.Design(it, isNew = false) },
@@ -313,4 +347,73 @@ fun KokpitRoot() {
             )
         }
     }
+}
+
+/** Sürüş Modu açıkken yolculuk takibi, G-kuvvet ölçer ve (varsa) OBD adaptörü çalışır. */
+@Composable
+private fun DriveModeHost(
+    hud: Boolean,
+    weather: WeatherSnapshot?,
+    imperial: Boolean,
+    speedAlert: Int,
+    car: CarProfile?,
+    onHud: (Boolean) -> Unit,
+    onClose: () -> Unit,
+) {
+    val app = LocalContext.current.applicationContext
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        TripTracker.acquire(app)
+        com.mutemetkafasi.kokpit.data.GForce.acquire(app)
+        val obd = car?.obdAddress
+        val startedObd = obd != null && !ObdClient.isRunning
+        if (startedObd) ObdClient.start(app, obd!!, car.obdName)
+        onDispose {
+            com.mutemetkafasi.kokpit.data.GForce.release()
+            TripTracker.release()
+            if (startedObd) ObdClient.stop()
+        }
+    }
+    BackHandler(onBack = onClose)
+    val trip by TripTracker.state.collectAsStateWithLifecycle()
+    val vehicle by Vehicle.state.collectAsStateWithLifecycle()
+    val g by com.mutemetkafasi.kokpit.data.GForce.state.collectAsStateWithLifecycle()
+    val minute = rememberMinute()
+    DriveModeScreen(
+        DriveData(trip, vehicle, g, weather, imperial, speedAlert, now = remember(minute) { LocalTime.now() }),
+        hud = hud, onHud = onHud, onClose = onClose,
+        onCalibrate = { com.mutemetkafasi.kokpit.data.GForce.calibrate() },
+    )
+}
+
+/** Performans ekranı açıkken GPS okumaları ölçüm motoruna akar; sonuçlar kaydedilir. */
+@Composable
+private fun PerformanceHost(
+    results: List<com.mutemetkafasi.kokpit.data.PerfResult>,
+    carName: String?,
+    hasLocation: Boolean,
+    acknowledged: Boolean,
+    onAcknowledge: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val app = LocalContext.current.applicationContext
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        TripTracker.acquire(app)
+        onDispose { com.mutemetkafasi.kokpit.data.PerfEngine.cancel(); TripTracker.release() }
+    }
+    LaunchedEffect(Unit) {
+        TripTracker.fixes.collect { loc ->
+            com.mutemetkafasi.kokpit.data.PerfEngine.onFix(loc, carName)?.let {
+                com.mutemetkafasi.kokpit.data.PerfHistory.add(app, it)
+            }
+        }
+    }
+    BackHandler(onBack = onBack)
+    val state by com.mutemetkafasi.kokpit.data.PerfEngine.state.collectAsStateWithLifecycle()
+    PerformanceScreen(
+        state, results, gpsReady = hasLocation,
+        onSelect = { com.mutemetkafasi.kokpit.data.PerfEngine.select(it) },
+        onArm = { com.mutemetkafasi.kokpit.data.PerfEngine.arm() },
+        onCancel = { com.mutemetkafasi.kokpit.data.PerfEngine.cancel() },
+        onBack = onBack, acknowledged = acknowledged, onAcknowledge = onAcknowledge,
+    )
 }

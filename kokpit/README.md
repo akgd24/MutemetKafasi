@@ -18,6 +18,26 @@ Saat, hava durumu, anlık hız ve yolculuk özeti gösteren; Android telefonda, 
   için kartlar bitmap olarak çizilip şablonlara verilir.
 - Örnek görüntüler: [`store/`](store/) klasöründe.
 
+## Sürüş Modu, performans ve yolculuklar (2.0)
+
+**Sürüş Modu** (Sürüş sekmesi ya da Pano'daki sürüş kartı): tam ekran dijital gösterge paneli.
+- Hız göstergesi ve devir göstergesi (OBD-II varsa) ya da **G-kuvvet ölçer**; yaylanan ibreler, parıltılı yaylar
+- Vites ışıkları (yeşil → sarı → kırmızı; yanıp sönmez), kayan pusula şeridi, saat, mesafe, süre, en yüksek hız
+- Yatay ve dikey düzen; ekran açık kalır, sistem çubukları gizlenir
+- **HUD**: görüntü aynalanır; telefon gece torpidoya konunca dev rakamlar ön cama düz okunur
+- **Hız uyarısı**: seçilen hız aşılınca gösterge kırmızıya döner, bir kez ikaz çanı çalar
+
+**G-kuvvet ölçer:** İvmeölçerden boyuna (gaz/fren) ve yanal (viraj) ivme; son 2 sn'lik iz ve dört yönde tepe
+değerler. Telefon tutucudayken bir kez "Kalibre et".
+
+**Performans:** 0–100 km/sa, 80–120 km/sa, 402 m (çıkış hızıyla) ve 100–0 fren mesafesi. Sayaç hareketle
+kendiliğinden başlar ve durur; geçiş anları iki GPS okuması arasında aradeğerlemeyle bulunur (testlerde
+sabit ivmeli 0–100'de ±0,02 sn). İlk kullanımda güvenlik uyarısı: yalnızca kapalı pist / güvenli alan.
+
+**Yolculuklarım:** Her sürüşün rotası (25 m'de bir nokta), hıza göre renkli rota çizimi (harita gerektirmez),
+hız grafiği ve 0–100 **sürüş skoru** (ani hızlanma/fren 10 km'ye göre, hız uyarısı üstünde geçen süre).
+Son 100 yolculuk cihazda saklanır.
+
 ## Hız ve devir
 
 | Veri | Kaynak | Gerekli |

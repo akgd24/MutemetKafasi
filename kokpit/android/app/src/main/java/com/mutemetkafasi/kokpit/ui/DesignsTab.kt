@@ -155,6 +155,7 @@ fun TabTitle(title: Int, subtitle: Int) {
 /** Alt gezinme çubuğu. */
 enum class Tab(val labelRes: Int, val iconRes: Int) {
     HOME(R.string.tab_home, R.drawable.ic_home),
+    DRIVE(R.string.tab_drive, R.drawable.ic_gauge),
     WIDGETS(R.string.tab_widgets, R.drawable.ic_widgets),
     PARK(R.string.tab_park, R.drawable.ic_pin),
     GARAGE(R.string.tab_garage, R.drawable.ic_garage),
@@ -175,7 +176,7 @@ fun BottomBar(tab: Tab, bottomInset: androidx.compose.ui.unit.Dp, onTab: (Tab) -
                 Box(
                     Modifier.clip(RoundedCornerShape(14.dp))
                         .background(if (on) LocalAccent.current.copy(alpha = 0.16f) else Color.Transparent)
-                        .padding(horizontal = 18.dp, vertical = 5.dp),
+                        .padding(horizontal = 14.dp, vertical = 5.dp),
                 ) {
                     Icon(painterResource(t.iconRes), null, tint = if (on) LocalAccent.current else K.muted, modifier = Modifier.size(22.dp))
                 }

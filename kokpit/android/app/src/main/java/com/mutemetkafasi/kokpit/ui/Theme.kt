@@ -92,3 +92,7 @@ fun KokpitTheme(accent: Color, night: Boolean = true, content: @Composable () ->
 /** Dile uygun büyük harf: Türkçede "i" → "İ" (Kotlin'in uppercase() varsayılanı dil bağımsızdır). */
 @Composable
 fun String.upper(): String = uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
+
+/** Ekrandaki dil; dil değişince Compose yeniden çizer. */
+@Composable
+fun currentLocale(): java.util.Locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]

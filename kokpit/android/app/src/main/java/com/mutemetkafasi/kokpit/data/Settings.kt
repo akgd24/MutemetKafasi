@@ -39,6 +39,12 @@ data class UserSettings(
     val sceneBackground: Boolean = false,
     /** Arka plan sahnesinin karartma oranı (0 = hiç, 1 = tamamen). */
     val sceneDim: Float = 0.55f,
+    /** Hız uyarısı (km/sa); 0 = kapalı. */
+    val speedAlert: Int = 0,
+    /** Sürüş Modu'nda HUD (ön cama yansıtma) görünümü. */
+    val hud: Boolean = false,
+    /** Performans testlerinin güvenlik uyarısı okundu mu. */
+    val perfAck: Boolean = false,
     val accent: Accent = Accent.AMBER,
     val imperial: Boolean = false,
     /** Eşleştirilmiş OBD-II adaptörünün Bluetooth adresi ve adı. */
@@ -72,6 +78,9 @@ class SettingsStore(private val context: Context) {
         val scene = stringPreferencesKey("scene")
         val sceneBg = booleanPreferencesKey("scene_bg")
         val sceneDim = androidx.datastore.preferences.core.floatPreferencesKey("scene_dim")
+        val speedAlert = intPreferencesKey("speed_alert")
+        val hud = booleanPreferencesKey("hud")
+        val perfAck = booleanPreferencesKey("perf_ack")
     }
 
     val settings: Flow<UserSettings> = context.dataStore.data.map { p ->
@@ -84,6 +93,9 @@ class SettingsStore(private val context: Context) {
             scene = p[Keys.scene],
             sceneBackground = p[Keys.sceneBg] ?: false,
             sceneDim = p[Keys.sceneDim] ?: 0.55f,
+            speedAlert = p[Keys.speedAlert] ?: 0,
+            hud = p[Keys.hud] ?: false,
+            perfAck = p[Keys.perfAck] ?: false,
         )
     }
 
@@ -112,6 +124,9 @@ class SettingsStore(private val context: Context) {
     }
     suspend fun setSceneBackground(on: Boolean) = context.dataStore.edit { it[Keys.sceneBg] = on }
     suspend fun setSceneDim(v: Float) = context.dataStore.edit { it[Keys.sceneDim] = v }
+    suspend fun setSpeedAlert(kmh: Int) = context.dataStore.edit { it[Keys.speedAlert] = kmh }
+    suspend fun setPerfAck() = context.dataStore.edit { it[Keys.perfAck] = true }
+    suspend fun setHud(on: Boolean) = context.dataStore.edit { it[Keys.hud] = on }
     suspend fun setImperial(imperial: Boolean) = context.dataStore.edit { it[Keys.imperial] = imperial }
     suspend fun setObd(address: String?, name: String?) = context.dataStore.edit {
         if (address == null) { it.remove(Keys.obdAddress); it.remove(Keys.obdName) }

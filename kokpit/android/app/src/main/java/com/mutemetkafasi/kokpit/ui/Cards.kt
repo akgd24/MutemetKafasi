@@ -308,6 +308,7 @@ fun DriveCard(
     vehicle: VehicleState = VehicleState(),
     obdName: String? = null,
     onObd: () -> Unit = {},
+    onFullscreen: (() -> Unit)? = null,
 ) {
     val accent = LocalAccent.current
     val now = rememberNow()
@@ -316,6 +317,15 @@ fun DriveCard(
     KCard {
         SectionLabel(stringResource(R.string.label_drive)) {
             if (trip.active || source != SpeedSource.GPS) SourceChip(source)
+            if (onFullscreen != null) {
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(R.string.drive_mode_title) + " ↗", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                    color = K.onAccent,
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(accent).clickable(onClick = onFullscreen)
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
         }
         Spacer(Modifier.height(8.dp))
         val maxScale = if (imperial) 120f else 200f

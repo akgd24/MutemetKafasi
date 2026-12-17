@@ -30,7 +30,12 @@ object SoundPlayer {
         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
         .build()
 
+    /** Ses çalınamazsa (bozuk/silinmiş dosya, meşgul ses kanalı) sessizce geçer; uygulama çökmez. */
     fun play(context: Context, choice: SoundChoice) {
+        runCatching { playUnsafe(context, choice) }
+    }
+
+    private fun playUnsafe(context: Context, choice: SoundChoice) {
         stop()
         val app = context.applicationContext
         when (choice) {
