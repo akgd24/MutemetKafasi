@@ -19,6 +19,11 @@ object Widgets {
         runCatching { WeatherWidget().updateAll(context) }
         runCatching { TripWidget().updateAll(context) }
         runCatching { DesignWidget.updateAll(context) }
+        refreshPlaces(context)
+    }
+
+    suspend fun refreshPlaces(context: Context) {
+        runCatching { NavWidget().updateAll(context) }
     }
 }
 

@@ -3,6 +3,7 @@ package com.mutemetkafasi.kokpit.ui
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
+import android.content.Intent
 import android.os.Bundle
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.res.stringResource
@@ -93,7 +94,27 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(NightPalette.bg.toArgb()),
         )
         super.onCreate(savedInstanceState)
+        handle(intent)
         setContent { KokpitRoot() }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    private fun handle(i: Intent?) {
+        val tab = i?.getStringExtra(EXTRA_TAB)?.let { runCatching { Tab.valueOf(it) }.getOrNull() } ?: return
+        request.value = tab to (i.getStringExtra(EXTRA_SLOT) != null || i.getBooleanExtra(EXTRA_SEARCH, false))
+        i.removeExtra(EXTRA_TAB)
+    }
+
+    companion object {
+        const val EXTRA_TAB = "kokpit.tab"
+        const val EXTRA_SLOT = "kokpit.slot"
+        const val EXTRA_SEARCH = "kokpit.search"
+        /** Widget'tan gelen istek: açılacak sekme ve arama kutusuna odaklanılsın mı. */
+        val request = kotlinx.coroutines.flow.MutableStateFlow<Pair<Tab, Boolean>?>(null)
     }
 }
 
@@ -124,7 +145,13 @@ fun KokpitRoot() {
     val trip by TripTracker.state.collectAsStateWithLifecycle()
     val trips by com.mutemetkafasi.kokpit.data.TripHistory.trips.collectAsStateWithLifecycle()
     val perfResults by com.mutemetkafasi.kokpit.data.PerfHistory.results.collectAsStateWithLifecycle()
+    val places by com.mutemetkafasi.kokpit.data.PlaceStore.places.collectAsStateWithLifecycle()
+    val navApp by remember { com.mutemetkafasi.kokpit.data.Navigator.appFlow(app) }.collectAsStateWithLifecycle(com.mutemetkafasi.kokpit.data.NavApp.AUTO)
+    val installedNavApps = remember { com.mutemetkafasi.kokpit.data.Navigator.installedApps(app) }
+    val request by MainActivity.request.collectAsStateWithLifecycle()
+    var focusSearch by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
+        com.mutemetkafasi.kokpit.data.PlaceStore.load(app)
         com.mutemetkafasi.kokpit.data.TripHistory.load(app)
         com.mutemetkafasi.kokpit.data.PerfHistory.load(app)
     }
@@ -133,6 +160,9 @@ fun KokpitRoot() {
     var showObd by remember { mutableStateOf(false) }
     var overlay by remember { mutableStateOf<Overlay?>(null) }
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    LaunchedEffect(request) {
+        request?.let { (t, focus) -> overlay = null; tab = t; focusSearch = focus; MainActivity.request.value = null }
+    }
     val systemDark = isSystemInDarkTheme()
     val now = rememberMinute()
     val night = remember(settings.theme, weather, now, systemDark) { isNight(settings.theme, weather, systemDark) }
@@ -324,7 +354,10 @@ fun KokpitRoot() {
                     onOpen = { overlay = Overlay.Design(it, isNew = false) },
                     onNewFromTemplate = { overlay = Overlay.Design(it, isNew = true) },
                 )
-                Tab.PARK -> parkTab(parkSpot, car, hasLocation, askLocation)
+                Tab.ROUTE -> routeTab(
+                    places, navApp, installedNavApps, focusSearch, parkSpot, car, hasLocation, askLocation,
+                    onNavApp = { scope.launch { com.mutemetkafasi.kokpit.data.Navigator.setApp(app, it) } },
+                )
                 Tab.GARAGE -> garageTab(
                     garage,
                     onActivate = { c -> scope.launch { garageStore.setActive(c.id); com.mutemetkafasi.kokpit.widget.Widgets.refreshAll(app) } },

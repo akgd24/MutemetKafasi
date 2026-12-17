@@ -117,7 +117,11 @@ object TripTracker {
         // 200 m altındaki "yolculuklar" (ör. uygulamayı açıp kapatmak) kaydedilmez.
         if (ctx != null && s.distanceMeters >= 200) {
             val pts = synchronized(route) { route.toList() }
+            val endFix = lastFix
             scope.launch {
+                // Navigasyon hedefine varıldı mı; yoksa durulan yer "Gittiğin yerler"e eklenir.
+                val end = endFix ?: pts.lastOrNull()?.let { rp -> Location("route").apply { latitude = rp.lat; longitude = rp.lon } }
+                val dest = end?.let { runCatching { PlaceStore.onTripEnded(ctx, it, startedWall) }.getOrNull() }
                 TripHistory.add(
                     ctx,
                     TripRecord(
@@ -125,7 +129,7 @@ object TripTracker {
                         durationMs = s.elapsedMillis(), maxSpeedMs = s.maxSpeedMs, points = pts,
                         harshAccel = s.harshAccel, harshBrake = maxOf(s.harshBrake, analysis.hardBrakes), overSpeedSec = s.overSpeedSec,
                         carName = GarageStore(ctx).current().active?.name,
-                        analysis = analysis, events = events,
+                        analysis = analysis, events = events, dest = dest,
                     ),
                 )
                 SettingsStore(ctx).saveTrip(

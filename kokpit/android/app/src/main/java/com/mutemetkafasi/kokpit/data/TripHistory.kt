@@ -36,6 +36,8 @@ data class TripRecord(
     val analysis: DriveStats = DriveStats(),
     /** Rotada işaretlenen olaylar (frenler, dönüşler, şerit değiştirmeler). */
     val events: List<DriveEvent> = emptyList(),
+    /** Varılan yer: navigasyon hedefi ya da durulan yerin adı. */
+    val dest: String? = null,
 ) {
     val avgSpeedMs: Double get() = if (durationMs > 0) distanceMeters / (durationMs / 1000.0) else 0.0
 
@@ -56,6 +58,7 @@ data class TripRecord(
         put("id", id); put("s", startedAt); put("e", endedAt); put("d", distanceMeters); put("dur", durationMs)
         put("max", maxSpeedMs.toDouble()); put("ha", harshAccel); put("hb", harshBrake); put("os", overSpeedSec)
         putOpt("car", carName)
+        putOpt("dst", dest)
         put("an", JSONObject().apply {
             val a = analysis
             put("bc", a.brakeCount); put("hb", a.hardBrakes); put("bt", a.brakeTimeMs); put("md", a.maxDecel.toDouble())
@@ -99,6 +102,7 @@ data class TripRecord(
                         }.getOrNull()
                     }
                 } ?: emptyList(),
+                o.optString("dst").ifBlank { null },
             )
         }
     }

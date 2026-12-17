@@ -67,13 +67,12 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-fun androidx.compose.foundation.lazy.LazyListScope.parkTab(
+fun androidx.compose.foundation.lazy.LazyListScope.parkItems(
     spot: ParkSpot?,
     car: CarProfile?,
     hasLocation: Boolean,
     askLocation: () -> Unit,
 ) {
-    item { TabTitle(R.string.tab_park, R.string.park_subtitle) }
     item { ParkCard(spot, car, hasLocation, askLocation) }
     item {
         Text(

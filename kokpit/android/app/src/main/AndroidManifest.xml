@@ -37,6 +37,29 @@
             </intent-filter>
         </activity>
 
+        <!-- Navigasyon kapısı: widget dokunuşları, "Paylaş → Kokpit" ve konum bağlantıları.
+             Gelen her hedef kaydedilir, sonra seçili navigasyon uygulamasına aktarılır. -->
+        <activity
+            android:name=".ui.NavActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:label="@string/nav_share_label"
+            android:theme="@style/Theme.Kokpit.Translucent">
+            <intent-filter android:label="@string/nav_share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter android:label="@string/nav_link_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="geo" />
+                <data android:scheme="google.navigation" />
+            </intent-filter>
+        </activity>
+
         <!-- ===================== Android Auto ===================== -->
         <meta-data
             android:name="com.google.android.gms.car.application"
@@ -119,5 +142,27 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_trip_info" />
         </receiver>
+        <receiver
+            android:name=".widget.NavWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_nav_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_nav_info" />
+        </receiver>
     </application>
+
+    <!-- Yüklü navigasyon uygulamalarını görebilmek için (Android 11+ paket görünürlüğü) -->
+    <queries>
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.waze" />
+        <package android:name="ru.yandex.yandexnavi" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+    </queries>
 </manifest>

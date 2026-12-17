@@ -38,6 +38,31 @@ sabit ivmeli 0–100'de ±0,02 sn). İlk kullanımda güvenlik uyarısı: yalnı
 hız grafiği ve 0–100 **sürüş skoru** (ani hızlanma/fren 10 km'ye göre, hız uyarısı üstünde geçen süre).
 Son 100 yolculuk cihazda saklanır.
 
+## Rota: navigasyon kaydı ve widget (2.2)
+
+Park sekmesinin yerini **Rota** aldı (park yeri bulucu da bu sekmede). Kokpit navigasyonu kendisi yapmaz;
+seçtiğin uygulamaya (Google Haritalar, Yandex Navigasyon, Waze ya da "her seferinde sor") devreder ve
+**her hedefi kaydeder**:
+
+| Navigasyon nereden başladı | Nasıl kaydedilir |
+|---|---|
+| Rota sekmesinde "Nereye?" araması | Arama (Android Geocoder, yakındaki sonuçlar önce) → dokun → kayıt + navigasyon |
+| Google Haritalar / Yandex / Waze'de **Paylaş → Kokpit Rota** | Ad, adres, bağlantı ve (varsa) koordinat ayrıştırılır; Başlat / Ev yap / İş yap / Kaydet |
+| Başka uygulamadaki konum bağlantısı (`geo:`, `google.navigation:`) | "Kokpit ile git (kaydet)" seçilirse kaydedilip navigasyon uygulamasına aktarılır |
+| Rota widget'ı ya da Android Auto'daki "Nereye?" | Dokunulan hedef kaydedilir, navigasyon başlar |
+| Haritalar'da doğrudan başlatılan navigasyon | Yolculuk bitince **durulan yer** "Gittiğin yerler"e eklenir (aynı yere her varış sayılır) |
+
+Yolculuk, son 30 dk içinde başlatılmış bir navigasyonun hedefine 500 m'den yakın biterse yolculuk kaydına
+hedef adı yazılır ("→ Moda Sahili"). Yerlere uzun basınca: Ev yap, İş yap, favori, sil. Ev, iş ve favoriler
+kalıcıdır; diğerlerinden en yeni 80 yer tutulur.
+
+**Rota widget'ı** (3 boy): küçükte Ev + İş, genişte yan yana, büyükte altında favoriler ve son hedefler.
+Her dokunuş doğrudan navigasyonu başlatır; "Nereye?" başlığı uygulamada aramayı açar. Rota sekmesindeki
+"Rota widget'ı +" düğmesi ana ekrana tek dokunuşla ekler.
+
+**Android Auto:** Ana ızgarada "Nereye?" kutusu → Ev, İş, favoriler ve son hedefler listesi; dokununca
+araç ekranındaki navigasyon uygulaması açılır.
+
 ## Sürüş analizi: fren, manevra ve sinyal (2.1)
 
 Fren pedalı ve sinyal kolu Android Auto'ya da standart OBD-II'ye de açık değildir; Kokpit bunları **tahmin eder**:

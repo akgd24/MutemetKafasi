@@ -157,7 +157,7 @@ enum class Tab(val labelRes: Int, val iconRes: Int) {
     HOME(R.string.tab_home, R.drawable.ic_home),
     DRIVE(R.string.tab_drive, R.drawable.ic_gauge),
     WIDGETS(R.string.tab_widgets, R.drawable.ic_widgets),
-    PARK(R.string.tab_park, R.drawable.ic_pin),
+    ROUTE(R.string.tab_route, R.drawable.ic_navigate),
     GARAGE(R.string.tab_garage, R.drawable.ic_garage),
 }
 

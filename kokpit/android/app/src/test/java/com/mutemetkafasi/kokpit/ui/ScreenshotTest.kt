@@ -1,5 +1,7 @@
 package com.mutemetkafasi.kokpit.ui
 
+import com.mutemetkafasi.kokpit.data.Place
+import com.mutemetkafasi.kokpit.data.PlaceSource
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -237,14 +239,30 @@ class ScreenshotTest {
     }
 
     @Test
-    fun parkTab() {
+    fun routeTab() {
         val spot = com.mutemetkafasi.kokpit.data.ParkSpot(41.0, 29.0, 8f, System.currentTimeMillis() - 154 * 60_000L,
             null, "Clio", "B2 kat, 14 numara", "Kadıköy", auto = true)
-        shot("tab_park") {
+        val now = System.currentTimeMillis()
+        val places = listOf(
+            Place(name = "Moda Sahili", address = "Caferağa, Kadıköy", lat = 40.98, lon = 29.02, home = true, navCount = 14, lastNavAt = now - 3 * 3600_000L),
+            Place(name = "Levent Plaza", address = "Büyükdere Cd., Beşiktaş", lat = 41.08, lon = 29.01, work = true, navCount = 31, lastNavAt = now - 26 * 3600_000L),
+            Place(name = "Sabiha Gökçen Havalimanı", address = "Pendik, İstanbul", lat = 40.9, lon = 29.3, source = PlaceSource.SHARED, favorite = true, navCount = 3, visitCount = 2, lastNavAt = now - 40 * 60_000L),
+            Place(name = "Bağdat Caddesi", address = "Suadiye, Kadıköy", lat = 40.96, lon = 29.08, navCount = 5, lastNavAt = now - 2 * 86400_000L),
+            Place(name = "Kanyon AVM", address = "Esentepe, Şişli", lat = 41.07, lon = 29.01, source = PlaceSource.LINK, navCount = 1, lastNavAt = now - 5 * 86400_000L),
+            Place(name = "Atatürk Cd. 42", address = "Ataşehir, İstanbul", lat = 40.99, lon = 29.12, source = PlaceSource.VISIT, visitCount = 6, lastVisitAt = now - 20 * 3600_000L),
+            Place(name = "Fenerbahçe Parkı", address = "Kadıköy, İstanbul", lat = 40.97, lon = 29.04, source = PlaceSource.VISIT, visitCount = 2, lastVisitAt = now - 4 * 86400_000L),
+        )
+        shot("tab_route") {
             androidx.compose.foundation.lazy.LazyColumn(
-                Modifier.fillMaxWidth().padding(16.dp).height(1400.dp),
+                Modifier.fillMaxWidth().padding(16.dp).height(2600.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) { parkTab(spot, null, hasLocation = false) {} }
+            ) {
+                routeTab(
+                    places, com.mutemetkafasi.kokpit.data.NavApp.AUTO,
+                    listOf(com.mutemetkafasi.kokpit.data.NavApp.GOOGLE, com.mutemetkafasi.kokpit.data.NavApp.YANDEX),
+                    false, spot, null, false, {}, {},
+                )
+            }
         }
     }
 

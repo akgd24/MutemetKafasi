@@ -27,6 +27,7 @@ class HomeScreen(carContext: CarContext) : CarScreenBase(carContext) {
         lifecycleScope.launch {
             if (Locator.hasPermission(carContext)) WeatherRepository.ensureFresh(carContext)
         }
+        lifecycleScope.launch { com.mutemetkafasi.kokpit.data.PlaceStore.load(carContext); invalidate() }
         // Tasarım widget'ını dakikada bir yeniden çiz (saat öğesi için).
         lifecycleScope.launch {
             repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
@@ -95,6 +96,18 @@ class HomeScreen(carContext: CarContext) : CarScreenBase(carContext) {
                     GridItem.IMAGE_TYPE_LARGE,
                 )
                 .setOnClickListener { screenManager.push(DriveScreen(c)) }
+                .build()
+        )
+
+        // Nereye: Ev, İş ve son navigasyonlar
+        val home = com.mutemetkafasi.kokpit.data.PlaceStore.places.value.firstOrNull { it.home }
+        val lastNav = com.mutemetkafasi.kokpit.data.PlaceStore.places.value.filter { it.navCount > 0 }.maxByOrNull { it.lastNavAt }
+        items.addItem(
+            GridItem.Builder()
+                .setTitle(c.getString(R.string.route_where))
+                .setText(lastNav?.name ?: home?.let { c.getString(R.string.nav_home) } ?: c.getString(R.string.car_places_short))
+                .setImage(c.tintedIcon(R.drawable.ic_navigate, accent), GridItem.IMAGE_TYPE_LARGE)
+                .setOnClickListener { screenManager.push(PlacesScreen(c)) }
                 .build()
         )
 

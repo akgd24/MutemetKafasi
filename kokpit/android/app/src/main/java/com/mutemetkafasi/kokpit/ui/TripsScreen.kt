@@ -166,7 +166,10 @@ fun TripCard(t: TripRecord, imperial: Boolean, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(fmtDate(t.startedAt).replaceFirstChar { it.titlecase() }, color = K.muted, fontSize = 12.sp, maxLines = 1)
+            Text(
+                fmtDate(t.startedAt).replaceFirstChar { it.titlecase() } + (t.dest?.let { " → $it" } ?: ""),
+                color = K.muted, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(Fmt.distance(t.distanceMeters, imperial), style = K.numeral, fontSize = 26.sp, letterSpacing = 0.sp, color = K.text)
                 Text(" " + Fmt.distanceUnit(imperial), color = K.muted, fontSize = 13.sp, modifier = Modifier.padding(bottom = 4.dp))
