@@ -124,15 +124,6 @@ const stats = [
     </div>
   </section>
 
-  <!-- Kişisel maaş kartı (yalnızca tarayıcıda) -->
-  <MaasKartim />
-
-  <!-- Güncel rakamlar -->
-  <GuncelRakamlar zamHref="/hesaplamalar" />
-
-  <!-- Kaydırdıkça oluşan örnek maaş -->
-  <MaasYolculugu />
-
   <!-- Kategoriler: numaralı dizin -->
   <section class="container section">
     <div class="head row">
@@ -178,6 +169,15 @@ const stats = [
     </div>
   </section>
 
+  <!-- Kişisel maaş kartı (yalnızca tarayıcıda) -->
+  <MaasKartim />
+
+  <!-- Güncel rakamlar -->
+  <GuncelRakamlar zamHref="/hesaplamalar" />
+
+  <!-- Kaydırdıkça oluşan örnek maaş -->
+  <MaasYolculugu />
+
   <!-- Anıt Sayaç -->
   <section class="anit-band" aria-label="Anıt Sayaç">
     <div class="container anit-inner">
@@ -192,8 +192,8 @@ const stats = [
     </div>
   </section>
 
-  <!-- Yazar -->
-  <section class="container section yazar-sec">
+  <!-- Yazar ve bülten -->
+  <section class="container section son-bolum">
     <aside class="author card">
       <span class="au-label">Yazar</span>
       <div class="au-top">
@@ -206,10 +206,6 @@ const stats = [
       <p>Yaklaşık 4,5 yıldır kamuda maaş mutemeti olarak çalışıyorum. TEBİP öğrenci ödemeleri, denetim yolluğu ve iç denetçi ödemeleri gibi nadir işlemleri de yürütüyorum. Amacım kamu zararını gözeterek, mevzuatı takip ederek doğru bilgiyi paylaşmak.</p>
       <a class="btn ghost" href="/hakkimda">Hakkımda</a>
     </aside>
-  </section>
-
-  <!-- Bülten -->
-  <section class="container">
     <div class="nl">
       <div>
         <p class="nl-k">Bülten</p>
@@ -399,8 +395,10 @@ const stats = [
   .arac-liste em { font-style: normal; font-family: var(--mono); font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--stamp); border: 1.5px solid var(--stamp); padding: 1px 5px; border-radius: 3px; transform: rotate(-4deg); }
   .arac-liste .btn { align-self: flex-start; }
   .haber-arac { padding-top: 40px; }
-  .yazar-sec { max-width: 760px; }
-  .yazar-sec .author { position: relative; top: 0; }
+  .son-bolum { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: stretch; }
+  .son-bolum .author { position: relative; top: 0; }
+  .son-bolum .nl { grid-template-columns: 1fr; gap: 18px; padding: 32px; }
+  @media (max-width: 900px) { .son-bolum { grid-template-columns: 1fr; } }
   .two-col { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; }
   .author { gap: 14px; position: sticky; top: 140px; padding-top: 30px; }
   .au-label { position: absolute; top: -12px; left: 18px; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--mark); color: #14211b; padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 3px; }
