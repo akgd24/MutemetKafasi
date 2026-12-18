@@ -1,0 +1,218 @@
+---
+// Ana sayfadaki hızlı maaş hesabı: İşçi, Memur, 4/B Sözleşmeli ve Akademisyen.
+// Hesaplar tarayıcıda yapılır; motorlar src/data/isci.ts, memur.ts ve akademik.ts'tedir.
+import { GUNCEL, VERGI, AYLAR, ILAVE_GOSTERGE } from '../data/memur';
+import { AKADEMIK } from '../data/akademik';
+import { SOZLESMELI_TAVAN } from '../data/isci';
+const ilave = Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100;
+const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
+---
+<section class="hh container" aria-labelledby="hh-baslik" id="maas-hesapla">
+  <div class="hh-head">
+    <div>
+      <p class="eyebrow">Hemen hesaplayın</p>
+      <h2 id="hh-baslik">Maaşınız <span class="mark">net</span> ne kadar?</h2>
+    </div>
+    <p class="muted hh-not">{AYLAR[new Date().getMonth()]} {VERGI.yil} parametreleri · {GUNCEL.ad} katsayıları · hiçbir veri gönderilmez</p>
+  </div>
+
+  <div class="hh-tabs" role="tablist" aria-label="Çalışma şekli">
+    <button role="tab" id="t-isci" aria-controls="p-isci" aria-selected="true" data-k="isci"><b>İşçi</b><small>Özel sektör, 4/D</small></button>
+    <button role="tab" id="t-memur" aria-controls="p-memur" aria-selected="false" tabindex="-1" data-k="memur"><b>Memur</b><small>657 sayılı Kanun</small></button>
+    <button role="tab" id="t-sozlesmeli" aria-controls="p-sozlesmeli" aria-selected="false" tabindex="-1" data-k="sozlesmeli"><b>4/B Sözleşmeli</b><small>Sözleşmeli personel</small></button>
+    <button role="tab" id="t-akademik" aria-controls="p-akademik" aria-selected="false" tabindex="-1" data-k="akademik"><b>Akademisyen</b><small>Öğretim elemanı</small></button>
+  </div>
+
+  <div class="hh-body">
+    <form class="hh-form" id="hhForm" onsubmit="return false" novalidate>
+      <div class="hh-panel" id="p-isci" role="tabpanel" aria-labelledby="t-isci">
+        <label>Aylık brüt ücret (TL)<input type="number" inputmode="decimal" min="0" step="0.01" name="isciBrut" value={VERGI.asgariBrut} /></label>
+        <p class="hh-ipucu">Asgari ücret brüt {tl(VERGI.asgariBrut)} TL. Kamu işçileri (4/D) de brüt ücretlerini girerek hesaplayabilir.</p>
+      </div>
+
+      <div class="hh-panel" id="p-memur" role="tabpanel" aria-labelledby="t-memur" hidden>
+        <div class="hh-row">
+          <label>Derece<select name="derece">{DERECE.map((d) => <option value={d} selected={d === 3}>{d}. derece</option>)}</select></label>
+          <label>Kademe<select name="kademe">{[1, 2, 3].map((k) => <option value={k} selected={k === 3}>{k}. kademe</option>)}</select></label>
+        </div>
+        <div class="hh-row">
+          <label>Ek gösterge<select name="ekGosterge">{[0, 1100, 1300, 1500, 1600, 2200, 2800, 3000, 3600, 4400, 4800, 5400, 6400, 7000, 7600, 8000].map((e) => <option value={e} selected={e === 2200}>{e.toLocaleString('tr-TR')}</option>)}</select></label>
+          <label>Hizmet yılı<input type="number" min="0" max="40" name="yil" value="10" /></label>
+        </div>
+        <div class="hh-row">
+          <label>Yan ödeme puanı<input type="number" min="0" name="yanPuan" value="800" /></label>
+          <label>Özel hizmet tazminatı (TL)<input type="number" min="0" step="0.01" name="oht" value="0" placeholder="Bordronuzdan" /></label>
+        </div>
+        <label>Ek ödeme, 666 KHK (TL)<input type="number" min="0" step="0.01" name="ekOdeme" value="0" placeholder="Bordronuzdan" /></label>
+        <p class="hh-ipucu">Özel hizmet tazminatı ve ek ödeme unvana göre değişir; bordronuzdaki tutarları yazın. İlave ödeme ({tl(ilave)} TL) kendiliğinden eklenir.</p>
+      </div>
+
+      <div class="hh-panel" id="p-sozlesmeli" role="tabpanel" aria-labelledby="t-sozlesmeli" hidden>
+        <label>Brüt sözleşme ücreti (TL)<input type="number" inputmode="decimal" min="0" step="0.01" name="sozBrut" value="45000" /></label>
+        <label class="hh-check"><input type="checkbox" name="sozIlave" checked /> İlave ödeme ({tl(ilave)} TL, 375 KHK ek 40)</label>
+        <label>Aile yardımı (TL, isteğe bağlı)<input type="number" min="0" step="0.01" name="sozAile" value="0" placeholder="Bordronuzdan" /></label>
+        <p class="hh-ipucu">Tutar sözleşmenizde yazar. 4/B personeli 5510 md. 4/1-a sigortalısıdır: %14 SGK ve %1 işsizlik kesilir. {GUNCEL.ad} brüt ücret tavanı {tl(SOZLESMELI_TAVAN)} TL.</p>
+      </div>
+
+      <div class="hh-panel" id="p-akademik" role="tabpanel" aria-labelledby="t-akademik" hidden>
+        <label>Unvan<select name="unvan">{AKADEMIK.unvanlar.map((u, i) => <option value={i} selected={i === 0}>{u.ad}</option>)}</select></label>
+        <div class="hh-row">
+          <label>Hizmet yılı<input type="number" min="0" max="40" name="aYil" value="12" /></label>
+          <label>Geliştirme ödeneği oranı (%)<input type="number" min="0" max="500" name="gelistirme" value={AKADEMIK.gelistirmeVarsayilan} /></label>
+        </div>
+        <div class="hh-row">
+          <label class="hh-check"><input type="checkbox" name="tesvik" /> Akademik teşvik alıyorum</label>
+          <label>Teşvik puanı (30–100)<input type="number" min="30" max="100" name="puan" value="60" /></label>
+        </div>
+        <p class="hh-ipucu">{AKADEMIK.not}</p>
+      </div>
+
+      <fieldset class="hh-aile" id="hhAile">
+        <legend>Aile durumu</legend>
+        <label class="hh-check"><input type="checkbox" name="es" /> Çalışmayan eş</label>
+        <label class="hh-mini">0–6 yaş çocuk<input type="number" min="0" max="9" name="c06" value="0" /></label>
+        <label class="hh-mini">6 yaş üstü<input type="number" min="0" max="9" name="c6" value="0" /></label>
+      </fieldset>
+    </form>
+
+    <div class="hh-sonuc" aria-live="polite">
+      <p class="hh-ay" id="hhAy"></p>
+      <p class="hh-net"><span id="hhNet">—</span><small> TL net</small></p>
+      <dl class="hh-dokum" id="hhDokum"></dl>
+      <a class="btn" id="hhDetay" href="/hesaplamalar">Ayrıntılı hesap →</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { yillik, ORNEK, GOSTERGE, GUNCEL, ILAVE_GOSTERGE, AYLAR, type Girdi } from '../data/memur';
+  import { isciYillik } from '../data/isci';
+  import { akademikGirdi, AKADEMIK } from '../data/akademik';
+
+  const form = document.getElementById('hhForm') as HTMLFormElement | null;
+  if (form) {
+    const $ = (id: string) => document.getElementById(id)!;
+    const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const num = (n: string) => { const v = parseFloat(String((form.elements.namedItem(n) as HTMLInputElement).value).replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : 0; };
+    const chk = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
+    const ay = new Date().getFullYear() === 2026 ? new Date().getMonth() : 11;
+    const ilave = Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100;
+    const DETAY: Record<string, string> = {
+      isci: '/maas-ve-butce/hesaplayici', memur: '/maas-ve-butce/memur-maasi-hesaplayici',
+      sozlesmeli: '/maas-ve-butce/hesaplayici', akademik: '/hesaplamalar',
+    };
+    let kind = 'isci';
+
+    const satir = (ad: string, t: number, eksi = false) => `<div${eksi && t > 0 ? ' class="eksi"' : ''}><dt>${ad}</dt><dd>${eksi && t > 0 ? '−' : ''}${tl(t)}</dd></div>`;
+
+    function memurGirdi(base: Partial<Girdi>): Girdi {
+      return { ...ORNEK, oht: 0, ekOdeme: 0, diger: 0, sendika: 0, tsIkramiye: 0, sigorta: 0, ilaveOdeme: ilave,
+        es: chk('es'), c06: num('c06'), c6: num('c6'), ay, ...base } as Girdi;
+    }
+    function memurSonuc(g: Girdi, ekSatir = '') {
+      const m = yillik(g)[ay];
+      $('hhNet').textContent = tl(m.net);
+      $('hhDokum').innerHTML = satir('Brüt toplam', m.brut) + (ekSatir ? `<div class="alt-baslik"><dt>Bunun içinde</dt><dd></dd></div>${ekSatir}` : '') + satir('Emeklilik keseneği', m.emeklilik, true) + satir('GSS primi', m.gss, true)
+        + satir('Gelir vergisi', m.gv, true) + satir('Damga vergisi', m.dv, true);
+    }
+
+    function hesapla() {
+      $('hhAy').textContent = `${AYLAR[ay]} 2026 tahmini`;
+      ($('hhDetay') as HTMLAnchorElement).href = DETAY[kind];
+      $('hhAile').hidden = kind === 'isci';
+      ($('hhDetay') as HTMLAnchorElement).textContent = kind === 'akademik' ? 'Diğer hesap araçları →' : 'Ayrıntılı hesap →';
+      (form.elements.namedItem('puan') as HTMLInputElement).disabled = !chk('tesvik');
+      if (kind === 'isci' || kind === 'sozlesmeli') {
+        const brut = num(kind === 'isci' ? 'isciBrut' : 'sozBrut');
+        const vergisiz = kind === 'sozlesmeli' && chk('sozIlave') ? ilave : 0;
+        const muaf = kind === 'sozlesmeli' ? num('sozAile') : 0;
+        const m = isciYillik(brut, vergisiz, muaf)[ay];
+        $('hhNet').textContent = tl(m.net);
+        $('hhDokum').innerHTML = satir('Brüt ücret', m.brut) + (m.vergisiz ? satir('Vergisiz ödemeler', m.vergisiz) : '')
+          + satir('SGK primi (%14)', m.sgk, true) + satir('İşsizlik primi (%1)', m.iss, true) + satir('Gelir vergisi', m.gv, true) + satir('Damga vergisi', m.dv, true);
+      } else if (kind === 'memur') {
+        const d = +(form.elements.namedItem('derece') as HTMLSelectElement).value, k = +(form.elements.namedItem('kademe') as HTMLSelectElement).value;
+        memurSonuc(memurGirdi({ gosterge: GOSTERGE[d][k - 1], ekGosterge: +(form.elements.namedItem('ekGosterge') as HTMLSelectElement).value,
+          yil: num('yil'), yanPuan: num('yanPuan'), oht: num('oht'), ekOdeme: num('ekOdeme') }));
+      } else {
+        const u = AKADEMIK.unvanlar[+(form.elements.namedItem('unvan') as HTMLSelectElement).value];
+        const a = akademikGirdi(u, num('aYil'), num('gelistirme'), chk('tesvik'), num('puan'));
+        memurSonuc(memurGirdi(a.girdi), a.ozet.map(([ad, t]) => satir(ad, t)).join(''));
+      }
+    }
+
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.hh-tabs [role=tab]')];
+    const sec = (b: HTMLButtonElement, odak = false) => {
+      kind = b.dataset.k!;
+      tabs.forEach((t) => { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on; });
+      if (odak) b.focus();
+      try { localStorage.setItem('mk-hh', kind); } catch {}
+      hesapla();
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => sec(b));
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); sec(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    form.addEventListener('input', hesapla);
+    form.addEventListener('change', hesapla);
+    let kayit = 'isci'; try { kayit = localStorage.getItem('mk-hh') || 'isci'; } catch {}
+    sec(tabs.find((t) => t.dataset.k === kayit) ?? tabs[0]);
+  }
+</script>
+
+<style>
+  .hh { padding-top: 56px; padding-bottom: 20px; }
+  .hh-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .hh-head h2 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  .hh-not { font-family: var(--mono); font-size: .74rem; margin: 0; }
+  /* Dosya sekmeleri */
+  .hh-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: relative; z-index: 1; }
+  .hh-tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px 14px; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg); color: var(--text); cursor: pointer; text-align: left; font: inherit; transform: translateY(6px); transition: transform .15s, background .15s; }
+  .hh-tabs button b { font-family: var(--display); font-size: 1.15rem; }
+  .hh-tabs button small { font-family: var(--mono); font-size: .68rem; color: var(--muted); letter-spacing: .03em; }
+  .hh-tabs button:hover { transform: translateY(2px); background: var(--mark-soft); }
+  .hh-tabs button[aria-selected='true'] { background: var(--surface); transform: none; box-shadow: inset 0 4px 0 var(--mark); }
+  .hh-body { display: grid; grid-template-columns: 1.25fr 1fr; border: 1.5px solid var(--ink); border-radius: 0 0 var(--radius) var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  :root[data-theme='dark'] .hh-body, :root[data-theme='dark'] .hh-tabs button { border-color: var(--border); }
+  .hh-form { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .hh-panel { display: flex; flex-direction: column; gap: 12px; }
+  .hh-panel[hidden], .hh-aile[hidden] { display: none; }
+  .hh-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hh label { display: flex; flex-direction: column; gap: 6px; font-size: .86rem; font-weight: 600; }
+  .hh input[type='number'], .hh select { width: 100%; font: inherit; font-family: var(--mono); font-size: 1rem; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--bg); color: var(--text); }
+  :root[data-theme='dark'] .hh input[type='number'], :root[data-theme='dark'] .hh select { border-color: var(--border); }
+  .hh input:focus, .hh select:focus { outline: none; box-shadow: 3px 3px 0 var(--mark); }
+  .hh .hh-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+  .hh-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .hh input:disabled { opacity: .45; }
+  .hh-ipucu { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+  .hh-aile { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; border: 1.5px dashed var(--border); border-radius: 4px; padding: 10px 14px 12px; margin: 0; }
+  .hh-aile legend { font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 6px; }
+  .hh .hh-mini { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+  .hh .hh-mini input { width: 64px; padding: 6px 8px; }
+  /* Sonuç: koyu bordro şeridi */
+  .hh-sonuc { background: var(--brand); color: var(--on-brand); padding: 24px; display: flex; flex-direction: column; gap: 10px; border-radius: 0 0 var(--radius) 0; }
+  .hh-ay { margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mark); }
+  .hh-net { margin: 0; font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; }
+  .hh-net small { font-size: .9rem; font-weight: 500; color: var(--on-brand-muted); letter-spacing: 0; }
+  .hh-dokum { margin: 4px 0 8px; display: flex; flex-direction: column; font-family: var(--mono); font-size: .82rem; }
+  .hh-dokum :global(div) { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed rgb(255 255 255 / .16); }
+  .hh-dokum :global(dt) { color: var(--on-brand-muted); }
+  .hh-dokum :global(dd) { margin: 0; font-weight: 700; }
+  .hh-dokum :global(.eksi dd) { color: #ff9b8a; }
+  .hh-dokum :global(.alt-baslik dt) { color: var(--mark); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+  .hh-sonuc .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 860px) {
+    .hh-body { grid-template-columns: 1fr; }
+    .hh-sonuc { border-radius: 0 0 var(--radius) var(--radius); }
+    .hh-tabs { grid-template-columns: 1fr 1fr; }
+    .hh-tabs button { border-radius: 8px 8px 0 0; transform: none; padding: 10px 12px; }
+    .hh-tabs button:nth-child(-n+2) { border-radius: 8px 8px 0 0; }
+  }
+  @media (max-width: 860px) { .hh-tabs { gap: 4px; } .hh-tabs button b { font-size: 1rem; } }
+  @media (max-width: 520px) { .hh-row { grid-template-columns: 1fr; } }
+</style>
