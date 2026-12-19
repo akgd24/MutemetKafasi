@@ -44,13 +44,14 @@ export const ANALYTICS = {
 // Üst menü (ilk sıra). Oyun sayfası alt bilgide (Footer.astro) yer alır. `highlight: true` olan bağlantı menüde ayrı renkle öne çıkar.
 export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/', label: 'Ana Sayfa' },
-  { href: '/blog', label: 'Blog' },
   { href: '/hesaplamalar', label: 'Hesaplamalar ve Veriler' },
   { href: '/haberler', label: 'Haberler' },
-  { href: '/kose-yazarlari', label: 'Köşe Yazarları' },
+  { href: '/blog', label: 'Blog' },
+  // Forum (üyelik kurulunca) ve Kişisel Alanım (ilk yazı yayımlanınca) 18.12.2026'da sahibinin kararıyla menüden
+  // gizlendi; sayfalar adresleriyle açık kalır. Hazır olunca şu iki satırı geri ekleyin:
+  // { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
+  // { href: '/forum', label: 'Forum' },
   { href: '/hakkimda', label: 'Hakkımda' },
-  { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
-  { href: '/forum', label: 'Forum' },
   { href: '/iletisim', label: 'İletişim' },
   { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
 ];

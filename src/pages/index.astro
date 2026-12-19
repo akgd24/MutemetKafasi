@@ -3,13 +3,12 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
-import MaasKartim from '../components/MaasKartim.astro';
 import MaasPanosu from '../components/MaasPanosu.astro';
 import MaasYolculugu from '../components/MaasYolculugu.astro';
-import ZiyaretSayaci from '../components/ZiyaretSayaci.astro';
 import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES, categoryStyle } from '../site.config';
 import PostArt from '../components/PostArt.astro';
+import HizliHesap from '../components/HizliHesap.astro';
 import { TEMPLATES } from '../data/maas-ve-butce';
 import { ARACLAR } from '../data/araclar';
 import { PROFILLER } from '../data/rehber';
@@ -22,7 +21,8 @@ const [featured, ...rest] = latest;
 const popular = ['maas-bordrosu-nasil-okunur', 'maasim-neden-eksik-yatti', 'yil-sonunda-maas-neden-dusuyor', 'emekli-ikramiyesi-hesaplama']
   .map((id) => posts.find((p) => p.id === id)).filter(Boolean);
 const anit = news.find((n) => n.data.tags.includes('Anıt Sayaç'));
-const otherNews = news.filter((n) => n !== anit).slice(0, 3);
+const otherNews = news.filter((n) => n !== anit).slice(0, 4);
+const hesapAraclari = ARACLAR.filter((a) => a.tag === 'Hesap aracı');
 const count = (name: string) => posts.filter((p) => p.data.category === name).length;
 
 const stats = [
@@ -72,6 +72,31 @@ const stats = [
     </div>
   </section>
 
+  <!-- Doğrudan maaş hesabı: işçi, memur, 4/B, akademisyen -->
+  <HizliHesap />
+
+  <!-- Güncel haberler ve bütün hesap araçları -->
+  <section class="container section two-col haber-arac">
+    <div>
+      <div class="head row">
+        <div>
+          <p class="eyebrow">Haberler</p>
+          <h2>Güncel gelişmeler</h2>
+        </div>
+        <a class="all" href="/haberler">Tüm haberler →</a>
+      </div>
+      {otherNews.length ? otherNews.map((n) => <NewsItem item={n} />) : <p class="muted">Henüz haber eklenmedi.</p>}
+    </div>
+    <aside class="arac-liste" aria-labelledby="h-araclar">
+      <p class="al-k">Hesap araçları · {hesapAraclari.length}</p>
+      <h3 id="h-araclar">Ne hesaplamak istersiniz?</h3>
+      <ol>
+        {hesapAraclari.map((a, i) => <li><a href={a.href}><span class="al-no">{String(i + 1).padStart(2, '0')}</span><span>{a.title}<small>{a.kitle}</small></span>{a.yeni && <em>Yeni</em>}</a></li>)}
+      </ol>
+      <a class="btn ghost" href="/hesaplamalar">Hesaplamalar ve Veriler →</a>
+    </aside>
+  </section>
+
   <!-- Havalimanı panosu gibi dönen maaş günü sayacı -->
   <MaasPanosu />
 
@@ -83,9 +108,6 @@ const stats = [
     </div>
   </section>
 
-  <!-- Herkese açık ziyaret sayacı (GoatCounter) -->
-  <ZiyaretSayaci />
-
   <!-- Yönlendirici -->
   <section class="container yon" aria-labelledby="h-yon">
     <div class="yon-head">
@@ -96,15 +118,6 @@ const stats = [
       {PROFILLER.map((p, i) => <a href={`/rehber?durum=${p.id}`}><span class="yi">{String.fromCharCode(65 + i)}</span><span class="yt">{p.ad}<small>{p.alt}</small></span></a>)}
     </div>
   </section>
-
-  <!-- Kişisel maaş kartı (yalnızca tarayıcıda) -->
-  <MaasKartim />
-
-  <!-- Güncel rakamlar -->
-  <GuncelRakamlar zamHref="/hesaplamalar" />
-
-  <!-- Kaydırdıkça oluşan örnek maaş -->
-  <MaasYolculugu />
 
   <!-- Kategoriler: numaralı dizin -->
   <section class="container section">
@@ -151,6 +164,12 @@ const stats = [
     </div>
   </section>
 
+  <!-- Güncel rakamlar -->
+  <GuncelRakamlar zamHref="/hesaplamalar" />
+
+  <!-- Kaydırdıkça oluşan örnek maaş -->
+  <MaasYolculugu />
+
   <!-- Anıt Sayaç -->
   <section class="anit-band" aria-label="Anıt Sayaç">
     <div class="container anit-inner">
@@ -165,18 +184,8 @@ const stats = [
     </div>
   </section>
 
-  <!-- Haberler + yazar -->
-  <section class="container section two-col">
-    <div>
-      <div class="head row">
-        <div>
-          <p class="eyebrow">Haberler</p>
-          <h2>Güncel gelişmeler</h2>
-        </div>
-        <a class="all" href="/haberler">Tüm haberler →</a>
-      </div>
-      {otherNews.length ? otherNews.map((n) => <NewsItem item={n} />) : <p class="muted">Henüz haber eklenmedi.</p>}
-    </div>
+  <!-- Yazar ve bülten -->
+  <section class="container section son-bolum">
     <aside class="author card">
       <span class="au-label">Yazar</span>
       <div class="au-top">
@@ -189,10 +198,6 @@ const stats = [
       <p>Yaklaşık 4,5 yıldır kamuda maaş mutemeti olarak çalışıyorum. TEBİP öğrenci ödemeleri, denetim yolluğu ve iç denetçi ödemeleri gibi nadir işlemleri de yürütüyorum. Amacım kamu zararını gözeterek, mevzuatı takip ederek doğru bilgiyi paylaşmak.</p>
       <a class="btn ghost" href="/hakkimda">Hakkımda</a>
     </aside>
-  </section>
-
-  <!-- Bülten -->
-  <section class="container">
     <div class="nl">
       <div>
         <p class="nl-k">Bülten</p>
@@ -368,6 +373,24 @@ const stats = [
   .anit-btn { background: #fff; color: #3b0764; white-space: nowrap; flex-shrink: 0; border-color: #000; }
 
   /* Haberler + yazar */
+  /* Hesap araçları listesi: bordro defteri sayfası */
+  .arac-liste { position: sticky; top: 90px; background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 6px; }
+  :root[data-theme='dark'] .arac-liste { border-color: var(--border); }
+  .al-k { margin: 0; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .arac-liste h3 { margin: 0 0 6px; font-family: var(--display); font-size: 1.35rem; }
+  .arac-liste ol { list-style: none; margin: 0 0 10px; padding: 0; }
+  .arac-liste li a { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px dashed var(--border); color: var(--text); text-decoration: none; font-weight: 600; font-size: .93rem; }
+  .arac-liste li a:hover { background: var(--mark-soft); }
+  .arac-liste li a span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+  .arac-liste small { font-weight: 400; font-size: .76rem; color: var(--muted); }
+  .al-no { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+  .arac-liste em { font-style: normal; font-family: var(--mono); font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--stamp); border: 1.5px solid var(--stamp); padding: 1px 5px; border-radius: 3px; transform: rotate(-4deg); }
+  .arac-liste .btn { align-self: flex-start; }
+  .haber-arac { padding-top: 40px; }
+  .son-bolum { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: stretch; }
+  .son-bolum .author { position: relative; top: 0; }
+  .son-bolum .nl { grid-template-columns: 1fr; gap: 18px; padding: 32px; }
+  @media (max-width: 900px) { .son-bolum { grid-template-columns: 1fr; } }
   .two-col { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: start; }
   .author { gap: 14px; position: sticky; top: 140px; padding-top: 30px; }
   .au-label { position: absolute; top: -12px; left: 18px; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--mark); color: #14211b; padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 3px; }
@@ -397,6 +420,7 @@ const stats = [
   }
   @media (max-width: 900px) {
     .hero-grid, .two-col, .nl { grid-template-columns: 1fr; }
+    .arac-liste { position: relative; top: 0; }
     .hero-grid { gap: 48px; padding-top: 44px; padding-bottom: 56px; }
     .yazici { margin: 0 14px; }
     .post-grid { grid-template-columns: 1fr 1fr; }

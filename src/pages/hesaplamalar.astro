@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ARACLAR } from '../data/araclar';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
+import MaasKartim from '../components/MaasKartim.astro';
 import { TEMPLATES } from '../data/maas-ve-butce';
 // Sitedeki bütün hesaplayıcılar yalnızca bu sayfada listelenir (diğer sayfalarda kart/kutu olarak gösterilmez).
 const hesap = ARACLAR.filter((a) => a.tag === 'Hesap aracı' || a.tag === 'Etkileşimli rehber');
@@ -17,6 +18,8 @@ const veri = ARACLAR.filter((a) => a.href === '/maas-takvimi');
     <nav class="atla" aria-label="Bu sayfada">
       <a href="#hesaplamalar">Hesaplamalar</a><a href="#veriler">Güncel veriler</a><a href="#takvim">Takvim</a><a href="#h-sablon">Excel şablonları</a>
     </nav>
+
+    <div class="kart-yeri"><MaasKartim /></div>
 
     <h2 id="hesaplamalar" class="bas">Hesaplamalar</h2>
     <div class="grid tools">
@@ -74,4 +77,5 @@ const veri = ARACLAR.filter((a) => a.href === '/maas-takvimi');
   .atla a:hover { border-color: var(--accent); color: var(--accent); }
   .sablon ul { padding-left: 20px; }
   .sablon li { margin: 8px 0; }
+  .kart-yeri :global(.mk) { padding-left: 0; padding-right: 0; max-width: none; }
 </style>
