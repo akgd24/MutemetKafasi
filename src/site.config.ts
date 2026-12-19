@@ -47,8 +47,10 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   { href: '/hesaplamalar', label: 'Hesaplamalar ve Veriler' },
   { href: '/haberler', label: 'Haberler' },
   { href: '/blog', label: 'Blog' },
-  { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
-  { href: '/forum', label: 'Forum' },
+  // Forum (üyelik kurulunca) ve Kişisel Alanım (ilk yazı yayımlanınca) 18.12.2026'da sahibinin kararıyla menüden
+  // gizlendi; sayfalar adresleriyle açık kalır. Hazır olunca şu iki satırı geri ekleyin:
+  // { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
+  // { href: '/forum', label: 'Forum' },
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/iletisim', label: 'İletişim' },
   { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
