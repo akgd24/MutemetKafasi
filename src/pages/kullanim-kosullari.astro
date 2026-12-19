@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+const eposta = SITE.social.email;
+const guncelleme = '19 Aralık 2026';
+---
+<Base title="Kullanım Koşulları ve Künye" description="MutemetKafası'nın kullanım koşulları, sorumluluk sınırları, telif hakları ve 5651 sayılı Kanun kapsamındaki tanıtıcı bilgiler.">
+  <article class="narrow section">
+    <p class="eyebrow">Yasal</p>
+    <h1>Kullanım koşulları ve künye</h1>
+    <p class="muted">Son güncelleme: {guncelleme}</p>
+    <div class="prose">
+      <h2>Künye (5651 sayılı Kanun md. 3 tanıtıcı bilgiler)</h2>
+      <ul>
+        <li><strong>Site:</strong> {SITE.title} — mutemetkafasi.netlify.app</li>
+        <li><strong>İçerik sağlayıcı ve veri sorumlusu:</strong> Abdulkadir Değirmenci (gerçek kişi)</li>
+        <li><strong>İletişim:</strong> {eposta && <a href={`mailto:${eposta}`}>{eposta}</a>} · <a href="/iletisim">İletişim formu</a></li>
+        <li><strong>Yer sağlayıcı:</strong> Netlify, Inc. (ABD)</li>
+      </ul>
+
+      <h2>Bilgilendirme amacı ve sorumluluk sınırı</h2>
+      <p>Sitedeki yazılar, haberler, hesap araçları ve şablonlar <strong>genel bilgilendirme amaçlıdır</strong>; hukuki, mali ya da resmî görüş yerine geçmez ve bir kurumu temsil etmez. Mevzuat sık değişir. Hesaplayıcıların sonuçları yaklaşıktır ve resmî bordro değildir. İşlem yapmadan önce güncel mevzuatı, kurumunuzun bordrosunu ve ilgili birimleri esas alın. Sitedeki bilgilere dayanılarak yapılan işlemlerden doğabilecek zararlardan site sahibi sorumlu tutulamaz.</p>
+
+      <h2>Telif hakları</h2>
+      <p>Sitedeki özgün yazılar, çizimler ve araçlar site sahibine aittir (5846 sayılı Fikir ve Sanat Eserleri Kanunu). Kaynak gösterilerek ve bağlantı verilerek kısa alıntı yapılabilir; içeriğin tamamının izinsiz kopyalanması ve ticari kullanımı yasaktır. Resmî mevzuat metinleri ve kamu kurumlarının yayımladığı veriler kaynakları belirtilerek kullanılmıştır.</p>
+
+      <h2>Kullanıcı içerikleri</h2>
+      <p>Formlarla gönderdiğiniz sorular ve yazılar, sizi tanıtacak bilgiler çıkarılarak yayımlanabilir. Hukuka aykırı, hakaret içeren, başkalarının kişisel verilerini ifşa eden içerikler yayımlanmaz ve silinir. Başkasına ait bilgileri (ör. bir meslektaşınızın bordrosu) göndermeyin.</p>
+
+      <h2>Hukuka aykırı içerik bildirimi</h2>
+      <p>Sitede kişilik haklarınızı ihlal ettiğini düşündüğünüz bir içerik görürseniz {eposta && <a href={`mailto:${eposta}?subject=%C4%B0%C3%A7erik%20bildirimi`}>{eposta}</a>} adresine bildirin; içerik incelenir ve gerekirse kaldırılır.</p>
+
+      <h2>Kişisel veriler</h2>
+      <p>Kişisel verilerinizin işlenmesi <a href="/gizlilik">KVKK Aydınlatma Metni</a>'nde, tarayıcınızda tutulan kayıtlar <a href="/cerez-politikasi">Çerez Politikası</a>'nda anlatılır. Haklarınızı kullanmak için: <a href="/kvkk-basvuru">KVKK Başvuru</a>.</p>
+    </div>
+  </article>
+</Base>

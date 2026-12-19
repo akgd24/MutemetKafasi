@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, ANALYTICS, COMMENTS, FORUM } from '../site.config';
-const guncelleme = '5 Aralık 2026';
+const guncelleme = '19 Aralık 2026';
 const eposta = SITE.social.email;
 ---
 <Base title="Gizlilik ve KVKK Aydınlatma Metni" description="MutemetKafası'nda hangi kişisel verilerin, hangi amaçla ve ne kadar süre işlendiği; 6698 sayılı KVKK kapsamındaki haklarınız.">
@@ -21,7 +21,7 @@ const eposta = SITE.social.email;
       </ul>
 
       <h2>Veri sorumlusu</h2>
-      <p>Abdulkadir Değirmenci (MutemetKafası).{eposta && <> İletişim: <a href={`mailto:${eposta}`}>{eposta}</a></>}</p>
+      <p>Abdulkadir Değirmenci (MutemetKafası), gerçek kişi.{eposta && <> İletişim: <a href={`mailto:${eposta}`}>{eposta}</a></>}</p>
 
       <h2>Hangi verileri, hangi amaçla işliyoruz?</h2>
       <div class="table-wrap">
@@ -41,8 +41,8 @@ const eposta = SITE.social.email;
       </div>
 
       <h2>Verileriniz kimlere aktarılır?</h2>
-      <p>Site ve formlar <strong>Netlify, Inc.</strong> (ABD) altyapısında barındırılır; form yanıtları Netlify sunucularında saklanır. Bu nedenle form verileriniz yurt dışına aktarılmış olur. Aktarım, KVKK'nın 9. maddesine uygun olarak yapılır. Verileriniz bunun dışında hiçbir üçüncü kişiyle paylaşılmaz ve satılmaz; yalnızca yasal bir zorunluluk hâlinde yetkili kamu kurumlarına verilebilir.</p>
-      {ANALYTICS.goatcounter && <p>Ziyaret istatistikleri için çerez kullanmayan ve kişiyi tanımlamayan GoatCounter hizmeti kullanılır. Ana sayfada şeffaflık için yalnızca toplam ziyaret sayısı ve son 30 günün toplamı herkese açık gösterilir; bu rakamlar kimin ziyaret ettiğine dair hiçbir bilgi içermez.</p>}
+      <p>Site ve formlar <strong>Netlify, Inc.</strong> (ABD) altyapısında barındırılır; form yanıtları Netlify sunucularında saklanır. Bu nedenle form verileriniz yurt dışına aktarılmış olur. Bu aktarım, KVKK'nın 9. maddesinde sayılan aktarım şartlarına dayanılarak ve yalnızca formu kendiniz gönderdiğinizde, gönderdiğiniz bilgilerle sınırlı olarak gerçekleşir. Verileriniz bunun dışında hiçbir üçüncü kişiyle paylaşılmaz ve satılmaz; yalnızca yasal bir zorunluluk hâlinde yetkili kamu kurumlarına verilebilir.</p>
+      {ANALYTICS.goatcounter && <p>Ziyaret istatistikleri için çerez kullanmayan ve kişiyi tanımlamayan GoatCounter hizmeti kullanılır. Sitenin alt bilgisinde şeffaflık için yalnızca bugünkü ve bu ayki toplam ziyaret sayısı herkese açık gösterilir; bu rakamlar kimin ziyaret ettiğine dair hiçbir bilgi içermez.</p>}
       {FORUM.supabaseUrl && <p>Forum üyelikleri ve forum içerikleri <strong>Supabase, Inc.</strong> altyapısında saklanır. E-posta adresiniz diğer üyelere gösterilmez; konu ve cevaplarınız rumuzunuzla birlikte herkese açık yayımlanır. Giriş bilgileriniz oturumu açık tutmak için tarayıcınızın yerel deposunda tutulur.</p>}
       {COMMENTS.repoId && <p>Yorumlar GitHub Discussions (Giscus) üzerinden yapılır; yorum yazmak için GitHub hesabınızla giriş yaparsınız ve bu işlem GitHub'ın gizlilik koşullarına tabidir.</p>}
 
@@ -57,14 +57,14 @@ const eposta = SITE.social.email;
       </ul>
 
       <h2>Çerezler ve tarayıcı depolama</h2>
-      <p>Site çerez kullanmaz. Seçtiğiniz açık/koyu tema tercihi ve memur maaşı hesaplayıcısında "bu cihazda kaydet" dediğiniz maaş bilgileri ("Maaş kartım") yalnızca tarayıcınızın yerel depolamasında (localStorage) tutulur; bu bilgiler sunucuya gönderilmez ve kartın üzerindeki "Kaydı sil" ile ya da tarayıcı verilerini temizleyerek silinebilir. Yazı tipleri de sitenin kendi sunucusundan yüklenir, üçüncü taraf yazı tipi hizmetine bağlanılmaz.</p>
+      <p>Site çerez kullanmaz. Tema tercihiniz, ana sayfadaki maaş hesabında seçtiğiniz sekme, hesap araçlarına son girdiğiniz değerler ve "bu cihazda kaydet" dediğiniz maaş bilgileri ("Maaş kartım") yalnızca tarayıcınızın yerel depolamasında (localStorage) tutulur; sunucuya gönderilmez. Tam liste ve silme yolları <a href="/cerez-politikasi">Çerez Politikası</a>'ndadır. Yazı tipleri sitenin kendi sunucusundan yüklenir, üçüncü taraf yazı tipi hizmetine bağlanılmaz.</p>
 
       <h2>Haklarınız (KVKK md. 11)</h2>
       <p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramışsanız tazminat talep etme haklarına sahipsiniz.</p>
-      <p>Başvurularınızı {eposta ? <a href={`mailto:${eposta}`}>{eposta}</a> : 'iletişim sayfasındaki'} adresine iletebilirsiniz; en geç 30 gün içinde ücretsiz olarak yanıtlanır.</p>
+      <p>Başvurularınızı {eposta ? <a href={`mailto:${eposta}`}>{eposta}</a> : 'iletişim sayfasındaki'} adresine iletebilirsiniz; en geç 30 gün içinde ücretsiz olarak yanıtlanır. Başvuru yolları ve dilekçe örneği: <a href="/kvkk-basvuru">KVKK Başvuru</a>. Yanıt alamazsanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
 
       <h2>Sorumluluk reddi</h2>
-      <p>Sitedeki yazılar ve hesap araçları genel bilgilendirme amaçlıdır; hukuki, mali ya da resmî görüş yerine geçmez. Mevzuat sık değişir; işlem yapmadan önce güncel mevzuatı, kurumunuzun bordrosunu ve ilgili birimleri esas alın. Hesaplayıcıların sonuçları yaklaşıktır.</p>
+      <p>Sitedeki yazılar ve hesap araçları genel bilgilendirme amaçlıdır; hukuki, mali ya da resmî görüş yerine geçmez. Mevzuat sık değişir; işlem yapmadan önce güncel mevzuatı, kurumunuzun bordrosunu ve ilgili birimleri esas alın. Hesaplayıcıların sonuçları yaklaşıktır. Ayrıntılar: <a href="/kullanim-kosullari">Kullanım Koşulları</a>.</p>
     </div>
   </article>
 </Base>

@@ -54,9 +54,23 @@ const site = [
     </nav>
   </div>
   <div class="container wordmark" aria-hidden="true">Mutemet<em>Kafası</em></div>
+  <div class="yasal">
+    <div class="container yasal-in">
+      <p class="yasal-metin">
+        <strong>KVKK bilgilendirmesi:</strong> 6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca veri sorumlusu <strong>Abdulkadir Değirmenci</strong>'dir{SITE.social.email && <> (<a href={`mailto:${SITE.social.email}`}>{SITE.social.email}</a>)</>}. Hesap araçlarına girdiğiniz bilgiler sunucuya gönderilmez; kişisel veri yalnızca bir formu kendiniz doldurduğunuzda, formda yazan amaçla işlenir. Site reklam ya da takip çerezi kullanmaz; tercihleriniz yalnızca tarayıcınızda tutulur.
+      </p>
+      <nav class="yasal-linkler" aria-label="Yasal bilgiler">
+        <a href="/gizlilik">KVKK Aydınlatma Metni</a>
+        <a href="/cerez-politikasi">Çerez Politikası</a>
+        <a href="/kvkk-basvuru">KVKK Başvuru</a>
+        <a href="/kullanim-kosullari">Kullanım Koşulları ve Künye</a>
+        <a href="/iletisim">İletişim</a>
+      </nav>
+    </div>
+  </div>
   <div class="bottom">
     <div class="container bottom-row">
-      <span>© {year} {SITE.title} · Abdulkadir Değirmenci · <a href="/gizlilik">Gizlilik ve KVKK</a></span>
+      <span>© {year} {SITE.title} · Abdulkadir Değirmenci · Tüm hakları saklıdır.</span>
       <span>Sitedeki içerikler genel bilgilendirme amaçlıdır; işlem yaparken güncel mevzuatı esas alın.</span>
     </div>
   </div>
@@ -111,6 +125,14 @@ const site = [
   .social { display: flex; flex-wrap: wrap; gap: 8px; }
   .social a { padding: 5px 12px; border: 1.5px solid rgb(255 255 255 / .25); border-radius: 4px; font-family: var(--mono); font-size: .78rem; }
   .social a:hover { border-color: var(--mark); color: var(--mark); }
+  .yasal { border-top: 1px solid rgb(255 255 255 / .12); }
+  .yasal-in { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px 40px; padding-top: 20px; padding-bottom: 20px; align-items: start; }
+  .yasal-metin { margin: 0; font-size: .82rem; line-height: 1.6; opacity: .85; overflow-wrap: anywhere; }
+  .yasal-metin a, .yasal-linkler a { color: inherit; }
+  .yasal-linkler { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .84rem; font-weight: 600; }
+  .yasal-linkler a { text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: 3px; }
+  .yasal-linkler a:hover { color: var(--mark); }
+  @media (max-width: 800px) { .yasal-in { grid-template-columns: 1fr; } }
   .bottom { border-top: 1px solid rgb(255 255 255 / .12); }
   .bottom-row a { color: inherit; }
   .bottom-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-top: 18px; padding-bottom: 18px; font-size: .82rem; }
