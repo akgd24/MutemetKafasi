@@ -27,6 +27,19 @@ export const VERGI = {
   damga: 0.00759,
   dilim: [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.40]] as [number, number][],
 };
+export type VergiParam = { yil: number; asgariBrut: number; damga: number; dilim: [number, number][]; dilimKesin?: boolean };
+
+// 2027 vergi parametreleri (işçi ve 4/B hesapları 1 Ocak 2027'den geçerli rakamlarla bunu kullanır).
+// Asgari ücret: Asgari Ücret Tespit Komisyonu kararı, net 36.521 TL (22.12.2026'da açıklandı); brüt = net / 0,85.
+// Gelir vergisi dilimleri: 2027 Gelir Vergisi Genel Tebliği yayımlanana kadar 2026 dilimleri kullanılır (dilimKesin: false).
+// Memur hesapları ocak 2027 katsayıları açıklanınca 2027'ye geçer (VERGI ile birlikte).
+export const VERGI_2027: VergiParam = {
+  yil: 2027,
+  asgariBrut: 42965.88,
+  damga: 0.00759,
+  dilim: VERGI.dilim,
+  dilimKesin: false,
+};
 
 // 657 sayılı Kanun md. 43 gösterge tablosu (derece → kademe 1, 2, 3). 4. değer bir üst derecenin 1. kademesidir.
 export const GOSTERGE: Record<number, number[]> = {
@@ -146,9 +159,9 @@ export function donemOf(ay: number, yil = VERGI.yil): Donem {
   return DONEMLER.find((x) => x.bas <= d && d <= x.bit) ?? GUNCEL;
 }
 
-export function vergi(matrah: number) {
+export function vergi(matrah: number, dilim: [number, number][] = VERGI.dilim) {
   let t = 0, prev = 0;
-  for (const [lim, oran] of VERGI.dilim) { if (matrah > prev) t += (Math.min(matrah, lim) - prev) * oran; prev = lim; }
+  for (const [lim, oran] of dilim) { if (matrah > prev) t += (Math.min(matrah, lim) - prev) * oran; prev = lim; }
   return t;
 }
 

@@ -93,7 +93,7 @@ h2{font-size:1.05rem;margin:0}
 <div class="wrap">
   <div>
     <h1>Maaş ve Bütçe Hesabı</h1>
-    <p class="lede">2026 parametreleriyle brütten nete maaş hesabı ve aylık bütçe planı. Hesaplar tarayıcında yapılır, hiçbir veri bir yere gönderilmez.</p>
+    <p class="lede">2027 ve 2026 parametreleriyle brütten nete maaş hesabı ve aylık bütçe planı. Hesaplar tarayıcında yapılır, hiçbir veri bir yere gönderilmez.</p>
   </div>
 
   <div class="tabs" role="tablist">
@@ -112,11 +112,18 @@ h2{font-size:1.05rem;margin:0}
         </div>
       </div>
       <div class="field">
+        <span class="lbl">Yıl</span>
+        <div class="seg" role="group" aria-label="Hesap yılı">
+          <button id="yil2027" aria-pressed="true">2027</button>
+          <button id="yil2026" aria-pressed="false">2026</button>
+        </div>
+      </div>
+      <div class="field">
         <label for="amount" id="amountLbl">Aylık brüt ücret (TL)</label>
         <input id="amount" type="number" inputmode="decimal" min="0" step="100" value="50000">
       </div>
       <p class="note" id="dirNote">Aynı brüt ücretin 12 ay boyunca ödendiği varsayılır.</p>
-      <p class="note"><b>2026 parametreleri:</b> asgari ücret brüt 33.030 TL, SGK tavanı 297.270 TL, SGK işçi payı %14, işsizlik %1, damga vergisi binde 7,59. Gelir vergisi dilimleri 190 bin / 400 bin / 1,5 milyon / 5,3 milyon TL. Asgari ücrete isabet eden gelir ve damga vergisi istisna edilir.</p>
+      <p class="note" id="paramNote"></p>
       <p class="note">Özel sektör ücretlileri içindir. Memur maaşları gösterge ve katsayı sistemiyle ayrıca hesaplanır. Sonuçlar bilgi amaçlıdır.</p>
     </div>
 
@@ -195,11 +202,15 @@ h2{font-size:1.05rem;margin:0}
     }
   } catch (e) {}
 
-  // ---------- 2026 bordro parametreleri ----------
-  const P = {
-    asgari: 33030, tavan: 297270, sgk: 0.14, issiz: 0.01, dv: 0.00759,
-    dilim: [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]],
+  // ---------- Bordro parametreleri ----------
+  // 2027 asgari ücret: net 36.521 TL (Asgari Ücret Tespit Komisyonu, 22.12.2026); brüt = net / 0,85. SGK tavanı = brüt × 9.
+  // 2027 gelir vergisi dilimleri tebliğle açıklanana kadar 2026 dilimleri kullanılır (dilimKesin: false).
+  const DILIM_2026 = [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]];
+  const PARAM = {
+    2026: { yil: 2026, asgari: 33030, tavan: 297270, sgk: 0.14, issiz: 0.01, dv: 0.00759, dilim: DILIM_2026, dilimKesin: true },
+    2027: { yil: 2027, asgari: 42965.88, tavan: 386692.92, sgk: 0.14, issiz: 0.01, dv: 0.00759, dilim: DILIM_2026, dilimKesin: false },
   };
+  let P = PARAM[store.get('maas-yil', 2027)] || PARAM[2027];
   const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
   function vergi(matrah) {
@@ -256,7 +267,12 @@ h2{font-size:1.05rem;margin:0}
     const v = Math.max(0, parseFloat($('amount').value) || 0);
     let brut = v;
     if (dir === 'nb') brut = v > 0 ? brutFromNet(v) : 0;
-    if (brut > 0 && brut < P.asgari) $('heroNote').textContent = 'Uyarı: tutar 2026 brüt asgari ücretin (33.030 TL) altında.';
+    $('yil2027').setAttribute('aria-pressed', String(P.yil === 2027));
+    $('yil2026').setAttribute('aria-pressed', String(P.yil === 2026));
+    const tlf = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+    const dl = P.dilim.slice(0, 4).map(([l]) => l >= 1e6 ? tlf(l / 1e6) + ' milyon' : tlf(l / 1e3) + ' bin').join(' / ');
+    $('paramNote').innerHTML = `<b>${P.yil} parametreleri:</b> asgari ücret brüt ${tlf(P.asgari)} TL, SGK tavanı ${tlf(P.tavan)} TL, SGK işçi payı %14, işsizlik %1, damga vergisi binde 7,59. Gelir vergisi dilimleri ${dl} TL${P.dilimKesin ? '' : ' (2027 dilimleri açıklanana kadar 2026 dilimleri kullanılıyor)'}. Asgari ücrete isabet eden gelir ve damga vergisi istisna edilir.`;
+    if (brut > 0 && brut < P.asgari) $('heroNote').textContent = `Uyarı: tutar ${P.yil} brüt asgari ücretin (${tlf(P.asgari)} TL) altında.`;
     else $('heroNote').textContent = '';
 
     const rows = bordro(brut);
@@ -376,6 +392,8 @@ h2{font-size:1.05rem;margin:0}
 
   $('amount').addEventListener('input', renderMaas);
   $('dirBN').addEventListener('click', () => { if (dir !== 'bn') { dir = 'bn'; $('amount').value = Math.round(bordro(brutFromNet(+$('amount').value || 0))[0].brut) || 50000; renderMaas(); } });
+  $('yil2027').addEventListener('click', () => { P = PARAM[2027]; store.set('maas-yil', '2027'); renderMaas(); });
+  $('yil2026').addEventListener('click', () => { P = PARAM[2026]; store.set('maas-yil', '2026'); renderMaas(); });
   $('dirNB').addEventListener('click', () => { if (dir !== 'nb') { dir = 'nb'; $('amount').value = Math.round(lastNet) || 40000; renderMaas(); } });
 
   $('amount').value = store.get('maas-amount', '50000');

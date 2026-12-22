@@ -17,7 +17,7 @@ export const TEMMUZ_ZAMMI = 7;      // 2026 ikinci yarı toplu sözleşme zammı
 export const OCAK_TS_ZAMMI = 5;     // 2027 birinci yarı toplu sözleşme zammı (%)
 
 // Memur maaş katsayıları ve asgari ücret src/data/memur.ts'den gelir (hesaplayıcılarla aynı kaynak).
-import { GUNCEL, VERGI } from './memur';
+import { GUNCEL, VERGI, VERGI_2027 } from './memur';
 export const KATSAYI = { donem: GUNCEL.ad, aylik: GUNCEL.aylik, taban: GUNCEL.taban, yanOdeme: GUNCEL.yan };
 
 // 2026 asgari ücret (aylık, TL). Brüt memur.ts'den gelir; net brütten hesaplanır:
@@ -25,6 +25,8 @@ export const KATSAYI = { donem: GUNCEL.ad, aylik: GUNCEL.aylik, taban: GUNCEL.ta
 // gelir vergisi ve damga vergisinden istisna olduğu için başka kesinti yoktur). Kuruşa yuvarlanır.
 // 2026: 33.030 × 0,85 = 28.075,50 TL
 export const ASGARI_UCRET = { brut: VERGI.asgariBrut, net: Math.round(VERGI.asgariBrut * 0.85 * 100) / 100 };
+// 1 Ocak 2027'den geçerli asgari ücret: 42.965,88 × 0,85 = 36.521,00 TL
+export const ASGARI_UCRET_2027 = { brut: VERGI_2027.asgariBrut, net: Math.round(VERGI_2027.asgariBrut * 0.85 * 100) / 100 };
 
 // Temmuz'dan bu yana birikimli enflasyon ve buna göre ocak zammları (%)
 export function zamHesabi(aylik = AYLIK_TUFE) {
