@@ -28,7 +28,7 @@ const siteLd = Astro.url.pathname === '/' ? [
     '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, alternateName: ['Mutemet Kafası', 'MutemetKafasi', 'Mutemetkafası'], url: new URL('/', Astro.site).toString(), inLanguage: 'tr-TR',
     potentialAction: { '@type': 'SearchAction', target: new URL('/arama?q={search_term_string}', Astro.site).toString(), 'query-input': 'required name=search_term_string' },
   },
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.title, alternateName: 'Mutemet Kafası', url: new URL('/', Astro.site).toString(), logo: new URL('/apple-touch-icon.png', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.title, alternateName: 'Mutemet Kafası', url: new URL('/', Astro.site).toString(), sameAs: [SITE.social.linkedin].filter(Boolean), logo: new URL('/apple-touch-icon.png', Astro.site).toString() },
 ] : [];
 const ld = [...siteLd, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
 ---
