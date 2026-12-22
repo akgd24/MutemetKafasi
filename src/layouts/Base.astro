@@ -20,15 +20,15 @@ import { SITE, ANALYTICS } from '../site.config';
 interface Props { title?: string; description?: string; image?: string; type?: string; jsonld?: object | object[]; noindex?: boolean }
 const { title, description = SITE.description, image = '/og/site.png', type = 'website', jsonld, noindex = false } = Astro.props;
 // Uzun başlıklarda site adı eklenmez; arama sonuçlarında başlık kesilmesin.
-const fullTitle = title ? (title.length > 48 ? title : `${title} · ${SITE.title}`) : SITE.title;
+const fullTitle = title ? (title.length > 48 ? title : `${title} · ${SITE.title}`) : `${SITE.title} · Kamu maaşı, bordro ve mutemetlik rehberi`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Site geneli yapılandırılmış veri: arama kutusu ve yayıncı bilgisi (Google)
 const siteLd = Astro.url.pathname === '/' ? [
   {
-    '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, url: new URL('/', Astro.site).toString(), inLanguage: 'tr-TR',
+    '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, alternateName: ['Mutemet Kafası', 'MutemetKafasi', 'Mutemetkafası'], url: new URL('/', Astro.site).toString(), inLanguage: 'tr-TR',
     potentialAction: { '@type': 'SearchAction', target: new URL('/arama?q={search_term_string}', Astro.site).toString(), 'query-input': 'required name=search_term_string' },
   },
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.title, url: new URL('/', Astro.site).toString(), logo: new URL('/apple-touch-icon.png', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.title, alternateName: 'Mutemet Kafası', url: new URL('/', Astro.site).toString(), logo: new URL('/apple-touch-icon.png', Astro.site).toString() },
 ] : [];
 const ld = [...siteLd, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
 ---
