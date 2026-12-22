@@ -4,8 +4,6 @@ import PostCard from '../components/PostCard.astro';
 import NewsItem from '../components/NewsItem.astro';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
 import MaasPanosu from '../components/MaasPanosu.astro';
-import MaasYolculugu from '../components/MaasYolculugu.astro';
-import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { CATEGORIES, categoryStyle } from '../site.config';
 import PostArt from '../components/PostArt.astro';
 import HizliHesap from '../components/HizliHesap.astro';
@@ -108,111 +106,9 @@ const stats = [
     </div>
   </section>
 
-  <!-- Yönlendirici -->
-  <section class="container yon" aria-labelledby="h-yon">
-    <div class="yon-head">
-      <p class="eyebrow">Kısa yol</p>
-      <h2 id="h-yon">Siz kimsiniz? <span>Size uygun yazıları ve araçları gösterelim.</span></h2>
-    </div>
-    <div class="yon-row">
-      {PROFILLER.map((p, i) => <a href={`/rehber?durum=${p.id}`}><span class="yi">{String.fromCharCode(65 + i)}</span><span class="yt">{p.ad}<small>{p.alt}</small></span></a>)}
-    </div>
-  </section>
-
-  <!-- Kategoriler: numaralı dizin -->
-  <section class="container section">
-    <div class="head row">
-      <div>
-        <p class="eyebrow">Kategoriler</p>
-        <h2>Aradığınız konuya <em>doğrudan</em> ulaşın</h2>
-      </div>
-      <a class="all" href="/blog">Tüm yazılar →</a>
-    </div>
-    <div class="cat-grid">
-      {CATEGORIES.map((c, i) => (
-        <a class="cat-card" href={c.href} style={`--cc:${c.color};--cc-d:${c.colorDark}`}>
-          <span class="cat-no">{String(i + 1).padStart(2, '0')}</span>
-          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} /></span>
-          <h3>{c.name}</h3>
-          <p>{c.description}</p>
-          <span class="cat-foot"><span>{count(c.name)} yazı</span><span class="arrow">→</span></span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- Son yazılar: biri öne çıkan -->
-  <section class="container section">
-    <div class="head row">
-      <div>
-        <p class="eyebrow">Blog</p>
-        <h2>Son yazılar</h2>
-      </div>
-      <a class="all" href="/blog">Tüm yazılar →</a>
-    </div>
-    <div class="post-grid">
-      {featured && (
-        <a class="feat" href={`/blog/${featured.id}`}>
-          <span class="feat-art" style={categoryStyle(featured.data.category)}><PostArt seed={featured.id} category={featured.data.category} date={featured.data.date} /></span>
-          <span class="feat-top"><span class="stamp">Yeni</span><span class="feat-cat">{featured.data.category}</span></span>
-          <h3>{featured.data.title}</h3>
-          <p>{featured.data.description}</p>
-          <span class="feat-foot"><time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time><span>Yazıyı oku →</span></span>
-        </a>
-      )}
-      {rest.map((p) => <PostCard post={p} />)}
-    </div>
-  </section>
-
   <!-- Güncel rakamlar -->
   <GuncelRakamlar zamHref="/hesaplamalar" />
 
-  <!-- Kaydırdıkça oluşan örnek maaş -->
-  <MaasYolculugu />
-
-  <!-- Anıt Sayaç -->
-  <section class="anit-band" aria-label="Anıt Sayaç">
-    <div class="container anit-inner">
-      <div>
-        <p class="anit-kicker"><span class="dot" aria-hidden="true"></span>Anıt Sayaç</p>
-        <h2>Unutmamak için sayıyoruz</h2>
-        {anit
-          ? <p>{anit.data.summary} <span class="muted-on">({formatDate(anit.data.date)})</span></p>
-          : <p>Türkiye'de erkek şiddeti sonucu hayatını kaybeden kadınları anan Anıt Sayaç verileri ve ilgili haberler.</p>}
-      </div>
-      <a class="btn anit-btn" href="/anit-sayac">Anıt Sayaç sayfası →</a>
-    </div>
-  </section>
-
-  <!-- Yazar ve bülten -->
-  <section class="container section son-bolum">
-    <aside class="author card">
-      <span class="au-label">Yazar</span>
-      <div class="au-top">
-        <AuthorAvatar size={56} />
-        <div>
-          <strong>Abdulkadir Değirmenci</strong>
-          <span class="muted">Maaş mutemeti</span>
-        </div>
-      </div>
-      <p>Yaklaşık 4,5 yıldır kamuda maaş mutemeti olarak çalışıyorum. TEBİP öğrenci ödemeleri, denetim yolluğu ve iç denetçi ödemeleri gibi nadir işlemleri de yürütüyorum. Amacım kamu zararını gözeterek, mevzuatı takip ederek doğru bilgiyi paylaşmak.</p>
-      <a class="btn ghost" href="/hakkimda">Hakkımda</a>
-    </aside>
-    <div class="nl">
-      <div>
-        <p class="nl-k">Bülten</p>
-        <h2>Mevzuat değiştiğinde ilk siz haberdar olun</h2>
-        <p>Yeni rehberler ve önemli değişiklikler e-postanıza gelsin. İsterseniz <a href="/rss.xml">RSS</a> ile de takip edebilirsiniz.</p>
-      </div>
-      <form name="bulten" method="POST" action="/tesekkurler" data-netlify="true" netlify-honeypot="bot-field" class="nl-form">
-        <input type="hidden" name="form-name" value="bulten" />
-        <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
-        <input type="email" name="email" placeholder="e-posta adresiniz" required aria-label="E-posta adresiniz" />
-        <button class="btn nl-btn" type="submit">Abone ol</button>
-        <label class="nl-ok"><input type="checkbox" name="riza" value="evet" required /> E-posta adresimin yeni yazı duyuruları için kullanılmasına izin veriyorum. <a href="/gizlilik">Aydınlatma metni</a></label>
-      </form>
-    </div>
-  </section>
 </Base>
 
 <script>

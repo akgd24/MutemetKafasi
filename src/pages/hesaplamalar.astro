@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { ARACLAR } from '../data/araclar';
 import GuncelRakamlar from '../components/GuncelRakamlar.astro';
+import MaasYolculugu from '../components/MaasYolculugu.astro';
 import MaasKartim from '../components/MaasKartim.astro';
 import { TEMPLATES } from '../data/maas-ve-butce';
 // Sitedeki bütün hesaplayıcılar yalnızca bu sayfada listelenir (diğer sayfalarda kart/kutu olarak gösterilmez).
@@ -36,6 +37,9 @@ const veri = ARACLAR.filter((a) => a.href === '/maas-takvimi');
   </div>
 
   <div id="veriler"><GuncelRakamlar /></div>
+
+  <!-- Kaydırdıkça oluşan örnek maaş (ana sayfadan buraya taşındı) -->
+  <MaasYolculugu />
 
   <div class="container">
     <h2 id="takvim" class="bas">Takvim</h2>
