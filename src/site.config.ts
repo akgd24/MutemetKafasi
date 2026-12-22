@@ -12,7 +12,7 @@ export const SITE = {
   social: {
     github: '',     // Boş bırakılanlar sitede görünmez
     x: '',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/AbdulkadirDe%C4%9Firmenci',
     instagram: '',
     email: 'adegirmenci013@gmail.com',
   },
