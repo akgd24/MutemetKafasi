@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
         <h1>Abdulkadir Değirmenci</h1>
         <p class="muted">Maaş mutemeti · MutemetKafası'nın yazarı</p>
         {SITE.social.linkedin && <a class="li-btn" href={SITE.social.linkedin} target="_blank" rel="noopener me">LinkedIn profilim ↗</a>}
+        {SITE.social.instagram && <a class="li-btn" href={SITE.social.instagram} target="_blank" rel="noopener me">Instagram ↗</a>}
       </div>
     </div>
 
@@ -59,7 +60,7 @@ import Base from '../layouts/Base.astro';
   </div>
 </Base>
 <style>
-  .li-btn { display: inline-block; margin-top: 10px; padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--text); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+  .li-btn { display: inline-block; margin: 10px 8px 0 0; padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--text); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
   .li-btn:hover { background: var(--mark); color: #14211b; }
   .intro { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
   .intro h1 { margin: 0; }
