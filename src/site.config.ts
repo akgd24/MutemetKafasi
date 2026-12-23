@@ -13,7 +13,7 @@ export const SITE = {
     github: '',     // Boş bırakılanlar sitede görünmez
     x: '',
     linkedin: 'https://www.linkedin.com/in/AbdulkadirDe%C4%9Firmenci',
-    instagram: '',
+    instagram: 'https://www.instagram.com/mutemetkafasi/',
     email: 'adegirmenci013@gmail.com',
   },
 };
