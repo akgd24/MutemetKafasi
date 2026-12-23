@@ -203,12 +203,12 @@ h2{font-size:1.05rem;margin:0}
   } catch (e) {}
 
   // ---------- Bordro parametreleri ----------
-  // 2027 asgari ücret: net 36.521 TL (Asgari Ücret Tespit Komisyonu, 22.12.2026); brüt = net / 0,85. SGK tavanı = brüt × 9.
+  // 2027 asgari ücret: net 36.521 TL (Asgari Ücret Tespit Komisyonu, 22.12.2026); net 36.521,10 TL (ÇSGB duyurusu); brüt = net / 0,85 = 42.966,00. SGK tavanı = brüt × 9.
   // 2027 gelir vergisi dilimleri tebliğle açıklanana kadar 2026 dilimleri kullanılır (dilimKesin: false).
   const DILIM_2026 = [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]];
   const PARAM = {
     2026: { yil: 2026, asgari: 33030, tavan: 297270, sgk: 0.14, issiz: 0.01, dv: 0.00759, dilim: DILIM_2026, dilimKesin: true },
-    2027: { yil: 2027, asgari: 42965.88, tavan: 386692.92, sgk: 0.14, issiz: 0.01, dv: 0.00759, dilim: DILIM_2026, dilimKesin: false },
+    2027: { yil: 2027, asgari: 42966.00, tavan: 386694.00, sgk: 0.14, issiz: 0.01, dv: 0.00759, dilim: DILIM_2026, dilimKesin: false },
   };
   let P = PARAM[store.get('maas-yil', 2027)] || PARAM[2027];
   const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];

@@ -25,7 +25,7 @@ export const KATSAYI = { donem: GUNCEL.ad, aylik: GUNCEL.aylik, taban: GUNCEL.ta
 // gelir vergisi ve damga vergisinden istisna olduğu için başka kesinti yoktur). Kuruşa yuvarlanır.
 // 2026: 33.030 × 0,85 = 28.075,50 TL
 export const ASGARI_UCRET = { brut: VERGI.asgariBrut, net: Math.round(VERGI.asgariBrut * 0.85 * 100) / 100 };
-// 1 Ocak 2027'den geçerli asgari ücret: 42.965,88 × 0,85 = 36.521,00 TL
+// 1 Ocak 2027'den geçerli asgari ücret: 42.966,00 × 0,85 = 36.521,10 TL
 export const ASGARI_UCRET_2027 = { brut: VERGI_2027.asgariBrut, net: Math.round(VERGI_2027.asgariBrut * 0.85 * 100) / 100 };
 
 // Temmuz'dan bu yana birikimli enflasyon ve buna göre ocak zammları (%)

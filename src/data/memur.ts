@@ -30,12 +30,12 @@ export const VERGI = {
 export type VergiParam = { yil: number; asgariBrut: number; damga: number; dilim: [number, number][]; dilimKesin?: boolean };
 
 // 2027 vergi parametreleri (işçi ve 4/B hesapları 1 Ocak 2027'den geçerli rakamlarla bunu kullanır).
-// Asgari ücret: Asgari Ücret Tespit Komisyonu kararı, net 36.521 TL (22.12.2026'da açıklandı); brüt = net / 0,85.
+// Asgari ücret: Asgari Ücret Tespit Komisyonu kararı, net 36.521 TL (22.12.2026'da açıklandı); net 36.521,10 TL (ÇSGB duyurusu); brüt = net / 0,85 = 42.966,00.
 // Gelir vergisi dilimleri: 2027 Gelir Vergisi Genel Tebliği yayımlanana kadar 2026 dilimleri kullanılır (dilimKesin: false).
 // Memur hesapları ocak 2027 katsayıları açıklanınca 2027'ye geçer (VERGI ile birlikte).
 export const VERGI_2027: VergiParam = {
   yil: 2027,
-  asgariBrut: 42965.88,
+  asgariBrut: 42966.00,
   damga: 0.00759,
   dilim: VERGI.dilim,
   dilimKesin: false,
