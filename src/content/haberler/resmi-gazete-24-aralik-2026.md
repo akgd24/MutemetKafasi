@@ -6,11 +6,12 @@ category: "Maaş ve Ödemeler"
 source: "Resmî Gazete, 24.12.2026, Sayı 33470"
 sourceUrl: "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224.htm"
 tags: ["Resmî Gazete", "Memur Maaşı", "Doğum Yardımı", "SGK", "2027"]
+updated: 2026-12-25
 ---
 
 Resmî Gazete'nin **24 Aralık 2026 tarihli, 33470 sayılı** sayısında, 23 Aralık 2026 tarihli Cumhurbaşkanı kararları yayımlandı. Bunlardan maaş, bordro ve sosyal ödemelerle ilgili olanları aşağıda **resmî metinden aktarıyoruz**.
 
-> **Asgari ücret notu:** 2027 asgari ücretine ilişkin **Asgari Ücret Tespit Komisyonu Kararı bu sayıda yer almıyor.** Bakanlığın açıkladığı tutarlar (net 36.521,10 TL) için [haberimize](/haberler/2027-asgari-ucret-aciklandi/) bakabilirsiniz. Karar yayımlandığında haberi güncelleyeceğiz.
+> **Asgari ücret notu:** 2027 asgari ücretine ilişkin Asgari Ücret Tespit Komisyonu Kararı bu sayıda yer almadı; ertesi gün, **25 Aralık 2026 tarihli ve 33471 sayılı Resmî Gazete**'de yayımlandı (günlük brüt 1.432,20 TL, aylık brüt 42.966,00 TL). Ayrıntılar [haberimizde](/haberler/2027-asgari-ucret-aciklandi/).
 
 ## 1. Memur zam ve tazminatları 2027'de de uygulanacak (Karar Sayısı: 12146)
 
