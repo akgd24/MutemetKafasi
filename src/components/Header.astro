@@ -1,7 +1,7 @@
 ---
 import { NAV, NAV_ALT, CATEGORIES, RESMI } from '../site.config';
 import LogoMark from './LogoMark.astro';
-import { KATSAYI, zamHesabi, YILLIK_TUFE, ASGARI_UCRET } from '../data/guncel';
+import { KATSAYI, zamHesabi, YILLIK_TUFE, ASGARI_UCRET_2027 } from '../data/guncel';
 const z = zamHesabi();
 const tr = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
 // Üst şerit: bordro fişi gibi akan güncel rakamlar
@@ -12,7 +12,7 @@ const serit = [
   ['Ocak 2027 memur zammı', `en az %${tr(z.memur)}`],
   ['Temmuz\'dan bu yana enflasyon', `%${tr(z.birikimli)}`],
   [`Yıllık TÜFE (${YILLIK_TUFE.ay})`, `%${tr(YILLIK_TUFE.oran)}`],
-  ['Net asgari ücret', `${tr(ASGARI_UCRET.net)} TL`],
+  ['2027 net asgari ücret', `${tr(ASGARI_UCRET_2027.net)} TL`],
 ];
 // Köşe yazarları bölümü, ilk yazar eklenene kadar menüde gösterilmez (boş sayfaya yönlendirmemek için).
 // Yazar dosyası var mı? (getCollection boş koleksiyonda her sayfada uyarı yazdığı için dosyalara bakılır)

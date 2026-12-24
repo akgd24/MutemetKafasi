@@ -1,7 +1,7 @@
 ---
 // Ana sayfadaki "Güncel rakamlar" paneli. Rakamlar src/data/guncel.ts dosyasından gelir.
 import MiniBars from './MiniBars.astro';
-import { GUNCELLEME, AYLIK_TUFE, YILLIK_TUFE, KATSAYI, ASGARI_UCRET, zamHesabi } from '../data/guncel';
+import { GUNCELLEME, AYLIK_TUFE, YILLIK_TUFE, KATSAYI, ASGARI_UCRET, ASGARI_UCRET_2027, zamHesabi } from '../data/guncel';
 const { zamHref = '/maas-ve-butce/ocak-2027-zam-hesaplayici' } = Astro.props as { zamHref?: string };
 const z = zamHesabi();
 const yuzde = (n: number) => '%' + n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -41,9 +41,9 @@ const tl = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, 
       <span class="g-s">Taban aylık: {KATSAYI.taban.toLocaleString('tr-TR', { minimumFractionDigits: 6 })} · {KATSAYI.donem}</span>
     </div>
     <div class="g-tile">
-      <span class="g-l">Net asgari ücret (2026)</span>
-      <strong class="g-v">{tl(ASGARI_UCRET.net)}</strong>
-      <span class="g-s">Brüt: {tl(ASGARI_UCRET.brut)}</span>
+      <span class="g-l">Net asgari ücret (2027)</span>
+      <strong class="g-v">{tl(ASGARI_UCRET_2027.net)}</strong>
+      <span class="g-s">Brüt: {tl(ASGARI_UCRET_2027.brut)} · 2026: {tl(ASGARI_UCRET.net)} net</span>
     </div>
   </div>
 </section>

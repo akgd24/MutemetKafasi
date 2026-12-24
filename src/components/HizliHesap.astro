@@ -1,7 +1,7 @@
 ---
 // Ana sayfadaki hızlı maaş hesabı: İşçi, Memur, 4/B Sözleşmeli ve Akademisyen.
 // Hesaplar tarayıcıda yapılır; motorlar src/data/isci.ts, memur.ts ve akademik.ts'tedir.
-import { GUNCEL, VERGI, AYLAR, ILAVE_GOSTERGE } from '../data/memur';
+import { GUNCEL, VERGI, VERGI_2027, AYLAR, ILAVE_GOSTERGE } from '../data/memur';
 import { AKADEMIK } from '../data/akademik';
 import { SOZLESMELI_TAVAN } from '../data/isci';
 const ilave = Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100;
@@ -14,7 +14,7 @@ const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
       <p class="eyebrow">Hemen hesaplayın</p>
       <h2 id="hh-baslik">Maaşınız <span class="mark">net</span> ne kadar?</h2>
     </div>
-    <p class="muted hh-not">{AYLAR[new Date().getMonth()]} {VERGI.yil} parametreleri · {GUNCEL.ad} katsayıları · hiçbir veri gönderilmez</p>
+    <p class="muted hh-not">İşçi ve 4/B: {VERGI_2027.yil} asgari ücreti · Memur: {GUNCEL.ad} katsayıları · hiçbir veri gönderilmez</p>
   </div>
 
   <div class="hh-tabs" role="tablist" aria-label="Çalışma şekli">
@@ -27,8 +27,8 @@ const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
   <div class="hh-body">
     <form class="hh-form" id="hhForm" onsubmit="return false" novalidate>
       <div class="hh-panel" id="p-isci" role="tabpanel" aria-labelledby="t-isci">
-        <label>Aylık brüt ücret (TL)<input type="number" inputmode="decimal" min="0" step="0.01" name="isciBrut" value={VERGI.asgariBrut} /></label>
-        <p class="hh-ipucu">Asgari ücret brüt {tl(VERGI.asgariBrut)} TL. Kamu işçileri (4/D) de brüt ücretlerini girerek hesaplayabilir.</p>
+        <label>Aylık brüt ücret (TL)<input type="number" inputmode="decimal" min="0" step="0.01" name="isciBrut" value={VERGI_2027.asgariBrut} /></label>
+        <p class="hh-ipucu">1 Ocak 2027'den geçerli asgari ücret brüt {tl(VERGI_2027.asgariBrut)} TL (2026: {tl(VERGI.asgariBrut)} TL). Kamu işçileri (4/D) de brüt ücretlerini girerek hesaplayabilir.</p>
       </div>
 
       <div class="hh-panel" id="p-memur" role="tabpanel" aria-labelledby="t-memur" hidden>
@@ -86,7 +86,7 @@ const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
 </section>
 
 <script>
-  import { yillik, ORNEK, GOSTERGE, GUNCEL, ILAVE_GOSTERGE, AYLAR, type Girdi } from '../data/memur';
+  import { yillik, ORNEK, GOSTERGE, GUNCEL, ILAVE_GOSTERGE, AYLAR, VERGI_2027, type Girdi } from '../data/memur';
   import { isciYillik } from '../data/isci';
   import { akademikGirdi, AKADEMIK } from '../data/akademik';
 
@@ -97,6 +97,8 @@ const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
     const num = (n: string) => { const v = parseFloat(String((form.elements.namedItem(n) as HTMLInputElement).value).replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : 0; };
     const chk = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
     const ay = new Date().getFullYear() === 2026 ? new Date().getMonth() : 11;
+    // İşçi ve 4/B: 2027 asgari ücretiyle; 2027'den önce ocak ayı, 2027 içinde bulunulan ay gösterilir.
+    const ayIsci = new Date().getFullYear() === 2027 ? new Date().getMonth() : 0;
     const ilave = Math.round(ILAVE_GOSTERGE * GUNCEL.aylik * 100) / 100;
     const DETAY: Record<string, string> = {
       isci: '/maas-ve-butce/hesaplayici', memur: '/maas-ve-butce/memur-maasi-hesaplayici',
@@ -118,7 +120,8 @@ const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
     }
 
     function hesapla() {
-      $('hhAy').textContent = `${AYLAR[ay]} 2026 tahmini`;
+      const isciMi = kind === 'isci' || kind === 'sozlesmeli';
+      $('hhAy').textContent = isciMi ? `${AYLAR[ayIsci]} ${VERGI_2027.yil} tahmini` : `${AYLAR[ay]} 2026 tahmini`;
       ($('hhDetay') as HTMLAnchorElement).href = DETAY[kind];
       $('hhAile').hidden = kind === 'isci';
       ($('hhDetay') as HTMLAnchorElement).textContent = kind === 'akademik' ? 'Diğer hesap araçları →' : 'Ayrıntılı hesap →';
@@ -127,7 +130,7 @@ const DERECE = Array.from({ length: 15 }, (_, i) => i + 1);
         const brut = num(kind === 'isci' ? 'isciBrut' : 'sozBrut');
         const vergisiz = kind === 'sozlesmeli' && chk('sozIlave') ? ilave : 0;
         const muaf = kind === 'sozlesmeli' ? num('sozAile') : 0;
-        const m = isciYillik(brut, vergisiz, muaf)[ay];
+        const m = isciYillik(brut, vergisiz, muaf, VERGI_2027)[ayIsci];
         $('hhNet').textContent = tl(m.net);
         $('hhDokum').innerHTML = satir('Brüt ücret', m.brut) + (m.vergisiz ? satir('Vergisiz ödemeler', m.vergisiz) : '')
           + satir('SGK primi (%14)', m.sgk, true) + satir('İşsizlik primi (%1)', m.iss, true) + satir('Gelir vergisi', m.gv, true) + satir('Damga vergisi', m.dv, true);

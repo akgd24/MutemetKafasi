@@ -6,13 +6,14 @@ category: "Maaş ve Ödemeler"
 source: "Çalışma ve Sosyal Güvenlik Bakanlığı"
 sourceUrl: "https://www.csgb.gov.tr/poco-pages/asgari-ucret/"
 tags: ["Asgari Ücret", "2027", "İşçi Maaşı", "SGK", "İşveren Maliyeti"]
+updated: 2026-12-25
 ---
 
 Asgari Ücret Tespit Komisyonu üçüncü toplantısını bugün yaptı. Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan, toplantının ardından 2027 yılında geçerli olacak asgari ücreti açıkladı. **Net asgari ücret 36.521,10 TL** oldu (Bakanlık duyurusu). 2026'da geçerli olan net 28.075,50 TL'ye göre artış **%30,08**.
 
-Yeni ücret **1 Ocak 2027'den** itibaren geçerli olacak. Komisyon kararı Resmî Gazete'de yayımlandığında yürürlüğe girecek.
+Yeni ücret **1 Ocak 2027'den** itibaren geçerli olacak.
 
-> **Not:** Aşağıdaki brüt ve diğer tutarlar, açıklanan net ücretten mevzuattaki oranlarla hesaplanmıştır. Kuruşuna kadar kesin tutar, kararın Resmî Gazete'de yayımlanmasıyla kesinleşir. Bir fark çıkarsa bu haber güncellenecektir.
+> **Güncelleme (25 Aralık 2026): Karar Resmî Gazete'de yayımlandı.** Asgari Ücret Tespit Komisyonunun 22/12/2026 tarihli ve 2026/1 sayılı kararı, **25 Aralık 2026 tarihli ve 33471 sayılı Resmî Gazete**'de yayımlandı. Kararda işçinin günlük asgari ücreti 1/1/2027 – 31/12/2027 arası için **1.432,20 TL** olarak tespit edildi; bu, aylık (30 gün) **42.966,00 TL brüt** demektir. Asgari ücret desteğinin 2027 Ocak–Aralık döneminde aylık **2.270 TL** olarak sürdürülmesi önerildi. Karar 1/1/2027'de yürürlüğe girer. Aşağıdaki tutarlar kesinleşen brütle birebir aynıdır. [Karar metni (PDF)](https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf)
 
 ## Bir bakışta
 
@@ -84,4 +85,4 @@ Memur ve emekli zammı ise asgari ücrete değil enflasyona bağlıdır. Zam ora
 - Asgari ücretin üzerindeki bir brüt ya da net ücreti hesaplamak için [maaş ve bütçe hesaplayıcı](/maas-ve-butce/hesaplayici)'yı kullanın.
 - Ocak zammıyla yeni memur maaşınızı görmek için [Ocak 2027 Zam Hesaplayıcı](/maas-ve-butce/ocak-2027-zam-hesaplayici)'yı kullanın.
 
-Hesaplayıcılar, Resmî Gazete'de yayımlanan kesin rakamlarla 2027 ayarlarına güncellenecek.
+Hesaplayıcılar, Resmî Gazete'de yayımlanan kesin rakamlarla 2027 ayarlarına güncellendi.
