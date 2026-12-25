@@ -51,6 +51,7 @@ export const NAV: { href: string; label: string; highlight?: boolean }[] = [
   // gizlendi; sayfalar adresleriyle açık kalır. Hazır olunca şu iki satırı geri ekleyin:
   // { href: '/kisisel-alanim', label: 'Kişisel Alanım' },
   // { href: '/forum', label: 'Forum' },
+  { href: '/takvim/', label: 'Takvim' }, // Vişne Takvimi: public/takvim (ayrı uygulama)
   { href: '/hakkimda', label: 'Hakkımda' },
   { href: '/iletisim', label: 'İletişim' },
   { href: '/anit-sayac', label: 'Anıt Sayaç', highlight: true },
