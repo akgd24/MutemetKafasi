@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Vişne Takvimi</title>
+<meta name="claude:search" content="Vişne Takvimi: Türkçe, kurulabilir bir özel gün takvimi. Resmî tatiller, dini ve ulusal bayramlar hazır gelir; kişi kendi tarihlerini bir kez yazar, uygulama her yıl 5 gün önceden hatırlatır. Fuşya ve vişne çürüğü renklerinde, açık ve koyu görünümlü; ay, yıl ve liste ekranları vardır.">
+<meta name="description" content="Resmî tatiller, bayramlar ve kendi özel günleriniz tek takvimde. Bir kez yazın, her yıl 5 gün önceden hatırlatsın.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5c0f2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vişne">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<aside id="dal">
+  <header>
+    <h1>Vişne Takvimi</h1>
+    <button id="ayar-ac" class="yuvarlak" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+  </header>
+  <div id="visneler"></div>
+  <section id="hatirlatma" aria-live="polite"></section>
+</aside>
+
+<main>
+  <form id="hizli">
+    <label for="yazi">Tarihi bir kez yazın, her yıl hatırlatalım</label>
+    <div>
+      <textarea id="yazi" rows="1" placeholder="12 Mart annemin doğum günü" autocomplete="off"></textarea>
+      <button class="dolu">Ekle</button>
+    </div>
+    <p id="cozum" aria-live="polite"></p>
+  </form>
+
+  <nav id="ust">
+    <div class="sekme" role="group" aria-label="Görünüm">
+      <button data-gor="ay">Ay</button><button data-gor="yil">Yıl</button><button data-gor="liste">Liste</button>
+    </div>
+    <div id="gezin">
+      <button id="geri" class="yuvarlak" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <button id="bugune">Bugün</button>
+      <button id="ileri" class="yuvarlak" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+  </nav>
+  <h2 id="baslik"></h2>
+  <section id="ekran"></section>
+</main>
+
+<button id="yeni" aria-label="Yeni gün ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="bildiri" role="status"></div>
+
+<dialog id="d-kayit" aria-labelledby="k-baslik">
+  <form id="kayit" method="dialog">
+    <h2 id="k-baslik">Yeni gün</h2>
+    <label for="k-ad">Ne günü?</label>
+    <input id="k-ad" required maxlength="80" placeholder="Annemin doğum günü" autocomplete="off">
+    <div class="iki">
+      <div><label for="k-tarih">Tarih</label><input id="k-tarih" type="date" required min="1900-01-01" max="2200-12-31"></div>
+      <div><label for="k-tur">Türü</label><select id="k-tur"></select></div>
+      <div><label for="k-tekrar">Tekrar</label><select id="k-tekrar"><option value="yil">Her yıl</option><option value="ay">Her ay</option><option value="yok">Tek sefer</option></select></div>
+      <div><label for="k-hat">Hatırlatma</label><select id="k-hat"></select></div>
+    </div>
+    <label for="k-not">Not</label>
+    <input id="k-not" maxlength="200" placeholder="Hediye fikri, tutar, adres" autocomplete="off">
+    <footer><button type="button" id="k-sil" class="sil">Sil</button><button type="button" data-kapat>Vazgeç</button><button class="dolu">Kaydet</button></footer>
+  </form>
+</dialog>
+
+<dialog id="d-gun" aria-labelledby="g-baslik"><h2 id="g-baslik"></h2><div id="g-liste"></div>
+  <footer><button type="button" data-kapat>Kapat</button><button type="button" id="g-ekle" class="dolu">Bu güne ekle</button></footer></dialog>
+
+<dialog id="d-ayar" aria-labelledby="a-baslik">
+  <h2 id="a-baslik">Ayarlar</h2>
+  <h3>Görünüm</h3>
+  <div class="sekme" role="group" aria-label="Tema"><button data-tema-sec="oto">Otomatik</button><button data-tema-sec="acik">Açık</button><button data-tema-sec="koyu">Koyu</button></div>
+  <h3>Hazır günler</h3>
+  <div class="satir"><label for="m-resmi">Resmî ve ulusal bayramlar</label><select id="m-resmi" data-mod="resmi"></select></div>
+  <div class="satir"><label for="m-dini">Dini bayramlar ve kandiller</label><select id="m-dini" data-mod="dini"></select></div>
+  <div class="satir"><label for="m-ozel">Anneler Günü gibi özel günler</label><select id="m-ozel" data-mod="ozel"></select></div>
+  <div class="satir"><label for="a-hat">Ne kadar önce hatırlatılsın?</label><select id="a-hat"></select></div>
+  <h3>Hatırlatmalar</h3>
+  <p><strong>Garantili yol:</strong> günleri telefonunuzun kendi takvimine aktarın. Uygulama kapalıyken de saat 09.00'da uyarır. Yeni gün ekledikçe dosyayı yeniden aktarın; ayrı bir takvime aktarırsanız eskisini silip yenilemek kolay olur.</p>
+  <button id="ics" class="dolu genis">5 yılı telefon takvimine aktar</button>
+  <p>Uygulama bildirimi, uygulamayı açtığınızda gelir. Android'de kurulu uygulama arka planda da ara sıra denetler; bu telefonun kararıdır.</p>
+  <button id="bildirim-ac" class="genis">Uygulama bildirimlerini aç</button>
+  <h3>Uygulama olarak kurun</h3>
+  <button id="kur" class="dolu genis" hidden>Bu cihaza kur</button>
+  <p id="kur-not">iPhone: Safari'de Paylaş, sonra Ana Ekrana Ekle. Android: Chrome menüsünden Uygulamayı yükle. Bilgisayar: Chrome veya Edge adres çubuğundaki yükle simgesi.</p>
+  <h3>Yedek</h3>
+  <p>Günleriniz yalnızca bu cihazda durur. Başka cihaza taşımak için yedeği orada yükleyin.</p>
+  <div class="iki"><button id="yedek-al">Yedek indir</button><button id="yedek-yukle">Yedek yükle</button></div>
+  <input id="yedek-dosya" type="file" accept=".json,application/json" hidden>
+  <p class="kucuk">Dini günler: Diyanet İşleri Başkanlığı listeleri, 2027–2032. Kandiller gecenin başladığı akşama yazılır.</p>
+  <footer><button type="button" data-kapat class="dolu">Tamam</button></footer>
+</dialog>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>
