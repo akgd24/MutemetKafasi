@@ -1,6 +1,6 @@
 ---
-title: "Resmî Gazete 24 Aralık 2026: Memur zam ve tazminatları 2027'de de geçerli, doğum yardımı 2.000 TL"
-summary: "24 Aralık 2026 tarihli ve 33470 sayılı Resmî Gazete'de maaş ve bordroyu ilgilendiren Cumhurbaşkanı kararları: memur zam ve tazminat cetvelleri 2027'de de uygulanacak, doğum yardımı Ocak 2027'den itibaren 2.000 TL, 5510 geçici 108. madde 31.12.2027'ye uzatıldı."
+title: "Resmî Gazete 24 Aralık 2026: Memur zam ve tazminatları 2027'de de geçerli, ikinci çocuk doğum yardımı 2.000 TL"
+summary: "24 Aralık 2026 tarihli ve 33470 sayılı Resmî Gazete'de maaş ve bordroyu ilgilendiren Cumhurbaşkanı kararları: memur zam ve tazminat cetvelleri 2027'de de uygulanacak, ikinci çocuk için aylık doğum yardımı Ocak 2027'den itibaren 2.000 TL, 5510 geçici 108. madde 31.12.2027'ye uzatıldı."
 date: 2026-12-24
 category: "Maaş ve Ödemeler"
 source: "Resmî Gazete, 24.12.2026, Sayı 33470"
@@ -23,18 +23,28 @@ Kararın tam metni:
 
 [Karar metni (PDF)](https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-18.pdf)
 
-## 2. Doğum yardımı tutarı yeniden belirlendi (Karar Sayısı: 12143)
+## 2. İkinci çocuk için doğum yardımı tutarı yeniden belirlendi (Karar Sayısı: 12143)
 
-633 sayılı KHK'nin ek 4 üncü maddesinin birinci fıkrasının (b) bendindeki doğum yardımı tutarı yeniden belirlendi. Kararın 1. maddesi:
+633 sayılı KHK'nin ek 4 üncü maddesinin birinci fıkrasının (b) bendindeki doğum yardımı tutarı yeniden belirlendi. Bu bent, **ikinci çocuk** için her ay ödenen yardımı düzenler. Kararın 1. maddesi:
 
 > "a) 2026 yılı Aralık ayına ait hak edişlere uygulanmak üzere **1.880 TL**,
 > b) 2027 yılı Ocak ayına ait hak edişlerden itibaren uygulanmak üzere **2.000 TL**,
 > olarak yeniden belirlenmiştir."
 
-| Dönem | Doğum yardımı tutarı |
+| Dönem | İkinci çocuk için aylık tutar |
 |---|---|
 | Aralık 2026 hak edişleri | **1.880 TL** |
 | Ocak 2027 hak edişlerinden itibaren | **2.000 TL** |
+
+**Kaçıncı çocuğa ne kadar?** Karar yalnızca ikinci çocuğun tutarını değiştirdi; diğerleri aynı kaldı.
+
+| Çocuk | Ocak 2027'den itibaren | Ödeme şekli |
+|---|---|---|
+| Birinci çocuk | 5.000 TL | Bir kez |
+| **İkinci çocuk** | **2.000 TL** | Her ay, çocuk 5 yaşını tamamlayana kadar |
+| Üçüncü ve sonraki çocuklar | 5.000 TL | Her ay, çocuk 5 yaşını tamamlayana kadar |
+
+Bu tutarlar 1 Ocak 2025 ve sonrasında doğan çocuklar içindir.
 
 Karar yayımı tarihinde (24.12.2026) yürürlüğe girdi. Hükümlerini Aile ve Sosyal Hizmetler Bakanı yürütür.
 
