@@ -175,3 +175,9 @@ Forum, üyelik ve veritabanı için ücretsiz **Supabase** hizmetini kullanır. 
 Aynı kurulum **Evrak Yağmuru** oyununun herkese açık genel sıralamasını da açar: oyuncular hafta sonunda adlarını yazar, ilk 10 oyunun başında ve sonunda görünür; kendi sırası (ör. "42 oyuncu arasında 7.") ayrıca yazılır. Uygunsuz adları `/forum/yonetim` sayfasından gizleyebilirsiniz. Supabase ayarı yokken oyun eskisi gibi yalnızca o tarayıcıdaki rekorları gösterir.
 
 Güvenlik: anon anahtar herkese açık olacak şekilde tasarlanmıştır; kimin neyi okuyup yazabileceğini `forum.sql`'deki erişim kuralları (RLS) belirler. **service_role** anahtarını asla siteye yazmayın.
+
+## Vişne Takvimi (`/takvim/`)
+
+`public/takvim/` içinde, siteden bağımsız kurulabilir takvim uygulaması (PWA). Kişisel günler yalnızca kullanıcının cihazında durur.
+Dini günler `public/takvim/gunler.js` içindedir (Diyanet listeleri, 2027–2032). Test: `node scripts/takvim-test.mjs`.
+Kabuk dosyalarının listesi değişirse `sw.js` içindeki `DOSYA` adını artırın.
