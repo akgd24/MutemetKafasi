@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { DILEKCELER, KONTROL_LISTELERI } from '../data/belgeler';
 import Newsletter from '../components/Newsletter.astro';
+import YAZI_LISTELERI from '../data/kontrol-listeleri.json';
+const KATEGORILER = [...new Set(YAZI_LISTELERI.map((k) => k.kategori))];
 const ACIK: Record<string, string> = {
   'emeklilik-dilekcesi': 'Kendi isteğiyle emekliye ayrılacak personelin kuruma vereceği dilekçe.',
   'yolluk-avansi-talep': 'Geçici göreve çıkmadan önce yolluk avansı istemek için.',
@@ -42,6 +44,24 @@ const ACIK: Record<string, string> = {
       ))}
     </div>
 
+    <h2 id="yazi-listeleri">Rehber yazılarımızdan kontrol listeleri (PDF)</h2>
+    <p class="muted">Blog yazılarındaki kontrol listelerinin yazdırılabilir hâli. Her listenin altında ilgili yazıya ulaşabilirsiniz.</p>
+    {KATEGORILER.map((kat) => (
+      <>
+        <h3>{kat}</h3>
+        <div class="grid">
+          {YAZI_LISTELERI.filter((k) => k.kategori === kat).map((k) => (
+            <div class="kart">
+              <span class="tag">Kontrol listesi · {k.madde} madde</span>
+              <strong>{k.baslik}</strong>
+              <a class="dl" href={`/indirmeler/kontrol/${k.slug}.pdf`} target="_blank" rel="noopener">PDF aç ↓</a>
+              <a class="muted yazi" href={`/blog/${k.yazi}`}>İlgili yazıyı oku →</a>
+            </div>
+          ))}
+        </div>
+      </>
+    ))}
+
     <p class="muted not">Belgeler örnek niteliğindedir. Kurumunuzun yazışma kurallarına ve güncel mevzuata göre uyarlayın. Eklenmesini istediğiniz bir belge varsa <a href="/iletisim">yazın</a>. Yeni şablonlardan haberdar olmak için aşağıdan abone olabilirsiniz.</p>
     <div class="nl"><Newsletter /></div>
   </div>
@@ -56,6 +76,8 @@ const ACIK: Record<string, string> = {
   .kart .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .kart .muted { font-size: .9rem; }
   .kart .dl { margin-top: auto; padding-top: 6px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+  h3 { margin-top: 22px; font-size: 1.05rem; }
+  .kart .yazi { text-decoration: none; }
   .nl { max-width: 640px; margin-top: 20px; }
   .not { margin-top: 32px; font-size: .9rem; }
 </style>

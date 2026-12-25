@@ -1,0 +1,135 @@
+[
+ {
+  "slug": "harcama-belgeleri-kontrol",
+  "baslik": "Harcama Belgeleri — Ödeme Türüne Göre Kontrol Listesi",
+  "madde": 46,
+  "kategori": "Harcama",
+  "yazi": "harcama-belgeleri"
+ },
+ {
+  "slug": "devir-teslim",
+  "baslik": "Mutemetlik Devir Teslim — Kontrol Listesi",
+  "madde": 36,
+  "kategori": "Mutemetlik",
+  "yazi": "devir-teslim"
+ },
+ {
+  "slug": "yil-sonu-ayrintili",
+  "baslik": "Yıl Sonu İşlemleri — Ayrıntılı Kontrol Listesi",
+  "madde": 33,
+  "kategori": "Mutemetlik",
+  "yazi": "yil-sonu-islemleri"
+ },
+ {
+  "slug": "muhsgk",
+  "baslik": "MUHSGK Beyannamesi — Mutemet Kontrol Listesi",
+  "madde": 6,
+  "kategori": "Vergi ve SGK",
+  "yazi": "muhsgk"
+ },
+ {
+  "slug": "sozlesme-damga-vergisi",
+  "baslik": "Sözleşmelerde Damga Vergisi — Kontrol Listesi",
+  "madde": 5,
+  "kategori": "Vergi ve SGK",
+  "yazi": "sozlesme-damga-vergisi"
+ },
+ {
+  "slug": "kdv-tevkifati",
+  "baslik": "KDV Tevkifatı — Mutemet Kontrol Listesi",
+  "madde": 5,
+  "kategori": "Vergi ve SGK",
+  "yazi": "kdv-tevkifati-kamu"
+ },
+ {
+  "slug": "fatura-kontrolu",
+  "baslik": "Fatura Kontrolü — 12 Adımlı Kontrol Listesi",
+  "madde": 15,
+  "kategori": "Harcama",
+  "yazi": "fatura-kontrolu"
+ },
+ {
+  "slug": "ek-ders-puantaj",
+  "baslik": "Ek Ders Puantajı — Kontrol Listesi",
+  "madde": 11,
+  "kategori": "Bordro",
+  "yazi": "ek-ders-puantaj-kontrolu"
+ },
+ {
+  "slug": "kist-maas",
+  "baslik": "Kıst Maaş — Mutemet Kontrol Listesi",
+  "madde": 4,
+  "kategori": "Bordro",
+  "yazi": "kist-maas"
+ },
+ {
+  "slug": "raporlu-gunler",
+  "baslik": "Raporlu Günlerde Maaş — Mutemet Kontrol Listesi",
+  "madde": 4,
+  "kategori": "Bordro",
+  "yazi": "raporlu-gunlerde-maas"
+ },
+ {
+  "slug": "gorevde-yukselme",
+  "baslik": "Görevde Yükselme — Maaş Kontrol Listesi",
+  "madde": 5,
+  "kategori": "Bordro",
+  "yazi": "gorevde-yukselme-maas"
+ },
+ {
+  "slug": "toplu-sozlesme",
+  "baslik": "Toplu Sözleşme Dönemi — Mutemet İçin Yapılacaklar",
+  "madde": 7,
+  "kategori": "Bordro",
+  "yazi": "toplu-sozlesme-donemi"
+ },
+ {
+  "slug": "maas-nakil",
+  "baslik": "Kurum Değiştirirken — Maaş Nakli Kontrol Listesi",
+  "madde": 7,
+  "kategori": "Personel",
+  "yazi": "maas-nakil-bildirimi"
+ },
+ {
+  "slug": "yolluk-bildirimi",
+  "baslik": "Yolluk Bildirimi — Belgeler ve Kontrol Noktaları",
+  "madde": 10,
+  "kategori": "Yolluk",
+  "yazi": "yolluk-bildirimi"
+ },
+ {
+  "slug": "yurt-disi-donus",
+  "baslik": "Yurt Dışı Görev Dönüşü — Yapılacaklar",
+  "madde": 5,
+  "kategori": "Yolluk",
+  "yazi": "yurt-disi-gorev-yollugu"
+ },
+ {
+  "slug": "emeklilige-hazirlik",
+  "baslik": "Emekliliğe Hazırlık — Personel Kontrol Listesi",
+  "madde": 8,
+  "kategori": "Emeklilik",
+  "yazi": "emeklilige-ayrilirken"
+ },
+ {
+  "slug": "emeklilik-dilekcesi",
+  "baslik": "Emeklilik Dilekçesi — Kısa Kontrol Listesi",
+  "madde": 5,
+  "kategori": "Emeklilik",
+  "yazi": "emeklilik-dilekcesi-nasil-verilir"
+ },
+ {
+  "slug": "ucretsiz-izin",
+  "baslik": "Ücretsiz İzne Ayrılmadan Önce — Kontrol Listesi",
+  "madde": 5,
+  "kategori": "Personel",
+  "yazi": "ucretsiz-izin-maas-emeklilik"
+ },
+ {
+  "slug": "yeni-mutemet-ilk-ay",
+  "baslik": "Yeni Mutemet — İlk Ay Yapılacaklar Listesi",
+  "madde": 8,
+  "kategori": "Mutemetlik",
+  "yazi": "mutemet-olmadan-once"
+ }
+]
