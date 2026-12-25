@@ -4,7 +4,6 @@ description: "Yapay zekâ bordro kontrolünü hızlandırabilir, ama maaşı bel
 date: 2026-12-25T12:00:00Z
 tags: ["Yapay Zekâ", "Dijitalleşme", "Bordro", "LinkedIn"]
 category: "Mutemet Rehberi"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

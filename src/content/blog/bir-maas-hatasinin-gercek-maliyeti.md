@@ -4,7 +4,6 @@ description: "Bordrodaki küçük bir hata, hesap tablosunda birkaç yüz lira; 
 date: 2026-12-25T12:00:00Z
 tags: ["Bordro", "Kontrol", "Güven", "LinkedIn"]
 category: "Mutemet Rehberi"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

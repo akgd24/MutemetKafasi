@@ -4,7 +4,6 @@ description: "Küçük kurumlarda bordroyu hazırlayan, kontrol eden ve bazen ö
 date: 2026-12-25T12:00:00Z
 tags: ["İç Kontrol", "Bordro", "Mutemetlik", "LinkedIn"]
 category: "Mutemet Rehberi"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

@@ -4,7 +4,6 @@ description: "2027 asgari ücreti Resmî Gazete'de yayımlandı: brüt 42.966,00
 date: 2026-12-25T12:00:00Z
 tags: ["Asgari Ücret", "2027", "Bordro", "LinkedIn"]
 category: "Maaş ve Bütçe"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

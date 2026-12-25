@@ -4,7 +4,6 @@ description: "Çalışanların çoğu bordrosunu okumuyor, çünkü bordro onlar
 date: 2026-12-25T12:00:00Z
 tags: ["Bordro", "İletişim", "Çalışan", "LinkedIn"]
 category: "Mutemet Rehberi"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

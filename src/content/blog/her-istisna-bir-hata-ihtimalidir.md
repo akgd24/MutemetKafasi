@@ -4,7 +4,6 @@ description: "Kamu maaş mevzuatındaki ek ödemeler, tazminatlar ve istisnalar 
 date: 2026-12-25T12:00:00Z
 tags: ["Mevzuat", "Bordro", "Kamu Maliyesi", "LinkedIn"]
 category: "Maaş ve Bütçe"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

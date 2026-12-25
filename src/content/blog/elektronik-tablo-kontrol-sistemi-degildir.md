@@ -4,7 +4,6 @@ description: "Excel bir mutemedin en güçlü aracı; ama formül hatası, kopya
 date: 2026-12-25T12:00:00Z
 tags: ["Excel", "Kontrol", "Bordro", "LinkedIn"]
 category: "Mutemet Rehberi"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

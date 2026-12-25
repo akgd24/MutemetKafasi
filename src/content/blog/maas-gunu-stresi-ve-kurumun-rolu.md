@@ -4,7 +4,6 @@ description: "Maaşın yatacağı günün belirsizliği, kesintilerin anlaşılm
 date: 2026-12-25T12:00:00Z
 tags: ["Çalışan", "Finansal Sağlık", "Maaş", "LinkedIn"]
 category: "Maaş ve Bütçe"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*

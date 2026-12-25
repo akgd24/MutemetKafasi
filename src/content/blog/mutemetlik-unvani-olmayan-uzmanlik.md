@@ -4,7 +4,6 @@ description: "Kamuda mutemetlik çoğu zaman bir kadro unvanı değil, bir göre
 date: 2026-12-25T12:00:00Z
 tags: ["Mutemetlik", "Kariyer", "Kamu", "LinkedIn"]
 category: "Mutemet Rehberi"
-draft: true
 ---
 
 *MutemetKafası LinkedIn makale dizisi.*
