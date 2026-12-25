@@ -1,0 +1,11 @@
+{
+  "appId": "app.netlify.mutemetkafasi.visne",
+  "appName": "Vişne Takvimi",
+  "webDir": "www",
+  "backgroundColor": "#5c0f2e",
+  "android": { "minWebViewVersion": 105 },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_visne", "iconColor": "#D4107A" },
+    "SystemBars": { "style": "DARK" }
+  }
+}

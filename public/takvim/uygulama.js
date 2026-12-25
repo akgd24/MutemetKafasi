@@ -5,6 +5,7 @@ const kac = (s) => String(s).replace(/[&<>"']/g, (h) => `&#${h.charCodeAt(0)};`)
 const TURLER = { dogum: 'Doğum günü', yildonum: 'Yıl dönümü', odeme: 'Ödeme', randevu: 'Randevu', diger: 'Diğer' };
 const KATEGORI = { resmi: 'Resmî ve ulusal', dini: 'Dini gün', ozel: 'Özel gün' };
 const HATLAR = [[0, 'Aynı gün'], [1, '1 gün önce'], [3, '3 gün önce'], [5, '5 gün önce'], [7, '1 hafta önce'], [14, '2 hafta önce'], [30, '30 gün önce']];
+const yerel = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null; // mağazasız Android uygulaması (takvim-mobil/)
 const onizleme = /claude/.test(location.hostname); // Claude önizlemesinde indirme ve kurulum kapalıdır
 
 /* ---- Kayıt: yalnızca bu cihazda ---- */
@@ -269,7 +270,14 @@ $('ekran').addEventListener('touchend', (e) => {
 }, { passive: true });
 
 /* ---- Dosyalar ---- */
-function indir(ad, icerik, tip) {
+async function indir(ad, icerik, tip) {
+  if (yerel) {
+    try {
+      const { uri } = await yerel.Filesystem.writeFile({ path: ad, data: icerik, directory: 'CACHE', encoding: 'utf8' });
+      await yerel.Share.share({ title: ad, files: [uri] });
+    } catch (e) { if (!/cancel/i.test(e?.message)) bildir('Dosya paylaşılamadı.'); }
+    return;
+  }
   if (onizleme) return bildir('Bu bir önizleme; dosya indirme, takvim yayınlandığında çalışır.');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([icerik], { type: tip }));
@@ -296,22 +304,44 @@ $('yedek-dosya').onchange = async (e) => {
 };
 
 /* ---- Bildirim ve kurulum ---- */
+/* Android uygulaması: hatırlatmalar telefonun alarm sistemine kurulur, uygulama kapalıyken de çalar.
+   Telefon uygulama başına 500 alarma izin verir; en yakın 400'ü kurulur, uygulama her açıldığında yenilenir. */
+let kurma = Promise.resolve();
+const alarmlariKur = () => (kurma = kurma.then(async () => {
+  const L = yerel.LocalNotifications;
+  if ((await L.checkPermissions()).display !== 'granted') return;
+  const an = Date.now();
+  const l = aralik(simdi, besYil()).filter((o) => o.hat != null).flatMap((o) => [...new Set([o.hat, 0])].map((n) => {
+    const [y, a, g] = T.parca(T.ekle(o.tarih, -n));
+    return { title: o.ad, body: `${n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : `${n} gün kaldı`} · ${T.uzun(o.tarih, false)}${o.not ? ' · ' + o.not : ''}`, at: new Date(y, a - 1, g, 9) };
+  })).filter((b) => b.at > an).sort((x, y) => x.at - y.at).slice(0, 400);
+  const { notifications: eski } = await L.getPending();
+  if (eski.length) await L.cancel({ notifications: eski.map(({ id }) => ({ id })) });
+  // Kimlik güne bağlı: yeni kurulan alarm, ekranda duran eski bildirimin yerine geçmesin
+  const sayac = {};
+  if (l.length) await L.schedule({ notifications: l.map(({ at, title, body }) => {
+    const gun = Math.round(at / 864e5), i = (sayac[gun] = (sayac[gun] ?? -1) + 1);
+    return { id: gun * 100 + i, title, body, largeBody: body, channelId: 'hatirlatma', schedule: { at, allowWhileIdle: true } };
+  }) });
+}).catch((e) => console.error('Alarm kurulamadı', e)));
+
 const bildirimVar = 'Notification' in window && 'serviceWorker' in navigator && !onizleme;
 async function hatirlatmalariIlet() {
+  if (yerel) return alarmlariKur();
   if (!bildirimVar || Notification.permission !== 'granted') return;
   const liste = aralik(simdi, besYil()).filter((o) => o.hat != null).map((o) => ({ k: o.id + '|' + o.tarih, ad: o.ad, tarih: o.tarih, hat: o.hat, gun: T.uzun(o.tarih, false) }));
   const kayit = await navigator.serviceWorker.ready;
   kayit.active.postMessage({ tip: 'hatirlatmalar', liste });
   try { await kayit.periodicSync?.register('hatirlat', { minInterval: 12 * 36e5 }); } catch { /* izin yoksa uygulama açıkken denetlenir */ }
 }
-function bildirimDugmesi() {
+async function bildirimDugmesi() {
   const b = $('bildirim-ac');
-  const izin = bildirimVar ? Notification.permission : '';
+  const izin = yerel ? (await yerel.LocalNotifications.checkPermissions()).display.replace(/^prompt.*/, 'default') : bildirimVar ? Notification.permission : '';
   b.disabled = izin !== 'default';
-  b.textContent = { granted: 'Uygulama bildirimleri açık', denied: 'Bildirimler tarayıcı ayarından engelli', default: 'Uygulama bildirimlerini aç' }[izin]
+  b.textContent = { granted: 'Uygulama bildirimleri açık', denied: `Bildirimler ${yerel ? 'telefon' : 'tarayıcı'} ayarından engelli`, default: 'Uygulama bildirimlerini aç' }[izin]
     || (onizleme ? 'Bildirimler yayınlandığında açılır' : 'Bildirim için önce uygulamayı kurun');
 }
-$('bildirim-ac').onclick = async () => { await Notification.requestPermission(); bildirimDugmesi(); hatirlatmalariIlet(); };
+$('bildirim-ac').onclick = async () => { await (yerel ? yerel.LocalNotifications : Notification)[yerel ? 'requestPermissions' : 'requestPermission'](); bildirimDugmesi(); hatirlatmalariIlet(); };
 bildirimDugmesi();
 
 let kurulum;
@@ -319,7 +349,7 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurulum = e
 $('kur').onclick = async () => { kurulum?.prompt(); await kurulum?.userChoice; $('kur').hidden = true; };
 addEventListener('appinstalled', () => { $('kur').hidden = true; });
 if (matchMedia('(display-mode: standalone)').matches) $('kur-not').textContent = 'Uygulama bu cihazda kurulu.';
-if ('serviceWorker' in navigator && !onizleme) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && !onizleme && !yerel) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (kayitlar.length) navigator.storage?.persist?.().catch(() => {});
 
 // Gece yarısı geçince ya da uygulama öne gelince günü tazele
@@ -327,6 +357,18 @@ function tazele() { const b = T.bugun(); if (b !== simdi) { simdi = b; onbellek 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tazele(); });
 setInterval(tazele, 15 * 6e4);
 
+document.querySelectorAll('[data-web]').forEach((e) => { e.hidden = !!yerel; });
+document.querySelectorAll('[data-yerel]').forEach((e) => { e.hidden = !yerel; });
+async function yerelBasla() {
+  yerel.App.addListener('backButton', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); else yerel.App.minimizeApp(); });
+  yerel.App.addListener('resume', tazele);
+  const L = yerel.LocalNotifications;
+  await L.createChannel({ id: 'hatirlatma', name: 'Gün hatırlatmaları', importance: 4, visibility: 1 });
+  if ((await L.checkPermissions()).display.startsWith('prompt')) await L.requestPermissions();
+  await bildirimDugmesi();
+  hatirlatmalariIlet();
+}
+
 tema();
 ciz();
-hatirlatmalariIlet();
+if (yerel) yerelBasla(); else hatirlatmalariIlet();

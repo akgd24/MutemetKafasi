@@ -1,5 +1,5 @@
 // Vişne Takvimi: çevrimdışı çalışma ve hatırlatma bildirimleri
-const DOSYA = 'visne-dosya-1', VERI = 'visne-veri', LISTE = './_hatirlatmalar.json', GITTI = './_gonderilen.json';
+const DOSYA = 'visne-dosya-2', VERI = 'visne-veri', LISTE = './_hatirlatmalar.json', GITTI = './_gonderilen.json';
 const KABUK = ['./', 'stil.css', 'uygulama.js', 'gunler.js', 'manifest.webmanifest', 'ikon/ikon.svg', 'ikon/ikon-192.png',
   ...['gabarito', 'figtree'].flatMap((y) => [`yazitipi/${y}-latin-wght-normal.woff2`, `yazitipi/${y}-latin-ext-wght-normal.woff2`])];
 
