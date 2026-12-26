@@ -204,6 +204,38 @@ Android Studio'da `kokpit/android` klasörünü açmanız yeterli. Gereken: JDK 
    Google, araç uygulamalarını ayrıca inceler; [Araç uygulama kalitesi yönergeleri](https://developer.android.com/docs/quality-guidelines/car-app-quality)
    ile uyumludur (şablon tabanlı, sürüş sırasında metin girişi yok).
 
+## iPhone için Kokpit Web (yalnızca site sahibine özel)
+
+App Store ücreti ödemeden iPhone'da kullanmak için tarayıcı sürümü. Adres:
+`https://mutemetkafasi.netlify.app/kokpit/app/` — sitede hiçbir yerden bağlantı verilmez,
+arama motorlarına kapalıdır (noindex) ve **şifre olmadan tek bayt bile gönderilmez**.
+
+| Özellik | Durum |
+|---|---|
+| Hız göstergesi, Sürüş Modu, HUD (ön cama yansıtma) | ✓ |
+| Su bardağı / G-kuvvet (hareket sensörü) | ✓ |
+| Sürüş kaydı, rota haritası, skor | ✓ |
+| Hayalet yarış, yol hafızası, yorgunluk bekçisi (ekran uyarılarıyla) | ✓ |
+| Rota: Apple / Google Haritalar, Yandex, Waze; Ev/İş, park yeri | ✓ |
+| Yedek indir / yükle (JSON) | ✓ |
+| Widget, CarPlay, arka planda çalışma, OBD | ✗ (iPhone tarayıcıya izin vermez) |
+
+**Açmak için bir kez yapılacak ayar (Netlify):**
+1. Netlify → site → *Site configuration → Environment variables → Add a variable*.
+2. Anahtar `KOKPIT_SIFRE`, değer en az 6 karakterlik şifren. Kaydet.
+3. *Deploys → Trigger deploy → Deploy site* (değişken ancak yeni yayında etkinleşir).
+
+Şifre tanımlı değilse sayfa kendini kapalı tutar (503). Şifreyi değiştirmek tüm eski
+oturumları geçersiz kılar. Çıkış: Ayarlar › *Çıkış yap*.
+
+**iPhone'da:** Safari ile adresi aç → şifreyi gir → *Paylaş › Ana Ekrana Ekle*. Ana ekrandaki
+simgeden ilk açılışta şifreyi bir kez daha gir (iOS bu uygulamaya ayrı çerez kutusu verir).
+İlk sürüşte konum ve hareket izinlerine *İzin Ver* de.
+
+Kod: `public/kokpit/app/` (bağımlılıksız ES modülleri), kilit: `netlify/edge-functions/kokpit-kilit.js`.
+Testler: `node --test kokpit/web-test/core.test.mjs` ve `node --test kokpit/web-test/kilit.test.mjs`.
+Ekran görüntüsü için örnek veri: adresin sonuna `?demo=home|drive|hud|trip|trips|route|settings`.
+
 ## Veri ve gizlilik
 
 - Hava durumu: [Open-Meteo](https://open-meteo.com) — API anahtarı yok. Ücretsiz katman **ticari olmayan** kullanım içindir;

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0C10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kokpit">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<title>Kokpit</title>
+<style>
+:root{
+  color-scheme:dark;
+  --accent:#FFB547;--on-accent:#0A0C10;
+  --bg:#0A0C10;--surface:#13161C;--surface-hi:#1B1F27;--outline:#262B35;
+  --text:#F2F4F7;--muted:#8A93A3;--faint:#4A5261;
+  --red:#FF4D57;--green:#3EE0A1;--yellow:#FFD34D;--bump:#B98CFF;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --num:-apple-system,"SF Pro Display",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.label{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.accent{color:var(--accent)}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+
+/* ── Düzen ── */
+#app{max-width:560px;margin:0 auto;padding:calc(var(--st) + 14px) calc(16px + var(--sr)) calc(var(--sb) + 96px) calc(16px + var(--sl))}
+.tab{display:none;flex-direction:column;gap:12px}
+.tab.on{display:flex}
+.title{padding:6px 4px 4px}
+.title h1{margin:0;font-size:32px;letter-spacing:-.02em;font-weight:700}
+.title p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--outline);border-radius:28px;padding:20px}
+.card.tight{padding:16px}
+.sec{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.sec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat .v{font-size:26px;font-weight:600}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:500;margin-left:3px;letter-spacing:0}
+.stat .k{font-size:13px;color:var(--muted)}
+
+/* ── Düğmeler ── */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;padding:15px 18px;font-weight:700;font-size:16px;background:var(--accent);color:var(--on-accent);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--text)}
+.btn.danger{background:rgba(255,77,87,.14);color:var(--red)}
+.btn.sm{padding:10px 14px;font-size:14px;border-radius:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 16px;border-radius:16px;background:var(--surface-hi);font-weight:600;font-size:15px}
+.chip.on{background:var(--accent);color:var(--on-accent)}
+.icon{width:22px;height:22px;flex:none}
+
+/* ── Alt menü ── */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:8px calc(12px + var(--sr)) calc(var(--sb) + 8px) calc(12px + var(--sl));
+  background:linear-gradient(to top,rgba(10,12,16,.98) 60%,rgba(10,12,16,0))}
+nav .bar{display:flex;gap:4px;width:min(560px,100%);background:rgba(27,31,39,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--outline);border-radius:26px;padding:6px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border-radius:20px;font-size:11px;font-weight:600;color:var(--muted)}
+nav button.on{background:rgba(255,255,255,.07);color:var(--accent)}
+
+/* ── Gösterge kartı ── */
+.hero{position:relative;border-radius:32px;padding:20px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--accent) 22%,transparent),#07080B 70%)}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start}
+.clock{font-size:44px;font-weight:700;line-height:1}
+.gauge-wrap{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px auto 0}
+.gauge-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.gauge-center .spd{font-weight:700;line-height:1}
+.gauge-center .unit{color:var(--muted)}
+.gauge-center .cap{color:var(--accent);margin-top:4px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--green)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(62,224,161,.18);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);font-size:13px;font-weight:600}
+.pill .dot{width:7px;height:7px;border-radius:50%}
+
+/* ── Listeler ── */
+.trip{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--outline);border-radius:24px;padding:12px;text-align:left;width:100%}
+.trip .map{width:92px;height:70px;border-radius:16px;background:#0D1015;flex:none;overflow:hidden}
+.trip .map svg,.bigmap svg{width:100%;height:100%;display:block}
+.trip h3{margin:0;font-size:16px;font-weight:600}
+.trip p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.place{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--outline)}
+.place:first-of-type{border-top:0}
+.place .ic{width:40px;height:40px;border-radius:14px;background:var(--surface-hi);display:grid;place-items:center;flex:none}
+.place b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place span{font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--outline);border-radius:24px;padding:16px}
+.tile .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.tile b{font-size:16px}
+.tile span{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.search{display:flex;gap:8px;align-items:center;background:var(--surface-hi);border:1px solid var(--outline);border-radius:20px;padding:6px 6px 6px 16px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);font-size:17px;padding:8px 0}
+.empty{color:var(--muted);font-size:14px;padding:4px}
+.toggle{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--outline)}
+.toggle:first-of-type{border-top:0}
+.toggle .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);flex:none}
+.toggle b{display:block;font-weight:600}
+.toggle span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--surface-hi);border:1px solid var(--outline);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.sw.on{background:var(--accent);border-color:var(--accent)}
+.sw.on::after{transform:translateX(20px);background:var(--on-accent)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:40px;height:40px;border-radius:50%;border:3px solid transparent;outline:2px solid transparent}
+.swatch.on{border-color:var(--bg);outline-color:var(--text)}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.install{display:flex;gap:12px;align-items:flex-start}
+
+/* ── Yolculuk ayrıntısı (alt sayfa) ── */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+.sheet.on{transform:none}
+.sheet .in{max-width:560px;margin:0 auto;padding:calc(var(--st) + 10px) calc(16px + var(--sr)) calc(var(--sb) + 30px) calc(16px + var(--sl));display:flex;flex-direction:column;gap:12px}
+.sheet header{display:flex;align-items:center;gap:12px}
+.round{width:44px;height:44px;border-radius:50%;background:var(--surface-hi);display:grid;place-items:center;flex:none}
+.bigmap{height:300px;border-radius:28px;background:#0D1015;border:1px solid var(--outline);overflow:hidden}
+.ghostres{display:flex;align-items:center;gap:14px;border-radius:22px;padding:16px}
+.tilebox{background:var(--surface-hi);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:4px}
+
+/* ── Sürüş Modu ── */
+#drive{position:fixed;inset:0;z-index:50;background:#000;display:none;color:#F2F4F7;user-select:none;-webkit-user-select:none}
+#drive.on{display:block}
+#drive .bar{position:absolute;top:calc(var(--st) + 10px);left:calc(14px + var(--sl));right:calc(14px + var(--sr));display:flex;gap:10px;z-index:3}
+#drive .bar .round{background:rgba(255,255,255,.12)}
+#drive .bar .chipd{padding:12px 16px;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600;font-size:14px}
+#drive .bar .chipd.on{background:var(--accent);color:var(--on-accent)}
+#drive .bar .sp{flex:1}
+.dgrid{position:absolute;inset:0;display:grid;padding:calc(var(--st) + 64px) calc(14px + var(--sr)) calc(var(--sb) + 12px) calc(14px + var(--sl));
+  grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"g g" "m r";gap:4px 10px}
+.dgauge{grid-area:g;position:relative;width:min(100%,46dvh);aspect-ratio:1;justify-self:center}
+.dgauge canvas{position:absolute;inset:0;width:100%;height:100%}
+.dmid{grid-area:m;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(12px,1.5dvh);text-align:center;min-height:0;overflow:hidden}
+.dright{grid-area:r;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.dright canvas{width:100%;flex:1;min-height:0}
+.dright .cap{text-align:center;margin-top:4px}
+.dright .cap b{display:block;font-size:min(15px,2.4dvh)}
+.dright .cap span{font-size:min(13px,2.1dvh)}
+.dclock{font-size:min(44px,6dvh);font-weight:700;line-height:1}
+.dsub{font-size:min(14px,2.2dvh);margin-top:4px}
+.metric .k{font-size:min(11px,1.8dvh);letter-spacing:2px;color:#8A93A3;font-weight:600}
+.metric .v{font-size:min(26px,3.9dvh);font-weight:600;line-height:1.15}
+.ghostb .k{display:flex;gap:6px;align-items:center;justify-content:center}
+.ghostb .v{font-size:min(34px,5dvh);font-weight:700}
+.ghostb .bar2{height:5px;border-radius:3px;background:#262B35;width:min(130px,90%);margin:4px auto 0;overflow:hidden}
+.ghostb .bar2 i{display:block;height:100%;border-radius:3px}
+.fpill{display:inline-flex;align-items:center;gap:8px;padding:min(10px,1.4dvh) 14px;border-radius:18px;font-size:min(14px,2.2dvh);font-weight:600}
+.fpill i{width:8px;height:8px;border-radius:50%;flex:none}
+.fpill{white-space:nowrap;max-width:100%}
+@media (orientation:portrait){.fpill .fm{display:none}}
+@media (orientation:portrait) and (max-height:760px){
+  .dsub,.fpill .fm,.dmid .metric.opt{display:none}
+  .dgauge{width:min(100%,44dvh)}
+}
+@media (orientation:landscape){
+  .dgrid{grid-template-columns:1.2fr .85fr 1fr;grid-template-rows:minmax(0,1fr);grid-template-areas:"g m r";padding-top:calc(var(--st) + 12px)}
+  .dgauge{width:min(100%,calc(100dvh - 30px));align-self:center}
+  .dmid{padding-top:44px}
+  .dright{padding-top:54px}
+}
+#banner{position:absolute;left:50%;top:calc(var(--st) + 72px);transform:translate(-50%,-140%);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:4;
+  display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:22px;background:rgba(11,13,17,.93);border:1.5px solid var(--bc,#FFD34D);width:max-content;max-width:calc(100vw - 28px)}
+#banner.on{transform:translate(-50%,0);opacity:1}
+#banner .bi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bc);color:#000;flex:none}
+#banner b{display:block;font-size:20px;color:var(--bc);line-height:1.2}
+#banner span{font-size:14px}
+#drive.hud .dgrid,#drive.hud #banner{display:none}
+#hud{display:none;position:absolute;inset:0;transform:scaleX(-1);flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#drive.hud #hud{display:flex}
+#hud .spd{font-size:min(42vw,62vh);font-weight:700;line-height:.9}
+#hud .row{gap:28px;font-size:30px;font-weight:600}
+#drive.over .spd,#drive.over .dspd{color:var(--red)}
+
+/* ── Uyarılar ── */
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 100px);transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:60;background:#1B1F27;border:1px solid var(--outline);padding:12px 18px;border-radius:18px;font-size:14px;font-weight:600;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="tab on" id="tab-home"></section>
+  <section class="tab" id="tab-trips"></section>
+  <section class="tab" id="tab-route"></section>
+  <section class="tab" id="tab-settings"></section>
+</div>
+
+<nav><div class="bar">
+  <button data-tab="home" class="on"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 16a8 8 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4" fill="currentColor"/></svg>Gösterge</button>
+  <button data-tab="trips"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c0-4 4-4 4-8s-4-4-4-6"/><circle cx="5" cy="5" r="1.6"/><path d="M19 19c-3 0-5-2-5-5s4-5 4-8"/><circle cx="19" cy="19" r="1.6"/></svg>Sürüşler</button>
+  <button data-tab="route"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 21l8-4 8 4z"/></svg>Rota</button>
+  <button data-tab="settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Ayarlar</button>
+</div></nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+
+<div id="drive">
+  <div class="bar">
+    <button class="round" id="d-close" aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="sp"></span>
+    <button class="chipd" id="d-right">Sağ: bardak</button>
+    <button class="chipd" id="d-hud">HUD</button>
+  </div>
+  <div id="banner"><div class="bi" id="b-icon"></div><div><b id="b-title"></b><span id="b-sub"></span></div></div>
+  <div class="dgrid">
+    <div class="dgauge"><canvas id="d-gauge"></canvas>
+      <div class="gauge-center"><div class="spd num dspd" id="d-speed">0</div><div class="unit" id="d-unit">km/sa</div><div class="cap" id="d-alert"></div></div>
+    </div>
+    <div class="dmid" id="d-mid"></div>
+    <div class="dright"><canvas id="d-glass"></canvas><div class="cap" id="d-cap"></div></div>
+  </div>
+  <div id="hud"><div class="spd num" id="h-speed">0</div><div class="row num" id="h-row"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
