@@ -1,0 +1,75 @@
+---
+import ForumLayout from '../../components/ForumLayout.astro';
+---
+<ForumLayout title="Forum yönetimi" aktif="yonetim" noindex>
+  <h1>Bildirimler</h1>
+  <div id="yonetim"><p class="f-yukleniyor">Yükleniyor…</p></div>
+  <h2 class="y-h2">Evrak Yağmuru skorları</h2>
+  <p class="muted">Son 50 skor. Uygunsuz adları gizleyebilirsiniz; gizlenen skor genel sıralamadan çıkar.</p>
+  <div id="skorlar"></div>
+</ForumLayout>
+
+<script>
+  import { forumHazir, sb, ben, esc, zaman, hata } from '../../lib/forum';
+  function kur() {
+  const kok = document.getElementById('yonetim')!;
+  async function ciz() {
+    const u = await ben();
+    if (!u?.is_admin) { kok.innerHTML = '<p class="f-hata">Bu sayfa yalnızca yöneticiler içindir.</p>'; return; }
+    skorlar();
+    const { data, error } = await sb().from('reports')
+      .select('id,sebep,created_at,topic_id,reply_id,profiles(rumuz),topics(baslik,hidden),replies(icerik,topic_id,hidden)')
+      .eq('cozuldu', false).order('created_at', { ascending: false }).limit(100);
+    if (error) { kok.innerHTML = `<p class="f-hata">${esc(hata(error))}</p>`; return; }
+    if (!data?.length) { kok.innerHTML = '<p class="f-ok">Açık bildirim yok. 🎉</p>'; return; }
+    kok.innerHTML = `<ol class="y-liste">${data.map((b: any) => {
+      const konuId = b.topic_id ?? b.replies?.topic_id;
+      const hedef = b.reply_id ? `<a href="/forum/konu?id=${konuId}#cevap-${b.reply_id}">Cevap</a>: “${esc((b.replies?.icerik ?? '').slice(0, 160))}”`
+        : `<a href="/forum/konu?id=${konuId}">Konu</a>: “${esc(b.topics?.baslik ?? '')}”`;
+      const gizli = b.reply_id ? b.replies?.hidden : b.topics?.hidden;
+      return `<li class="f-kart">
+        <div class="f-alt"><strong>${esc(b.profiles?.rumuz ?? 'üye')}</strong> bildirdi · ${zaman(b.created_at)} ${gizli ? '<span class="f-gizli">Gizli</span>' : ''}</div>
+        <p><em>${esc(b.sebep)}</em></p><p>${hedef}</p>
+        <div class="f-islem">
+          ${gizli ? '' : `<button class="f-link" data-gizle="${b.reply_id ? 'cevap' : 'konu'}" data-id="${b.reply_id ?? b.topic_id}" data-b="${b.id}">İçeriği gizle ve kapat</button>`}
+          <button class="f-link" data-kapat="${b.id}">Sorun yok, kapat</button>
+        </div></li>`;
+    }).join('')}</ol>`;
+  }
+  const sk = document.getElementById('skorlar')!;
+  async function skorlar() {
+    const { data, error } = await sb().from('evrak_skorlar').select('id,ad,puan,mod,created_at,hidden').order('created_at', { ascending: false }).limit(50);
+    if (error) { sk.innerHTML = `<p class="f-hata">${esc(hata(error))}</p>`; return; }
+    if (!data?.length) { sk.innerHTML = '<p class="muted">Henüz skor yok.</p>'; return; }
+    sk.innerHTML = `<table class="y-tablo"><tbody>${data.map((r: any) => `<tr class="${r.hidden ? 'gizli' : ''}"><td>${esc(r.ad)}</td><td>${r.puan}</td><td>${esc(r.mod)}</td><td>${zaman(r.created_at)}</td>
+      <td><button class="f-link" data-skor="${r.id}" data-gizli="${!r.hidden}">${r.hidden ? 'Göster' : 'Gizle'}</button></td></tr>`).join('')}</tbody></table>`;
+  }
+  sk.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-skor]');
+    if (!b) return;
+    const r = await sb().rpc('yonet_skor_gizle', { kayit: Number(b.dataset.skor), gizli: b.dataset.gizli === 'true' });
+    if (r.error) return alert(hata(r.error));
+    skorlar();
+  });
+  kok.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.gizle) {
+      const r = await sb().rpc('yonet_gizle', { tur: b.dataset.gizle, kayit: Number(b.dataset.id), gizli: true });
+      if (r.error) return alert(hata(r.error));
+      await sb().rpc('yonet_bildirim_kapat', { b: Number(b.dataset.b) });
+    }
+    if (b.dataset.kapat) { const r = await sb().rpc('yonet_bildirim_kapat', { b: Number(b.dataset.kapat) }); if (r.error) return alert(hata(r.error)); }
+    ciz();
+  });
+  ciz();
+  }
+  if (forumHazir) kur();
+</script>
+<style is:global>
+  .y-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .y-h2 { margin-top: 36px; }
+  .y-tablo { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .y-tablo td { padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  .y-liste p { margin: 6px 0; overflow-wrap: anywhere; }
+</style>

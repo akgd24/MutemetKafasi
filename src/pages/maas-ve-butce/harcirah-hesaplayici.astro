@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/tool.css';
+---
+<Base title="Harcırah (Geçici Görev Yolluğu) Hesaplayıcı" description="Yurt içi geçici görev yolluğunuzu hesaplayın: gündelik × gün, gidiş-dönüş yol gideri, konaklama ve yerel ulaşım tek tabloda.">
+  <div class="container section tool-page">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Hesap aracı · Memur ve mutemet</p>
+    <h1>Harcırah hesaplayıcı (yurt içi geçici görev)</h1>
+    <p class="muted lede">Geçici görev yolluğu yol gideri, gündelik ve konaklama giderinden oluşur (6245 sayılı Harcırah Kanunu md. 33). Bilgilerinizi girin, yolluk bildiriminizde talep edeceğiniz toplamı görün.</p>
+
+    <div class="grid2">
+      <form class="panel" id="form" onsubmit="return false" aria-labelledby="h-b">
+        <h2 id="h-b">Görev bilgileri</h2>
+        <div class="row">
+          <label>Gündelik tutarınız (TL) <small>bütçe kanunu (H) cetvelinden</small><input id="gundelik" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+          <label>Gündelik ödenecek gün<input id="gun" type="number" min="0" step="1" inputmode="numeric" /></label>
+        </div>
+        <p class="muted small" style="margin-top:-4px">Gündelik tutarı kadro derecenize ve ek göstergenize göre o yılın bütçe kanununda belirlenir; kendi tutarınızı mutemedinizden öğrenip yazın. Varsayılan değer örnektir.</p>
+        <h3>Yol gideri</h3>
+        <div class="row">
+          <label>Gidiş bileti (TL)<input id="gidis" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+          <label>Dönüş bileti (TL)<input id="donus" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        </div>
+        <h3>Konaklama</h3>
+        <div class="row">
+          <label>Gece sayısı<input id="gece" type="number" min="0" step="1" inputmode="numeric" /></label>
+          <label>Gecelik otel ücreti (TL) <small>faturadaki tutar</small><input id="otel" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        </div>
+        <h3>Diğer</h3>
+        <div class="row">
+          <label>Yerel ulaşım (TL) <small>otogar/havalimanı – şehir</small><input id="yerel" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        </div>
+      </form>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-s">
+        <h2 id="h-s">Sonuç</h2>
+        <dl>
+          <div><dt>Gündelikler<small id="fGun"></small></dt><dd id="oGun"></dd></div>
+          <div><dt>Yol gideri<small>gidiş + dönüş</small></dt><dd id="oYol"></dd></div>
+          <div><dt>Konaklama<small id="fKon"></small></dt><dd id="oKon"></dd></div>
+          <div><dt>Yerel ulaşım</dt><dd id="oYerel"></dd></div>
+          <div class="big"><dt>Toplam geçici görev yolluğu</dt><dd id="oTop"></dd></div>
+        </dl>
+        <p class="muted small">Gündelikler kanundaki sınırlar içinde gelir vergisinden istisnadır; yol ve konaklama masraf karşılığı olduğu için gelir sayılmaz.</p>
+        <div class="actions">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" onclick="print()">Yazdır / PDF</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel how" aria-labelledby="h-n">
+      <h2 id="h-n">Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li><strong>Gündelik:</strong> yolda ve görev yerinde geçen her gün için gündelik × gün.</li>
+        <li><strong>Yol gideri:</strong> mutat taşıtla gidiş-dönüş bilet bedelleri (biletler bildirime eklenir).</li>
+        <li><strong>Konaklama:</strong> otel faturasındaki tutar × gece sayısı; kanundaki sınırları aşan kısım ödenmez.</li>
+        <li><strong>Toplam</strong> = gündelikler + yol + konaklama + yerel ulaşım.</li>
+      </ol>
+      <p class="muted small">Sonuç yaklaşıktır ve bilgi amaçlıdır. Konaklama ödemesinin üst sınırı, belgelendirilemeyen konaklama, aynı gün dönülen görevler ve uzun süren görevlerde gündeliğin düşürülmesi gibi özel kurallar 6245 sayılı Kanun md. 33'te düzenlenir; bu araç bunları uygulamaz, kurumunuzun mutemediyle kontrol edin. Ayrıntı: <a href="/blog/gecici-gorev-yollugu-hesaplama">Geçici görev yolluğu nasıl hesaplanır?</a> · <a href="/blog/yolluk-bildirimi">Yolluk bildirimi nasıl doldurulur?</a> · <a href="/blog/tayin-surekli-gorev-yollugu">Sürekli görev yolluğu</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+  const ALAN = ['gundelik', 'gun', 'gidis', 'donus', 'gece', 'otel', 'yerel'] as const;
+  const VARSAYILAN: Record<string, string> = { gundelik: '850', gun: '3', gidis: '600', donus: '600', gece: '2', otel: '1000', yerel: '0' };
+  const n = (id: string) => Math.max(0, parseFloat($(id).value) || 0);
+
+  function hesapla() {
+    const gun = r2(n('gundelik') * n('gun'));
+    const yol = r2(n('gidis') + n('donus'));
+    const kon = r2(n('gece') * n('otel'));
+    const yerel = r2(n('yerel'));
+    $('fGun').textContent = `${n('gun')} gün × ${TL(n('gundelik'))}`;
+    $('fKon').textContent = `${n('gece')} gece × ${TL(n('otel'))}`;
+    $('oGun').textContent = TL(gun); $('oYol').textContent = TL(yol); $('oKon').textContent = TL(kon); $('oYerel').textContent = TL(yerel);
+    $('oTop').textContent = TL(r2(gun + yol + kon + yerel));
+    const q = new URLSearchParams();
+    for (const a of ALAN) q.set(a, String(n(a)));
+    history.replaceState(null, '', '?' + q);
+  }
+  const q = new URLSearchParams(location.search);
+  for (const a of ALAN) $(a).value = q.get(a) ?? VARSAYILAN[a];
+  $('form').addEventListener('input', hesapla);
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
+  hesapla();
+</script>

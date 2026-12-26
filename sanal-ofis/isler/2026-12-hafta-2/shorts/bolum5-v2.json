@@ -1,0 +1,248 @@
+{
+ "seri": "5/5",
+ "baslik": "Aralık %1 gelirse? %7,44 tavan değil, taban",
+ "not": "M5 (5/5) · Aralık örneği (hayali, tahmin değil) ve taban. Kanca bölüm 3 b1 + yeni soru.",
+ "rakamlar": [
+  "1,00"
+ ],
+ "basla": 0.12,
+ "damga": {
+  "metin": "EN AZ<br>KESİN DEĞİL",
+  "y": 1215
+ },
+ "kapak": {
+  "vurus": "b12"
+ },
+ "css": "\n.formul{font:700 84px/1.1 Lora,serif;white-space:nowrap;text-align:center;display:flex;justify-content:center;gap:26px}\n.formul span{display:inline-block}\n.sonuc-dev{font:700 170px/1 Lora,serif;text-align:center;letter-spacing:-.02em}\n.bol-dev{font:700 150px/1 Lora,serif;text-align:center;color:#c2410c}\n.ortala{align-self:center}\n.not.orta{text-align:center}\n\n.kanca-buyuk{font:700 200px/1 Lora,serif;color:#c2410c;letter-spacing:-.02em;display:inline-block;align-self:center}\n.kanca-ust{font:700 84px/1.1 Lora,serif;text-align:center}\n.kanca-satir{font:700 96px/1 Lora,serif;white-space:nowrap;display:flex;gap:24px;justify-content:center;color:#57534e}\n.kanca-satir span{display:inline-block}\n.bloklar{display:flex;flex-direction:column;align-items:center}\n.blok{width:640px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}\n.blok.b5{height:330px;background:#0f2744;transform-origin:50% 100%;border-radius:0 0 20px 20px}\n.blok.b232{height:170px;background:#c2410c;border-radius:20px 20px 0 0}\n.bdeg{font:700 110px/1 Lora,serif;display:inline-block}\n.blok.b232 .bdeg{font-size:84px}\n.bad{font:700 32px Inter;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-top:10px}\n.zemin{width:760px;height:8px;background:#1c1917;border-radius:4px}\n.kartlar{display:flex;flex-direction:column;align-items:stretch;gap:0}\n.kart{display:flex;justify-content:space-between;align-items:center;border:5px solid #0f2744;border-radius:22px;padding:22px 34px;background:#fff}\n.kart .kad{font:700 34px/1.25 Inter;color:#57534e;max-width:520px}.kart .kad b{display:block;color:#c2410c;font:800 30px Inter;letter-spacing:.05em;text-transform:uppercase}\n.kart .kdeg{font:700 100px/1 Lora,serif}\n.kart.son{border-color:#c2410c;background:#fff7ed}.kart.son .kdeg{color:#c2410c}\n.kok{font:400 70px/1 Inter;color:#78716c;text-align:center;height:84px}\n.ara-kutu{align-self:center;width:420px;border:6px dashed #c2410c;border-radius:24px;padding:22px 0;text-align:center;color:#c2410c}\n.ara-kutu b{display:block;font:800 36px Inter;text-transform:uppercase;letter-spacing:.06em}\n.ara-kutu span{display:inline-block;font:700 110px/1.1 Lora,serif;opacity:.55}\n.ok-dikey{align-self:center;width:60px;height:130px}.ok-dikey path{stroke:#1c1917;stroke-width:6}\n.rozet.kirmizi-r{background:#dc2626;align-self:center}\n.taban-blok{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center}\n.tavan{position:relative;display:inline-block;font:700 76px Lora,serif;color:#1c1917;align-self:center}\n.tavan .ustcizgi{top:55%}\n.zemin-svg{width:820px;height:30px;margin-top:10px}.zemin-svg path{stroke:#c2410c;stroke-width:12}\n.taban-rozet{font:800 46px Inter;letter-spacing:.12em;background:#c2410c;color:#fff;padding:10px 28px;border-radius:12px;margin-top:16px}\n.hes{align-self:center;display:flex;align-items:center;gap:22px;border:5px solid #0f2744;border-radius:22px;padding:20px 30px;background:#fff;font:700 40px/1.25 Inter}\n.hes i{font-style:normal;font:700 60px Inter;color:#c2410c}\n",
+ "sahneler": {
+  "kanca": "<div class='ana' style='justify-content:flex-start;padding-top:150px;gap:34px'><div class='etiket ortala' id='k-et'>Memur · ocak zammı</div><div class='kanca-ust' id='k-ust'>Ocak zammın en az</div><div class='kanca-buyuk' id='k-744'>%7,44</div><div class='kanca-satir' id='k-islem'><span>Aralık gelince</span><span class='tur' id='k-soru'>?</span></div></div>",
+  "ornek": "<div class='ana' style='gap:34px'><div class='etiket ortala' id='o-et'>Hayali örnek · tahmin değil</div><div class='ara-kutu' id='o-ara'><b>Aralık</b><span id='o-araV'>%1,00?</span></div><div class='rozet kirmizi-r' id='o-tahmin'>Tahmin değil, sadece örnek</div><svg class='ok-dikey' viewBox='0 0 60 130'><path id='o-ok' d='M30 6 L30 116 M12 98 L30 122 L48 98'/></svg><div class='sonuc-dev tur' id='o-sonuc'>%8,51</div><div class='not orta' id='o-alt'>Şimdilik en az: %7,44</div></div>",
+  "taban": "<div class='ana' style='gap:40px'><div class='tavan' id='t-tavan'>Tavan<svg class='ustcizgi' viewBox='0 0 100 10' preserveAspectRatio='none'><path id='t-tcz' d='M0 5 L100 5'/></svg></div><div class='taban-blok'><div class='dev' id='t-744'>%7,44</div><svg class='zemin-svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path id='t-zemin' d='M1 5 L99 5'/></svg><div class='taban-rozet' id='t-taban'>TABAN</div></div><div class='not orta' id='t-buyur'>↑ Aralık eklenince büyüyecek</div><div class='hes' id='t-hes'><i>→</i><span>Kendi senaryonu hesapla<br><span style='font-weight:500;color:#57534e;font-size:34px'>Hesaplayıcı bağlantısı açıklamada</span></span></div></div>",
+  "kapanis": "<div class='ana' style='justify-content:center'><div class='etiket' style='color:#fb923c' id='p-et'>En az · kesin değil</div><div class='ust' id='p-ust'>Aralık verisiyle kesinleşir</div><div class='kalt' id='p-alt'>Aralık enflasyonu açıklandığında (Ocak'ın ilk iş günü)</div></div>"
+ },
+ "vuruslar": [
+  {
+   "id": "b1",
+   "sahne": "kanca",
+   "ses": "Ocak zammın en az yüzde yedi virgül kırk dört.",
+   "alt": "Ocak zammın en az %7,44.",
+   "olaylar": [
+    {
+     "oge": "k-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-ust",
+     "anim": "gir",
+     "gecikme": 0.12
+    },
+    {
+     "oge": "k-744",
+     "anim": "vurgu",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 4
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "sahne": "kanca",
+   "ses": "Aralık gelince ne olur?",
+   "alt": "Aralık gelince ne olur?",
+   "olaylar": [
+    {
+     "oge": "k-islem",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-soru",
+     "anim": "olcek",
+     "kelime": 3
+    },
+    {
+     "anim": "damga",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kut",
+     "kelime": 3
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "sahne": "ornek",
+   "ses": "Mesela aralık yüzde bir gelirse,",
+   "alt": "Mesela aralık %1 gelirse,",
+   "olaylar": [
+    {
+     "anim": "damga-kose"
+    },
+    {
+     "oge": "o-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "o-ara",
+     "anim": "olcek",
+     "kelime": 1
+    },
+    {
+     "oge": "o-araV",
+     "anim": "gir",
+     "kelime": 2
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "sahne": "ornek",
+   "ses": "bu tahmin değil, sadece örnek,",
+   "alt": "bu tahmin değil, sadece örnek,",
+   "olaylar": [
+    {
+     "oge": "o-ara",
+     "anim": "titre"
+    },
+    {
+     "oge": "o-tahmin",
+     "anim": "olcek",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b11",
+   "sahne": "ornek",
+   "ses": "zam yüzde sekiz virgül elli bir olur.",
+   "alt": "zam %8,51 olur.",
+   "olaylar": [
+    {
+     "oge": "o-ok",
+     "anim": "ciz"
+    },
+    {
+     "oge": "o-sonuc",
+     "anim": "vurgu",
+     "kelime": 1
+    },
+    {
+     "oge": "o-alt",
+     "anim": "gir",
+     "kelime": 2
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "ding",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "sahne": "taban",
+   "ses": "Yani yüzde yedi virgül kırk dört tavan değil, taban.",
+   "alt": "Yani %7,44 tavan değil, taban.",
+   "olaylar": [
+    {
+     "oge": "t-744",
+     "anim": "vurgu"
+    },
+    {
+     "oge": "t-tavan",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "t-tcz",
+     "anim": "ciz",
+     "kelime": 3
+    },
+    {
+     "oge": "t-tavan",
+     "anim": "soluk",
+     "kelime": 3
+    },
+    {
+     "oge": "t-zemin",
+     "anim": "ciz",
+     "kelime": 4
+    },
+    {
+     "oge": "t-taban",
+     "anim": "olcek",
+     "kelime": 4
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "cizik",
+     "kelime": 3
+    },
+    {
+     "tip": "tik",
+     "kelime": 4
+    }
+   ]
+  },
+  {
+   "id": "b13",
+   "sahne": "taban",
+   "ses": "Aralık eklenince bu sayı büyüyecek.",
+   "alt": "Aralık eklenince bu sayı büyüyecek.",
+   "olaylar": [
+    {
+     "oge": "t-buyur",
+     "anim": "gir"
+    },
+    {
+     "oge": "t-744",
+     "anim": "buyu",
+     "kelime": 4
+    },
+    {
+     "oge": "t-hes",
+     "anim": "gir",
+     "kelime": 4,
+     "gecikme": 0.3
+    }
+   ]
+  },
+  {
+   "id": "kapanis",
+   "sahne": "kapanis",
+   "ses": "",
+   "alt": "",
+   "sure": 3.0,
+   "olaylar": [
+    {
+     "oge": "p-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "p-ust",
+     "anim": "olcek",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "p-alt",
+     "anim": "gir",
+     "gecikme": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kapanis"
+    }
+   ]
+  }
+ ]
+}

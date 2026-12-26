@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+const eposta = SITE.social.email;
+---
+<Base title="KVKK Başvuru" description="6698 sayılı KVKK md. 11 kapsamındaki haklarınızı kullanmak için veri sorumlusuna nasıl başvurabileceğiniz ve başvuru dilekçesi örneği.">
+  <article class="narrow section">
+    <p class="eyebrow">Yasal</p>
+    <h1>KVKK kapsamında başvuru</h1>
+    <div class="prose">
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesindeki haklarınızı kullanmak için veri sorumlusuna başvurabilirsiniz. Başvurular, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ'e göre <strong>en geç 30 gün içinde ve ücretsiz</strong> yanıtlanır.</p>
+
+      <h2>Neleri isteyebilirsiniz?</h2>
+      <ul>
+        <li>Kişisel verinizin işlenip işlenmediğini öğrenmek; işlenmişse bilgi istemek,</li>
+        <li>İşlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenmek,</li>
+        <li>Yurt içinde veya yurt dışında aktarıldığı kişileri bilmek,</li>
+        <li>Eksik veya yanlış işlenmişse düzeltilmesini, silinmesini ya da yok edilmesini istemek ve bunun aktarılan kişilere bildirilmesini istemek,</li>
+        <li>Otomatik sistemlerle analiz sonucu aleyhinize bir sonuca itiraz etmek,</li>
+        <li>Kanuna aykırı işleme nedeniyle zarara uğradıysanız zararın giderilmesini istemek.</li>
+      </ul>
+
+      <h2>Nasıl başvurulur?</h2>
+      <ul>
+        <li><strong>E-posta:</strong> {eposta && <a href={`mailto:${eposta}?subject=KVKK%20Ba%C5%9Fvurusu`}>{eposta}</a>} adresine, konu satırına "KVKK Başvurusu" yazarak. Başvurunun size ait olduğunu doğrulayabilmemiz için, daha önce bizimle yazıştığınız ya da forma girdiğiniz e-posta adresinden göndermeniz yeterlidir.</li>
+        <li><strong>Yazılı olarak:</strong> ıslak imzalı dilekçeyle ya da kayıtlı elektronik posta (KEP), güvenli elektronik imza veya mobil imzayla. Posta adresi için önce e-postayla iletişime geçin.</li>
+      </ul>
+      <p><strong>Lütfen başvurunuzda T.C. kimlik numarası, sağlık bilgisi gibi gereksiz kişisel veriler paylaşmayın.</strong> Sitemiz bu tür veriler toplamadığı için başvurunuzu yanıtlamak adına bunlara ihtiyaç duymayız.</p>
+
+      <h2>Başvuru dilekçesi örneği</h2>
+      <blockquote>
+        <p>MutemetKafası veri sorumlusuna,</p>
+        <p>Ad soyad: …… · E-posta: …… · Siteyle ilişkim: (iletişim formu / bülten / bordro sorusu / köşe yazısı / diğer)</p>
+        <p>Talebim: (ör. "Bülten aboneliğim için tuttuğunuz e-posta adresimin silinmesini istiyorum.")</p>
+        <p>Yanıtın e-posta adresime gönderilmesini istiyorum. · Tarih · İmza</p>
+      </blockquote>
+
+      <h2>Yanıt alamazsanız</h2>
+      <p>Başvurunuz reddedilirse, yanıtı yetersiz bulursanız ya da 30 gün içinde yanıt verilmezse, yanıtı öğrendiğiniz tarihten itibaren 30 gün ve her hâlde başvuru tarihinden itibaren 60 gün içinde <a href="https://www.kvkk.gov.tr" target="_blank" rel="noopener">Kişisel Verileri Koruma Kurulu</a>'na şikâyette bulunabilirsiniz (KVKK md. 14).</p>
+      <p>Hangi verilerin neden işlendiği: <a href="/gizlilik">KVKK Aydınlatma Metni</a> · Tarayıcıda tutulanlar: <a href="/cerez-politikasi">Çerez Politikası</a></p>
+    </div>
+  </article>
+</Base>

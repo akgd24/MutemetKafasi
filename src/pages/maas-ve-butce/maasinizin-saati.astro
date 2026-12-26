@@ -1,0 +1,223 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/tool.css';
+// Saat kadranı: 12 saatlik analog saat, mesai 08.30–17.30, öğle arası 12.30–13.30.
+const R = 150, C = 180;
+const ticks = Array.from({ length: 60 }, (_, i) => i);
+const num = Array.from({ length: 12 }, (_, i) => i + 1);
+const at = (deg: number, r: number) => [C + r * Math.sin((deg * Math.PI) / 180), C - r * Math.cos((deg * Math.PI) / 180)];
+---
+<Base title="Maaşınızın Saati" description="Mesainin hangi dakikasına kadar vergi ve prim kesintileri için, hangi dakikadan sonra kendiniz için çalışıyorsunuz? Kesinti özgürlük gününüz ve saniye saniye kazancınız.">
+  <div class="container section tool-page saat-sayfa">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Hesap aracı · Memurlar için</p>
+    <h1>Maaşınızın saati</h1>
+    <p class="muted lede">Bir mesai gününüzü kadrana koyduk. Kırmızı dilimler, maaşınızdan kesilen vergi ve primlerin mesainizde kapladığı süredir. O dilimler bitince saat sizin için işlemeye başlar.</p>
+    <p class="kaynak" id="kaynak"></p>
+
+    <div class="saat-grid">
+      <figure class="kadran-kutu">
+        <svg viewBox="0 0 360 360" class="kadran" role="img" aria-labelledby="kadranAd">
+          <title id="kadranAd">Mesai saatinde kesintilerin kapladığı süre</title>
+          <circle cx={C} cy={C} r="172" class="k-dis" />
+          <circle cx={C} cy={C} r={R + 12} class="k-yuz" />
+          <g id="dilimler"></g>
+          {ticks.map((i) => { const [x1, y1] = at(i * 6, R + 8); const [x2, y2] = at(i * 6, i % 5 ? R + 2 : R - 6); return <line x1={x1} y1={y1} x2={x2} y2={y2} class={i % 5 ? 'tk' : 'tk b'} />; })}
+          {num.map((n) => { const [x, y] = at(n * 30, R - 26); return <text x={x} y={y + 7} class="sayi">{n}</text>; })}
+          <text x={C} y={C - 58} class="k-marka">MUTEMET</text>
+          <text x={C} y={C + 76} class="k-alt" id="kAlt">kesinti biter</text>
+          <text x={C} y={C + 100} class="k-saat" id="kSaat">--.--</text>
+          <line id="akrep" x1={C} y1={C + 14} x2={C} y2={C - 78} class="akrep" />
+          <line id="yelkovan" x1={C} y1={C + 18} x2={C} y2={C - 118} class="yelkovan" />
+          <line id="saniye" x1={C} y1={C + 24} x2={C} y2={C - 132} class="saniyeH" />
+          <circle cx={C} cy={C} r="6" class="pim" />
+        </svg>
+        <figcaption>
+          <span><i class="lg lg-k"></i>Vergi ve prim için</span>
+          <span><i class="lg lg-s"></i>Kendiniz için</span>
+          <span><i class="lg lg-o"></i>Öğle arası</span>
+        </figcaption>
+      </figure>
+
+      <div class="saat-yan">
+        <section class="panel buyuk">
+          <p class="b-l">Her mesai gününde</p>
+          <p class="b-v"><span id="dkKesinti">–</span> <small>dakika</small></p>
+          <p class="b-s">vergi ve prim kesintileri için çalışıyorsunuz. Saat <b id="saatKurtul">–</b>'den sonrası sizin.</p>
+          <dl class="dagilim" id="dagilim"></dl>
+        </section>
+
+        <section class="panel ozgurluk">
+          <p class="b-l">Kesinti özgürlük gününüz · {2026}</p>
+          <p class="o-v" id="ozGun">–</p>
+          <p class="b-s" id="ozAc">–</p>
+        </section>
+
+        <section class="panel taksimetre" aria-live="off">
+          <p class="b-l" id="tkEt">Bugün mesaide kazandığınız net</p>
+          <p class="t-v" id="tkV">0,0000 TL</p>
+          <p class="b-s">Mesai saniyesi başına <b id="tkSn">–</b> · saati <b id="tkSaat">–</b></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel how">
+      <h2>Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li>Bu ayki brüt maaşınız ve kesintileriniz memur maaşı hesaplayıcısıyla aynı motordan gelir (kümülatif vergi matrahı ve asgari ücret istisnası dahil).</li>
+        <li>Her kesintinin brüt maaşa oranı, 8 saatlik bir mesai gününe (08.30–17.30, öğle arası hariç) uygulanır. Örneğin kesintiler brütün %8'i ise günün ilk 38 dakikası onlara gider.</li>
+        <li>Kesinti özgürlük günü: yıl boyunca kesilen toplam tutarın yıllık brüte oranı kadar gün, 1 Ocak'tan itibaren sayılır.</li>
+        <li>Saniyelik kazanç: bu ayki net maaş ÷ ayın iş günleri (hafta sonları hariç; resmî tatiller hesaba katılmaz) ÷ 8 saat.</li>
+      </ol>
+      <p class="muted small">Emeklilik kesintisi bir vergi değil, ileride size emekli aylığı olarak dönecek bir primdir; burada yalnızca maaştan düşülen pay olarak gösterilir. Aile yardımı gibi vergisiz kalemler brüte dahildir. Kurumunuzun mesai saati farklıysa saatler kayar, oranlar değişmez. Sonuçlar yaklaşıktır.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { yillik, fromQuery, ORNEK, AYLAR, VERGI } from '../../data/memur';
+  const $ = (id: string) => document.getElementById(id)!;
+  const TL = (n: number, d = 2) => n.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' TL';
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Girdi: "Maaş kartım" kaydı varsa o, yoksa sitenin örnek memuru
+  let kayit: string | null = null;
+  try { kayit = localStorage.getItem('mk-maasim'); } catch {}
+  const simdi = new Date();
+  const ay = simdi.getFullYear() === VERGI.yil ? simdi.getMonth() : 11;
+  const g = fromQuery(kayit ? '?' + kayit : '', { ...ORNEK, ay }); g.ay = ay;
+  $('kaynak').innerHTML = kayit
+    ? `Kendi kaydınızla hesaplandı (${AYLAR[ay]} ${VERGI.yil}). <a href="/maas-ve-butce/memur-maasi-hesaplayici">Bilgilerimi değiştir</a>`
+    : `Örnek bir memurla hesaplandı (gösterge ${ORNEK.gosterge}, ek gösterge ${ORNEK.ekGosterge}, ${AYLAR[ay]} ${VERGI.yil}). <a href="/maas-ve-butce/memur-maasi-hesaplayici">Kendi bilgilerinizi kaydedin</a>, saat sizin maaşınızla çalışsın.`;
+
+  const Y = yillik(g), m = Y[ay];
+  const kes = [
+    { ad: 'Emeklilik primi', t: m.emeklilik + m.ek67, renk: '#d23f2a' },
+    { ad: 'Genel sağlık sigortası', t: m.gss, renk: '#e8664f' },
+    { ad: 'Gelir vergisi', t: m.gv, renk: '#a8301f' },
+    { ad: 'Damga vergisi', t: m.dv, renk: '#f08a6c' },
+    { ad: 'Sendika aidatı', t: m.sendika, renk: '#7a2216' },
+  ].filter((k) => k.t > 0);
+  const GUN_DK = 480, BAS = 8 * 60 + 30, OGLE = [12 * 60 + 30, 13 * 60 + 30];
+  // Çalışılan dakika → saat (öğle arası atlanır)
+  const saatOf = (calisma: number) => { let t = BAS + calisma; if (t > OGLE[0]) t += 60; return t; };
+  const hhmm = (t: number) => `${String(Math.floor(t / 60)).padStart(2, '0')}.${String(Math.round(t % 60)).padStart(2, '0')}`;
+  const toplamDk = kes.reduce((a, k) => a + (k.t / m.brut) * GUN_DK, 0);
+
+  $('dkKesinti').textContent = Math.round(toplamDk).toLocaleString('tr-TR');
+  $('saatKurtul').textContent = hhmm(saatOf(toplamDk));
+  $('kSaat').textContent = hhmm(saatOf(toplamDk));
+  $('dagilim').innerHTML = kes.map((k) => `<div><dt><i style="background:${k.renk}"></i>${k.ad}</dt><dd>${((k.t / m.brut) * GUN_DK).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} dk · ${TL(k.t)}</dd></div>`).join('');
+
+  // Kadrana dilimleri çiz: 12 saatlik kadranda bir dakika = 0,5 derece
+  const C = 180, Rr = 150;
+  const nokta = (dk: number, r: number) => { const a = ((dk % 720) / 720) * 2 * Math.PI; return [C + r * Math.sin(a), C - r * Math.cos(a)]; };
+  const yay = (d1: number, d2: number, renk: string, cls = '', ek = '') => {
+    const r1 = Rr + 6, r0 = Rr - 44;
+    const [x1, y1] = nokta(d1, r1), [x2, y2] = nokta(d2, r1), [x3, y3] = nokta(d2, r0), [x4, y4] = nokta(d1, r0);
+    const buyuk = d2 - d1 > 360 ? 1 : 0;
+    return `<path class="dl ${cls}" d="M${x1} ${y1} A${r1} ${r1} 0 ${buyuk} 1 ${x2} ${y2} L${x3} ${y3} A${r0} ${r0} 0 ${buyuk} 0 ${x4} ${y4}Z" style="fill:${renk};${ek}"/>`;
+  };
+  let html = '', bas = 0;
+  // önce kendi diliminiz (alta), öğle arası, sonra kesintiler (üste)
+  html += yay(BAS, OGLE[0], 'var(--s-renk)', 'siz');
+  html += yay(OGLE[1], BAS + GUN_DK + 60, 'var(--s-renk)', 'siz');
+  html += yay(OGLE[0], OGLE[1], 'url(#ogleDesen)', 'ogle');
+  kes.forEach((k, i) => {
+    const sure = (k.t / m.brut) * GUN_DK;
+    html += yay(saatOf(bas), saatOf(bas + sure), k.renk, 'kes', `animation-delay:${0.4 + i * 0.25}s`);
+    bas += sure;
+  });
+  const defs = '<defs><pattern id="ogleDesen" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--o-renk)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--o-cizgi)" stroke-width="3"/></pattern></defs>';
+  $('dilimler').innerHTML = defs + html;
+
+  // Kesinti özgürlük günü
+  const yK = Y.reduce((a, r) => a + r.kesinti, 0), yB = Y.reduce((a, r) => a + r.brut, 0);
+  const gun = (yK / yB) * 365;
+  const tarih = new Date(VERGI.yil, 0, 1 + Math.round(gun));
+  $('ozGun').textContent = tarih.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+  $('ozAc').innerHTML = `Yıl boyunca maaşınızdan <b>${TL(yK, 0)}</b> kesiliyor; bu tutar brütünüzün <b>%${((yK / yB) * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}</b> kadarı. 1 Ocak'tan o güne kadar çalıştığınız <b>${Math.round(gun)} gün</b> kesintileri karşılıyor. Vergi dilimi yükseldikçe aralıkta bu oran artar.`;
+
+  // Taksimetre: mesai saniyesi başına net kazanç
+  const isGunu = (() => { let n = 0; const s = new Date(VERGI.yil, ay + 1, 0).getDate(); for (let d = 1; d <= s; d++) { const w = new Date(VERGI.yil, ay, d).getDay(); if (w && w !== 6) n++; } return n; })();
+  const sn = m.net / (isGunu * GUN_DK * 60);
+  $('tkSn').textContent = TL(sn, 4);
+  $('tkSaat').textContent = TL(sn * 3600);
+  const tkV = $('tkV'), tkEt = $('tkEt');
+  const calisilan = () => {
+    const n = new Date(); const w = n.getDay();
+    if (!w || w === 6) return { s: 0, durum: 'hafta sonu' };
+    const dk = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60 + n.getMilliseconds() / 60000;
+    let c = Math.min(dk, BAS + GUN_DK + 60) - BAS;
+    if (c <= 0) return { s: 0, durum: 'mesai başlamadı' };
+    if (dk > OGLE[1]) c -= 60; else if (dk > OGLE[0]) c -= dk - OGLE[0];
+    return { s: Math.max(0, c) * 60, durum: dk > BAS + GUN_DK + 60 ? 'mesai bitti' : dk > OGLE[0] && dk < OGLE[1] ? 'öğle arası' : 'mesaide' };
+  };
+  const C2 = 180;
+  const el = (id: string) => document.getElementById(id) as unknown as SVGLineElement;
+  const ak = el('akrep'), ye = el('yelkovan'), sa = el('saniye');
+  const ciz = () => {
+    const n = new Date();
+    const s = n.getSeconds() + n.getMilliseconds() / 1000, d = n.getMinutes() + s / 60, h = (n.getHours() % 12) + d / 60;
+    ak.setAttribute('transform', `rotate(${h * 30} ${C2} ${C2})`);
+    ye.setAttribute('transform', `rotate(${d * 6} ${C2} ${C2})`);
+    sa.setAttribute('transform', `rotate(${(az ? Math.floor(s) : s) * 6} ${C2} ${C2})`);
+    const c = calisilan();
+    tkV.textContent = TL(c.s * sn, 4);
+    tkEt.textContent = c.durum === 'mesaide' ? 'Bugün mesaide kazandığınız net' : `Bugün kazandığınız net (${c.durum})`;
+  };
+  ciz();
+  setInterval(ciz, az ? 1000 : 50);
+</script>
+
+<style>
+  .saat-sayfa { --s-renk: #0b6b52; --o-renk: #e9e3d2; --o-cizgi: #d4ccb6; }
+  :root[data-theme='dark'] .saat-sayfa { --s-renk: #2f8f6f; --o-renk: #222a26; --o-cizgi: #2e3833; }
+  .kaynak { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: -8px 0 24px; }
+  .saat-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 24px; }
+  .kadran-kutu { margin: 0; position: sticky; top: 100px; }
+  .kadran { width: 100%; max-width: 520px; display: block; margin: 0 auto; filter: drop-shadow(8px 8px 0 var(--ink)); }
+  :root[data-theme='dark'] .kadran { filter: drop-shadow(8px 8px 0 #000); }
+  .k-dis { fill: var(--ink); }
+  :root[data-theme='dark'] .k-dis { fill: #2a3530; }
+  .k-yuz { fill: var(--surface); }
+  .tk { stroke: var(--muted); stroke-width: 1; }
+  .tk.b { stroke: var(--text); stroke-width: 3; }
+  .sayi { font-family: var(--display); font-weight: 700; font-size: 22px; fill: var(--text); text-anchor: middle; }
+  .k-marka { font-family: var(--mono); font-size: 10px; letter-spacing: .4em; fill: var(--muted); text-anchor: middle; }
+  .k-alt { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; fill: var(--muted); text-anchor: middle; }
+  .k-saat { font-family: var(--mono); font-weight: 700; font-size: 22px; fill: var(--stamp); text-anchor: middle; }
+  .akrep { stroke: var(--text); stroke-width: 8; stroke-linecap: round; }
+  .yelkovan { stroke: var(--text); stroke-width: 5; stroke-linecap: round; }
+  .saniyeH { stroke: #e0a800; stroke-width: 2; stroke-linecap: round; }
+  .pim { fill: var(--mark); stroke: var(--ink); stroke-width: 2; }
+  .kadran :global(.dl) { stroke: var(--surface); stroke-width: 1.5; }
+  .kadran :global(.dl.siz) { opacity: .9; }
+  .kadran :global(.dl.kes) { transform-origin: 180px 180px; animation: dilimGel .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+  @keyframes dilimGel { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .kadran :global(.dl.kes) { animation: none; } }
+  figcaption { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: .85rem; color: var(--muted); }
+  .lg { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--ink); }
+  .lg-k { background: #d23f2a; } .lg-s { background: var(--s-renk); } .lg-o { background: repeating-linear-gradient(45deg, var(--o-renk) 0 3px, var(--o-cizgi) 3px 6px); }
+
+  .saat-yan .panel { margin-bottom: 18px; }
+  .b-l { margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .b-v { margin: 4px 0; font-family: var(--mono); font-weight: 700; font-size: 3.4rem; line-height: 1; letter-spacing: -0.05em; color: var(--stamp); }
+  .b-v small { font-size: 1rem; letter-spacing: 0; color: var(--muted); font-weight: 500; }
+  .b-s { margin: 6px 0 0; }
+  .dagilim { margin: 14px 0 0; display: grid; gap: 6px; }
+  .dagilim :global(div) { display: flex; justify-content: space-between; gap: 10px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: .9rem; }
+  .dagilim :global(dt i) { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
+  .dagilim :global(dd) { margin: 0; font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
+  .ozgurluk { background: var(--mark) !important; color: #14211b; }
+  .ozgurluk .b-l { color: #3d3a20; }
+  .o-v { margin: 4px 0; font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1.05; letter-spacing: -0.03em; }
+  .taksimetre { background: var(--brand) !important; color: var(--on-brand); }
+  .taksimetre .b-l, .taksimetre .b-s { color: var(--on-brand-muted); }
+  .taksimetre b { color: var(--on-brand); }
+  .t-v { margin: 6px 0; font-family: var(--mono); font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--mark); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) {
+    .saat-grid { grid-template-columns: minmax(0, 1fr); }
+    .kadran-kutu { position: static; }
+  }
+</style>

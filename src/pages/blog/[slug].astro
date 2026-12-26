@@ -1,19 +1,36 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import { getPosts, readingTime } from '../../utils';
+import { getPosts, readingTime, relatedPosts, getGlossary, extractFaq } from '../../utils';
+import KONTROL from '../../data/kontrol-listeleri.json';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post, next: posts[i - 1], prev: posts[i + 1] },
+    props: { post, next: posts[i - 1], prev: posts[i + 1], related: relatedPosts(post, posts) },
   }));
 }
-const { post, next, prev } = Astro.props;
-const { Content } = await render(post);
+const { post, next, prev, related } = Astro.props;
+const { Content, headings } = await render(post);
+const glossary = await getGlossary();
 const link = (p: any) => p && { href: `/blog/${p.id}`, title: p.data.title };
+const kl = KONTROL.find((k) => k.yazi === post.id);
+const rel = related.map((r: any) => ({ href: `/blog/${r.id}`, title: r.data.title, description: r.data.description, category: r.data.category, id: r.id }));
 ---
-<Article kind="blog" {...post.data} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}>
+<Article kind="blog" {...post.data} seed={post.id} minutes={readingTime(post.body)} next={link(next)} prev={link(prev)}
+  headings={headings} related={rel} glossary={glossary} faq={extractFaq(post.body)}>
   <Content />
+  {kl && (
+    <a class="kl-kutu" href={`/indirmeler/kontrol/${kl.slug}.pdf`} target="_blank" rel="noopener">
+      <span>🖨️</span>
+      <span><strong>Bu kontrol listesini yazdırın</strong><br /><span class="kl-alt">{kl.baslik} · {kl.madde} madde · PDF</span></span>
+    </a>
+  )}
 </Article>
+<style>
+  .kl-kutu { display: flex; gap: 12px; align-items: center; margin: 28px 0 8px; padding: 14px 18px; border: 1px dashed var(--accent); border-radius: 12px; text-decoration: none; color: var(--text); background: var(--surface); }
+  .kl-kutu:hover { border-style: solid; }
+  .kl-kutu > span:first-child { font-size: 1.5rem; }
+  .kl-alt { font-size: .88rem; color: var(--muted); }
+</style>

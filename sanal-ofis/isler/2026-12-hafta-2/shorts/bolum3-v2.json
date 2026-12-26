@@ -1,0 +1,243 @@
+{
+ "seri": "3/5",
+ "baslik": "Temmuzda %7 aldın, neden %2,32 daha gerekiyor?",
+ "not": "M3 (3/5) · Neden bölüyoruz? Yeni kanca + bölüm 2 b9–b12. b12 'Son bölümde' -> 'Sonraki bölümde' (5'li seride son bölüm değil).",
+ "rakamlar": [
+  "9,49",
+  "4/5"
+ ],
+ "basla": 0.12,
+ "damga": {
+  "metin": "EN AZ<br>KESİN DEĞİL",
+  "y": 1215
+ },
+ "kapak": {
+  "vurus": "b10"
+ },
+ "css": "\n.formul{font:700 84px/1.1 Lora,serif;white-space:nowrap;text-align:center;display:flex;justify-content:center;gap:26px}\n.formul span{display:inline-block}\n.sonuc-dev{font:700 170px/1 Lora,serif;text-align:center;letter-spacing:-.02em}\n.bol-dev{font:700 150px/1 Lora,serif;text-align:center;color:#c2410c}\n.ortala{align-self:center}\n.not.orta{text-align:center}\n\n.cubuklar{display:flex;justify-content:center;align-items:flex-end;gap:110px}\n.ckol{display:flex;flex-direction:column;align-items:center;width:300px}\n.cubuk{width:300px;border-radius:18px 18px 0 0;transform-origin:50% 100%;display:flex;justify-content:center;align-items:flex-start;padding-top:24px}\n.cubuk.lac{background:#0f2744}.cubuk.trn{background:#c2410c}\n.cdeger{font:700 92px/1 Lora,serif;color:#fff;display:inline-block}\n.cad{margin-top:18px;font:800 34px/1.2 Inter;color:#1c1917;text-transform:uppercase;letter-spacing:.04em;text-align:center;border-top:6px solid #1c1917;padding-top:14px;width:300px}\n.acik{width:300px;height:142px;border:6px dashed #d97706;border-bottom:none;background:rgba(251,191,36,.35);border-radius:18px 18px 0 0;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center;font:700 72px Lora,serif;color:#b45309}\n.ek{width:300px;height:142px;background:#fbbf24;border-radius:18px 18px 0 0;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center}\n.ekl{font:700 64px Lora,serif;color:#78350f;display:inline-block}\n.uz{width:300px;height:96px;border:6px dashed #c2410c;border-bottom:none;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:center;font:800 34px Inter;color:#c2410c;text-transform:uppercase}\n.kanca-islem{font:700 150px/1 Lora,serif;white-space:nowrap;display:flex;gap:30px;justify-content:center}\n.kanca-islem span{display:inline-block}\n.kanca-sonuc{position:relative;display:inline-block;font:700 230px/1 Lora,serif;color:#c2410c;align-self:center}\n.cizik-yatay{position:absolute;left:-6%;width:112%;top:50%;height:40px;transform:translateY(-50%)}.cizik-yatay path{stroke:#dc2626;stroke-width:14}\n\n.kanca-buyuk{font:700 200px/1 Lora,serif;color:#c2410c;letter-spacing:-.02em;display:inline-block;align-self:center}\n.kanca-ust{font:700 84px/1.1 Lora,serif;text-align:center}\n.kanca-satir{font:700 96px/1 Lora,serif;white-space:nowrap;display:flex;gap:24px;justify-content:center;color:#57534e}\n.kanca-satir span{display:inline-block}\n",
+ "sahneler": {
+  "kanca": "<div class='ana' style='justify-content:flex-start;padding-top:150px;gap:34px'><div class='etiket ortala' id='k-et'>Enflasyon farkı</div><div class='kanca-ust' id='k-ust'>Temmuzda aldığın</div><div class='kanca-buyuk' id='k-7' style='color:#0f2744'>%7</div><div class='kanca-satir' id='k-soru'><span>Neden</span><span class='tur' id='k-232'>+%2,32</span><span>daha?</span></div></div>",
+  "yetis": "<div class='ana'><div class='etiket' id='y-et'>Neden bölüyoruz?</div><div class='cubuklar'><div class='ckol'><div class='ek' id='y-ek'><span class='ekl' id='y-ekl'>+%2,32</span></div><div class='cubuk lac' id='y-b1' style='height:398px'><span class='cdeger' id='y-l1'>%7</span></div><div class='cad' id='y-ad1'>Aldığın zam</div></div><div class='ckol'><div class='uz' id='y-uz'>Aralık?</div><div class='cubuk trn' id='y-b2' style='height:540px'><span class='cdeger' id='y-l2'>%9,49</span></div><div class='cad' id='y-ad2'>Fiyatlar</div></div></div><div class='rozet ortala' id='y-rozet'>%7'nin üstüne %2,32</div></div>",
+  "siradaki": "<div class='ana'><div class='etiket' id='s-et'>Sıradaki · 4/5</div><div class='ust' id='s-ust'>Farkın üstüne<br><span class='tur'>+%5</span></div><div class='dev ok-dev tur' id='s-ok' style='align-self:flex-start'>→</div><div class='not' id='s-not'>Aralık eklenince %2,32 de büyüyecek.</div></div>",
+  "kapanis": "<div class='ana' style='justify-content:center'><div class='etiket' style='color:#fb923c' id='p-et'>En az · kesin değil</div><div class='ust' id='p-ust'>Aralık verisiyle kesinleşir</div><div class='kalt' id='p-alt'>Aralık enflasyonu açıklandığında (Ocak'ın ilk iş günü)</div></div>"
+ },
+ "vuruslar": [
+  {
+   "id": "k1",
+   "sahne": "kanca",
+   "ses": "Temmuzda yüzde yedi aldın.",
+   "alt": "Temmuzda %7 aldın.",
+   "olaylar": [
+    {
+     "oge": "k-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-ust",
+     "anim": "gir",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "k-7",
+     "anim": "vurgu",
+     "kelime": 1
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 1
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "sahne": "kanca",
+   "ses": "Neden yüzde iki virgül otuz iki daha gerekiyor?",
+   "alt": "Neden %2,32 daha gerekiyor?",
+   "olaylar": [
+    {
+     "oge": "k-soru",
+     "anim": "gir"
+    },
+    {
+     "oge": "k-232",
+     "anim": "vurgu",
+     "kelime": 1
+    },
+    {
+     "anim": "damga",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kut",
+     "kelime": 3
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "sahne": "yetis",
+   "ses": "Neden bölüyoruz? Çünkü yüzde yediyi zaten aldın.",
+   "alt": "Neden bölüyoruz? Çünkü %7'yi zaten aldın.",
+   "olaylar": [
+    {
+     "anim": "damga-kose"
+    },
+    {
+     "oge": "y-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "y-b2",
+     "anim": "yuksel",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "y-l2",
+     "anim": "olcek",
+     "gecikme": 0.3
+    },
+    {
+     "oge": "y-ad2",
+     "anim": "gir",
+     "gecikme": 0.3
+    },
+    {
+     "oge": "y-ad1",
+     "anim": "gir",
+     "kelime": 2
+    },
+    {
+     "oge": "y-b1",
+     "anim": "yuksel",
+     "kelime": 2
+    },
+    {
+     "oge": "y-l1",
+     "anim": "vurgu",
+     "kelime": 3
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 3
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "sahne": "yetis",
+   "ses": "Fiyatlara yetişmek için, o yüzde yedinin üstüne, yüzde iki virgül otuz iki daha gerekiyor.",
+   "alt": "Fiyatlara yetişmek için, o %7'nin üstüne, %2,32 daha gerekiyor.",
+   "olaylar": [
+    {
+     "oge": "y-l1",
+     "anim": "parla"
+    },
+    {
+     "oge": "y-ek",
+     "anim": "yuksel",
+     "kelime": 6
+    },
+    {
+     "oge": "y-ekl",
+     "anim": "vurgu",
+     "kelime": 6,
+     "gecikme": 0.15
+    },
+    {
+     "oge": "y-rozet",
+     "anim": "gir",
+     "kelime": 8
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "tik",
+     "kelime": 6
+    }
+   ]
+  },
+  {
+   "id": "b11",
+   "sahne": "yetis",
+   "ses": "Aralık eklenince, bu fark da büyüyecek.",
+   "alt": "Aralık eklenince, bu fark da büyüyecek.",
+   "olaylar": [
+    {
+     "oge": "y-uz",
+     "anim": "gir"
+    },
+    {
+     "oge": "y-uz",
+     "anim": "titre",
+     "kelime": 1
+    },
+    {
+     "oge": "y-ekl",
+     "anim": "buyu",
+     "kelime": 5
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "sahne": "siradaki",
+   "ses": "Sonraki bölümde: farkın üstüne gelen yüzde beş.",
+   "alt": "Sonraki bölümde: farkın üstüne gelen %5.",
+   "olaylar": [
+    {
+     "oge": "s-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "s-ust",
+     "anim": "gir",
+     "kelime": 1
+    },
+    {
+     "oge": "s-ok",
+     "anim": "kay",
+     "kelime": 2
+    },
+    {
+     "oge": "s-not",
+     "anim": "gir",
+     "kelime": 5
+    }
+   ]
+  },
+  {
+   "id": "kapanis",
+   "sahne": "kapanis",
+   "ses": "",
+   "alt": "",
+   "sure": 3.0,
+   "olaylar": [
+    {
+     "oge": "p-et",
+     "anim": "gir"
+    },
+    {
+     "oge": "p-ust",
+     "anim": "olcek",
+     "gecikme": 0.1
+    },
+    {
+     "oge": "p-alt",
+     "anim": "gir",
+     "gecikme": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "tip": "kapanis"
+    }
+   ]
+  }
+ ]
+}

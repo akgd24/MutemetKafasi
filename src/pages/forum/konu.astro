@@ -1,0 +1,173 @@
+---
+import ForumLayout from '../../components/ForumLayout.astro';
+---
+<ForumLayout title="Forum konusu" aktif="konular">
+  <div id="konu" aria-live="polite"><p class="f-yukleniyor">Konu yükleniyor…</p></div>
+  <dialog id="bildir" class="f-dialog">
+    <form method="dialog" class="f-form" id="bildir-form">
+      <h2>İçeriği bildir</h2>
+      <label>Neden bildiriyorsunuz?
+        <select name="sebep">
+          <option>Hakaret, küfür ya da kişilik haklarına saldırı</option>
+          <option>Kişisel veri paylaşımı (T.C. kimlik no, telefon, adres vb.)</option>
+          <option>Reklam / spam</option>
+          <option>Yanlış ya da yanıltıcı bilgi</option>
+          <option>Diğer</option>
+        </select>
+      </label>
+      <label>Açıklama <small>(isteğe bağlı)</small><textarea name="aciklama" rows="3" maxlength="400"></textarea></label>
+      <p class="f-hata" hidden></p>
+      <div class="f-dbtn"><button class="btn ghost" value="iptal" type="submit" formnovalidate>Vazgeç</button><button class="btn" value="gonder" type="submit">Bildir</button></div>
+    </form>
+  </dialog>
+</ForumLayout>
+
+<script>
+  import { forumHazir, sb, ben, esc, metin, zaman, hata, girisAdresi, type Ben } from '../../lib/forum';
+  import { categoryStyle } from '../../site.config';
+  function kur() {
+  const kok = document.getElementById('konu')!;
+  const id = Number(new URLSearchParams(location.search).get('id'));
+  let uye: Ben | null = null;
+  let konu: any;
+
+  const rozet = (r: string) => `<span class="f-rumuz">${esc(r)}</span>`;
+
+  function islemler(tur: 'konu' | 'cevap', k: any) {
+    const b: string[] = [];
+    if (tur === 'cevap' && uye && (uye.id === konu.user_id || uye.is_admin) && !k.hidden) {
+      b.push(konu.best_reply_id === k.id
+        ? `<button class="f-link" data-is="cozum-kaldir">Çözüm işaretini kaldır</button>`
+        : `<button class="f-link" data-is="cozum" data-id="${k.id}">✓ Çözüm olarak işaretle</button>`);
+    }
+    if (uye && uye.id !== k.user_id) b.push(`<button class="f-link" data-is="bildir" data-tur="${tur}" data-id="${k.id}">Bildir</button>`);
+    if (uye?.is_admin) {
+      b.push(`<button class="f-link" data-is="gizle" data-tur="${tur}" data-id="${k.id}" data-gizli="${!k.hidden}">${k.hidden ? 'Göster' : 'Gizle'}</button>`);
+      if (k.user_id !== uye.id) b.push(`<button class="f-link" data-is="engelle" data-uye="${k.user_id}">Üyeyi engelle</button>`);
+    }
+    return b.length ? `<div class="f-islem">${b.join('')}</div>` : '';
+  }
+
+  async function ciz() {
+    if (!id) { kok.innerHTML = '<p class="f-hata">Konu bulunamadı.</p>'; return; }
+    const [k, c] = await Promise.all([
+      sb().from('topics').select('*,profiles(rumuz)').eq('id', id).maybeSingle(),
+      sb().from('replies').select('*,profiles(rumuz)').eq('topic_id', id).order('created_at'),
+    ]);
+    if (k.error || c.error) { kok.innerHTML = `<p class="f-hata">${esc(hata(k.error ?? c.error))}</p>`; return; }
+    if (!k.data) { kok.innerHTML = '<p class="f-hata">Konu bulunamadı ya da kaldırıldı. <a href="/forum">Konulara dön</a></p>'; return; }
+    konu = k.data;
+    const cevaplar = c.data ?? [];
+    document.title = `${konu.baslik} · Forum · MutemetKafası`;
+    const cozum = cevaplar.find((r: any) => r.id === konu.best_reply_id);
+    const sirali = cozum ? [cozum, ...cevaplar.filter((r: any) => r !== cozum)] : cevaplar;
+
+    kok.innerHTML = `
+      <nav class="crumbs" aria-label="Konum"><a href="/forum">Forum</a> › <a href="/forum?kategori=${encodeURIComponent(konu.kategori)}">${esc(konu.kategori)}</a></nav>
+      <article class="f-soru${konu.hidden ? ' gizli' : ''}">
+        <div class="f-alt"><span class="tag" style="${esc(categoryStyle(konu.kategori) ?? '')}">${esc(konu.kategori)}</span>${konu.cozuldu ? '<span class="f-cozuldu">✓ Çözüldü</span>' : ''}${konu.hidden ? '<span class="f-gizli">Gizlendi</span>' : ''}</div>
+        <h1>${esc(konu.baslik)}</h1>
+        <div class="f-alt">${rozet(konu.profiles?.rumuz ?? 'üye')} <span>sordu · <time datetime="${konu.created_at}">${zaman(konu.created_at)}</time></span></div>
+        <div class="f-metin">${metin(konu.icerik)}</div>
+        ${islemler('konu', konu)}
+      </article>
+      <h2 class="f-chead">${cevaplar.length ? `${cevaplar.length} cevap` : 'Henüz cevap yok'}</h2>
+      <ol class="f-cevaplar">
+        ${sirali.map((r: any) => `
+          <li id="cevap-${r.id}" class="f-cevap${r.id === konu.best_reply_id ? ' cozum' : ''}${r.hidden ? ' gizli' : ''}">
+            ${r.id === konu.best_reply_id ? '<span class="f-cozuldu">✓ Soru sahibinin seçtiği çözüm</span>' : ''}
+            ${r.hidden ? '<span class="f-gizli">Gizlendi</span>' : ''}
+            <div class="f-alt">${rozet(r.profiles?.rumuz ?? 'üye')}${r.user_id === konu.user_id ? '<span class="f-sahip">soru sahibi</span>' : ''} <span>· <time datetime="${r.created_at}">${zaman(r.created_at)}</time></span></div>
+            <div class="f-metin">${metin(r.icerik)}</div>
+            ${islemler('cevap', r)}
+          </li>`).join('')}
+      </ol>
+      <section class="f-kart f-yaz" aria-labelledby="yaz-b">
+        <h2 id="yaz-b">Cevap yaz</h2>
+        ${!uye ? `<p>Cevap yazmak için <a href="${girisAdresi()}">giriş yapın ya da ücretsiz üye olun</a>.</p>`
+          : uye.banned ? '<p class="f-hata">Hesabınız kuralları ihlal ettiği için kısıtlandı; cevap yazamazsınız.</p>'
+          : konu.hidden ? '<p class="muted">Bu konu gizlendiği için cevaplara kapalı.</p>'
+          : `<form id="cevap-form" class="f-form">
+              <textarea name="icerik" rows="6" minlength="2" maxlength="5000" required placeholder="Bildiklerinizi yazın. Mümkünse dayanağını (kanun, genelge, madde) da belirtin."></textarea>
+              <p class="muted f-uyari">Kişisel veri (T.C. kimlik no, maaş bordrosu görüntüsü, telefon, adres) paylaşmayın. <a href="/forum/kurallar" target="_blank">Kurallar</a></p>
+              <p class="f-hata" hidden></p>
+              <div><button class="btn" type="submit">Cevabı gönder</button></div>
+            </form>`}
+      </section>
+      <p class="f-not muted">Forumdaki cevaplar üyelerin kişisel görüşüdür; resmî görüş ya da hukuki danışmanlık yerine geçmez. Kesin işlem için güncel mevzuatı ve kurumunuzun mutemetliğini esas alın.</p>`;
+
+    const f = document.getElementById('cevap-form') as HTMLFormElement | null;
+    f?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = f.querySelector('button')!; const err = f.querySelector('.f-hata') as HTMLElement;
+      btn.disabled = true; err.hidden = true;
+      const { data, error } = await sb().from('replies').insert({ topic_id: id, icerik: (f.icerik as HTMLTextAreaElement).value.trim() }).select('id').single();
+      btn.disabled = false;
+      if (error) { err.textContent = hata(error); err.hidden = false; return; }
+      await ciz();
+      document.getElementById(`cevap-${data.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // İşlem düğmeleri (çözüm, bildir, gizle, engelle)
+  const dlg = document.getElementById('bildir') as HTMLDialogElement;
+  const dform = document.getElementById('bildir-form') as HTMLFormElement;
+  let hedef: { tur: string; id: number } | null = null;
+  kok.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-is]');
+    if (!b) return;
+    const is = b.dataset.is; let r: { error: any } | undefined;
+    if (is === 'cozum') r = await sb().rpc('cozum_isaretle', { t: id, r: Number(b.dataset.id) });
+    if (is === 'cozum-kaldir') r = await sb().rpc('cozum_isaretle', { t: id, r: null });
+    if (is === 'gizle') r = await sb().rpc('yonet_gizle', { tur: b.dataset.tur, kayit: Number(b.dataset.id), gizli: b.dataset.gizli === 'true' });
+    if (is === 'engelle') {
+      if (!confirm('Bu üye bir daha konu açamaz ve cevap yazamaz. Emin misiniz?')) return;
+      r = await sb().rpc('yonet_engelle', { uye: b.dataset.uye, engelli: true });
+      if (!r.error) alert('Üye engellendi.');
+    }
+    if (is === 'bildir') {
+      hedef = { tur: b.dataset.tur!, id: Number(b.dataset.id) };
+      (dform.querySelector('.f-hata') as HTMLElement).hidden = true; dform.reset(); dlg.showModal(); return;
+    }
+    if (r?.error) { alert(hata(r.error)); return; }
+    await ciz();
+  });
+  dform.addEventListener('submit', async (e) => {
+    if ((e.submitter as HTMLButtonElement)?.value !== 'gonder' || !hedef) return;
+    e.preventDefault();
+    const sebep = `${(dform.sebep as HTMLSelectElement).value}${(dform.aciklama as HTMLTextAreaElement).value.trim() ? ' — ' + (dform.aciklama as HTMLTextAreaElement).value.trim() : ''}`.slice(0, 500);
+    const { error } = await sb().from('reports').insert(hedef.tur === 'konu' ? { topic_id: hedef.id, sebep } : { reply_id: hedef.id, sebep });
+    if (error) { const h = dform.querySelector('.f-hata') as HTMLElement; h.textContent = hata(error); h.hidden = false; return; }
+    dlg.close(); alert('Bildiriminiz yöneticiye iletildi. Teşekkürler.');
+  });
+
+  (async () => { uye = await ben(); await ciz(); })();
+  }
+  if (forumHazir) kur();
+</script>
+
+<style is:global>
+  .forum .crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
+  .forum .crumbs a { color: var(--muted); }
+  .f-soru { display: grid; gap: 10px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .f-soru h1 { margin: 4px 0 0; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.25; overflow-wrap: anywhere; }
+  .f-soru .f-metin { font-size: 1.05rem; margin-top: 6px; }
+  .f-rumuz { font-weight: 700; color: var(--text); }
+  .f-sahip { font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); }
+  .f-gizli { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #fee2e2; color: #991b1b; }
+  .gizli { opacity: .6; }
+  .f-chead { font-size: 1.15rem; margin: 26px 0 8px; }
+  .f-cevaplar { list-style: none; margin: 0; padding: 0; }
+  .f-cevap { display: grid; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .f-cevap.cozum { border: 2px solid #16a34a; border-radius: var(--radius); padding: 16px 18px; margin: 8px 0; background: color-mix(in srgb, #16a34a 5%, transparent); }
+  .f-cevap .f-cozuldu, .f-cevap .f-gizli { justify-self: start; }
+  .f-islem { display: flex; gap: 14px; flex-wrap: wrap; }
+  .f-yaz { margin-top: 28px; }
+  .f-yaz h2 { margin: 0 0 12px; font-size: 1.15rem; }
+  .f-uyari { font-size: .84rem; margin: 0; }
+  .f-not { font-size: .84rem; margin-top: 20px; }
+  .f-dialog { border: 1px solid var(--border); border-radius: 14px; padding: 22px; background: var(--surface); color: var(--text); width: min(460px, 92vw); }
+  .f-dialog::backdrop { background: rgb(0 0 0 / .45); }
+  .f-dialog h2 { margin: 0; font-size: 1.15rem; }
+  .f-dbtn { display: flex; gap: 8px; justify-content: flex-end; }
+</style>

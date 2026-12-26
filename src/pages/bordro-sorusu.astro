@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Bordro Sorunuzu Sorun" description="Maaş, bordro, emeklilik, yolluk ya da vergiyle ilgili sorunuzu isim vermeden gönderin. Seçilen sorular her ay 'Okur Soruları' yazısında yanıtlanır.">
+  <div class="narrow section">
+    <p class="eyebrow">Okur soruları</p>
+    <h1>Bordro sorunuzu sorun</h1>
+    <p class="lede muted">Bordronuzda anlamadığınız bir kalem mi var? Maaşınız neden eksik yattı, ikramiyeniz nasıl hesaplanır, yolluğunuz doğru mu ödendi? Sorunuzu <strong>isim vermeden</strong> gönderin.</p>
+
+    <ol class="adim">
+      <li>Sorunuzu yazın. Ad, e-posta istemiyoruz.</li>
+      <li>Her ay gelen sorulardan seçilenler, sorana ait hiçbir bilgi olmadan <strong>"Okur Soruları"</strong> yazısında yanıtlanır.</li>
+      <li>Yazı yayımlandığında <a href="/kategori/okur-sorulari">Okur Soruları</a> sayfasından ve <a href="/rss.xml">RSS</a>'ten takip edebilirsiniz.</li>
+    </ol>
+
+    <div class="uyari" role="note">
+      <strong>Kişisel bilgi yazmayın.</strong> T.C. kimlik numarası, IBAN, sicil numarası, ad soyad, kurum adı ya da bordronuzun fotoğrafını <strong>göndermeyin</strong>. Rakamları yuvarlayarak yazmanız yeterli: "net maaşım yaklaşık 52 bin TL" gibi.
+    </div>
+
+    <form name="okur-sorusu" method="POST" action="/soru-alindi" data-netlify="true" netlify-honeypot="bot-field" class="form" id="form">
+      <input type="hidden" name="form-name" value="okur-sorusu" />
+      <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
+      <div class="row">
+        <label>Konu
+          <select name="konu" required>
+            <option value="">Seçin</option>
+            <option>Maaş ve bordro</option>
+            <option>Zam ve katsayı</option>
+            <option>Vergi ve kesintiler</option>
+            <option>Emeklilik ve SGK</option>
+            <option>Yolluk ve harcırah</option>
+            <option>İzin, rapor ve kıst maaş</option>
+            <option>Ek ders, nöbet, fazla mesai</option>
+            <option>Mutemetlik ve harcama işlemleri</option>
+            <option>Diğer</option>
+          </select>
+        </label>
+        <label>Statünüz <small class="muted">(isteğe bağlı)</small>
+          <select name="statu">
+            <option value="">Belirtmek istemiyorum</option>
+            <option>Memur (4/A)</option>
+            <option>Sözleşmeli personel (4/B)</option>
+            <option>Kamu işçisi</option>
+            <option>Öğretmen</option>
+            <option>Mutemet / tahakkuk personeli</option>
+            <option>Emekli</option>
+            <option>Diğer</option>
+          </select>
+        </label>
+      </div>
+      <label>Sorunuz
+        <textarea name="soru" rows="7" required minlength="20" maxlength="2000" placeholder="Örnek: Ocak bordromda gelir vergisi aralıktakinden az kesildi ama netim yine de düştü. Neden olabilir?"></textarea>
+        <small class="muted"><span id="sayac">0</span> / 2000 karakter</small>
+      </label>
+      <label class="check"><input type="checkbox" name="onay" value="kabul" required /> Sorumun, beni tanıtacak bilgiler çıkarılarak sitede yayımlanmasına ve yanıtlanmasına izin veriyorum. Kişisel bilgi yazmadığımı onaylıyorum. (<a href="/gizlilik">Aydınlatma metni</a>)</label>
+      <button class="btn" type="submit">Soruyu gönder</button>
+    </form>
+
+    <p class="muted not">Yanıtlar genel bilgilendirme amaçlıdır. Kişisel durumunuza dair kesin işlem için kurumunuzun mutemetliğine danışın. Her soruya yanıt verilemeyebilir; benzer sorular birleştirilerek yanıtlanır. Acil ve kişisel bir sorununuz varsa <a href="/iletisim">iletişim formunu</a> kullanın.</p>
+  </div>
+</Base>
+<script>
+  const t = document.querySelector<HTMLTextAreaElement>('textarea[name=soru]')!;
+  const s = document.getElementById('sayac')!;
+  t.addEventListener('input', () => { s.textContent = String(t.value.length); });
+</script>
+<style>
+  .adim { margin: 20px 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .uyari { border-left: 4px solid var(--accent, #ea580c); background: color-mix(in srgb, var(--accent, #ea580c) 8%, transparent); padding: 12px 16px; border-radius: 8px; margin: 20px 0; font-size: .95rem; }
+  .form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
+  label small { font-weight: 400; }
+  label.check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; font-size: .9rem; }
+  label.check input { margin-top: 4px; }
+  select, textarea { min-width: 0; max-width: 100%; }
+  .form .btn { align-self: flex-start; }
+  .not { font-size: .85rem; margin-top: 28px; }
+</style>

@@ -1,0 +1,85 @@
+---
+// Forum sayfalarının ortak iskeleti: başlık, üye durumu çubuğu, "hazırlanıyor" durumu ve ortak stiller.
+import Base from '../layouts/Base.astro';
+import { FORUM } from '../site.config';
+interface Props { title: string; description?: string; noindex?: boolean; aktif?: 'konular' | 'yeni' | 'kurallar' | 'giris' | 'yonetim' }
+const { title, description = 'MutemetKafası Forum: kamu çalışanlarının maaş, haklar, emeklilik ve mali işlemler üzerine soru sorup cevap aradığı tartışma alanı.', noindex = false, aktif } = Astro.props;
+const hazir = Boolean(FORUM.supabaseUrl && FORUM.supabaseAnonKey);
+---
+<Base title={title} description={description} noindex={noindex}>
+  <div class="container section forum">
+    <div class="f-top">
+      <a href="/forum" class="f-brand"><span class="eyebrow">Forum</span><strong>Soru sor, cevap bul</strong></a>
+      <nav class="f-nav" aria-label="Forum">
+        <a href="/forum" class:list={{ on: aktif === 'konular' }}>Konular</a>
+        <a href="/forum/yeni" class:list={['f-yeni', { on: aktif === 'yeni' }]}>+ Soru sor</a>
+        <a href="/forum/kurallar" class:list={{ on: aktif === 'kurallar' }}>Kurallar</a>
+        <span id="f-uye" class="f-uye"></span>
+      </nav>
+    </div>
+    {hazir ? <slot /> : (
+      <section class="f-soon">
+        <span class="f-badge">Hazırlanıyor</span>
+        <h1>Forum çok yakında açılıyor</h1>
+        <p>Kamu çalışanlarının maaş, haklar, emeklilik ve mali işlemler hakkında soru sorup birbirine cevap verebileceği bir alan hazırlıyoruz.</p>
+        <p class="muted">O zamana kadar sorularınızı <a href="/iletisim">iletişim sayfasından</a> gönderebilir, <a href="/blog">rehber yazılara</a> göz atabilirsiniz.</p>
+      </section>
+    )}
+  </div>
+</Base>
+
+{hazir && (
+  <script>
+    import { ben, sb, esc } from '../lib/forum';
+    const yer = document.getElementById('f-uye')!;
+    async function ciz() {
+      const b = await ben();
+      if (!b) {
+        const geri = encodeURIComponent(location.pathname + location.search);
+        yer.innerHTML = location.pathname.startsWith('/forum/giris') ? '' : `<a href="/forum/giris?geri=${geri}" class="f-giris">Giriş yap / Üye ol</a>`;
+        return;
+      }
+      yer.innerHTML = `<span class="f-ben">👤 ${esc(b.rumuz)}</span>${b.is_admin ? '<a href="/forum/yonetim">Yönetim</a>' : ''}<button type="button" class="f-cikis">Çıkış</button>`;
+      yer.querySelector('.f-cikis')!.addEventListener('click', async () => { await sb().auth.signOut(); location.href = '/forum'; });
+    }
+    ciz();
+  </script>
+)}
+
+<style is:global>
+  .forum { max-width: 920px; }
+  .forum [hidden] { display: none !important; }
+  .f-top { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 28px; border-bottom: 1px solid var(--border); }
+  .f-brand { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
+  .f-brand .eyebrow { margin: 0; }
+  .f-brand strong { font-size: 1.35rem; }
+  .f-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .f-nav a, .f-nav button { font: inherit; font-size: .92rem; padding: 7px 12px; border-radius: 9px; color: var(--muted); text-decoration: none; background: none; border: 0; cursor: pointer; }
+  .f-nav a:hover, .f-nav a.on, .f-nav button:hover { color: var(--text); background: var(--accent-soft); }
+  .f-nav .f-yeni { background: var(--accent); color: #fff; font-weight: 600; }
+  .f-nav .f-yeni:hover, .f-nav .f-yeni.on { background: var(--accent); color: #fff; filter: brightness(1.06); }
+  .f-uye { display: inline-flex; align-items: center; gap: 4px; }
+  .f-ben { font-size: .9rem; font-weight: 600; padding: 0 6px; }
+  .f-giris { border: 1px solid var(--border); }
+  .f-soon { border: 1px dashed var(--border); border-radius: 14px; padding: 36px 28px; text-align: center; }
+  .f-soon h1 { margin: 12px 0 8px; font-size: 1.7rem; }
+  .f-badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .f-kart { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .f-form { display: grid; gap: 14px; }
+  .f-form label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+  .f-form label small { font-weight: 400; color: var(--muted); }
+  .f-form select { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .f-form .onay { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .f-form .onay input { width: auto; margin-top: 4px; }
+  .f-hata { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 10px; margin: 0; }
+  .f-ok { color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 14px; border-radius: 10px; margin: 0; }
+  :root[data-theme='dark'] .f-hata { color: #fecaca; background: #3b1212; border-color: #7f1d1d; }
+  :root[data-theme='dark'] .f-ok { color: #bbf7d0; background: #0f2e1b; border-color: #166534; }
+  .f-metin { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+  .f-cozuldu { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #dcfce7; color: #166534; }
+  :root[data-theme='dark'] .f-cozuldu { background: #14532d; color: #bbf7d0; }
+  .f-yukleniyor { color: var(--muted); padding: 24px 0; }
+  .f-link { font: inherit; font-size: .85rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .f-link:hover { color: var(--accent); }
+  @media (max-width: 600px) { .f-top { align-items: flex-start; } .f-nav a, .f-nav button { padding: 6px 9px; } }
+</style>

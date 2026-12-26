@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, ANALYTICS } from '../site.config';
+const guncelleme = '19 Aralık 2026';
+const eposta = SITE.social.email;
+// Sitenin tarayıcıda tuttuğu kayıtların tam listesi. Yeni bir localStorage anahtarı eklendiğinde buraya da ekleyin.
+const kayitlar = [
+  ['theme', 'Açık/koyu tema tercihiniz', 'Tema düğmesine bastığınızda', 'Siz silene kadar'],
+  ['mk-hh', 'Ana sayfadaki maaş hesabında en son seçtiğiniz sekme (işçi, memur, 4/B, akademisyen)', 'Sekmeye tıkladığınızda', 'Siz silene kadar'],
+  ['mk-maasim', '"Maaş kartım" için kaydettiğiniz maaş bilgileri (derece, kademe, ek gösterge, aile durumu vb.)', 'Yalnızca memur maaşı hesaplayıcısında "bu cihazda kaydet" dediğinizde', '"Kaydı sil" düğmesine basana ya da tarayıcı verilerini temizleyene kadar'],
+  ['maas-dir, maas-amount, maas-yil, butce', 'Maaş ve bütçe hesaplayıcısında son girdiğiniz tutar, hesap yönü, hesap yılı ve bütçe kalemleri', 'Bu araçları kullandığınızda', 'Siz silene kadar'],
+];
+---
+<Base title="Çerez Politikası" description="MutemetKafası çerez kullanmaz; tarayıcınızda yalnızca kendi tercihleriniz tutulur. Tutulan kayıtların tam listesi ve nasıl silineceği.">
+  <article class="narrow section">
+    <p class="eyebrow">Yasal</p>
+    <h1>Çerez politikası</h1>
+    <p class="muted">Son güncelleme: {guncelleme}</p>
+    <div class="prose">
+      <p><strong>MutemetKafası çerez (cookie) kullanmaz.</strong> Reklam, pazarlama, profil çıkarma ya da sizi başka sitelerde takip etme amaçlı hiçbir çerez, piksel veya benzeri teknoloji yoktur.</p>
+
+      <h2>Tarayıcınızda tutulan kayıtlar</h2>
+      <p>Bazı tercihleriniz yalnızca kendi tarayıcınızın yerel depolamasında (localStorage) tutulur. Bu kayıtlar <strong>sunucumuza gönderilmez</strong>, bizim tarafımızdan görülmez ve sizi tanımlamak için kullanılmaz. Hepsi sizin bir işleminizle (bir düğmeye basmanız, bir aracı kullanmanız) oluşur ve istediğiniz hizmetin çalışması için gereklidir.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kayıt</th><th>Ne tutar?</th><th>Ne zaman oluşur?</th><th>Süre</th></tr></thead>
+          <tbody>{kayitlar.map(([k, ne, ne_zaman, sure]) => <tr><td><code>{k}</code></td><td>{ne}</td><td>{ne_zaman}</td><td>{sure}</td></tr>)}</tbody>
+        </table>
+      </div>
+
+      {ANALYTICS.goatcounter && <>
+        <h2>Ziyaret istatistikleri</h2>
+        <p>Kaç kişinin hangi sayfayı okuduğunu görmek için <strong>GoatCounter</strong> kullanılır. GoatCounter çerez kullanmaz, kişiyi tanımlamaz, IP adresinizi saklamaz ve sizi siteler arasında izlemez. Ziyaret sayıları sitede gösterilmez; yalnızca site sahibi toplam sayıları görür.</p>
+      </>}
+
+      <h2>Kayıtları nasıl silebilirsiniz?</h2>
+      <ul>
+        <li>"Maaş kartım" kaydını Hesaplamalar ve Veriler sayfasındaki kartın üzerindeki <strong>Kaydı sil</strong> düğmesiyle silebilirsiniz.</li>
+        <li>Bütün kayıtları tarayıcınızın ayarlarından bu site için "site verilerini temizle" seçeneğiyle silebilirsiniz.</li>
+        <li>Gizli sekmede gezinirseniz sekmeyi kapattığınızda kayıtlar kendiliğinden silinir.</li>
+      </ul>
+
+      <h2>Dış bağlantılar</h2>
+      <p>Resmî Gazete, mevzuat.gov.tr gibi dış sitelere verilen bağlantılara tıkladığınızda o sitelerin kendi çerez politikaları geçerlidir.</p>
+
+      <p>Sorularınız için: {eposta && <a href={`mailto:${eposta}`}>{eposta}</a>}. Kişisel verilerinizin işlenmesine ilişkin ayrıntılar <a href="/gizlilik">KVKK Aydınlatma Metni</a>'ndedir.</p>
+    </div>
+  </article>
+</Base>
+<style>.table-wrap { overflow-x: auto; }</style>

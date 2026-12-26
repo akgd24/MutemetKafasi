@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/tool.css';
+---
+<Base title="Kıst Maaş Hesaplayıcı" description="Ay ortasında göreve başlayan ya da görevden ayrılan memurun kıst maaşını ve iade edilecek tutarı gün gün hesaplayın.">
+  <div class="container section tool-page">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Hesap aracı · Memur ve mutemet</p>
+    <h1>Kıst maaş hesaplayıcı</h1>
+    <p class="muted lede">Memur maaşı her ayın 15'inde peşin ödenir ve 15'inden bir sonraki ayın 14'üne kadar olan dönemi karşılar. Göreve başlama ya da ayrılma tarihinizi girin; kaç günlük maaş alacağınızı ya da iade edeceğinizi görün.</p>
+
+    <div class="grid2">
+      <form class="panel" id="form" onsubmit="return false" aria-labelledby="h-b">
+        <h2 id="h-b">Bilgileriniz</h2>
+        <div class="row">
+          <label>Durum
+            <select id="durum">
+              <option value="basla">Göreve başlama</option>
+              <option value="ayril">Görevden ayrılma (istifa, nakil, aylıksız izin)</option>
+              <option value="olum">Vefat</option>
+            </select>
+          </label>
+          <label><span id="tarihEt">Göreve başlama tarihi</span><input id="tarih" type="date" /></label>
+        </div>
+        <div class="row">
+          <label>Aylık tutar (TL) <small>tam ay net ya da brüt maaş</small><input id="tutar" type="number" min="0" step="0.01" inputmode="decimal" /></label>
+        </div>
+        <p class="muted small">Memur maaşlarında her ay 30 gün kabul edilir; ayın 31'i ayrıca sayılmaz. Şubat ayında ve 31 çeken aylarda kurumun uygulamasına göre bir iki günlük fark çıkabilir.</p>
+      </form>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-s">
+        <h2 id="h-s">Sonuç</h2>
+        <dl>
+          <div><dt>Maaş dönemi<small id="fDonem"></small></dt><dd id="oDonem"></dd></div>
+          <div><dt id="eGun">Hak edilen gün</dt><dd id="oGun"></dd></div>
+          <div><dt>Bir günlük tutar<small>aylık ÷ 30</small></dt><dd id="oGunluk"></dd></div>
+          <div class="big"><dt id="eTutar">Ödenecek kıst maaş</dt><dd id="oTutar"></dd></div>
+        </dl>
+        <p class="muted small" id="aciklama"></p>
+        <div class="actions">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" onclick="print()">Yazdır / PDF</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel how" aria-labelledby="h-n">
+      <h2 id="h-n">Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li><strong>Kıst maaş</strong> = aylık tutar ÷ 30 × gün sayısı.</li>
+        <li><strong>Göreve başlama:</strong> başlama gününden bir sonraki ayın 15'ine kadar olan günler için kıst maaş ödenir; 15'inden itibaren tam maaş başlar.</li>
+        <li><strong>Görevden ayrılma:</strong> 15'inde peşin alınan maaşın, ayrılış gününden dönem sonuna (14'üne) kadar olan kısmı fazla ödenmiştir ve geri alınır.</li>
+        <li><strong>Vefat:</strong> peşin ödenen maaş geri alınmaz.</li>
+      </ol>
+      <p class="muted small">Sonuç yaklaşıktır. Kıst ayda SGK primi kıst kazanç üzerinden, gelir vergisi kümülatif matrahınıza göre hesaplandığı için net tutar küçük farklarla değişebilir. Emeklilikte peşin ödenen maaşın durumu için kurumunuzun personel birimine danışın. Ayrıntı: <a href="/blog/kist-maas">Kıst maaş nedir?</a> · <a href="/blog/ilk-maas-ne-zaman-yatar">İlk maaşınız ne zaman yatar?</a> · <a href="/blog/fazla-odeme-geri-alinmasi">Yersiz ödemenin geri alınması</a> · Aylıksız izinde SGK ve vergi düzeltmesiyle birlikte: <a href="/maas-ve-butce/ayliksiz-izin-kisi-borcu">Aylıksız izin kişi borcu hesaplayıcı</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { kist } from '../../data/kist';
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const tarihStr = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function hesapla() {
+    const durum = $<HTMLSelectElement>('durum').value as 'basla' | 'ayril' | 'olum';
+    $('tarihEt').textContent = durum === 'basla' ? 'Göreve başlama tarihi' : durum === 'ayril' ? 'Ayrılış tarihi (çalışılmayan ilk gün)' : 'Vefat tarihi';
+    const t = $('tarih').value;
+    const tutar = Math.max(0, parseFloat($('tutar').value) || 0);
+    if (!t) return;
+    const r = kist(durum, new Date(t + 'T12:00:00'), tutar);
+    $('oDonem').textContent = `${tarihStr(r.donemBas)} – ${tarihStr(r.donemBit)}`;
+    $('fDonem').textContent = '15\'inden bir sonraki ayın 14\'üne';
+    $('eGun').textContent = durum === 'basla' ? 'Hak edilen gün' : 'İade edilecek gün';
+    $('oGun').textContent = `${r.gun} gün`;
+    $('oGunluk').textContent = TL(r.gunluk);
+    $('eTutar').textContent = durum === 'basla' ? 'Ödenecek kıst maaş' : 'İade edilecek tutar';
+    $('oTutar').textContent = TL(r.tutar);
+    $('aciklama').textContent = r.aciklama;
+    history.replaceState(null, '', '?' + new URLSearchParams({ durum, tarih: t, tutar: String(tutar) }));
+  }
+
+  const q = new URLSearchParams(location.search);
+  $<HTMLSelectElement>('durum').value = q.get('durum') ?? 'basla';
+  $('tarih').value = q.get('tarih') ?? new Date().toISOString().slice(0, 10);
+  $('tutar').value = q.get('tutar') ?? '50000';
+  $('form').addEventListener('input', hesapla);
+  $('form').addEventListener('change', hesapla);
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
+  hesapla();
+</script>

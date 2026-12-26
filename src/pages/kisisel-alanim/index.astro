@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import AuthorAvatar from '../../components/AuthorAvatar.astro';
+import { getPersonal, formatDate, readingTime } from '../../utils';
+
+const posts = await getPersonal();
+---
+<Base title="Kişisel Alanım" description="Abdulkadir Değirmenci'nin kişisel yazıları: mesleğin dışında kalan düşünceler, deneyimler ve notlar.">
+  <div class="narrow section">
+    <div class="intro">
+      <AuthorAvatar size={72} />
+      <div>
+        <p class="eyebrow">Kişisel Alanım</p>
+        <h1>Abdulkadir Değirmenci</h1>
+      </div>
+    </div>
+    <p class="lede muted">Burası sitenin rehber yazılarından ayrı, bana ait bir köşe. Mevzuat ve rakamların dışında kalan düşüncelerimi, deneyimlerimi ve notlarımı burada paylaşıyorum. <a href="/hakkimda">Beni tanıyın →</a></p>
+
+    {posts.length === 0 ? (
+      <section class="soon">
+        <span class="badge">Hazırlanıyor</span>
+        <h2>İlk yazılar çok yakında</h2>
+        <p>Bu bölüm yeni açıldı. Kişisel yazılarım hazır oldukça burada yayımlanacak.</p>
+      </section>
+    ) : (
+      <ol class="list">
+        {posts.map((p) => (
+          <li>
+            <a href={`/kisisel-alanim/${p.id}`}>
+              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)} · {readingTime(p.body)} dk</time>
+              <strong>{p.data.title}</strong>
+              <span class="muted">{p.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+</Base>
+<style>
+  .intro { display: flex; gap: 18px; align-items: center; margin-bottom: 14px; }
+  .intro h1 { margin: 0; }
+  .eyebrow { margin: 0 0 2px; }
+  .lede { margin: 0 0 32px; }
+  .list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+  .list li { border-bottom: 1px solid var(--border); }
+  .list a { display: flex; flex-direction: column; gap: 4px; padding: 20px 4px; color: inherit; text-decoration: none; }
+  .list a:hover strong { color: var(--accent); }
+  .list time { font-size: .82rem; color: var(--muted); }
+  .list strong { font-size: 1.2rem; line-height: 1.35; }
+  .soon { border: 1px dashed var(--border); border-radius: 14px; padding: 28px; text-align: center; }
+  .soon h2 { margin: 10px 0 6px; }
+  .soon p { margin: 0; }
+  .badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft, var(--border)); }
+</style>

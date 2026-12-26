@@ -1,33 +1,63 @@
 ---
+// Yazı tipleri sitenin kendi sunucusundan gelir (KVKK: ziyaretçi IP'si Google'a gitmez; ayrıca daha hızlı)
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/400-italic.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/700.css';
+import '@fontsource/fraunces/600-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
 import { SITE, ANALYTICS } from '../site.config';
 
-interface Props { title?: string; description?: string; image?: string; type?: string }
-const { title, description = SITE.description, image, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+interface Props { title?: string; description?: string; image?: string; type?: string; jsonld?: object | object[]; noindex?: boolean }
+const { title, description = SITE.description, image = '/og/site.png', type = 'website', jsonld, noindex = false } = Astro.props;
+// Uzun başlıklarda site adı eklenmez; arama sonuçlarında başlık kesilmesin.
+const fullTitle = title ? (title.length > 48 ? title : `${title} · ${SITE.title}`) : `${SITE.title} · Kamu maaşı, bordro ve mutemetlik rehberi`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Site geneli yapılandırılmış veri: arama kutusu ve yayıncı bilgisi (Google)
+const siteLd = Astro.url.pathname === '/' ? [
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.title, alternateName: ['Mutemet Kafası', 'MutemetKafasi', 'Mutemetkafası'], url: new URL('/', Astro.site).toString(), inLanguage: 'tr-TR',
+    potentialAction: { '@type': 'SearchAction', target: new URL('/arama?q={search_term_string}', Astro.site).toString(), 'query-input': 'required name=search_term_string' },
+  },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.title, alternateName: 'Mutemet Kafası', url: new URL('/', Astro.site).toString(), sameAs: [SITE.social.linkedin, SITE.social.instagram].filter(Boolean), logo: new URL('/apple-touch-icon.png', Astro.site).toString() },
+] : [];
+const ld = [...siteLd, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
 ---
 <!doctype html>
 <html lang={SITE.lang}>
 <head>
+  {noindex && <meta name="robots" content="noindex" />}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="PUubLEC-_DHom7xjnsujmeSucftGy2dUNtXUv4O0cxs" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
   <meta property="og:url" content={canonical} />
-  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  {image.startsWith('/og/') && <meta property="og:image:width" content="1200" />}
+  {image.startsWith('/og/') && <meta property="og:image:height" content="630" />}
+  <meta name="twitter:image" content={new URL(image, Astro.site)} />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content={SITE.title} />
+  {ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />}
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet" />
   <script is:inline>
     (() => {
       let t = null;
@@ -41,8 +71,38 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   )}
 </head>
 <body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
   <Header />
-  <main><slot /></main>
+  <main id="icerik" tabindex="-1"><slot /></main>
   <Footer />
+  <SearchModal />
+  <button class="top-btn" id="topBtn" type="button" aria-label="Sayfanın başına dön" title="Başa dön">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <script>
+    // Hesaplayıcılarda sonuç her değiştiğinde "HESAPLANDI" damgası iner
+    document.querySelectorAll<HTMLElement>('.tool-page .result').forEach((r) => {
+      const d = document.createElement('span');
+      d.className = 'hesap-damga'; d.setAttribute('aria-hidden', 'true'); d.textContent = 'Hesaplandı';
+      r.prepend(d);
+      let t = 0, ilk = true;
+      new MutationObserver((ms) => {
+        if (ms.every((m) => m.target === d || d.contains(m.target as Node))) return;
+        clearTimeout(t);
+        t = window.setTimeout(() => {
+          if (ilk) { ilk = false; return; } // sayfa açılışındaki ilk hesap damgasız
+          d.classList.remove('vur'); r.classList.remove('sarsil'); void d.offsetWidth;
+          d.classList.add('vur'); r.classList.add('sarsil');
+        }, 450);
+      }).observe(r, { childList: true, subtree: true, characterData: true });
+      setTimeout(() => { ilk = false; }, 1200);
+    });
+    const tb = document.getElementById('topBtn');
+    if (tb) {
+      const kontrol = () => tb.classList.toggle('on', scrollY > 900);
+      addEventListener('scroll', kontrol, { passive: true }); kontrol();
+      tb.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    }
+  </script>
 </body>
 </html>

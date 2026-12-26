@@ -1,0 +1,118 @@
+---
+import ForumLayout from '../../components/ForumLayout.astro';
+import { KATEGORILER } from '../../lib/forum';
+---
+<ForumLayout title="Forum" aktif="konular">
+  <h1 class="sr">Forum konuları</h1>
+  <div class="f-filtre">
+    <form id="ara" role="search">
+      <input type="search" name="q" placeholder="Konularda ara: ek ders, aile yardımı, emekli ikramiyesi…" aria-label="Konularda ara" />
+    </form>
+    <div class="f-sec">
+      <select id="kat" aria-label="Kategori">
+        <option value="">Tüm kategoriler</option>
+        {KATEGORILER.map((k) => <option value={k}>{k}</option>)}
+      </select>
+      <select id="sira" aria-label="Sıralama">
+        <option value="son">Son hareket</option>
+        <option value="yeni">En yeni sorular</option>
+        <option value="cevapsiz">Cevap bekleyenler</option>
+        <option value="cozuldu">Çözülenler</option>
+      </select>
+    </div>
+  </div>
+  <ol id="liste" class="f-liste" aria-live="polite"><li class="f-yukleniyor">Konular yükleniyor…</li></ol>
+  <p class="f-dahafazla"><button id="daha" class="btn ghost" type="button" hidden>Daha fazla konu</button></p>
+</ForumLayout>
+
+<script>
+  import { forumHazir, sb, esc, zaman, hata } from '../../lib/forum';
+  import { categoryStyle } from '../../site.config';
+  function kur() {
+  const SAYFA = 20;
+  const liste = document.getElementById('liste')!;
+  const daha = document.getElementById('daha') as HTMLButtonElement;
+  const form = document.getElementById('ara') as HTMLFormElement;
+  const kat = document.getElementById('kat') as HTMLSelectElement;
+  const sira = document.getElementById('sira') as HTMLSelectElement;
+  const url = new URLSearchParams(location.search);
+  (form.q as HTMLInputElement).value = url.get('q') ?? '';
+  kat.value = url.get('kategori') ?? '';
+  sira.value = url.get('sira') ?? 'son';
+  let sayfa = 0;
+
+  function satir(t: any) {
+    return `<li class="f-konu">
+      <div class="f-sayi${t.reply_count ? '' : ' sifir'}" title="${t.reply_count} cevap"><strong>${t.reply_count}</strong><span>cevap</span></div>
+      <div class="f-govde">
+        <a class="f-baslik" href="/forum/konu?id=${t.id}">${esc(t.baslik)}</a>
+        <div class="f-alt">
+          <span class="tag" style="${esc(categoryStyle(t.kategori) ?? '')}">${esc(t.kategori)}</span>
+          ${t.cozuldu ? '<span class="f-cozuldu">✓ Çözüldü</span>' : ''}
+          ${t.hidden ? '<span class="f-cozuldu" style="background:#fee2e2;color:#991b1b">Gizli</span>' : ''}
+          <span>${esc(t.profiles?.rumuz ?? 'üye')} sordu · ${zaman(t.created_at)}</span>
+          ${t.reply_count ? `<span>· son cevap ${zaman(t.last_activity_at)}</span>` : ''}
+        </div>
+      </div>
+    </li>`;
+  }
+
+  async function yukle(ekle = false) {
+    if (!ekle) { sayfa = 0; liste.innerHTML = '<li class="f-yukleniyor">Konular yükleniyor…</li>'; }
+    let s = sb().from('topics').select('id,baslik,kategori,created_at,last_activity_at,reply_count,cozuldu,hidden,profiles(rumuz)');
+    const q = ((form.q as HTMLInputElement).value || '').replace(/[%*,()\\.:"']/g, ' ').trim();
+    if (q) s = s.or(`baslik.ilike.%${q}%,icerik.ilike.%${q}%`);
+    if (kat.value) s = s.eq('kategori', kat.value);
+    if (sira.value === 'cevapsiz') s = s.eq('reply_count', 0);
+    if (sira.value === 'cozuldu') s = s.eq('cozuldu', true);
+    s = s.order(sira.value === 'yeni' || sira.value === 'cevapsiz' ? 'created_at' : 'last_activity_at', { ascending: false })
+      .range(sayfa * SAYFA, sayfa * SAYFA + SAYFA);
+    const { data, error } = await s;
+    if (error) { liste.innerHTML = `<li><p class="f-hata">${esc(hata(error))}</p></li>`; return; }
+    const satirlar = (data ?? []).slice(0, SAYFA);
+    if (!ekle) liste.innerHTML = '';
+    if (!ekle && satirlar.length === 0) {
+      liste.innerHTML = `<li class="f-bos"><strong>${q || kat.value || sira.value !== 'son' ? 'Bu ölçütlere uyan konu yok.' : 'Henüz konu açılmadı.'}</strong>
+        <span>Aradığınızı bulamadıysanız <a href="/forum/yeni">soruyu siz sorun</a>; meslektaşlarınız cevaplasın.</span></li>`;
+    }
+    liste.insertAdjacentHTML('beforeend', satirlar.map(satir).join(''));
+    daha.hidden = (data ?? []).length <= SAYFA;
+  }
+
+  function adresiGuncelle() {
+    const p = new URLSearchParams();
+    const q = (form.q as HTMLInputElement).value.trim();
+    if (q) p.set('q', q); if (kat.value) p.set('kategori', kat.value); if (sira.value !== 'son') p.set('sira', sira.value);
+    history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+  }
+  {
+    form.addEventListener('submit', (e) => { e.preventDefault(); adresiGuncelle(); yukle(); });
+    kat.addEventListener('change', () => { adresiGuncelle(); yukle(); });
+    sira.addEventListener('change', () => { adresiGuncelle(); yukle(); });
+    daha.addEventListener('click', () => { sayfa++; yukle(true); });
+    yukle();
+  }
+  }
+  if (forumHazir) kur();
+</script>
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .f-filtre { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .f-filtre form { flex: 1 1 320px; }
+  .f-sec { display: flex; gap: 8px; flex-wrap: wrap; }
+  .f-sec select { font: inherit; font-size: .92rem; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .f-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  :global(.f-konu) { display: flex; gap: 16px; align-items: flex-start; padding: 16px 4px; border-bottom: 1px solid var(--border); }
+  :global(.f-sayi) { flex: 0 0 58px; text-align: center; border-radius: 10px; padding: 6px 0; background: var(--accent-soft); color: var(--accent); display: flex; flex-direction: column; line-height: 1.15; }
+  :global(.f-sayi.sifir) { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  :global(.f-sayi strong) { font-size: 1.15rem; }
+  :global(.f-sayi span) { font-size: .72rem; }
+  :global(.f-govde) { min-width: 0; display: grid; gap: 6px; }
+  :global(.f-baslik) { font-weight: 600; font-size: 1.06rem; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+  :global(.f-baslik:hover) { color: var(--accent); }
+  :global(.f-alt) { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: .84rem; color: var(--muted); }
+  :global(.f-bos) { display: grid; gap: 6px; padding: 32px 8px; text-align: center; }
+  @media (max-width: 600px) { .f-sec { flex: 1 1 100%; flex-wrap: nowrap; } .f-sec select { flex: 1; min-width: 0; } }
+  .f-dahafazla { text-align: center; margin-top: 20px; }
+</style>

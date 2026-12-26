@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { formatDate, getAuthors, getColumns } from '../../../utils';
+
+export async function getStaticPaths() {
+  const [authors, columns] = await Promise.all([getAuthors(), getColumns()]);
+  return authors.map((author) => ({
+    params: { yazar: author.id },
+    props: { author, columns: columns.filter((c) => c.data.author.id === author.id) },
+  }));
+}
+const { author, columns } = Astro.props;
+const { Content } = await render(author);
+const initials = author.data.name.split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
+---
+<Base title={author.data.name} description={author.data.bio} image={author.data.photo}>
+  <div class="narrow section">
+    <a href="/kose-yazarlari" class="back">← Köşe Yazarları</a>
+    <header>
+      {author.data.photo
+        ? <img src={author.data.photo} alt="" width="96" height="96" />
+        : <span class="avatar" aria-hidden="true">{initials}</span>}
+      <div>
+        <h1>{author.data.name}</h1>
+        {author.data.role && <p class="muted">{author.data.role}</p>}
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+
+    <h2>Yazıları</h2>
+    {columns.length
+      ? columns.map((c) => (
+          <article>
+            <time datetime={c.data.date.toISOString()}>{formatDate(c.data.date)}</time>
+            <h3><a href={`/kose-yazarlari/${author.id}/${c.id}`}>{c.data.title}</a></h3>
+            <p class="muted">{c.data.description}</p>
+          </article>
+        ))
+      : <p class="muted">İlk yazısı yakında burada.</p>}
+  </div>
+</Base>
+
+<style>
+  .back { font-size: .9rem; text-decoration: none; }
+  header { display: flex; gap: 20px; align-items: center; margin: 20px 0 24px; }
+  header h1 { margin: 0; }
+  header p { margin: 4px 0 0; }
+  header img, .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .avatar { display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--serif); font-size: 2rem; font-weight: 700; }
+  h2 { margin-top: 40px; }
+  article { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  article time { font-size: .85rem; color: var(--muted); }
+  article h3 { margin: 4px 0; font-size: 1.15rem; }
+  article h3 a { color: var(--text); text-decoration: none; }
+  article p { margin: 0; }
+</style>

@@ -1,0 +1,386 @@
+---
+import Base from '../../layouts/Base.astro';
+import Guncellik from '../../components/Guncellik.astro';
+import '../../styles/tool.css';
+import { GOSTERGE, GUNCEL, AYLAR, DONEMLER, AILE, VERGI, ORNEK, ILAVE_GOSTERGE, TS_IKRAMIYE_GOSTERGE } from '../../data/memur';
+const TLs = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tsVarsayilan = Math.round(TS_IKRAMIYE_GOSTERGE * GUNCEL.aylik * 100) / 100;
+
+const ekGostergeler = [0, 1100, 1300, 1500, 1600, 2000, 2200, 2800, 3000, 3600, 4800, 5400, 6400, 7000, 7600, 8400];
+const buAy = new Date().getMonth();
+---
+<Base title="Memur Maaşı Hesaplayıcı" description={`Derece, kademe, ek gösterge, kıdem ve aile durumunuzu girin; ${GUNCEL.ad} katsayılarıyla memur maaşınızı kalem kalem ve 12 aylık vergi etkisiyle görün.`}>
+  <div class="container section tool-page">
+    <a href="/hesaplamalar" class="back">← Hesaplamalar ve Veriler</a>
+    <p class="eyebrow">Hesap aracı · Memurlar için</p>
+    <h1>Memur maaşı hesaplayıcı</h1>
+    <p class="muted lede">Gösterge × katsayı mantığıyla maaşınızın her kalemini görün; kümülatif vergi matrahı sayesinde yıl içinde netinizin nasıl değiştiğini ay ay izleyin. Hesaplar tarayıcınızda yapılır, hiçbir veri gönderilmez.</p>
+    <Guncellik donem={GUNCEL.ad} until={GUNCEL.bit} konu="Katsayılar" />
+
+    <div class="grid2">
+      <form class="panel" id="form" aria-labelledby="h-bilgi" onsubmit="return false">
+        <h2 id="h-bilgi">Bilgileriniz</h2>
+
+        <h3>Kadro</h3>
+        <div class="row">
+          <label>Derece
+            <select id="derece">{Object.keys(GOSTERGE).map((d) => <option value={d} selected={d === '3'}>{d}. derece</option>)}</select>
+          </label>
+          <label>Kademe
+            <select id="kademe"><option value="0">1. kademe</option><option value="1">2. kademe</option><option value="2" selected>3. kademe</option></select>
+          </label>
+          <label>Gösterge <small>tablodan gelir, değiştirebilirsiniz</small>
+            <input id="gosterge" type="number" min="0" step="5" inputmode="numeric" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Ek gösterge
+            <input id="ekGosterge" type="number" min="0" step="100" list="ekg" inputmode="numeric" />
+            <datalist id="ekg">{ekGostergeler.map((e) => <option value={e} />)}</datalist>
+          </label>
+          <label>Hizmet yılı <small>kıdem, en çok 25</small>
+            <input id="yil" type="number" min="0" max="45" step="1" inputmode="numeric" />
+          </label>
+          <label>Yan ödeme puanı
+            <input id="yanPuan" type="number" min="0" step="50" inputmode="numeric" />
+          </label>
+        </div>
+
+        <h3>Bordronuzdaki tutarlar ({GUNCEL.ad})</h3>
+        <div class="row">
+          <label>Özel hizmet tazminatı (TL)
+            <input id="oht" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+          <label>Ek ödeme (TL)
+            <input id="ekOdeme" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+          <label>Diğer ödemeler (TL) <small>vergiye tabi</small>
+            <input id="diger" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+        </div>
+        <div class="row">
+          <label>İlave ödeme (TL) <small>375 KHK ek 40</small>
+            <input id="ilaveOdeme" type="number" min="0" step="100" inputmode="decimal" />
+          </label>
+          <label>Toplu sözleşme ikramiyesi (TL) <small>sendika üyelerine</small>
+            <input id="tsIkramiye" type="number" min="0" step="10" inputmode="decimal" />
+          </label>
+        </div>
+        <p class="muted small">İlave ödeme {ILAVE_GOSTERGE.toLocaleString('tr-TR')} gösterge × aylık katsayıdır; {GUNCEL.ad} için {TLs(ORNEK.ilaveOdeme ?? 0)} TL olarak dolu gelir. Aidatı maaşınızdan kesilen sendika üyeleri her ay {TS_IKRAMIYE_GOSTERGE} gösterge × aylık katsayı = {TLs(tsVarsayilan)} TL toplu sözleşme ikramiyesi alır. İkisinden de yalnızca damga vergisi kesilir; bordronuzdaki tutar farklıysa onu yazın.</p>
+
+        <h3>Aile durumu</h3>
+        <label class="check"><input id="es" type="checkbox" /> Eşim çalışmıyor (eş yardımı alıyorum)</label>
+        <div class="row">
+          <label>0–6 yaş çocuk
+            <input id="c06" type="number" min="0" max="10" step="1" inputmode="numeric" />
+          </label>
+          <label>6 yaş üstü çocuk
+            <input id="c6" type="number" min="0" max="10" step="1" inputmode="numeric" />
+          </label>
+        </div>
+
+        <h3>Kesintiler</h3>
+        <div class="row">
+          <label>Emeklilik statüsü
+            <select id="statu"><option value="5510">5510 (2008 sonrası)</option><option value="5434">5434 (2008 öncesi)</option></select>
+          </label>
+          <label>Sendika aidatı (TL)
+            <input id="sendika" type="number" min="0" step="10" inputmode="decimal" />
+          </label>
+          <label>Hangi ay?
+            <select id="ay">{AYLAR.map((a, i) => <option value={i} selected={i === buAy}>{a} {VERGI.yil}</option>)}</select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Şahıs sigortası primi (TL) <small>isteğe bağlı; bordrodaki "Sigorta" indirimi</small>
+            <input id="sigorta" type="number" min="0" step="10" inputmode="decimal" />
+          </label>
+        </div>
+        <p class="muted small">Kendi adınıza, eşiniz veya küçük çocuklarınız için ödediğiniz ve kurumunuza bildirdiğiniz sağlık, kaza, ölüm gibi şahıs sigortası primleri gelir vergisi matrahından düşülür; hayat sigortasında primin yarısı düşülür. İndirim ayın ücretinin %15'ini ve yılda brüt asgari ücretin 12 aylık tutarını aşamaz (GVK md. 63/3). Prim maaşınızdan kesilmez; yalnızca vergiyi azaltır. Bireysel emeklilik (BES) katkı payı bu kapsamda değildir.</p>
+        <div class="row" id="emekliEkRow" hidden>
+          <label>Emekliliğe esas ek gösterge <small>isteğe bağlı; boşsa ek gösterge kullanılır</small>
+            <input id="emekliEkGosterge" type="number" min="0" step="100" list="ekg" inputmode="numeric" placeholder="Ek göstergeyle aynı" />
+          </label>
+        </div>
+        <p class="muted small" id="emekliEkNot" hidden>Daha önce en az 6 ay daha yüksek ek göstergeli bir kadroda bulunduysanız keseneğiniz o ek gösterge üzerinden alınabilir (5434 mülga ek md. 67). Bordronuzda veya HİTAP kaydınızda "emekliliğe esas ek gösterge" farklıysa buraya yazın; farktan doğan kurum karşılığı (%20) da sizden kesilir.</p>
+      </form>
+
+      <section class="panel result" aria-live="polite" aria-labelledby="h-sonuc">
+        <dialog id="fisDlg" class="fis-dlg" aria-labelledby="fisBaslik">
+          <p class="fis-dlg-h" id="fisBaslik">Maaş fişiniz <small>Bu cihazda oluşturuldu, hiçbir yere gönderilmedi.</small></p>
+          <img id="fisImg" alt="Hesaplanan maaşın yazarkasa fişi görünümünde özeti" />
+          <div class="fis-dlg-b">
+            <a class="btn" id="fisIndir" download="maas-fisim.png">İndir</a>
+            <button type="button" class="btn ghost" id="fisPaylas" hidden>Paylaş</button>
+            <button type="button" class="btn ghost" id="fisKapat">Kapat</button>
+          </div>
+        </dialog>
+        <h2 id="h-sonuc">Sonuç · <span id="ayAd"></span></h2>
+        <dl id="kalemler"></dl>
+        <dl>
+          <div class="sum"><dt>Brüt toplam</dt><dd id="brut">–</dd></div>
+          <div class="neg"><dt>Emeklilik kesintisi<small id="emekLbl"></small></dt><dd id="emek">–</dd></div>
+          <div id="ek70Row" hidden><dt>Ek 70 tazminat aylığı<small id="ek70Lbl"></small></dt><dd id="ek70">–</dd></div>
+          <div class="neg" id="ek67Row" hidden><dt>Ek gösterge farkı kurum karşılığı<small>5434 mülga ek 67, farkın %20'si</small></dt><dd id="ek67">–</dd></div>
+          <div class="neg"><dt>Genel sağlık sigortası<small id="gssLbl">%5</small></dt><dd id="gss">–</dd></div>
+          <div id="sigRow" hidden><dt>Sigorta primi indirimi<small>yalnız vergi matrahından düşülür, kesilmez</small></dt><dd id="sig">–</dd></div>
+          <div class="neg"><dt>Gelir vergisi<small id="gvLbl"></small></dt><dd id="gv">–</dd></div>
+          <div class="neg"><dt>Damga vergisi<small>binde 7,59, istisna sonrası</small></dt><dd id="dv">–</dd></div>
+          <div class="neg" id="sendikaRow"><dt>Sendika aidatı</dt><dd id="sen">–</dd></div>
+          <div class="big"><dt>Net maaş (yaklaşık)</dt><dd id="net">–</dd></div>
+        </dl>
+        <p class="warn" id="kapsamUyari" hidden>5434 kapsamında şu gruplarda kesenek farklı hesaplanır ve bu araç doğru sonuç vermez: 375 sayılı KHK ek madde 10 kapsamında "ücret ve tazminat" alanlar (bakanlıklardaki daire başkanı, müfettiş, uzman gibi unvanlar; keseneği kadrolarına ait özel unsurlar üzerinden alınır) ile 7417 sayılı Kanun md. 23 gereği eski ek 70 oranlarının uygulanmaya devam ettiği geçiş grubu. Makam, görev veya temsil tazminatı alanlar da kapsam dışıdır.</p>
+        <p class="warn" id="ohtUyari" hidden>Özel hizmet tazminatı, ek ödeme ve ilave ödeme çoğu memurun maaşında büyük yer tutar. Bordronuzdaki tutarları girmezseniz net maaşınız gerçeğinden düşük çıkar.</p>
+        <div class="actions">
+          <button type="button" id="paylas">Bu hesabın bağlantısını kopyala</button>
+          <button type="button" id="yazdir">Yazdır / PDF</button>
+          <button type="button" id="fisBtn">🧾 Maaş fişimi oluştur</button>
+          <button type="button" id="sesBtn" hidden>🔊 Sesli oku</button>
+          <a id="anlat" href="/maas-ve-butce/bordromu-anlat">Bu bordroyu satır satır anlat →</a>
+        </div>
+        <div class="kaydet">
+          <button type="button" id="kaydet">⭐ Bilgilerimi bu cihazda kaydet</button>
+          <span class="muted small" id="kaydetDurum">Kaydederseniz ana sayfada "Maaş kartım" bölümünde kendi netinizi görürsünüz. Bilgiler yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="h-yil">
+      <h2 id="h-yil">{VERGI.yil} boyunca netiniz</h2>
+      <p class="muted small">Ocak–Haziran ayları {DONEMLER[0].ad}, Temmuz–Aralık ayları {GUNCEL.ad} katsayılarıyla hesaplanır. Ödemelerin yıl boyunca aynı kaldığı varsayılır. ↑ işaretli aylarda vergi diliminiz yükselir.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ay</th><th>Brüt</th><th>SGK kesintisi</th><th>Kümülatif matrah</th><th>Gelir vergisi</th><th>Damga</th><th>Net</th></tr></thead>
+          <tbody id="yilTablo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel how" aria-labelledby="h-nasil">
+      <h2 id="h-nasil">Nasıl hesaplanıyor?</h2>
+      <ol>
+        <li><strong>Gösterge, ek gösterge ve kıdem aylığı:</strong> gösterge × aylık katsayı ({GUNCEL.aylik}). Kıdem için her hizmet yılı 20 gösterge, en çok 25 yıl.</li>
+        <li><strong>Taban aylık:</strong> 1.000 × taban aylık katsayısı ({GUNCEL.taban}); herkese aynı.</li>
+        <li><strong>Yan ödeme:</strong> puan × yan ödeme katsayısı ({GUNCEL.yan}).</li>
+        <li><strong>Aile yardımı:</strong> eş için {AILE.es.toLocaleString('tr-TR')}, 0–6 yaş çocuk için {AILE.cocuk06}, diğer çocuklar için {AILE.cocuk} gösterge × aylık katsayı. Vergiden ve damga vergisinden istisna tutulur.</li>
+        <li><strong>Özel hizmet tazminatı ve ek ödeme:</strong> unvana göre en yüksek devlet memuru aylığının bir oranıdır; bordronuzdaki tutarı girersiniz. İkisinden de gelir vergisi kesilmez, yalnızca damga vergisi kesilir (ÖHT için 657 sayılı Kanun md. 152, ek ödeme için 375 sayılı KHK ek md. 9). Özel hizmet tazminatı 5510'da yine de prime esas kazanca girer.</li>
+        <li><strong>İlave ödeme ve toplu sözleşme ikramiyesi:</strong> ilave ödeme {ILAVE_GOSTERGE.toLocaleString('tr-TR')} gösterge × aylık katsayıdır, unvandan bağımsız olarak herkese aynı tutarda ödenir (375 sayılı KHK ek md. 40). Toplu sözleşme ikramiyesi aidatı kesilen sendika üyelerine her ay {TS_IKRAMIYE_GOSTERGE} gösterge × aylık katsayı olarak ödenir (375 sayılı KHK ek md. 4; Kamu Görevlileri Hakem Kurulu 2025/1 sayılı Kararı md. 22). İkisi de gelir vergisine ve SGK primine tabi değildir, emekli aylığına yansımaz; yalnızca damga vergisi kesilir.</li>
+        <li><strong>Kesintiler:</strong> 5510'da emeklilik %9 ve GSS %5 kişi payı prime esas kazançtan (gösterge, ek gösterge, taban, kıdem aylığı ve özel hizmet tazminatı; makam, temsil ve görev tazminatı da girer ama bu araçta yer almaz; yan ödeme, ek ödeme, aile ve çocuk yardımı girmez); 5434'te yalnızca %16 kesenek (GSS kişi payı kesilmez); gelir vergisi kümülatif matrah üzerinden, asgari ücret istisnası düşülerek (matraha gösterge, ek gösterge, taban, kıdem aylığı ve yan ödeme girer; prim kişi payları, sendika aidatı ve varsa şahıs sigortası primi indirimi düşülür); damga vergisi aile yardımı dışındaki bütün ödemelerin binde 7,59'u, asgari ücretin damga vergisi düşülerek.</li>
+        <li><strong>5434 keseneğe esas aylık:</strong> gösterge, emekliliğe esas ek gösterge, taban ve kıdem aylığı + ek 70 tazminat aylığı. Ek 70 tutarı = 9.500 × aylık katsayı ({GUNCEL.aylik}) × ek göstergenize göre oran: 8.400 ve üstü %255 · 7.800–8.399 %215 · 7.000–7.799 %195 · 5.400–6.999 %165 · 3.600–5.399 %145 · 2.800–3.599 %85 · diğerleri (0 dahil) %55 (5434 mülga ek md. 70/b, 7417 sayılı Kanunla 15.01.2023'ten itibaren). Bu tutar size <strong>ödenmez</strong>; yalnızca kesenek matrahına girer, bu yüzden brüt maaşınızda görünmez ama keseneğinizi artırır.</li>
+      </ol>
+      <p class="muted small">Bu araç bilgi amaçlıdır ve yaklaşık sonuç verir. Makam, görev, temsil tazminatı, ek ders, nöbet, icra ve BES gibi kişiye özel kalemler dahil değildir; makam, görev veya temsil tazminatı alanların prim ve vergi hesabı bu aracın kapsamı dışındadır; 5434 kesenek hesabı ek 70 tazminat aylığını ve isteğe bağlı emekliliğe esas ek göstergeyi içerir, ama emekliliğe esas göstergenin (derece-kademe) farklı olduğu durumları kapsamaz. Kesin tutar için kurumunuzun bordrosunu esas alın. Ayrıntılı anlatım: <a href="/blog/memur-maasi-nasil-hesaplanir">Memur maaşı nasıl hesaplanır?</a> · <a href="/blog/yil-sonunda-maas-neden-dusuyor">Yıl sonunda maaş neden düşer?</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { GOSTERGE, AYLAR, ORNEK, VERGI, yillik, toQuery, fromQuery, ek70Katki, emekliEkGostergesi, type Girdi } from '../../data/memur';
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const eksi = (n: number) => (n > 0 ? '−' : '') + TL(n);
+  const TL = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const NUM = ['gosterge', 'ekGosterge', 'yil', 'yanPuan', 'oht', 'ekOdeme', 'ilaveOdeme', 'tsIkramiye', 'diger', 'c06', 'c6', 'sendika', 'sigorta'] as const;
+
+  function oku(): Girdi {
+    const g: any = {};
+    for (const k of NUM) g[k] = Math.max(0, parseFloat($(k).value.replace(',', '.')) || 0);
+    g.es = $('es').checked;
+    g.statu = $<HTMLSelectElement>('statu').value;
+    // NUM dizisinde değil: boş değer "yok" anlamına gelir (0 değil); o durumda ekGosterge kullanılır.
+    const eeg = parseFloat($('emekliEkGosterge').value.replace(',', '.'));
+    if (g.statu === '5434' && Number.isFinite(eeg) && eeg > 0) g.emekliEkGosterge = eeg;
+    g.ay = +$<HTMLSelectElement>('ay').value;
+    return g;
+  }
+  function yaz(g: Girdi) {
+    for (const k of NUM) $(k).value = String(g[k] ?? 0);
+    $('es').checked = g.es;
+    $<HTMLSelectElement>('statu').value = g.statu;
+    $('emekliEkGosterge').value = g.emekliEkGosterge ? String(g.emekliEkGosterge) : '';
+    $<HTMLSelectElement>('ay').value = String(g.ay);
+    // Göstergeye uyan derece/kademe varsa seç
+    for (const [d, ks] of Object.entries(GOSTERGE)) {
+      const i = ks.indexOf(g.gosterge);
+      if (i >= 0) { $<HTMLSelectElement>('derece').value = d; $<HTMLSelectElement>('kademe').value = String(i); break; }
+    }
+  }
+
+  let son: { g: Girdi; m: ReturnType<typeof yillik>[number] } | null = null;
+  function hesapla() {
+    const g = oku();
+    const yil = yillik(g);
+    const m = yil[g.ay];
+    son = { g, m };
+    $('ayAd').textContent = `${AYLAR[g.ay]} ${VERGI.yil}`;
+    $('kalemler').innerHTML = m.kalemler.map((k) => `<div><dt>${esc(k.ad)}<small>${esc(k.formul)}</small></dt><dd>${TL(k.tutar)}</dd></div>`).join('');
+    $('brut').textContent = TL(m.brut);
+    $('emekLbl').textContent = g.statu === '5510' ? '%9 kişi payı' : '%16 kesenek';
+    $('gssLbl').textContent = g.statu === '5510' ? '%5' : '5434: kişi payı yok';
+    $('emek').textContent = eksi(m.emeklilik);
+    const s5434 = g.statu === '5434';
+    $('emekliEkRow').hidden = !s5434;
+    $('emekliEkNot').hidden = !s5434;
+    $('kapsamUyari').hidden = !s5434;
+    $('ek70Row').hidden = !s5434;
+    $('ek70Lbl').textContent = s5434 ? `keseneğe esas, size ödenmez · 9.500 × ${m.donem.aylik} × %${Math.round(ek70Katki(emekliEkGostergesi(g), m.donem).oran * 100)}` : '';
+    $('ek70').textContent = TL(m.ek70);
+    $('ek67Row').hidden = !(m.ek67 > 0);
+    $('ek67').textContent = eksi(m.ek67);
+    $('gss').textContent = eksi(m.gss);
+    $('gvLbl').textContent = `dilim %${Math.round(m.dilim * 100)}, asgari ücret istisnası sonrası`;
+    $('gv').textContent = eksi(m.gv);
+    $('sigRow').hidden = !(m.sigorta > 0);
+    $('sig').textContent = TL(m.sigorta);
+    $('dv').textContent = eksi(m.dv);
+    $('sendikaRow').hidden = !g.sendika;
+    $('sen').textContent = eksi(g.sendika);
+    $('net').textContent = TL(m.net);
+    $('ohtUyari').hidden = g.oht > 0 || g.ekOdeme > 0;
+    let prev = 0.15;
+    $('yilTablo').innerHTML = yil.map((r) => {
+      const jump = r.dilim > prev; prev = r.dilim;
+      return `<tr class="${r.ay === g.ay ? 'cur' : ''} ${jump ? 'jump' : ''}"><td>${AYLAR[r.ay]}</td><td>${TL(r.brut)}</td><td>${TL(r.emeklilik + r.gss + r.ek67)}</td><td>${TL(r.kumMatrah)}</td><td>${TL(r.gv)}</td><td>${TL(r.dv)}</td><td><b>${TL(r.net)}</b></td></tr>`;
+    }).join('');
+    const q = toQuery(g);
+    history.replaceState(null, '', q ? '?' + q : location.pathname);
+    $<HTMLAnchorElement>('anlat').href = '/maas-ve-butce/bordromu-anlat' + (q ? '?' + q : '');
+  }
+
+  function tablodan() {
+    const d = +$<HTMLSelectElement>('derece').value, k = +$<HTMLSelectElement>('kademe').value;
+    $('gosterge').value = String(GOSTERGE[d][k]);
+  }
+
+  const KAYIT = 'mk-maasim';
+  const kayitli = localStorage.getItem(KAYIT);
+  // Bağlantıda değer yoksa ve kayıt varsa kayıtlı bilgilerle aç
+  yaz(fromQuery(location.search || (kayitli ? '?' + kayitli : ''), { ...ORNEK, ay: new Date().getMonth() }));
+  const kaydetBtn = $<HTMLButtonElement>('kaydet');
+  if (kayitli) kaydetBtn.textContent = '⭐ Kaydımı bu bilgilerle güncelle';
+  kaydetBtn.addEventListener('click', () => {
+    const g = oku();
+    const q = new URLSearchParams(toQuery(g)); q.delete('ay');
+    try {
+      localStorage.setItem(KAYIT, q.toString());
+      kaydetBtn.textContent = '✓ Kaydedildi';
+      $('kaydetDurum').innerHTML = 'Ana sayfadaki <a href="/#maas-kartim">Maaş kartım</a> bölümünde görebilirsiniz. Kaydı oradan silebilirsiniz.';
+    } catch { kaydetBtn.textContent = 'Bu tarayıcı kaydetmeye izin vermiyor'; }
+  });
+  $('derece').addEventListener('change', () => { tablodan(); hesapla(); });
+  $('kademe').addEventListener('change', () => { tablodan(); hesapla(); });
+  $('form').addEventListener('input', hesapla);
+  $('form').addEventListener('change', hesapla);
+  $('paylas').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('paylas').textContent = 'Bağlantı kopyalandı ✓'; } catch { prompt('Bağlantı:', location.href); }
+  });
+  $('yazdir').addEventListener('click', () => print());
+
+  // ---- Yazarkasa fişi (tamamen tarayıcıda çizilir) ----
+  async function fisCiz(): Promise<HTMLCanvasElement> {
+    const { g, m } = son!;
+    try { await Promise.all([document.fonts.load('700 26px "JetBrains Mono"'), document.fonts.load('400 20px "JetBrains Mono"')]); } catch {}
+    const W = 600, P = 40, sat: [string, string, string?][] = [];
+    m.kalemler.filter((k) => k.tutar > 0).forEach((k) => sat.push([k.ad, TL(k.tutar)]));
+    const kes: [string, number][] = [['Emeklilik kesintisi', m.emeklilik + m.ek67], ['Genel sağlık sig.', m.gss], ['Gelir vergisi', m.gv], ['Damga vergisi', m.dv], ['Sendika aidatı', m.sendika]];
+    const kesS = kes.filter(([, t]) => t > 0);
+    const H = 470 + sat.length * 34 + kesS.length * 34;
+    const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2;
+    const x = c.getContext('2d')!; x.scale(2, 2);
+    const ink = '#1a1a1a', mono = (w: number, px: number) => `${w} ${px}px "JetBrains Mono", ui-monospace, monospace`;
+    // kâğıt + tırtıklı kenarlar
+    x.fillStyle = '#f3efe3'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#fffdf6';
+    x.beginPath(); x.moveTo(0, 12);
+    for (let i = 0; i <= W; i += 20) { x.lineTo(i + 10, 0); x.lineTo(i + 20, 12); }
+    x.lineTo(W, H - 12);
+    for (let i = W; i >= 0; i -= 20) { x.lineTo(i - 10, H); x.lineTo(i - 20, H - 12); }
+    x.closePath(); x.fill();
+    let y = 62;
+    const orta = (t: string, f: string, renk = ink) => { x.font = f; x.fillStyle = renk; x.textAlign = 'center'; x.fillText(t, W / 2, y); };
+    const cizgi = () => { x.strokeStyle = '#999'; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(P, y); x.lineTo(W - P, y); x.stroke(); x.setLineDash([]); };
+    const satir = (a: string, b: string, f = mono(400, 18), renk = ink) => {
+      x.font = f; x.fillStyle = renk; x.textAlign = 'left';
+      let ad = a; while (x.measureText(ad).width > W - 2 * P - 190 && ad.length > 4) ad = ad.slice(0, -2);
+      x.fillText(ad === a ? a : ad + '…', P, y); x.textAlign = 'right'; x.fillText(b, W - P, y);
+    };
+    orta('MUTEMETKAFASI', mono(700, 30)); y += 30;
+    orta(`MAAŞ FİŞİ · ${AYLAR[g.ay].toLocaleUpperCase('tr')} ${VERGI.yil}`, mono(400, 18)); y += 24;
+    orta(`Gösterge ${g.gosterge} · Ek gösterge ${g.ekGosterge} · ${g.yil} yıl`, mono(400, 14), '#555'); y += 22; cizgi(); y += 34;
+    sat.forEach(([a, b]) => { satir(a, b); y += 34; });
+    y -= 10; cizgi(); y += 32;
+    satir('BRÜT TOPLAM', TL(m.brut), mono(700, 19)); y += 36;
+    kesS.forEach(([a, t]) => { satir(a, '−' + TL(t), mono(400, 18), '#b3261e'); y += 34; });
+    y -= 10; cizgi(); y += 46;
+    const netY = y;
+    x.font = mono(700, 22); x.fillStyle = ink; x.textAlign = 'left'; x.fillText('NET', P, y);
+    x.font = mono(700, 34); x.textAlign = 'right'; x.fillText(TL(m.net), W - P, y + 2); y += 30; cizgi(); y += 34;
+    // süs barkod (rakamlardan türetilir)
+    const tohum = String(Math.round(m.net * 100));
+    let bx = P + 60;
+    for (let i = 0; bx < W - P - 60; i++) { const w = 1 + (+tohum[i % tohum.length] % 4); x.fillStyle = i % 2 ? '#fffdf6' : ink; x.fillRect(bx, y, w, 54); bx += w; }
+    y += 78;
+    orta('YAKLAŞIK HESAPTIR · RESMÎ BORDRO DEĞİLDİR', mono(700, 13), '#555'); y += 22;
+    orta('mutemetkafasi.netlify.app', mono(400, 14), '#555');
+    // damga
+    x.save(); x.translate(180, netY - 8); x.rotate(-0.2);
+    x.strokeStyle = 'rgba(210,63,42,.85)'; x.lineWidth = 3.5; x.strokeRect(-72, -21, 144, 42);
+    x.font = mono(700, 18); x.fillStyle = 'rgba(210,63,42,.85)'; x.textAlign = 'center'; x.fillText('HESAPLANDI', 0, 7);
+    x.restore();
+    return c;
+  }
+  const fisDlg = $<HTMLDialogElement>('fisDlg');
+  let fisBlob: Blob | null = null;
+  $('fisBtn').addEventListener('click', async () => {
+    const c = await fisCiz();
+    const url = c.toDataURL('image/png');
+    $<HTMLImageElement>('fisImg').src = url;
+    $<HTMLAnchorElement>('fisIndir').href = url;
+    fisBlob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    const dosya = fisBlob && new File([fisBlob], 'maas-fisim.png', { type: 'image/png' });
+    $('fisPaylas').hidden = !(dosya && navigator.canShare?.({ files: [dosya] }));
+    fisDlg.showModal();
+  });
+  $('fisPaylas').addEventListener('click', async () => {
+    if (!fisBlob) return;
+    try { await navigator.share({ files: [new File([fisBlob], 'maas-fisim.png', { type: 'image/png' })], text: 'Maaşımı MutemetKafası ile hesapladım: ' + location.href }); } catch {}
+  });
+  $('fisKapat').addEventListener('click', () => fisDlg.close());
+  fisDlg.addEventListener('click', (e) => { if (e.target === fisDlg) fisDlg.close(); });
+
+  // ---- Sesli oku (tarayıcının Türkçe sesi varsa) ----
+  if ('speechSynthesis' in window) {
+    const sesBtn = $<HTMLButtonElement>('sesBtn');
+    sesBtn.hidden = false;
+    const lira = (n: number) => { const t = Math.floor(n), k = Math.round((n - t) * 100); return `${t.toLocaleString('tr-TR')} lira${k ? ` ${k} kuruş` : ''}`; };
+    sesBtn.addEventListener('click', () => {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); sesBtn.textContent = '🔊 Sesli oku'; return; }
+      const { g, m } = son!;
+      const metin = `${AYLAR[g.ay]} ${VERGI.yil} maaşınız. Brüt toplam ${lira(m.brut)}. ` +
+        `Emeklilik kesintisi ${lira(m.emeklilik + m.ek67)}. ` + (m.gss ? `Genel sağlık sigortası ${lira(m.gss)}. ` : '') +
+        (m.gv ? `Gelir vergisi ${lira(m.gv)}. ` : 'Bu ay gelir vergisi kesilmiyor. ') + `Damga vergisi ${lira(m.dv)}. ` +
+        `Hesabınıza yatacak net tutar yaklaşık ${lira(m.net)}.`;
+      const u = new SpeechSynthesisUtterance(metin);
+      u.lang = 'tr-TR'; u.rate = 0.95;
+      const tr = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('tr'));
+      if (tr) u.voice = tr;
+      u.onend = () => { sesBtn.textContent = '🔊 Sesli oku'; };
+      sesBtn.textContent = '⏹ Durdur';
+      speechSynthesis.speak(u);
+    });
+  }
+  hesapla();
+</script>
+
+<style>
+  .fis-dlg { border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px; background: var(--surface); color: var(--text); box-shadow: 10px 10px 0 var(--ink); max-width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 40px); }
+  .fis-dlg::backdrop { background: rgb(10 15 12 / .6); }
+  .fis-dlg-h { margin: 0 0 12px; font-weight: 700; display: flex; flex-direction: column; }
+  .fis-dlg-h small { font-weight: 400; font-size: .8rem; color: var(--muted); }
+  .fis-dlg img { display: block; width: 100%; border-radius: 0; max-height: calc(100vh - 220px); object-fit: contain; animation: fisCik .9s steps(10) both; }
+  @keyframes fisCik { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .fis-dlg img { animation: none; } }
+  .fis-dlg-b { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .kaydet { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+  .kaydet button { font: inherit; font-size: .9rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .kaydet .small { font-size: .82rem; flex: 1 1 260px; }
+</style>

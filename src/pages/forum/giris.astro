@@ -1,0 +1,128 @@
+---
+import ForumLayout from '../../components/ForumLayout.astro';
+---
+<ForumLayout title="Giriş yap / Üye ol" aktif="giris" noindex>
+  <div class="g-kutu">
+    <div class="g-sekme" role="tablist">
+      <button type="button" role="tab" data-s="giris">Giriş yap</button>
+      <button type="button" role="tab" data-s="kayit">Üye ol</button>
+    </div>
+    <p id="g-durum" hidden></p>
+
+    <form id="giris" class="f-form f-kart" data-p="giris">
+      <label>E-posta <input type="email" name="email" autocomplete="email" required /></label>
+      <label>Şifre <input type="password" name="sifre" autocomplete="current-password" required /></label>
+      <p class="f-hata" hidden></p>
+      <button class="btn" type="submit">Giriş yap</button>
+      <button class="f-link" type="button" data-s="unuttum">Şifremi unuttum</button>
+    </form>
+
+    <form id="kayit" class="f-form f-kart" data-p="kayit" hidden>
+      <label>Rumuz <small>Forumda adınız yerine bu görünür. 3-24 karakter; harf, rakam, _ . - kullanılabilir. Gerçek adınızı yazmanız gerekmez.</small>
+        <input name="rumuz" minlength="3" maxlength="24" pattern="[A-Za-z0-9ÇĞİÖŞÜçğıöşü_.\-]{3,24}" autocomplete="username" required />
+      </label>
+      <label>E-posta <small>Yalnızca doğrulama ve şifre yenileme için; kimseye gösterilmez.</small><input type="email" name="email" autocomplete="email" required /></label>
+      <label>Şifre <small>En az 8 karakter.</small><input type="password" name="sifre" minlength="8" autocomplete="new-password" required /></label>
+      <label>Şifre (tekrar) <input type="password" name="sifre2" minlength="8" autocomplete="new-password" required /></label>
+      <label class="onay"><input type="checkbox" name="onay" required /> <span><a href="/forum/kurallar" target="_blank">Forum kurallarını</a> ve <a href="/gizlilik" target="_blank">Gizlilik ve KVKK Aydınlatma Metni</a>'ni okudum, kabul ediyorum.</span></label>
+      <p class="f-hata" hidden></p>
+      <button class="btn" type="submit">Üye ol</button>
+    </form>
+
+    <form id="unuttum" class="f-form f-kart" data-p="unuttum" hidden>
+      <p style="margin:0">Üye olurken kullandığınız e-posta adresini yazın; şifre yenileme bağlantısı gönderelim.</p>
+      <label>E-posta <input type="email" name="email" autocomplete="email" required /></label>
+      <p class="f-hata" hidden></p>
+      <button class="btn" type="submit">Bağlantı gönder</button>
+      <button class="f-link" type="button" data-s="giris">← Girişe dön</button>
+    </form>
+
+    <form id="sifre" class="f-form f-kart" data-p="sifre" hidden>
+      <p style="margin:0"><strong>Yeni şifrenizi belirleyin.</strong></p>
+      <label>Yeni şifre <small>En az 8 karakter.</small><input type="password" name="sifre" minlength="8" autocomplete="new-password" required /></label>
+      <p class="f-hata" hidden></p>
+      <button class="btn" type="submit">Şifreyi kaydet</button>
+    </form>
+  </div>
+</ForumLayout>
+
+<script>
+  import { forumHazir, sb, hata, geriAdres, RUMUZ_RE } from '../../lib/forum';
+  function kur() {
+  const durum = document.getElementById('g-durum')!;
+  const sekmeler = document.querySelectorAll<HTMLButtonElement>('.g-sekme button');
+  const formlar = document.querySelectorAll<HTMLFormElement>('form[data-p]');
+  function goster(s: string) {
+    formlar.forEach((f) => (f.hidden = f.dataset.p !== s));
+    sekmeler.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.s === s)));
+    document.querySelector<HTMLElement>('.g-sekme')!.hidden = s === 'sifre';
+  }
+  function mesaj(t: string, tur: 'ok' | 'hata' = 'ok') { durum.className = tur === 'ok' ? 'f-ok' : 'f-hata'; durum.textContent = t; durum.hidden = false; }
+  document.addEventListener('click', (e) => { const s = (e.target as HTMLElement).closest<HTMLElement>('[data-s]')?.dataset.s; if (s) { durum.hidden = true; goster(s); } });
+
+  function gonder(id: string, is: (f: HTMLFormElement) => Promise<string | void>) {
+    const f = document.getElementById(id) as HTMLFormElement;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!; const err = f.querySelector('.f-hata') as HTMLElement;
+      btn.disabled = true; err.hidden = true;
+      try { const sonuc = await is(f); if (sonuc) { err.textContent = sonuc; err.hidden = false; } }
+      catch (x) { err.textContent = hata(x); err.hidden = false; }
+      btn.disabled = false;
+    });
+  }
+  const v = (f: HTMLFormElement, n: string) => (f.elements.namedItem(n) as HTMLInputElement).value.trim();
+
+  gonder('giris', async (f) => {
+    const { error } = await sb().auth.signInWithPassword({ email: v(f, 'email'), password: (f.sifre as HTMLInputElement).value });
+    if (error) return hata(error);
+    location.href = geriAdres();
+  });
+  gonder('kayit', async (f) => {
+    const rumuz = v(f, 'rumuz'); const eposta = v(f, 'email');
+    if (!RUMUZ_RE.test(rumuz)) return 'Rumuz 3-24 karakter olmalı; yalnızca harf, rakam, _ . - kullanılabilir.';
+    if ((f.sifre as HTMLInputElement).value !== (f.sifre2 as HTMLInputElement).value) return 'Şifreler birbiriyle aynı değil.';
+    const bos = await sb().rpc('rumuz_bos', { r: rumuz });
+    if (bos.error) return hata(bos.error);
+    if (bos.data === false) return 'Bu rumuz başka bir üye tarafından kullanılıyor; başka bir rumuz seçin.';
+    const { data, error } = await sb().auth.signUp({
+      email: v(f, 'email'), password: (f.sifre as HTMLInputElement).value,
+      options: { data: { rumuz }, emailRedirectTo: `${location.origin}/forum/giris?dogrulandi=1` },
+    });
+    if (error) return hata(error);
+    if (data.session) { location.href = geriAdres(); return; }
+    f.reset(); goster('giris');
+    mesaj(`Neredeyse tamam! ${eposta} adresine bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladıktan sonra giriş yapabilirsiniz. (Gelmezse gereksiz/spam klasörüne bakın.)`);
+  });
+  gonder('unuttum', async (f) => {
+    const { error } = await sb().auth.resetPasswordForEmail(v(f, 'email'), { redirectTo: `${location.origin}/forum/giris?mod=sifre` });
+    if (error) return hata(error);
+    goster('giris'); mesaj('Bu adresle bir üyelik varsa şifre yenileme bağlantısı gönderildi. E-postanızı kontrol edin.');
+  });
+  gonder('sifre', async (f) => {
+    const { error } = await sb().auth.updateUser({ password: (f.sifre as HTMLInputElement).value });
+    if (error) return hata(error);
+    mesaj('Şifreniz güncellendi. Foruma yönlendiriliyorsunuz…'); setTimeout(() => (location.href = '/forum'), 1500);
+  });
+
+  {
+    const p = new URLSearchParams(location.search);
+    goster(p.get('mod') === 'kayit' ? 'kayit' : 'giris');
+    sb().auth.onAuthStateChange((olay) => { if (olay === 'PASSWORD_RECOVERY') goster('sifre'); });
+    (async () => {
+      const { data: { session } } = await sb().auth.getSession();
+      if (p.get('mod') === 'sifre' && session) goster('sifre');
+      else if (session && p.get('dogrulandi')) { mesaj('E-postanız doğrulandı, hoş geldiniz! Foruma yönlendiriliyorsunuz…'); setTimeout(() => (location.href = geriAdres()), 1500); }
+      else if (session) location.href = geriAdres();
+    })();
+  }
+  }
+  if (forumHazir) kur();
+</script>
+<style>
+  .g-kutu { max-width: 460px; margin: 0 auto; display: grid; gap: 14px; }
+  .g-sekme { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+  .g-sekme button { font: inherit; font-weight: 600; padding: 9px; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
+  .g-sekme button[aria-selected='true'] { background: var(--accent); color: #fff; }
+  .f-form .f-link { justify-self: start; }
+</style>
