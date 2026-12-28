@@ -1,6 +1,6 @@
 # MutemetKafası — Proje kuralları
 
-Kamu maaşı, bordro ve mutemetlik üzerine Türkçe içerik sitesi. Canlı adres: https://mutemetkafasi.netlify.app
+Kamu maaşı, bordro ve mutemetlik üzerine Türkçe içerik sitesi. Canlı adres: https://mutemetkafasi.com (eski adres mutemetkafasi.netlify.app buraya 301 ile yönlenir)
 Astro 5 statik site, Netlify'da yayında. Site sahibiyle Türkçe ve sade dille konuş.
 
 ## Sahibinin kalıcı kuralları (her oturumda geçerli)

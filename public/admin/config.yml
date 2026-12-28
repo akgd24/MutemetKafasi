@@ -7,8 +7,8 @@ backend:
   base_url: https://api.netlify.com  # Netlify üzerinden GitHub girişi
 
 locale: tr
-site_url: https://mutemetkafasi.netlify.app
-display_url: https://mutemetkafasi.netlify.app
+site_url: https://mutemetkafasi.com
+display_url: https://mutemetkafasi.com
 media_folder: public/images
 public_folder: /images
 slug:

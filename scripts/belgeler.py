@@ -16,7 +16,7 @@ from reportlab.lib import colors
 KOK = Path(__file__).resolve().parent.parent
 WORD = KOK / 'public/indirmeler/belgeler'
 PDF = KOK / 'public/indirmeler/kontrol'
-NOT = 'Bu belge MutemetKafası tarafından örnek olarak hazırlanmıştır (mutemetkafasi.netlify.app). Köşeli parantez içindeki alanları doldurun; kurumunuzun yazışma kurallarına ve güncel mevzuata göre uyarlayın.'
+NOT = 'Bu belge MutemetKafası tarafından örnek olarak hazırlanmıştır (mutemetkafasi.com). Köşeli parantez içindeki alanları doldurun; kurumunuzun yazışma kurallarına ve güncel mevzuata göre uyarlayın.'
 
 # tur: 'dilekce' (personelden kuruma) ya da 'yazi' (kurumdan personele/birime)
 BELGELER = {
@@ -126,7 +126,7 @@ def pdf(slug, baslik, bolumler):
                                ('LINEBELOW', (2, 0), (2, -1), 0.4, colors.HexColor('#d6d3d1')), ('BOTTOMPADDING', (0, 0), (-1, -1), 5)]))
         el.append(t)
     el += [Spacer(1, 16), Paragraph('Notlar: ' + '_' * 76, M), Spacer(1, 6), Paragraph('_' * 84, M), Spacer(1, 18),
-           Paragraph('MutemetKafası · mutemetkafasi.netlify.app · Bu liste genel bir hatırlatma aracıdır; kurumunuzun uygulamasına ve güncel mevzuata göre uyarlayın.', A)]
+           Paragraph('MutemetKafası · mutemetkafasi.com · Bu liste genel bir hatırlatma aracıdır; kurumunuzun uygulamasına ve güncel mevzuata göre uyarlayın.', A)]
     SimpleDocTemplate(str(PDF / f'{slug}.pdf'), pagesize=A4, title=baslik, author='MutemetKafası',
                       leftMargin=48, rightMargin=48, topMargin=48, bottomMargin=40).build(el)
 

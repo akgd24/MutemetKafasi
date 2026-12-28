@@ -17,6 +17,20 @@
     X-Robots-Tag = "noindex"
 
 # "Memur Maaş Zammı Nasıl Hesaplanır?" yazısı memur maaşı yazısıyla birleştirildi
+# Alan adı: eski Netlify adresi kalıcı olarak mutemetkafasi.com'a yönlenir (Google sıralaması korunur).
+# taslak--mutemetkafasi.netlify.app önizlemeleri etkilenmez (farklı alan adı).
+[[redirects]]
+  from = "https://mutemetkafasi.netlify.app/*"
+  to = "https://mutemetkafasi.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.mutemetkafasi.com/*"
+  to = "https://mutemetkafasi.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/araclar"
   to = "/hesaplamalar"
