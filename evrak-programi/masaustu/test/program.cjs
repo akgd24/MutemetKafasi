@@ -5,11 +5,12 @@ const { an } = require('../bekci.cjs'); const PAROLA = 'uzun bir parola 1'; cons
 const gelen = () => (fs.existsSync(G) ? fs.readFileSync(G, 'utf8') : ''); const tamam = (x) => console.log('tamam ', x);
 async function baslat(...ek) {
   const env = { ...process.env, MUHURDAR_VERI: V, MUHURDAR_KAYIT: G }; const kok = process.platform === 'linux' ? ['--no-sandbox'] : [];
-  const u = await _electron.launch({ executablePath: require('electron'), args: [...kok, join(__dirname, '..'), ...ek], env }); const p = await u.firstWindow();
+  const u = await _electron.launch({ executablePath: require('electron'), args: [...kok, join(__dirname, '..'), ...ek], env }); const p = await u.firstWindow(); sonSayfa = p;
   p.on('pageerror', (e) => hata.push(e.message)); p.on('console', (m) => m.type() === 'error' && hata.push(m.text())); return [u, p];
 }
 const cik = async (u) => { const b = u.waitForEvent('close'); u.evaluate(({ app }) => app.quit()).catch(() => {}); await b; };
 const pencere = (u, f) => u.evaluate(({ BrowserWindow }, ad) => { const w = BrowserWindow.getAllWindows()[0]; return w[ad](); }, f);
+let sonSayfa;
 (async () => {
   let [u, p] = await baslat(); const goruntu = (ad) => p.screenshot({ path: join(C, `${ad}.png`) });
   await p.waitForSelector('.giris-kutu form'); await goruntu('1-giris');
@@ -18,7 +19,7 @@ const pencere = (u, f) => u.evaluate(({ BrowserWindow }, ad) => { const w = Brow
   if (F) {
     await p.click('header >> text=Evrak al'); const [s] = await Promise.all([p.waitForEvent('filechooser'), p.click('dialog >> text=Dosya seç')]); const d = fs.readdirSync(F).map((x) => join(F, x)); await s.setFiles(d);
     await p.waitForSelector(`text=${d.length} evrak mühürlendi`, { timeout: 120000 }); await p.waitForFunction(() => !window.KOTU); tamam(`${d.length} dosya alındı`);
-    await p.click('nav >> text=Evraklar'); const bag = await p.$$eval('tbody a', (a) => a.map((x) => x.getAttribute('href'))); for (const x of bag) { await p.evaluate((y) => { location.hash = y; }, x); if (await p.waitForSelector('iframe', { timeout: 1200 }).catch(() => null)) break; } await p.waitForSelector('iframe', { timeout: 3000 }); await bekle(1500); await goruntu('3-pdf');
+    await p.click('nav >> text=Evraklar'); await p.waitForSelector('tbody a'); const bag = await p.$$eval('tbody a', (a) => a.map((x) => x.getAttribute('href'))); for (const x of bag) { await p.evaluate((y) => { location.hash = y; }, x); if (await p.waitForSelector('iframe', { timeout: 1200 }).catch(() => null)) break; } await p.waitForSelector('iframe', { timeout: 3000 }); await bekle(1500); await goruntu('3-pdf');
   }
   await p.click('nav >> text=Bildirimler'); await p.click('text=Deneme bildirimi gönder'); await bekle(300); assert.match(gelen(), /Deneme bildirimi/); await goruntu('4-bildirimler');
   // gizlilik
@@ -42,4 +43,4 @@ const pencere = (u, f) => u.evaluate(({ BrowserWindow }, ad) => { const w = Brow
   await p.fill('input[type=password]', PAROLA); await p.click('text=/^Aç$/'); await p.click('nav >> text=Ayarlar'); await p.click('text=/^Her şeyi sil$/'); await p.click('dialog >> text=Hepsini sil'); await p.waitForSelector('text=Parolasız başla');
   const [s] = await Promise.all([p.waitForEvent('filechooser'), p.click('text=Yedekten dön')]); await s.setFiles(Y); await p.fill('dialog input', PAROLA); await p.click('dialog >> text=Devam'); await p.waitForSelector('text=Evraklarınız kilitli'); await p.fill('input[type=password]', PAROLA); await p.click('text=/^Aç$/'); await p.click('nav >> text=Kişiler'); await p.waitForSelector('text=Mehmet Deneme'); tamam('yedekten dönüş');
   await cik(u); assert.deepEqual(hata, []); console.log('hepsi tamam');
-})().catch((e) => { console.error('DÜŞTÜ', e, hata); process.exit(1); });
+})().catch(async (e) => { console.error('DÜŞTÜ', e, hata, await sonSayfa?.evaluate(() => location.hash + document.body.innerText.slice(0, 600)).catch(() => '')); await sonSayfa?.screenshot({ path: join(C, 'hata.png') }).catch(() => {}); process.exit(1); });

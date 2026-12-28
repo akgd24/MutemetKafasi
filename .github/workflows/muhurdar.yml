@@ -30,15 +30,18 @@ jobs:
           npm test --prefix ..
           npm test
       - name: Kurulum dosyası
+        id: paket
         run: npm run paket
       - name: Program sınaması (gerçek Windows şifrelemesiyle)
         run: node test/program.cjs ${{ runner.temp }}/prog ${{ github.workspace }}/evrak-programi/test/ornek
       - name: İki program, ağ paylaşımı üzerinden ortak çalışma
+        if: ${{ !cancelled() && steps.paket.outcome == 'success' }}
         run: |
           New-Item -ItemType Directory ${{ runner.temp }}/paylas | Out-Null
           New-SmbShare -Name paylas -Path (Resolve-Path ${{ runner.temp }}/paylas).Path -FullAccess ([Security.Principal.WindowsIdentity]::GetCurrent().Name) | Out-Null
           node test/ortak.cjs ${{ runner.temp }}/ortak "\\localhost\paylas"
       - name: Kur, aç, kaldır
+        if: ${{ !cancelled() && steps.paket.outcome == 'success' }}
         run: ./test/kurulum.ps1 ${{ runner.temp }}/kurulum
       - uses: actions/upload-artifact@v4
         if: always()

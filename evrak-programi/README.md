@@ -26,7 +26,7 @@ sütun başlıklarından tanınır. Geri yükleme hiçbir kaydı silmez; boş h�
 
 ## Ortak çalışma
 
-Kurum ağındaki ortak bir klasör (`\\\\sunucu\\ortak\\…`) üzerinden yürür; sunucu programı ve internet gerekmez. Klasöre yalnızca grup anahtarıyla
+Kurum ağındaki ortak bir klasör (`\\sunucu\ortak\…`) üzerinden yürür; sunucu programı ve internet gerekmez. Klasöre yalnızca grup anahtarıyla
 şifrelenmiş dosyalar yazılır (`src/ortak.js`). Değişiklikler alan alan birleştirilir; aynı alan iki yerde değiştiyse son eşitlenen kalır.
 Gruptan birini çıkarmak için yeni klasör ve yeni parolayla yeni bir ortak çalışma başlatın: eski parolayı bilen, eski klasörü okuyabilir.
 
