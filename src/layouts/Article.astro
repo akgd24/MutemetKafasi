@@ -71,6 +71,7 @@ if (p.faq?.length) jsonld.push({
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 } as any);
+import VeriUyarisi from '../components/VeriUyarisi.astro';
 ---
 <Base title={p.title} description={p.description} image={ogImage} type="article" jsonld={jsonld}>
   <div class="progress" aria-hidden="true" style={categoryStyle(p.category)}><span id="progress-bar"></span></div>
@@ -122,6 +123,7 @@ if (p.faq?.length) jsonld.push({
           <label>Eksik, yanlış ya da eskimiş bir bilgi mi var? Kısaca yazın (isteğe bağlı)
             <textarea name="not" rows="3" maxlength="600" placeholder="Örn. 3. başlıktaki oran 2027'de değişti."></textarea>
           </label>
+          <VeriUyarisi kisa />
           <button class="btn" type="submit">Gönder</button>
           <small class="muted">Kişisel bilgi istemiyoruz. <a href="/gizlilik">Gizlilik</a></small>
         </div>

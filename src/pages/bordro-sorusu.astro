@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import VeriUyarisi from '../components/VeriUyarisi.astro';
 ---
 <Base title="Bordro Sorunuzu Sorun" description="Maaş, bordro, emeklilik, yolluk ya da vergiyle ilgili sorunuzu isim vermeden gönderin. Seçilen sorular her ay 'Okur Soruları' yazısında yanıtlanır.">
   <div class="narrow section">
@@ -52,6 +53,7 @@ import Base from '../layouts/Base.astro';
         <textarea name="soru" rows="7" required minlength="20" maxlength="2000" placeholder="Örnek: Ocak bordromda gelir vergisi aralıktakinden az kesildi ama netim yine de düştü. Neden olabilir?"></textarea>
         <small class="muted"><span id="sayac">0</span> / 2000 karakter</small>
       </label>
+      <VeriUyarisi />
       <label class="check"><input type="checkbox" name="onay" value="kabul" required /> Sorumun, beni tanıtacak bilgiler çıkarılarak sitede yayımlanmasına ve yanıtlanmasına izin veriyorum. Kişisel bilgi yazmadığımı onaylıyorum. (<a href="/gizlilik">Aydınlatma metni</a>)</label>
       <button class="btn" type="submit">Soruyu gönder</button>
     </form>
