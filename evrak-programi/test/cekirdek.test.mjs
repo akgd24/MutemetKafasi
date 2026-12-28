@@ -84,10 +84,8 @@ test('kapalıyken plan: eşik, gecikme, erteleme, özet', () => {
   const an = new Date(2026, 11, 28, 10); const son = '2027-12-28';
   const o = c.olaylar(veri([{ id: '1', baslik: 'A', tarih: '2027-01-04', saat: '14:30', once: [7, 1, 0] }, { id: '2', baslik: 'H', tarih: '2026-12-29', tekrar: 'hafta' }]), '2026-12-28', 365, true);
   const p = c.planUret(o, { simdi: an, son }); const a = p.filter((x) => x.b === 'A').map((x) => x.z);
-  assert.deepEqual(a.slice(0, 3), ['2027-01-03T09:00', '2027-01-04T14:30', '2027-01-05T09:00']); assert.equal(a.length, 9); // bugünkü eşik geçti
+  assert.deepEqual(a.slice(0, 3), ['2027-01-03T09:00', '2027-01-04T14:30', '2027-01-05T09:00']); assert.equal(a[8], '2027-01-11T09:00'); assert.equal(a[9], '2027-01-18T09:00'); // bugünkü eşik geçti
   assert.ok(p.filter((x) => x.b === 'H' && x.a.includes('bugün')).length >= 52);
   const e = c.planUret(o, { simdi: an, son, ertelenen: { 'h:1:2027-01-04': '2027-01-06' } }).filter((x) => x.b === 'A'); assert.equal(e[0].z, '2027-01-06T09:00');
   const z = c.planUret(o, { simdi: an, son, ozet: { siklik: 'isgunu', saat: '08:30' } }).filter((x) => x.b === 'Evrak özetiniz'); assert.equal(z[0].z, '2026-12-29T08:30'); assert.ok(!z.some((x) => x.z.startsWith('2027-01-02')));
-  const kayit = (l, gun) => ({ liste: l, son, gun, ayar: '' });
-  assert.ok(!c.planDegisti(kayit(p, '2026-12-28'), kayit(p, '2026-12-29'), an)); assert.ok(c.planDegisti(kayit(p, '2026-12-28'), kayit(p.filter((x) => x.b !== 'A'), '2026-12-28'), an));
 });

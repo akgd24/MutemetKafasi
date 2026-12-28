@@ -1,0 +1,67 @@
+{
+  "name": "muhurdar",
+  "productName": "Mühürdar",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Mühürdar dijital evrak programı",
+  "author": "MutemetKafası",
+  "main": "ana.cjs",
+  "scripts": {
+    "uygulama": "cd .. && npm run build && node masaustu/kopyala.mjs",
+    "basla": "npm run uygulama && electron .",
+    "paket": "npm run uygulama && electron-builder --win nsis --x64 --publish never",
+    "test": "node --test test/bekci.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.63.0"
+  },
+  "build": {
+    "appId": "net.mutemetkafasi.muhurdar",
+    "productName": "Mühürdar",
+    "executableName": "Muhurdar",
+    "copyright": "MutemetKafası",
+    "directories": {
+      "output": "dist",
+      "buildResources": "simge"
+    },
+    "files": [
+      "ana.cjs",
+      "bekci.cjs",
+      "kopru.cjs",
+      "uygulama/**",
+      "simge/**"
+    ],
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "icon": "simge/simge.ico"
+    },
+    "nsis": {
+      "artifactName": "Muhurdar-Kurulum-${version}.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Mühürdar",
+      "createDesktopShortcut": "always",
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "include": "kurulum.nsh"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  }
+}

@@ -2,8 +2,8 @@ import * as C from './cekirdek.js';
 import * as D from './depo.js';
 import * as O from './okuyucu.js';
 import { muhurSvg, ozet } from './muhur.js';
-import bekci from '../windows/bekci.ps1';
-import kur from '../windows/kur.ps1';
+
+const M = window.masaustu; // masaüstü programının köprüsü (masaustu/kopru.cjs)
 
 /* ================= Araçlar ================= */
 const $ = (s, k = document) => k.querySelector(s);
@@ -55,8 +55,8 @@ const secim = (degerler, deger, oz = {}) => h('select', { ...oz, value: deger ??
 
 /* ================= Durum ================= */
 const S = { kisi: new Map(), evrak: new Map(), hatirlatma: new Map(), ayar: null, bd: null, kilitli: false };
-const AYAR0 = { id: 'ayar', tur: 'sistem', kurum: '', bolumler: C.VARSAYILAN_BOLUMLER, saat: '09:00', ozet: { siklik: 'isgunu', saat: '09:00', haftaGunu: 1 }, ses: true, gizliAd: false, bekci: false, kilitDk: 15, sonYedek: '', sayac: 0 };
-const BD0 = { id: 'bildirim', tur: 'sistem', gonderilen: {}, tamam: {}, ertelenen: {}, gecmis: [], sonOzet: '', plan: null };
+const AYAR0 = { id: 'ayar', tur: 'sistem', kurum: '', bolumler: C.VARSAYILAN_BOLUMLER, saat: '09:00', ozet: { siklik: 'isgunu', saat: '09:00', haftaGunu: 1 }, ses: true, gizliAd: false, kilitDk: 15, sonYedek: '', sayac: 0 };
+const BD0 = { id: 'bildirim', tur: 'sistem', gonderilen: {}, tamam: {}, ertelenen: {}, gecmis: [], sonOzet: '' };
 const liste = (t) => [...S[t].values()];
 const kisiler = () => liste('kisi').sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
 const kisiAdi = (id) => S.kisi.get(id)?.ad || '';
@@ -65,7 +65,7 @@ async function kaydet(k, dosya) {
   catch (e) { bilgi(e?.name === 'QuotaExceededError' ? 'Diskte yer kalmadı; kayıt yapılamadı.' : `Kayıt yapılamadı: ${e?.message || e}`, { hata: true }); return false; }
 }
 let planBekliyor = 0;
-const planIste = () => { clearTimeout(planBekliyor); planBekliyor = setTimeout(() => { if (is.bekleyen) planIste(); else planGonder(); }, 15000); };
+const planIste = () => { clearTimeout(planBekliyor); planBekliyor = setTimeout(planGonder, 800); };
 const ayarKaydet = () => kaydet(S.ayar); const bdKaydet = () => kaydet(S.bd);
 let olayBellek; const degisti = () => { olayBellek = null; planIste(); };
 const olaylar = () => (olayBellek ||= C.olaylar({ kisiler: liste('kisi'), evraklar: liste('evrak'), hatirlatmalar: liste('hatirlatma'), bolumler: S.ayar.bolumler, tamam: S.bd.tamam }, bugun()));
@@ -132,7 +132,7 @@ async function panodanAl() {
       else if (o.types.includes('text/plain')) yazi = await (await o.getType('text/plain')).text();
     }
     if (f.length) evrakAl(f, alKisi()); else if (yazi.trim()) suzgeceGonder(yazi); else bilgi('Panoda alınacak bir şey yok.');
-  } catch { bilgi('Tarayıcı pano iznini vermedi. Bunun yerine Ctrl+V ile yapıştırabilirsiniz.', { hata: true }); }
+  } catch { bilgi('Pano okunamadı. Bunun yerine Ctrl+V ile yapıştırabilirsiniz.', { hata: true }); }
 }
 const damga = () => { const d = new Date(); return `${C.gunYaz(d)}-${iki(d.getHours())}${iki(d.getMinutes())}${iki(d.getSeconds())}`; };
 async function kamera() {
@@ -157,19 +157,8 @@ function alMenusu() {
 const birakKutusu = () => h('div.birak', h('div', h('strong', 'Evrakı buraya bırakın'), h('p', 'PDF, Word, Excel, PowerPoint, görüntü, e-posta, UYAP (.udf), e-Yazışma (.eyp), ZIP… Her dosya kabul edilir; okunabilenlerin yazısı taranır.')), alMenusu());
 
 /* ================= Bildirimler ================= */
-const bildirimVar = 'Notification' in window;
-const izin = () => (bildirimVar ? Notification.permission : 'yok');
-function cal() {
-  if (!S.ayar.ses) return;
-  try { const a = new AudioContext(); [660, 880].forEach((f, i) => { const o = a.createOscillator(); const g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.0001, a.currentTime + i * 0.16); g.gain.exponentialRampToValueAtTime(0.12, a.currentTime + i * 0.16 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + i * 0.16 + 0.35); o.connect(g).connect(a.destination); o.start(a.currentTime + i * 0.16); o.stop(a.currentTime + i * 0.16 + 0.4); }); setTimeout(() => a.close(), 1200); } catch { /* ses yoksa sessiz */ }
-}
-function bildir(baslik, govde, hedef, etiket) {
-  if (S.kilitli || S.ayar.gizliAd) { govde = 'Ayrıntı için Mühürdar\'ı açın.'; baslik = 'Takip ettiğiniz bir evrak için hatırlatma'; }
-  let masaustu = false;
-  if (izin() === 'granted') try { const n = new Notification(baslik, { body: govde, tag: etiket, requireInteraction: true }); n.onclick = () => { window.focus(); if (!S.kilitli) git(hedef); n.close(); }; masaustu = true; } catch { /* bazı tarayıcılar sayfadan bildirime izin vermez */ }
-  if (!S.kilitli && !masaustu) bilgi(`${baslik}${govde ? ` · ${govde}` : ''}`, { eylem: ['Aç', () => git(hedef)], sure: 12000 });
-  cal(); return masaustu;
-}
+// Masaüstü bildirimini, pencere kapalıyken de çalışan ana program gösterir; burada yalnızca ekran içi uyarı vardır.
+const bildir = (baslik, govde, hedef) => { if (!S.kilitli) bilgi(`${baslik}${govde ? ` · ${govde}` : ''}`, { eylem: ['Aç', () => git(hedef)], sure: 12000 }); };
 const hedefi = (o) => (o.evrakId ? `evrak/${o.evrakId}` : o.kisiId ? `kisi/${o.kisiId}` : 'bildirimler');
 let sonGunu = ''; let sonPlanGunu = '';
 /** Yarım dakikada bir: vadesi gelenleri ve düzenli özeti gönderir. */
@@ -180,8 +169,8 @@ async function tik() {
   const v = C.vadesiGelen(uygun, b.gonderilen, simdi, S.ayar.saat);
   if (v.length) {
     for (const o of v) { b.gonderilen[o.bildirim] = bugun(); b.gecmis.unshift({ z: simdi.toISOString(), baslik: o.baslik, alt: `${C.tarihYaz(o.tarih)} · ${C.kalanYaz(bugun(), o.tarih)}`, hedef: hedefi(o) }); }
-    if (v.length <= 3) v.forEach((o) => bildir(o.baslik, `${C.tarihYaz(o.tarih)} · ${C.kalanYaz(bugun(), o.tarih)}`, hedefi(o), o.anahtar));
-    else bildir(`${v.length} hatırlatmanız var`, v.slice(0, 3).map((o) => o.baslik).join('\n'), 'masa', 'toplu');
+    if (v.length <= 3) v.forEach((o) => bildir(o.baslik, `${C.tarihYaz(o.tarih)} · ${C.kalanYaz(bugun(), o.tarih)}`, hedefi(o)));
+    else bildir(`${v.length} hatırlatmanız var`, v.slice(0, 3).map((o) => o.baslik).join('\n'), 'masa');
     oldu = true;
   }
   const vakit = C.sonOzetVakti(S.ayar.ozet, simdi);
@@ -190,7 +179,7 @@ async function tik() {
     b.sonOzet = vakit; oldu = true; const o = olaylar(); const f = (x) => C.gunFarki(bugun(), x.tarih);
     const g = o.filter((x) => f(x) < 0).length; const bg = o.filter((x) => f(x) === 0).length; const h7 = o.filter((x) => f(x) > 0 && f(x) <= 7).length; const m = liste('evrak').filter((e) => e.masada).length;
     const yazi = [g && `${g} geciken`, `bugün ${bg}`, `7 gün içinde ${h7}`, m && `masada ${m} evrak`, yedekGecikti() && 'yedek alma zamanı'].filter(Boolean).join(' · ');
-    bildir('Evrak özetiniz', yazi, 'masa', 'ozet'); b.gecmis.unshift({ z: simdi.toISOString(), baslik: 'Evrak özeti', alt: yazi, hedef: 'masa' });
+    bildir('Evrak özetiniz', yazi, 'masa'); b.gecmis.unshift({ z: simdi.toISOString(), baslik: 'Evrak özeti', alt: yazi, hedef: 'masa' });
   }
   if (oldu) {
     b.gecmis = b.gecmis.slice(0, 200); const esik = C.gunEkle(bugun(), -450);
@@ -200,12 +189,6 @@ async function tik() {
   const acil = S.kilitli ? 0 : olaylar().filter((o) => o.tarih <= bugun()).length; if (sonPlanGunu !== bugun()) { sonPlanGunu = bugun(); planIste(); } document.title = `${acil ? `(${acil}) ` : ''}Mühürdar`;
 }
 const yedekGecikti = () => (S.evrak.size + S.kisi.size > 0) && (!S.ayar.sonYedek || C.gunFarki(S.ayar.sonYedek, bugun()) >= 7);
-async function izinIste() {
-  if (!bildirimVar) return bilgi('Bu tarayıcı masaüstü bildirimi desteklemiyor. Takvime aktarma seçeneğini kullanın.', { hata: true });
-  const r = await Notification.requestPermission(); ciz();
-  if (r === 'granted') bildir('Bildirimler açık', 'Süresi yaklaşan evraklar böyle haber verilecek.', 'bildirimler', 'deneme');
-  else bilgi('İzin verilmedi. Adres çubuğunun solundaki simgeden bildirimlere izin verin ya da takvime aktarın.', { hata: true });
-}
 async function tamamla(o) {
   S.bd.tamam[o.anahtar] = new Date().toISOString(); await bdKaydet(); ciz();
   bilgi('Tamamlandı olarak işaretlendi.', { eylem: ['Geri al', async () => { delete S.bd.tamam[o.anahtar]; await bdKaydet(); ciz(); }] });
@@ -215,24 +198,12 @@ async function ertele(o) {
   if (!gun) return; S.bd.ertelenen[o.anahtar] = gun; for (const k in S.bd.gonderilen) if (k.startsWith(`${o.anahtar}@`)) delete S.bd.gonderilen[k];
   await bdKaydet(); ciz(); bilgi(`Bildirim ${C.tarihYaz(gun)} gününe ertelendi.`);
 }
-/* Program kapalıyken: Windows yardımcısı ve ona giden bildirim listesi. */
-function yardimciIndir() {
-  // Hem toplu iş hem PowerShell dosyası: ilk satırlar, dosyanın kendi içindeki betiği çalıştırır.
-  const bas = ['@echo off', 'chcp 65001 >nul', 'title Muhurdar bildirimleri', 'set "MUHURDAR=%~f0"', `powershell -NoProfile -ExecutionPolicy Bypass -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; $t=[IO.File]::ReadAllText($env:MUHURDAR,[Text.Encoding]::UTF8); Invoke-Expression $t.Substring($t.IndexOf('#PS'+'1'))"`, 'echo.', 'pause', 'exit /b', ''].join('\n');
-  indir(`${bas}#PS1\n$bekci = @'\n${bekci.trim()}\n'@\n${kur}`.replace(/\r?\n/g, '\r\n'), 'Muhurdar-Bildirim-Kur.cmd');
-}
-/** Tarihler değiştiyse listeyi İndirilenler'e bırakır; yardımcı oradan alıp siler. */
-async function planGonder(zorla) {
-  if (!S.ayar?.bekci) return; const simdi = new Date(); const son = C.gunEkle(bugun(), 365);
+/** Bir yıllık bildirim listesini ana programa verir; orada şifreli saklanır. */
+async function planGonder() {
+  clearTimeout(planBekliyor); if (!S.ayar || S.kilitli) return; const son = C.gunEkle(bugun(), 365);
   const o = C.olaylar({ kisiler: liste('kisi'), evraklar: liste('evrak'), hatirlatmalar: liste('hatirlatma'), bolumler: S.ayar.bolumler, tamam: S.bd.tamam }, bugun(), 365, true);
-  const l = C.planUret(o, { saat: S.ayar.saat, ozet: S.ayar.ozet, ertelenen: S.bd.ertelenen, simdi, son, metin: (x) => (S.ayar.gizliAd && !/^(Evrak özetiniz|Mühürdar)/.test(x) ? 'Takip ettiğiniz bir evrak için hatırlatma' : x) });
-  const y = { gun: bugun(), son, liste: l, ayar: JSON.stringify([S.ayar.ozet, S.ayar.saat, S.ayar.gizliAd]) }; if (!zorla && !C.planDegisti(S.bd.plan, y, simdi)) return;
-  indir(JSON.stringify({ tur: 'muhurdar-plan', surumNo: String(Date.now()), liste: l.map((x) => ({ ...x, z: x.z.replace('T', ' ') })) }), 'muhurdar-plan.json', 'application/json');
-  S.bd.plan = y; await bdKaydet(); if (zorla) bilgi('Bildirim listesi gönderildi. Yardımcı en geç 5 dakika içinde alır.');
+  await M.plan({ liste: C.planUret(o, { saat: S.ayar.saat, ozet: S.ayar.ozet, ertelenen: S.bd.ertelenen, simdi: new Date(), son, hedef: hedefi }), gizli: S.ayar.gizliAd, ses: S.ayar.ses, parolali });
 }
-const kapaliyken = () => h('section', h('h2', 'Program kapalıyken'), S.ayar.bekci
-  ? [h('p.durum.granted', 'Windows yardımcısı açık.'), h('p.ipucu', `Tarihler değişince "muhurdar-plan" adlı küçük bir dosya kendiliğinden iner; yardımcı onu 5 dakika içinde alıp siler.${S.bd.plan ? ` Son gönderim: ${C.tarihYaz(S.bd.plan.gun)}.` : ''} Mühürdar açıkken aynı bildirim iki kez gelebilir.`), h('div.dizi', dugme('Listeyi yeniden gönder', () => planGonder(true)), dugme('Yardımcıyı yeniden indir', yardimciIndir), dugme('Kapat', async () => { S.ayar.bekci = false; await ayarKaydet(); ciz(); bilgi('Liste gönderimi durdu. Bildirimleri tümüyle kesmek için kurulum dosyasını yeniden açıp K yazın.', { sure: 12000 }); }))]
-  : [h('p', 'Windows yardımcısını bir kez kurun; tarayıcı kapalı olsa da bildirimler masaüstüne gelir.'), h('ol.adim', h('li', dugme('Yardımcıyı indir', yardimciIndir, { ik: 'indir' })), h('li', 'İnen "Muhurdar-Bildirim-Kur" dosyasına çift tıklayın. Windows uyarırsa "Ek bilgi", ardından "Yine de çalıştır" deyin.'), h('li', 'Deneme bildirimi gelince: ', dugme('Bildirim geldi, başlat', async () => { S.ayar.bekci = true; await ayarKaydet(); await planGonder(true); ciz(); }, { tur: 'ana', ik: 'tik' }))), h('p.ipucu', 'Bilgisayar kapalıysa bildirim, oturum açıldığında gelir. Mac ve telefon için "Takvime aktar"ı kullanın.')]);
 async function takvimeAktar() {
   const sonuc = await pencere('Takvime aktar', (k) => {
     const g = h('input', { type: 'checkbox', checked: true }); const oz = h('input', { type: 'checkbox', checked: true });
@@ -308,8 +279,7 @@ function masaEkrani() {
   const o = olaylar(); const yakin = o.filter((x) => C.gunFarki(bugun(), x.tarih) <= 30); const g = o.filter((x) => x.tarih < bugun()).length; const masada = liste('evrak').filter((e) => e.masada).sort((a, b) => b.eklenme.localeCompare(a.eklenme));
   const bos = !S.evrak.size && !S.kisi.size;
   return h('div', baslik(new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }), g ? `${g} işin süresi geçti.` : yakin.length ? `30 gün içinde ${yakin.length} tarih var.` : 'Yaklaşan bir tarih yok.'),
-    izin() !== 'granted' && !bos && h('div.serit-uyari', h('span', 'Masaüstü bildirimleri kapalı. Süreler yalnızca bu ekranda görünür.'), dugme('Bildirimleri aç', izinIste)),
-    yedekGecikti() && S.evrak.size > 4 && h('div.serit-uyari', h('span', S.ayar.sonYedek ? `Son yedek: ${C.tarihYaz(S.ayar.sonYedek)}.` : 'Henüz yedek almadınız. Evraklar yalnızca bu tarayıcıda duruyor.'), dugme('Yedek al', yedekle)),
+    yedekGecikti() && S.evrak.size > 4 && h('div.serit-uyari', h('span', S.ayar.sonYedek ? `Son yedek: ${C.tarihYaz(S.ayar.sonYedek)}.` : 'Henüz yedek almadınız. Evraklar yalnızca bu bilgisayarda duruyor.'), dugme('Yedek al', yedekle)),
     serit(o),
     bos ? h('div.baslangic', birakKutusu(), h('div.dizi', dugme('İlk kişiyi ekle', () => yeniKisi(), { ik: 'kisi' }), dugme('Örnek verilerle dolaş', ornekYukle)))
       : h('div.iki-sutun', h('section', h('h2', 'Yapılacaklar'), yakin.length ? h('ul.olaylar', yakin.map(olaySatiri)) : h('p.bos', 'Önümüzdeki 30 günde iş yok. Evraka son gün ya da kişiye tarih girdiğinizde burada görünür.')),
@@ -370,12 +340,12 @@ function bulguListesi(l, { tarih, kisi }) {
     KISIYE[b.tur] && kisi && kisi.d?.[KISIYE[b.tur]] !== b.deger && h('button.kucuk', { type: 'button', onclick: async (e) => { const a = KISIYE[b.tur]; if (kisi.d?.[a] && !await onay('Üzerine yazılsın mı?', `${kisi.ad} için kayıtlı ${BULGU_AD[b.tur]}: ${kisi.d[a]}. Yerine ${b.deger} yazılacak.`, 'Üzerine yaz')) return; kisi.d = { ...kisi.d, [a]: b.deger }; if (await kaydet(kisi)) { e.target.remove(); bilgi(`${kisi.ad} kaydına işlendi.`); } } }, 'Kişiye işle'),
     h('button.kucuk', { type: 'button', onclick: () => kopyala(b.deger) }, 'Kopyala')))));
 }
-const kopyala = async (s) => { try { await navigator.clipboard.writeText(s); bilgi('Kopyalandı.'); } catch { bilgi('Tarayıcı kopyalamaya izin vermedi.', { hata: true }); } };
+const kopyala = async (s) => { try { await navigator.clipboard.writeText(s); bilgi('Kopyalandı.'); } catch { bilgi('Kopyalanamadı.', { hata: true }); } };
 async function onizle(e, kutu) {
   let b; try { b = await D.dosyaOku(e.id); } catch { b = null; }
   if (!b) return kutu.replaceChildren(h('p.bos', 'Dosya okunamadı; hasarlı olabilir.')); if (!kutu.isConnected && rota()[1] !== e.id) return;
   const url = (tip) => { const u = URL.createObjectURL(new Blob([b], { type: tip })); urller.push(u); return u; }; const u = O.uzanti(e.dosya.ad); const c = [];
-  if (u === 'pdf') { const p = url('application/pdf'); c.push(h('iframe', { src: p, title: e.ad }), h('a.yeni-sekme', { href: p, target: '_blank' }, 'PDF\'yi ayrı sekmede aç')); }
+  if (u === 'pdf') { const p = url('application/pdf'); c.push(h('iframe', { src: p, title: e.ad }), h('a.yeni-sekme', { href: p, target: '_blank' }, 'PDF\'yi ayrı pencerede aç')); }
   else if (O.gorselMi(e.dosya.ad)) c.push(h('img', { src: url(e.dosya.tip || `image/${u === 'jpg' ? 'jpeg' : u}`), alt: e.ad }));
   else if (/^(mp4|webm|mov)$/.test(u)) c.push(h('video', { src: url(e.dosya.tip || 'video/mp4'), controls: true })); else if (/^(mp3|wav|ogg|m4a|opus)$/.test(u)) c.push(h('audio', { src: url(e.dosya.tip || 'audio/mpeg'), controls: true }));
   let ic = []; try { ic = O.icindekiler(b, e.dosya.ad); } catch { /* bozuk arşiv: liste boş kalır */ }
@@ -442,16 +412,15 @@ function tablodanAktar() {
 
 /* ================= Bildirimler ================= */
 function bildirimEkrani() {
-  const a = S.ayar; const z = a.ozet; const degis = async (f) => { f(); S.bd.sonOzet = C.sonOzetVakti(a.ozet, new Date()); await ayarKaydet(); await bdKaydet(); ciz(); }; const i = izin(); const o = olaylar(); const h_ = liste('hatirlatma').sort((x, y) => x.tarih.localeCompare(y.tarih));
+  const a = S.ayar; const z = a.ozet; const degis = async (f) => { f(); S.bd.sonOzet = C.sonOzetVakti(a.ozet, new Date()); await ayarKaydet(); await bdKaydet(); ciz(); }; const o = olaylar(); const oto = h('input', { type: 'checkbox', onchange: () => M.otomatik(oto.checked) }); M.otomatik().then((v) => { oto.checked = v; }); const h_ = liste('hatirlatma').sort((x, y) => x.tarih.localeCompare(y.tarih));
   return h('div', baslik('Bildirimler', 'Süreler, geçerlilikler ve kendi hatırlatmalarınız', dugme('Takvime aktar', takvimeAktar, { ik: 'takvim' }), dugme('Yeni hatırlatma', () => hatirlatmaPenceresi(), { tur: 'ana', ik: 'arti' })),
     h('div.iki-sutun', h('div', h('section', h('h2', 'Yaklaşanlar'), o.length ? h('ul.olaylar', o.slice(0, 60).map(olaySatiri)) : h('p.bos', 'Takip edilen bir tarih yok.')),
       h('section', h('h2', 'Hatırlatmalarım'), h_.length ? h('ul.sade', h_.map((r) => h('li', h('span', h('strong', r.baslik), h('small', [C.tarihYaz(r.tarih), r.saat, C.TEKRARLAR[r.tekrar], kisiAdi(r.kisiId)].filter(Boolean).join(' · '))), h('button.kucuk', { type: 'button', onclick: () => hatirlatmaPenceresi(r) }, 'Düzenle')))) : h('p.bos', 'Kendi hatırlatmanızı ekleyin: günlük, haftalık, aylık ya da yıllık tekrarlanabilir.'))),
-    h('div', h('section', h('h2', 'Düzenli bildirim'), h(`p.durum.${i}`, i === 'granted' ? 'Masaüstü bildirimleri açık.' : i === 'denied' ? 'Tarayıcı bildirimleri engelliyor. Adres çubuğunun solundaki simgeden izin verin.' : i === 'yok' ? 'Bu tarayıcı masaüstü bildirimi desteklemiyor.' : 'Masaüstü bildirimleri henüz açılmadı.'), i === 'granted' ? dugme('Deneme bildirimi gönder', () => bildir('Deneme bildirimi', 'Bildirimler çalışıyor.', 'bildirimler', 'deneme')) : i === 'default' && dugme('Bildirimleri aç', izinIste, { tur: 'ana', ik: 'zil' }),
+    h('div', h('section', h('h2', 'Düzenli bildirim'), h('p.durum.granted', 'Masaüstü bildirimleri açık.'), h('p', 'Pencereyi kapatsanız da Mühürdar saatin yanındaki simgede çalışır ve haber verir. Bilgisayar kapalıysa bildirim, oturum açıldığında gelir.'), dugme('Deneme bildirimi gönder', () => M.deneme(), { ik: 'zil' }), h('label.tik', oto, 'Windows açılınca kendiliğinden başla'),
       h('div.ikili', alan('Özet sıklığı', secim({ gun: 'Her gün', isgunu: 'Hafta içi her gün', hafta: 'Haftada bir', ay: 'Ayın ilk günü', kapali: 'Özet gönderme' }, z.siklik, { onchange: (e) => degis(() => { z.siklik = e.target.value; }) })), z.siklik !== 'kapali' && alan('Özet saati', h('input', { type: 'time', required: true, value: z.saat, onchange: (e) => e.target.value && degis(() => { z.saat = e.target.value; }) }))),
       z.siklik === 'hafta' && alan('Gün', secim({ 1: 'Pazartesi', 2: 'Salı', 3: 'Çarşamba', 4: 'Perşembe', 5: 'Cuma', 6: 'Cumartesi', 0: 'Pazar' }, z.haftaGunu, { onchange: (e) => degis(() => { z.haftaGunu = +e.target.value; }) })),
       alan('Süre bildirimlerinin saati', h('input', { type: 'time', required: true, value: a.saat, onchange: (e) => e.target.value && degis(() => { a.saat = e.target.value; }) }), 'Son gün, geçerlilik ve kişi tarihleri bu saatte haber verilir.'),
-      h('label.tik', h('input', { type: 'checkbox', checked: a.ses, onchange: (e) => degis(() => { a.ses = e.target.checked; }) }), 'Sesli uyar'), h('label.tik', h('input', { type: 'checkbox', checked: a.gizliAd, onchange: (e) => degis(() => { a.gizliAd = e.target.checked; }) }), 'Bildirimde ad ve evrak bilgisi gösterme'),
-      h('p.ipucu', 'Masaüstü bildirimi için bu sekme açık kalmalı (simge durumunda olabilir). Kapalıyken kaçanlar açılışta topluca gelir. Kapalıyken de haber almak için aşağıdaki yardımcıyı kurun.')), kapaliyken(),
+      h('label.tik', h('input', { type: 'checkbox', checked: a.ses, onchange: (e) => degis(() => { a.ses = e.target.checked; }) }), 'Sesli uyar'), h('label.tik', h('input', { type: 'checkbox', checked: a.gizliAd, onchange: (e) => degis(() => { a.gizliAd = e.target.checked; }) }), 'Bildirimde ad ve evrak bilgisi gösterme')),
     h('section', h('h2', 'Gönderilenler'), S.bd.gecmis.length ? h('ul.sade', S.bd.gecmis.slice(0, 25).map((g) => h('li', h('a', { href: `#/${g.hedef}` }, h('strong', g.baslik), h('small', `${new Date(g.z).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · ${g.alt}`))))) : h('p.bos', 'Henüz bildirim gönderilmedi.')))));
 }
 
@@ -461,7 +430,7 @@ function suzgeceGonder(yazi) {
   const m = yazi.match(/^KAYNAK: (\S+)\nBAŞLIK: ([^\n]*)\n\n([\s\S]*)$/); Object.assign(web, m ? { url: m[1], ad: m[2], metin: m[3] } : { url: '', ad: '', metin: yazi }); git('suzgec');
 }
 // Yer imi: sayfanın seçili kısmını ya da ana metnini kaynağıyla birlikte panoya koyar.
-const YERIMI = `javascript:(()=>{const s=String(getSelection()).trim(),k=document.querySelector('article,main,[role=main]')||document.body,t='KAYNAK: '+location.href+'\\nBAŞLIK: '+document.title.replace(/\\s+/g,' ')+'\\n\\n'+(s||k.innerText);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Alındı. Mühürdar sekmesinde Ctrl+V yapın.'),()=>prompt('Kopyalayın (Ctrl+C):',t))})()`;
+const YERIMI = `javascript:(()=>{const s=String(getSelection()).trim(),k=document.querySelector('article,main,[role=main]')||document.body,t='KAYNAK: '+location.href+'\\nBAŞLIK: '+document.title.replace(/\\s+/g,' ')+'\\n\\n'+(s||k.innerText);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Alındı. Mühürdar programında Ctrl+V yapın.'),()=>prompt('Kopyalayın (Ctrl+C):',t))})()`;
 function suzgecEkrani() {
   const sonuc = h('div'); const m = h('textarea', { rows: 10, value: web.metin, placeholder: 'Web sayfasında Ctrl+A, Ctrl+C yapıp buraya yapıştırın.', oninput: () => { web.metin = m.value; }, onpaste: (e) => {
     const ht = e.clipboardData.getData('text/html'); const d = e.clipboardData.getData('text/plain'); if (d.startsWith('KAYNAK: ')) { e.preventDefault(); return suzgeceGonder(d); }
@@ -481,7 +450,11 @@ function suzgecEkrani() {
 
 /* ================= Ayarlar ================= */
 async function yedekle() {
-  try { indir(await D.yedekAl(), `muhurdar-yedek-${bugun()}.muhurdar`); S.ayar.sonYedek = bugun(); await ayarKaydet(); ciz(); bilgi(parolali ? 'Şifreli yedek indirildi. Açmak için parolanız gerekir.' : 'Yedek indirildi. Parola koymadığınız için dosyayı ele geçiren herkes açabilir.', { sure: 9000 }); } catch (e) { bilgi(`Yedek alınamadı: ${e?.message || e}`, { hata: true }); }
+  let p; if (!parolali) { p = await pencere('Yedeğe parola koyun', (k) => h('div', h('p', 'Yedek bilgisayardan çıkabileceği için parolayla korunması iyi olur. Bu parola yalnızca bu yedek dosyasını açar.'), parolaFormu(k, 'Parolalı yedek al'), h('button.baglanti', { type: 'button', onclick: () => k('') }, 'Parolasız al'))); if (p === undefined) return; }
+  try {
+    const r = await M.kaydet(`muhurdar-yedek-${bugun()}.muhurdar`, await D.yedekAl(p)); if (!r) return;
+    S.ayar.sonYedek = bugun(); await ayarKaydet(); ciz(); bilgi(parolali || p ? 'Şifreli yedek kaydedildi. Açmak için parolanız gerekir.' : 'Yedek kaydedildi. Parolasız olduğu için dosyayı ele geçiren herkes açabilir.', { sure: 9000 });
+  } catch (e) { bilgi(`Yedek alınamadı: ${e?.message || e}`, { hata: true }); }
 }
 let parolali = false;
 function yedektenDon() {
@@ -497,7 +470,7 @@ function parolaFormu(k, dugmeYazi) {
   const p = h('input', { type: 'password', required: true, minlength: 10, autocomplete: 'new-password' }); const p2 = h('input', { type: 'password', required: true, autocomplete: 'new-password' }); const u = h('p.uyari', { role: 'alert' });
   return h('form', { onsubmit: (e) => { e.preventDefault(); if (p.value !== p2.value) { u.textContent = 'İki parola aynı değil.'; return; } k(p.value); } }, alan('Parola', p, 'En az 10 karakter. Birkaç sözcükten oluşan bir cümle iyi bir seçimdir.'), alan('Parola, yeniden', p2), h('p.ipucu', 'Parolayı unutursanız evraklar açılamaz; sıfırlama yolu yoktur. Güvenli bir yere yazın.'), u, h('div.dizi.son', h('button.dugme.ana', { type: 'submit' }, dugmeYazi)));
 }
-async function mevcutParola() { const p = await parolaSor('Şu anki parolanız'); if (!p) return false; if (await D.kilitAc(await D.metaOku('anahtar'), p)) return true; bilgi('Parola yanlış.', { hata: true }); return false; }
+async function mevcutParola() { const p = await parolaSor('Şu anki parolanız'); if (!p) return false; if (await D.kilitAc(await D.anahtarOku(), p)) return true; bilgi('Parola yanlış.', { hata: true }); return false; }
 function bolumDuzenle() {
   const a = S.ayar; const k = async (y = true) => { await ayarKaydet(); if (y) ciz(); }; const tasi = (d, i, n) => { const [x] = d.splice(i, 1); d.splice(i + n, 0, x); k(); };
   return h('div.sema', a.bolumler.map((b, bi) => h('details', { open: b.id === bolumDuzenle.acik, ontoggle: (e) => { if (e.target.open) bolumDuzenle.acik = b.id; } }, h('summary', b.ad, h('small', `${b.alanlar.length} alan${b.tekrarli ? ' · çok satırlı' : ''}`)),
@@ -512,9 +485,9 @@ function bolumDuzenle() {
 function ayarEkrani() {
   const a = S.ayar; const ornek = [...liste('kisi'), ...liste('evrak'), ...liste('hatirlatma')].filter((x) => x.ornek);
   return h('div', baslik('Ayarlar'), h('section', h('h2', 'Kişi bölümleri'), h('p.soluk', 'Her kişinin sayfasında görünecek bölümleri ve alanları siz belirlersiniz. Tarih alanlarına bildirim bağlayabilir, kaç gün önce haber verileceğini virgülle yazabilirsiniz.'), bolumDuzenle()),
-    h('div.iki-sutun', h('section', h('h2', 'Gizlilik ve kilit'), h('p', parolali ? 'Parola açık. Evraklar parolanız olmadan okunamaz.' : 'Parola yok. Bu bilgisayarı kullanan herkes evrakları açabilir.'), h('div.dizi', dugme(parolali ? 'Parolayı değiştir' : 'Parola koy', async () => { if (parolali && !await mevcutParola()) return; const p = await yeniParola(parolali ? 'Yeni parola' : 'Parola koy', 'Kaydet'); if (!p) return; await D.parolaDegistir(p); parolali = true; ciz(); bilgi('Parola kaydedildi. Eski yedekler eski hâliyle açılır; yeni bir yedek alın.'); }, { tur: parolali ? '' : 'ana', ik: 'kilit' }), parolali && dugme('Parolayı kaldır', async () => { if (await mevcutParola()) { await D.parolaDegistir(''); parolali = false; ciz(); } })), parolali && alan('Kendiliğinden kilitlenme', secim({ 5: '5 dakika sonra', 15: '15 dakika sonra', 60: '1 saat sonra', 0: 'Kilitlenme' }, a.kilitDk, { onchange: (e) => { a.kilitDk = +e.target.value; ayarKaydet(); } }), 'Kilitliyken bildirimler ad vermeden gelmeye devam eder.')),
-      h('section', h('h2', 'Yedek'), h('p', a.sonYedek ? `Son yedek: ${C.tarihYaz(a.sonYedek)}` : 'Henüz yedek alınmadı.'), h('p.soluk', 'Her şey yalnızca bu tarayıcıda durur. Tarayıcı verileri temizlenirse evraklar da silinir; haftada bir yedek alıp başka bir diske koyun.'), h('div.dizi', dugme('Yedek al', yedekle, { tur: 'ana', ik: 'indir' }), dugme('Yedekten dön', yedektenDon)))),
-    h('div.iki-sutun', h('section', h('h2', 'Genel'), alan('Kurum adı', h('input', { value: a.kurum, maxlength: 60, onchange: async (e) => { a.kurum = e.target.value.trim(); await ayarKaydet(); cerceve(); ciz(); } }))), h('section', h('h2', 'Temizlik'), h('div.dizi', ornek.length > 0 && dugme('Örnek verileri sil', async () => { for (const x of ornek) { await D.sil(x.id); S[x.tur].delete(x.id); } degisti(); ciz(); bilgi('Örnek veriler silindi.'); }), dugme('Her şeyi sil', async () => { if (await onay('Bütün veriler silinsin mi?', `${S.evrak.size} evrak, ${S.kisi.size} kişi ve tüm ayarlar kalıcı olarak silinir. Yedeğiniz yoksa geri getirilemez.`, 'Hepsini sil')) { await D.herSeyiSil(); location.reload(); } }, { ik: 'cop' })))));
+    h('div.iki-sutun', h('section', h('h2', 'Gizlilik ve kilit'), h('p', parolali ? 'Parola açık. Evraklar parolanız olmadan okunamaz.' : 'Parola yok. Bu Windows hesabını kullanan herkes evrakları açabilir.'), h('div.dizi', dugme(parolali ? 'Parolayı değiştir' : 'Parola koy', async () => { if (parolali && !await mevcutParola()) return; const p = await yeniParola(parolali ? 'Yeni parola' : 'Parola koy', 'Kaydet'); if (!p) return; await D.parolaDegistir(p); parolali = true; ciz(); bilgi('Parola kaydedildi. Eski yedekler eski hâliyle açılır; yeni bir yedek alın.'); }, { tur: parolali ? '' : 'ana', ik: 'kilit' }), parolali && dugme('Parolayı kaldır', async () => { if (await mevcutParola()) { await D.parolaDegistir(''); parolali = false; ciz(); } })), parolali && alan('Kendiliğinden kilitlenme', secim({ 5: '5 dakika sonra', 15: '15 dakika sonra', 60: '1 saat sonra', 0: 'Kilitlenme' }, a.kilitDk, { onchange: (e) => { a.kilitDk = +e.target.value; ayarKaydet(); } }), 'Windows kilitlenince Mühürdar da kilitlenir. Kilitliyken bildirimler ad vermeden gelir.')),
+      h('section', h('h2', 'Yedek'), h('p', a.sonYedek ? `Son yedek: ${C.tarihYaz(a.sonYedek)}` : 'Henüz yedek alınmadı.'), h('p.soluk', 'Her şey yalnızca bu bilgisayarda, bu Windows hesabında açılacak biçimde durur. Bilgisayar bozulursa ya da Windows yeniden kurulursa evraklar yalnızca yedekten döner; haftada bir yedek alıp başka bir diske koyun.'), h('div.dizi', dugme('Yedek al', yedekle, { tur: 'ana', ik: 'indir' }), dugme('Yedekten dön', yedektenDon)))),
+    h('div.iki-sutun', h('section', h('h2', 'Genel'), alan('Kurum adı', h('input', { value: a.kurum, maxlength: 60, onchange: async (e) => { a.kurum = e.target.value.trim(); await ayarKaydet(); cerceve(); ciz(); } }))), h('section', h('h2', 'Temizlik'), h('div.dizi', ornek.length > 0 && dugme('Örnek verileri sil', async () => { for (const x of ornek) { await D.sil(x.id); S[x.tur].delete(x.id); } degisti(); ciz(); bilgi('Örnek veriler silindi.'); }), dugme('Her şeyi sil', async () => { if (await onay('Bütün veriler silinsin mi?', `${S.evrak.size} evrak, ${S.kisi.size} kişi ve tüm ayarlar kalıcı olarak silinir. Yedeğiniz yoksa geri getirilemez.`, 'Hepsini sil')) { clearTimeout(planBekliyor); await M.plan({ liste: [] }); await D.herSeyiSil(); location.reload(); } }, { ik: 'cop' })))));
 }
 
 /* ================= Örnek veri ================= */
@@ -530,18 +503,19 @@ async function ornekYukle() {
 const kilitIcerik = (...x) => { document.body.replaceChildren(h('div.giris', h('div.giris-muhur', muhur('c4107a3d0a2f8e51b79a04d6f2137c5e9b60a8d4e3f1257c8896ab4d0e71f3c2', 420)), h('div.giris-kutu', h('h1', 'Mühürdar'), ...x)), h('div', { id: 'notlar' })); };
 function parolaEkrani(acinca) {
   const p = h('input', { type: 'password', required: true, autocomplete: 'current-password' }); const u = h('p.uyari', { role: 'alert' });
-  const f = h('form', { onsubmit: async (e) => { e.preventDefault(); const d = $('button', f); d.disabled = true; u.textContent = ''; const m = await D.metaOku('anahtar'); if (await D.kilitAc(m, p.value)) acinca(); else { u.textContent = 'Parola yanlış.'; d.disabled = false; p.select(); } } }, alan('Parola', p), u, h('button.dugme.ana', { type: 'submit' }, 'Aç'));
+  const f = h('form', { onsubmit: async (e) => { e.preventDefault(); const d = $('button', f); d.disabled = true; u.textContent = ''; const m = await D.anahtarOku(); if (await D.kilitAc(m, p.value)) acinca(); else { u.textContent = 'Parola yanlış.'; d.disabled = false; p.select(); } } }, alan('Parola', p), u, h('button.dugme.ana', { type: 'submit' }, 'Aç'));
   kilitIcerik(h('p', 'Evraklarınız kilitli.'), f); p.focus();
 }
-function kilitle() {
+async function kilitle() {
   if (S.kilitli) return; if (!parolali) { bilgi('Önce bir parola koyun.', { eylem: ['Ayarlara git', () => git('ayarlar')] }); return; }
-  S.kilitli = true; document.title = 'Mühürdar'; urller.forEach((x) => URL.revokeObjectURL(x)); urller = []; document.querySelectorAll('dialog').forEach((d) => d.remove());
-  parolaEkrani(() => { S.kilitli = false; sonHareket = Date.now(); cerceve(); ciz(); });
+  if (is.bekleyen) return bilgi('Dosyalar işleniyor; bitince kilitleyebilirsiniz.');
+  // Sayfa yeniden yüklenir: anahtar ve açık evraklar bellekten silinir.
+  await planGonder(); S.kilitli = true; location.reload();
 }
 let sonHareket = Date.now(); let dinleniyor = false;
 async function baslat() {
-  await durumOku(); cerceve(); ciz(); tik(); navigator.storage?.persist?.().catch(() => {});
-  if (dinleniyor) return; dinleniyor = true;
+  await durumOku(); cerceve(); ciz(); tik(); M.acildi(); navigator.storage?.persist?.().catch(() => {});
+  if (dinleniyor) return; dinleniyor = true; M.kilitlenince(() => { if (parolali && !is.bekleyen) kilitle(); });
   addEventListener('hashchange', () => { if (!S.kilitli) { document.querySelectorAll('dialog').forEach((d) => d.close()); ciz(); $('#icerik')?.focus({ preventScroll: true }); } });
   setInterval(() => { tik(); if (parolali && S.ayar.kilitDk && !is.bekleyen && Date.now() - sonHareket > S.ayar.kilitDk * 60000) kilitle(); }, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tik(); });
@@ -562,11 +536,11 @@ async function baslat() {
   addEventListener('beforeunload', (e) => { if (is.bekleyen) e.preventDefault(); });
 }
 async function ac() {
-  if (!('DecompressionStream' in window) || !crypto?.subtle || !window.indexedDB) return kilitIcerik(h('p', 'Bu tarayıcı gerekli özellikleri desteklemiyor. Güncel Chrome, Edge ya da Firefox ile açın.'));
-  let m; try { m = await D.ac(); } catch (e) { return kilitIcerik(h('p', `Tarayıcı veri saklamaya izin vermiyor (${e?.name || e}). Gizli pencerede olmadığınızdan emin olun.`)); }
-  if (!m) return kilitIcerik(h('p', 'Evraklarınız bu bilgisayardan dışarı çıkmaz. Şifrelenip yalnızca bu tarayıcıda saklanır.'), parolaFormu(async (p) => { await D.kur(p); parolali = true; baslat(); }, 'Parolayı koy ve başla'), h('div.dizi', h('button.baglanti', { type: 'button', onclick: async () => { await D.kur(''); baslat(); } }, 'Parolasız başla'), h('button.baglanti', { type: 'button', onclick: yedektenDon }, 'Yedekten dön')));
+  if (!M) return kilitIcerik(h('p', 'Mühürdar tarayıcıda açılmaz. Masaüstündeki Mühürdar simgesini kullanın.'));
+  if (!('DecompressionStream' in window) || !crypto?.subtle || !window.indexedDB) return kilitIcerik(h('p', 'Program dosyaları eksik görünüyor. Mühürdar\'ı yeniden kurun.'));
+  let m; try { m = await D.ac(); } catch (e) { return kilitIcerik(h('p', `Kayıtlar açılamadı (${e?.message || e}). Bu veriler başka bir Windows hesabında oluşturulduysa orada açın ya da yedekten dönün.`)); }
+  if (!m) return kilitIcerik(h('p', 'Evraklarınız bu bilgisayardan dışarı çıkmaz. Şifrelenir ve yalnızca sizin Windows hesabınızda açılır. Programın internete çıkışı yoktur.'), parolaFormu(async (p) => { await D.kur(p); parolali = true; baslat(); }, 'Parolayı koy ve başla'), h('div.dizi', h('button.baglanti', { type: 'button', onclick: async () => { await D.kur(''); baslat(); } }, 'Parolasız başla'), h('button.baglanti', { type: 'button', onclick: yedektenDon }, 'Yedekten dön')));
   parolali = !!m.sarili; if (parolali) return parolaEkrani(baslat);
   await D.kilitAc(m, ''); baslat();
 }
-// Aynı anda tek sekme: iki sekme birbirinin kaydını ezebilir ve bildirimler çift gelir.
-if (navigator.locks) navigator.locks.request('muhurdar', { ifAvailable: true }, (k) => { if (!k) { kilitIcerik(h('p', 'Mühürdar başka bir sekmede açık. O sekmeyi kullanın ya da kapatıp bu sayfayı yenileyin.'), dugme('Yenile', () => location.reload())); return null; } ac(); return new Promise(() => {}); }).catch(ac); else ac();
+M?.git((x) => git(x)); ac();

@@ -1,21 +1,23 @@
 # Mühürdar
 
-Fuşya tonlarında, tek HTML dosyası olarak çalışan dijital evrak programı. Kurulum, sunucu ve internet istemez.
+Fuşya tonlarında dijital evrak programı. Windows'a kurulur, kendi penceresinde açılır; tarayıcı, sunucu ve internet istemez.
 MutemetKafası sitesinin parçası değildir; `astro build` bu klasörü yayına almaz.
 
-## Kullanım
+## Gizlilik
 
-`Muhurdar.html` dosyasını Chrome, Edge ya da Firefox ile açın. Veriler o tarayıcıda, AES-256-GCM ile şifreli
-durur. Sayfanın güvenlik kuralı (CSP) ağ bağlantısını kapatır. Parola unutulursa veri açılamaz.
-Tarayıcı verisi temizlenirse kayıtlar da gider: düzenli yedek alın.
+- Kayıtlar AES-256-GCM ile şifrelidir. Anahtar Windows hesabına bağlanır (DPAPI); parola konursa ayrıca PBKDF2 ile sarılır.
+- Programın ağa çıkışı kapalıdır: sayfa kuralı (CSP), istek süzgeci ve alan adı çözümünün kapatılması. Otomatik güncelleme yoktur.
+- Kilitlenince sayfa yeniden yüklenir, anahtar bellekten silinir. Windows kilitlenince (parola varsa) program da kilitlenir.
+- Windows yeniden kurulursa kayıtlar yalnızca yedekten döner. Parola unutulursa veri açılamaz.
 
 ## Derleme ve sınama
 
 ```bash
-npm ci && npm test && npm run build
+npm ci && npm test && cd masaustu && npm ci && npm test && npm run basla
 ```
 
-Çıktı: `dist/Muhurdar.html`.
+Kurulum dosyasını (`masaustu/dist/Muhurdar-Kurulum-*.exe`) `.github/workflows/muhurdar.yml` Windows'ta üretir, kurar, dener ve kaldırır.
+Dosya imzasızdır; Windows ilk açılışta uyarır.
 
 ## Dosyalar
 
@@ -27,15 +29,8 @@ npm ci && npm test && npm run build
 | `src/muhur.js` | Dosya özetinden mühür deseni |
 | `src/uygulama.js`, `src/stil.css` | Arayüz |
 | `derle.mjs` | Her şeyi tek dosyaya gömer |
-
-## Program kapalıyken bildirim (Windows)
-
-Bildirimler ekranındaki "Yardımcıyı indir" düğmesi `Muhurdar-Bildirim-Kur.cmd` dosyasını verir. Dosya, yönetici izni istemeden
-5 dakikada bir çalışan bir zamanlanmış görev kurar (`windows/kur.ps1`, `windows/bekci.ps1`). Tarihler değişince program
-İndirilenler'e `muhurdar-plan.json` bırakır; yardımcı bunu alır, Windows hesabına bağlı şifrelemeyle (DPAPI) saklar ve inen dosyayı siler.
-Kaldırmak için kurulum dosyasını yeniden açıp K yazın.
-Sınama: `pwsh -File test/yardimci.ps1 <kurulum.cmd> <geçici klasör>`. Zamanlama gerçek PowerShell 7 ile sınanır; Windows
-komutları taklittir, Windows üzerinde denenmemiştir.
+| `masaustu/ana.cjs`, `kopru.cjs` | Pencere, saat yanındaki simge, bildirimler, sayfaya açılan sınırlı köprü |
+| `masaustu/bekci.cjs` | Vadesi gelen bildirimin seçimi (saf işlevler) |
 
 ## Okunan biçimler
 

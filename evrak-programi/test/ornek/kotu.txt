@@ -1,0 +1,1 @@
+<script>KOTU=1</script> adı kötü dosya

@@ -1,7 +1,8 @@
 // Şifreli yerel depo: her kayıt ve dosya AES-256-GCM ile IndexedDB'ye yazılır.
-// Veri anahtarı rastgeledir; parola konduğunda PBKDF2 ile sarılır. Hiçbir şey ağa çıkmaz.
+// Veri anahtarı rastgeledir; parola konduğunda PBKDF2 ile sarılır, her durumda ayrıca Windows hesabına bağlanır (DPAPI).
 import { zipSync, unzipSync, strToU8, strFromU8 } from 'fflate';
 
+const kasa = window.masaustu; // yalnızca bu Windows kullanıcısının açabildiği koruma
 const TUR = 600000; const SURUM = 1;
 let db; let anahtar;
 const istek = (r) => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
@@ -15,8 +16,10 @@ export async function ac() {
   const r = indexedDB.open('muhurdar', 1);
   r.onupgradeneeded = () => ['meta', 'kayit', 'dosya'].forEach((a) => r.result.createObjectStore(a));
   db = await istek(r);
-  return istek(db.transaction('meta').objectStore('meta').get('anahtar')); // yoksa undefined: ilk açılış
+  return anahtarOku(); // yoksa undefined: ilk açılış
 }
+const koru = async (m) => { const k = await kasa.koru(JSON.stringify(m)); return k ? { kasa: k } : m; };
+export async function anahtarOku() { const m = await istek(db.transaction('meta').objectStore('meta').get('anahtar')); return m?.kasa ? JSON.parse(await kasa.coz(m.kasa)) : m; }
 const ice = (ham, cikarilabilir = true) => crypto.subtle.importKey('raw', ham, 'AES-GCM', cikarilabilir, ['encrypt', 'decrypt']);
 async function parolaAnahtari(parola, tuz, tur = TUR) {
   const k = await crypto.subtle.importKey('raw', strToU8(parola.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
@@ -34,11 +37,10 @@ async function coz(m, parola) {
   const pk = await parolaAnahtari(parola, u8(m.tuz), m.tur);
   return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(m.iv) }, pk, u8(m.sarili)));
 }
-export async function kur(parola) { const ham = rast(32); await metaYaz('anahtar', await sar(ham, parola)); anahtar = await ice(ham); }
+export async function kur(parola) { const ham = rast(32); await metaYaz('anahtar', await koru(await sar(ham, parola))); anahtar = await ice(ham); }
 /** Yanlış parolada false döner. */
 export async function kilitAc(m, parola) { try { anahtar = await ice(await coz(m, parola)); return true; } catch { return false; } }
-export const metaOku = (ad) => istek(db.transaction('meta').objectStore('meta').get(ad));
-export async function parolaDegistir(yeni) { await metaYaz('anahtar', await sar(new Uint8Array(await crypto.subtle.exportKey('raw', anahtar)), yeni)); }
+export async function parolaDegistir(yeni) { await metaYaz('anahtar', await koru(await sar(new Uint8Array(await crypto.subtle.exportKey('raw', anahtar)), yeni))); }
 
 async function sifrele(veri) { const iv = rast(12); return { iv, veri: new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, anahtar, veri)) }; }
 const cozVeri = async (k) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: k.iv }, anahtar, k.veri));
@@ -69,11 +71,11 @@ export const sil = (id) => sirala(async () => {
 });
 export async function dosyaOku(id) { const d = await istek(db.transaction('dosya').objectStore('dosya').get(id)); return d ? cozVeri(d) : null; }
 
-/** Yedek: şifreli satırların aynısı + sarılı anahtar. Parola yoksa anahtar da açıktır. */
-export async function yedekAl() {
-  await kuyruk;
-  const t = db.transaction(['meta', 'kayit', 'dosya']); const p = {}; const is = [];
-  is.push(istek(t.objectStore('meta').get('anahtar')).then((m) => { p['muhurdar.json'] = strToU8(JSON.stringify({ tur: 'muhurdar-yedek', surum: SURUM, anahtar: m })); }));
+/** Yedek: şifreli satırların aynısı + anahtar. Başka bilgisayarda açılabilsin diye Windows bağı yedeğe yazılmaz. */
+export async function yedekAl(parola) {
+  await kuyruk; const m = parola ? await sar(new Uint8Array(await crypto.subtle.exportKey('raw', anahtar)), parola) : await anahtarOku();
+  const t = db.transaction(['kayit', 'dosya']); const p = {}; const is = [];
+  p['muhurdar.json'] = strToU8(JSON.stringify({ tur: 'muhurdar-yedek', surum: SURUM, anahtar: m }));
   for (const s of ['kayit', 'dosya']) {
     const o = t.objectStore(s);
     is.push(Promise.all([istek(o.getAllKeys()), istek(o.getAll())]).then(([a, d]) => a.forEach((k, i) => {
@@ -92,9 +94,9 @@ export async function yedektenDon(bayt, parola) {
   let k; try { k = await ice(await coz(m.anahtar, parola)); } catch { throw new Error('Yedeğin parolası yanlış.'); }
   const satirlar = Object.entries(z).filter(([a]) => /^(kayit|dosya)\/[\w-]+$/.test(a)).map(([a, b]) => [...a.split('/'), { iv: b.slice(0, 12), veri: b.slice(12) }]);
   try { for (const [, , d] of satirlar) await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.iv }, k, d.veri); } catch { throw new Error('Yedek dosyası hasarlı; hiçbir şey değiştirilmedi.'); }
-  await kuyruk;
+  await kuyruk; const korunan = await koru(m.anahtar);
   const t = db.transaction(['meta', 'kayit', 'dosya'], 'readwrite');
-  t.objectStore('kayit').clear(); t.objectStore('dosya').clear(); t.objectStore('meta').put(m.anahtar, 'anahtar');
+  t.objectStore('kayit').clear(); t.objectStore('dosya').clear(); t.objectStore('meta').put(korunan, 'anahtar');
   for (const [s, id, d] of satirlar) t.objectStore(s).put(d, id);
   await bitti(t);
   return 'tamam';

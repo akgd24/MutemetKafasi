@@ -4,13 +4,13 @@ import { readFileSync as oku, writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const M = 'node_modules/';
-const js = (await build({ entryPoints: ['src/uygulama.js'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', platform: 'browser', legalComments: 'none', loader: { '.ps1': 'text' } })).outputFiles[0].text;
+const js = (await build({ entryPoints: ['src/uygulama.js'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', platform: 'browser', legalComments: 'none' })).outputFiles[0].text;
 
 // tesseract.js 7.0.0: gömülü dil verisi verildiğinde dil kodu yerine verinin kendisini birleştiriyor.
 const ocris = oku(`${M}tesseract.js/dist/worker.min.js`, 'utf8'); const hatali = '"string"==typeof t?t:t.data})).join("+")';
 if (ocris.split(hatali).length !== 2) throw new Error('tesseract.js değişmiş: dil kodu yamasını gözden geçirin.');
 
-// file:// sayfasında modül türü işçi açılamadığından PDF işçisi klasik betiğe çevrilir.
+// Paketlenmiş sayfada modül türü işçi açılamadığından PDF işçisi klasik betiğe çevrilir.
 const pdfis = (await build({ entryPoints: [`${M}pdfjs-dist/legacy/build/pdf.worker.min.mjs`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', logLevel: 'error', define: { 'import.meta.url': '"g/"' } })).outputFiles[0].contents;
 
 const kaynaklar = {

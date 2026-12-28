@@ -1,0 +1,17 @@
+From: =?UTF-8?B?QXnFn2U=?= <a@ornek.gov.tr>
+Subject: =?UTF-8?Q?Yolluk_bildirimi_=C4=B0=C5=9F?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XX"
+
+--XX
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Belgeleri 20.02.2027 tarihine kadar g=C3=B6nderin.
+--XX
+Content-Type: text/plain; name="ek.txt"
+Content-Disposition: attachment; filename="ek.txt"
+Content-Transfer-Encoding: base64
+
+bWVyaGFiYQ==
+--XX--

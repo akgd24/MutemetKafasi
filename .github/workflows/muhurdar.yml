@@ -1,0 +1,49 @@
+name: Mühürdar masaüstü
+
+on:
+  push:
+    paths: ["evrak-programi/**", ".github/workflows/muhurdar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: evrak-programi/masaustu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Bağımlılıklar
+        run: |
+          npm ci --prefix ..
+          npm ci
+      - name: Kural sınamaları
+        run: |
+          npm test --prefix ..
+          npm test
+      - name: Kurulum dosyası
+        run: npm run paket
+      - name: Program sınaması (gerçek Windows şifrelemesiyle)
+        run: node test/program.cjs ${{ runner.temp }}/prog ${{ github.workspace }}/evrak-programi/test/ornek
+      - name: Kur, aç, kaldır
+        run: ./test/kurulum.ps1 ${{ runner.temp }}/kurulum
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goruntuler
+          path: |
+            ${{ runner.temp }}/prog/*.png
+            ${{ runner.temp }}/kurulum/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muhurdar-Kurulum
+          path: evrak-programi/masaustu/dist/Muhurdar-Kurulum-*.exe
+          compression-level: 0
