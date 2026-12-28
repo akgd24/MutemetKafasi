@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yandan araç silueti (fotoğraf eklenmemişken yer tutucu). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="100dp"
+    android:viewportWidth="220" android:viewportHeight="100">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M14,70 C12,60 18,52 30,50 L62,46 C76,32 96,24 120,24 C146,24 162,32 180,46 L196,50 C206,52 212,58 212,66 L212,74 C212,78 209,80 205,80 L186,80 A18,18 0 0,0 150,80 L74,80 A18,18 0 0,0 38,80 L20,80 C16,80 14,77 14,74 Z" />
+    <path android:fillColor="#99000000"
+        android:pathData="M72,47 C84,36 100,31 118,31 L120,47 Z M126,31 C144,31 158,37 170,47 L128,47 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M56,82 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M168,82 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+</vector>

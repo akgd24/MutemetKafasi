@@ -11,6 +11,10 @@ Astro 5 statik site, Netlify'da yayında. Site sahibiyle Türkçe ve sade dille 
 - **Üyelik yok:** Kullanıcı hesabı / üyelik sistemi şimdilik eklenmez.
 - **Kaynak göster:** Rakam içeren her yazı ve haber kaynağını (Resmî Gazete sayısı, kanun maddesi, resmî sayfa) belirtir. Doğrulanamayan rakam yazılmaz.
 
+## Working preferences
+
+- Kullanıcıya her zaman Türkçe cevap ver.
+
 ## Yayın düzeni
 
 - Netlify yalnızca son commit mesajında `[yayinla]` geçen main gönderimlerini derler (`netlify.toml` → `ignore`). Taslak önizlemeleri her zaman derlenir.
