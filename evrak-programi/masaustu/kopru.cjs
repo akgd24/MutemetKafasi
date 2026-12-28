@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('masaustu', {
   deneme: () => i.invoke('deneme'),
   otomatik: (v) => i.invoke('otomatik', v),
   kaydet: (ad, bayt) => i.invoke('kaydet', ad, bayt),
+  ortak: (is, ...x) => i.invoke('ortak', is, ...x),
   git: (f) => { i.on('git', (_, h) => f(h)); },
   kilitlenince: (f) => { i.on('kilitle', () => f()); },
 });

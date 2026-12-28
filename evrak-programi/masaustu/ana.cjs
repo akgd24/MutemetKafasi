@@ -4,6 +4,7 @@ const { readFileSync, writeFileSync, renameSync, rmSync, existsSync } = require(
 const { writeFile } = require('node:fs/promises');
 const { join } = require('node:path');
 const { an, sec, gizle } = require('./bekci.cjs');
+const ortak = require('./ortak-klasor.cjs');
 
 const KOK = 'muhurdar://uygulama/';
 app.setName('Mühürdar'); app.setAppUserModelId('net.mutemetkafasi.muhurdar');
@@ -92,8 +93,12 @@ kopru('acildi', () => { acik = true; });
 kopru('deneme', () => goster({ b: 'Deneme bildirimi', a: 'Bildirimler çalışıyor.', h: 'bildirimler' }));
 kopru('otomatik', otomatik);
 kopru('kaydet', async (ad, bayt) => {
-  const r = await dialog.showSaveDialog(pencere, { title: 'Yedeği kaydet', defaultPath: join(app.getPath('documents'), ad), filters: [{ name: 'Mühürdar yedeği', extensions: ['muhurdar'] }] });
+  const r = await dialog.showSaveDialog(pencere, { title: 'Kaydet', defaultPath: join(app.getPath('documents'), ad), filters: [ad.endsWith('.xlsx') ? { name: 'Excel dosyası', extensions: ['xlsx'] } : { name: 'Mühürdar yedeği', extensions: ['muhurdar'] }] });
   if (r.canceled) return false; await writeFile(r.filePath, bayt); return true;
+});
+kopru('ortak', async (is, ...x) => {
+  if (is === 'sec') { const r = await dialog.showOpenDialog(pencere, { title: 'Ortak klasörü seçin', properties: ['openDirectory', 'createDirectory'] }); return r.canceled ? null : ortak.agYolu(r.filePaths[0]); }
+  if (!['bak', 'kur', 'ac', 'liste', 'oku', 'zaman', 'yaz', 'sil'].includes(is)) throw new Error('Bilinmeyen iş'); return ortak[is](...x);
 });
 
 if (!app.requestSingleInstanceLock()) app.quit();

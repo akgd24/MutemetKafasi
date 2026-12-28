@@ -37,6 +37,7 @@ async function coz(m, parola) {
   const pk = await parolaAnahtari(parola, u8(m.tuz), m.tur);
   return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(m.iv) }, pk, u8(m.sarili)));
 }
+export { sar as anahtarSar, coz as anahtarCoz, b64, u8 };
 export async function kur(parola) { const ham = rast(32); await metaYaz('anahtar', await koru(await sar(ham, parola))); anahtar = await ice(ham); }
 /** Yanlış parolada false döner. */
 export async function kilitAc(m, parola) { try { anahtar = await ice(await coz(m, parola)); return true; } catch { return false; } }

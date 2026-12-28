@@ -72,14 +72,17 @@ function zipAc(b, sec) {
 function zipAdlari(b) { const a = []; unzipSync(b, { filter: (f) => { if (!f.name.endsWith('/')) a.push({ ad: f.name, boyut: f.originalSize }); return false; } }); return a; }
 const sirali = (o) => Object.keys(o).sort((a, b) => (+a.match(/(\d+)\.xml$/)?.[1] || 0) - (+b.match(/(\d+)\.xml$/)?.[1] || 0));
 const wordMetni = (s) => hepsi(xml(s), 'p').map((p) => [...p.getElementsByTagNameNS('*', '*')].map((n) => (n.localName === 't' ? n.textContent : n.localName === 'tab' && n.parentNode.localName === 'r' ? '\t' : n.localName === 'br' ? '\n' : '')).join('')).join('\n');
-export function xlsxTablolari(b) {
-  const z = zipAc(b, (n) => /^xl\/(sharedStrings|styles|worksheets\/[^/]+)\.xml$/.test(n));
+export const xlsxTablolari = (b) => xlsxSayfalari(b).map((s) => s.satirlar);
+export function xlsxSayfalari(b) {
+  const z = zipAc(b, (n) => /^xl\/(sharedStrings|styles|workbook|worksheets\/[^/]+)\.xml$|^xl\/_rels\/workbook\.xml\.rels$/.test(n));
+  const bag = new Map(z['xl/_rels/workbook.xml.rels'] ? hepsi(xml(strFromU8(z['xl/_rels/workbook.xml.rels'])), 'Relationship').map((r) => [r.getAttribute('Id'), r.getAttribute('Target').replace(/^\/?(xl\/)?/, 'xl/')]) : []);
+  const adlar = new Map(z['xl/workbook.xml'] ? hepsi(xml(strFromU8(z['xl/workbook.xml'])), 'sheet').map((s) => [bag.get([...s.attributes].find((a) => a.localName === 'id' && a.name !== 'id')?.value), s.getAttribute('name')]) : []);
   const paylasilan = z['xl/sharedStrings.xml'] ? hepsi(xml(strFromU8(z['xl/sharedStrings.xml'])), 'si').map((s) => hepsi(s, 't').map((t) => t.textContent).join('')) : [];
   // Tarih hücreleri sayı olarak durur; biçimi tarih olanları GG.AA.YYYY'ye çevir.
   const bic = z['xl/styles.xml'] && xml(strFromU8(z['xl/styles.xml'])); const ozel = new Map(bic ? hepsi(bic, 'numFmt').map((f) => [f.getAttribute('numFmtId'), f.getAttribute('formatCode')]) : []);
   const tarihMi = bic ? hepsi(hepsi(bic, 'cellXfs')[0] || bic, 'xf').map((x) => { const i = x.getAttribute('numFmtId'); return (+i >= 14 && +i <= 17) || +i === 22 || /[yd]/i.test((ozel.get(i) || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')); }) : [];
   const deger = (c, v) => (tarihMi[+c.getAttribute('s')] && c.getAttribute('s') !== null && tarihCoz(v) ? tarihCoz(v).split('-').reverse().join('.') : v);
-  return sirali(z).filter((n) => n.includes('worksheets/')).map((n) => hepsi(xml(strFromU8(z[n])), 'row').map((r) => {
+  return sirali(z).filter((n) => n.includes('worksheets/')).map((n) => ({ ad: adlar.get(n) || 'Sayfa', satirlar: hepsi(xml(strFromU8(z[n])), 'row').map((r) => {
     const satir = [];
     for (const c of hepsi(r, 'c')) {
       const harf = (c.getAttribute('r') || '').replace(/\d/g, ''); let i = 0; for (const h of harf) i = i * 26 + h.charCodeAt(0) - 64;
@@ -87,7 +90,7 @@ export function xlsxTablolari(b) {
       satir[harf ? i - 1 : satir.length] = t === 's' ? paylasilan[+v] ?? '' : t === 'inlineStr' ? hepsi(c, 't').map((x) => x.textContent).join('') : t && t !== 'n' ? v : deger(c, v);
     }
     return Array.from(satir, (x) => x ?? '');
-  }));
+  }) }));
 }
 const odfMetni = (s) => {
   const d = xml(s); const tablo = hepsi(d, 'table-row');

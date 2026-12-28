@@ -33,6 +33,11 @@ jobs:
         run: npm run paket
       - name: Program sınaması (gerçek Windows şifrelemesiyle)
         run: node test/program.cjs ${{ runner.temp }}/prog ${{ github.workspace }}/evrak-programi/test/ornek
+      - name: İki program, ağ paylaşımı üzerinden ortak çalışma
+        run: |
+          New-Item -ItemType Directory ${{ runner.temp }}/paylas | Out-Null
+          New-SmbShare -Name paylas -Path (Resolve-Path ${{ runner.temp }}/paylas).Path -FullAccess ([Security.Principal.WindowsIdentity]::GetCurrent().Name) | Out-Null
+          node test/ortak.cjs ${{ runner.temp }}/ortak "\\localhost\paylas"
       - name: Kur, aç, kaldır
         run: ./test/kurulum.ps1 ${{ runner.temp }}/kurulum
       - uses: actions/upload-artifact@v4
@@ -42,6 +47,8 @@ jobs:
           path: |
             ${{ runner.temp }}/prog/*.png
             ${{ runner.temp }}/kurulum/*.png
+            ${{ runner.temp }}/ortak/*.png
+            ${{ runner.temp }}/ortak/*.xlsx
       - uses: actions/upload-artifact@v4
         with:
           name: Muhurdar-Kurulum

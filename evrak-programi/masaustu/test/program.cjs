@@ -18,7 +18,7 @@ const pencere = (u, f) => u.evaluate(({ BrowserWindow }, ad) => { const w = Brow
   if (F) {
     await p.click('header >> text=Evrak al'); const [s] = await Promise.all([p.waitForEvent('filechooser'), p.click('dialog >> text=Dosya seç')]); const d = fs.readdirSync(F).map((x) => join(F, x)); await s.setFiles(d);
     await p.waitForSelector(`text=${d.length} evrak mühürlendi`, { timeout: 120000 }); await p.waitForFunction(() => !window.KOTU); tamam(`${d.length} dosya alındı`);
-    await p.click('nav >> text=Evraklar'); const bag = await p.$$eval('tbody a', (a) => a.map((x) => x.getAttribute('href'))); for (const x of bag) { await p.evaluate((y) => { location.hash = y; }, x); await bekle(150); if (await p.$('iframe')) break; } await p.waitForSelector('iframe', { timeout: 3000 }); await bekle(1500); await goruntu('3-pdf');
+    await p.click('nav >> text=Evraklar'); const bag = await p.$$eval('tbody a', (a) => a.map((x) => x.getAttribute('href'))); for (const x of bag) { await p.evaluate((y) => { location.hash = y; }, x); if (await p.waitForSelector('iframe', { timeout: 1200 }).catch(() => null)) break; } await p.waitForSelector('iframe', { timeout: 3000 }); await bekle(1500); await goruntu('3-pdf');
   }
   await p.click('nav >> text=Bildirimler'); await p.click('text=Deneme bildirimi gönder'); await bekle(300); assert.match(gelen(), /Deneme bildirimi/); await goruntu('4-bildirimler');
   // gizlilik
