@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 // Netlify Forms: gönderiler Netlify panelinde "Forms > kose-yazisi" altında toplanır.
 // E-posta bildirimi için Netlify'da: Site configuration > Notifications > Emails and webhooks >
 // Form submission notifications > "kose-yazisi" formu için e-posta adresi eklenir.
+import VeriUyarisi from '../../components/VeriUyarisi.astro';
 ---
 <Base title="Sen de yaz" description="MutemetKafası Köşe Yazarları bölümüne yazı gönder. Gönderilen yazılar onaydan sonra yayımlanır.">
   <div class="narrow section">
@@ -29,6 +30,7 @@ import Base from '../../layouts/Base.astro';
       <label><span>Kısa özet <span class="opt">(1–2 cümle)</span></span><textarea name="ozet" rows="2" required maxlength="300"></textarea></label>
       <label>Yazı<textarea name="yazi" rows="16" required minlength="300" placeholder="Yazını buraya yaz. Paragraflar arasında bir satır boşluk bırakabilirsin."></textarea></label>
 
+      <VeriUyarisi kisa />
       <label class="check"><input type="checkbox" name="kurallar" value="kabul" required /> Yazının bana ait olduğunu, aşağıdaki kurallara uyduğunu ve yayından önce incelenip gerektiğinde düzeltilebileceğini kabul ediyorum.</label>
       <label class="check"><input type="checkbox" name="kvkk" value="kabul" required /> Ad soyadımın yazıyla birlikte yayımlanmasına ve e-posta adresimin yalnızca bu yazıyla ilgili iletişim için kullanılmasına izin veriyorum. (<a href="/gizlilik">Aydınlatma metni</a>)</label>
 

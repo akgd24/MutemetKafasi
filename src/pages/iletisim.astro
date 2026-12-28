@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
+import VeriUyarisi from '../components/VeriUyarisi.astro';
 ---
 <Base title="İletişim" description="MutemetKafası ile iletişime geçin: fikir, öneri, düzeltme ya da iş birliği için mesaj bırakın. Bordro sorularınız için isimsiz soru formunu kullanabilirsiniz.">
   <div class="narrow section">
@@ -10,10 +11,11 @@ import { SITE } from '../site.config';
     <form name="iletisim" method="POST" action="/tesekkurler" data-netlify="true" netlify-honeypot="bot-field" class="form">
       <input type="hidden" name="form-name" value="iletisim" />
       <p hidden><label>Boş bırak: <input name="bot-field" /></label></p>
-      <label>Adın <input name="name" required /></label>
+      <label>Adın <small class="muted">(isteğe bağlı)</small> <input name="name" maxlength="60" autocomplete="given-name" /></label>
       <label>E-posta <input name="email" type="email" required /></label>
       <label>Konu <input name="subject" /></label>
-      <label>Mesajın <textarea name="message" rows="6" required></textarea></label>
+      <label>Mesajın <textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+      <VeriUyarisi />
       <p class="kvkk muted">Gönderdiğiniz bilgiler yalnızca mesajınızı yanıtlamak için kullanılır. Ayrıntılar: <a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a>.</p>
       <button class="btn" type="submit">Gönder</button>
     </form>

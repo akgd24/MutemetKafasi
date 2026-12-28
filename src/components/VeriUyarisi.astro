@@ -1,0 +1,35 @@
+---
+// Formlarda kişisel veri uyarısı (KVKK: az veri ilkesi).
+// Formun içine, gönder düğmesinden önce koyun. Gönderimde metin alanlarında
+// TC kimlik no (11 hane) ya da IBAN görülürse gönderimi durdurup kullanıcıyı uyarır.
+interface Props { kisa?: boolean }
+const { kisa = false } = Astro.props;
+---
+<p class="veri-uyari" role="note">
+  <span aria-hidden="true">🔒</span>
+  {kisa
+    ? <span><strong>Kişisel bilgi yazmayın:</strong> TC kimlik no, IBAN, maaş bordrosu, sağlık bilgisi paylaşmayın.</span>
+    : <span><strong>Lütfen kişisel bilgi yazmayın.</strong> TC kimlik numarası, IBAN, maaş bordronuzun kendisi (fotoğraf veya kopya), sağlık ve rapor bilgileri, sendika üyeliği gibi bilgileri <strong>paylaşmayın</strong>. Sorunuzu bu bilgiler olmadan, örneğin “derecem 8/2, 3 çocuğum var” gibi genel olarak yazmanız yeterli.</span>}
+</p>
+<script>
+  const TC = /(^|\D)[1-9]\d{10}(?!\d)/;
+  const IBAN = /TR\s?\d{2}(\s?\d{4}){5}\s?\d{2}/i;
+  document.querySelectorAll('.veri-uyari').forEach((u) => {
+    const form = u.closest('form');
+    if (!form || form.dataset.veriKontrol) return;
+    form.dataset.veriKontrol = '1';
+    form.addEventListener('submit', (e) => {
+      const metin = [...form.querySelectorAll('textarea, input[type="text"], input:not([type])')]
+        .map((a) => (a as HTMLInputElement).value).join(' ');
+      if (TC.test(metin) || IBAN.test(metin)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert('Mesajınızda TC kimlik numarası ya da IBAN gibi görünen bir bilgi var. Güvenliğiniz için lütfen bu bilgiyi silip tekrar gönderin.');
+      }
+    }, true);
+  });
+</script>
+<style>
+  .veri-uyari { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 12px; padding: 10px 14px; border-left: 3px solid var(--accent); border-radius: 8px; background: var(--surface); font-size: .9rem; line-height: 1.45; }
+  .veri-uyari > span:first-child { font-size: 1.05rem; }
+</style>

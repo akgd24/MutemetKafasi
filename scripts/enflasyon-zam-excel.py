@@ -67,7 +67,7 @@ for col, w in zip('ABCDEFG', (40, 18, 18, 18, 18, 18, 18)):
 ws['A1'] = 'Enflasyonla Zam Hesaplama'
 ws['A1'].font = Font(bold=True, size=16, color='C2410C')
 ws['A2'] = 'Sarı hücreleri siz doldurun; gri hücreler formülle kendiliğinden hesaplanır. Oranları yüzde olarak yazın: %1,78 için 1,78.'
-ws['A3'] = 'MutemetKafası · mutemetkafasi.netlify.app · Bilgi amaçlıdır; kesin oranlar resmî açıklamayla belli olur.'
+ws['A3'] = 'MutemetKafası · mutemetkafasi.com · Bilgi amaçlıdır; kesin oranlar resmî açıklamayla belli olur.'
 ws['A3'].font = Font(italic=True, color='7F7F7F', size=9)
 
 # 1) Aylık enflasyon
@@ -170,7 +170,7 @@ satir = [
     ('', False),
     ('Kaynak: TÜİK aylık TÜFE değişimleri; toplu sözleşme oranları Kamu Görevlileri Hakem Kurulu kararıyla belirlenir.', False),
     ('Bu tablo bilgi amaçlıdır. Kesin oranlar resmî açıklamayla belli olur.', False),
-    ('Daha fazlası: mutemetkafasi.netlify.app/hesaplamalar', False),
+    ('Daha fazlası: mutemetkafasi.com/hesaplamalar', False),
 ]
 for i, (t, b) in enumerate(satir, 1):
     c = ac.cell(i, 1, t)
