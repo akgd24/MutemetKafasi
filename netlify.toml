@@ -4,7 +4,9 @@
   # Onaylı yayın: main'e gelen her gönderim yayınlanmaz. Yalnızca son commit mesajında
   # [yayinla] geçiyorsa derleme yapılır ve site güncellenir; diğerleri atlanır (kredi harcamaz).
   # Netlify kuralı: çıkış kodu 0 = derlemeyi atla, 1 = derle.
-  ignore = "git log -1 --pretty=%B | grep -qi '\\[yayinla\\]' && exit 1 || exit 0"
+  # Taslak önizlemeleri (branch deploy / deploy preview) her zaman derlenir: production dışı ücretsizdir.
+  # Taslak dalı: taslak → önizleme adresi https://taslak--mutemetkafasi.netlify.app
+  ignore = "[ \"$CONTEXT\" != production ] && exit 1; git log -1 --pretty=%B | grep -qi '\\[yayinla\\]' && exit 1 || exit 0"
 
 [build.environment]
   NODE_VERSION = "22"
