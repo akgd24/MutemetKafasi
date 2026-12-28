@@ -1,0 +1,46 @@
+# Xcode projesi bu dosyadan üretilir: xcodegen generate
+name: Muhurdar
+options: { bundleIdPrefix: net.mutemetkafasi, developmentLanguage: tr, deploymentTarget: { iOS: "16.4" } }
+settings: { base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0.0", CURRENT_PROJECT_VERSION: "1", TARGETED_DEVICE_FAMILY: "1", ENABLE_USER_SCRIPT_SANDBOXING: "NO" } }
+targets:
+  Muhurdar:
+    type: application
+    platform: iOS
+    sources: [Kaynak]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: net.mutemetkafasi.muhurdar, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon } }
+    info:
+      path: Kaynak/Info.plist
+      properties:
+        CFBundleDisplayName: Mühürdar
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr]
+        ITSAppUsesNonExemptEncryption: false
+        LSSupportsOpeningDocumentsInPlace: false
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UILaunchScreen: { UIColorName: Patlican }
+        NSCameraUsageDescription: Belgeleri kamerayla taramak için. Görüntüler telefondan dışarı çıkmaz.
+        NSFaceIDUsageDescription: Evraklarınızı yalnızca sizin açabilmeniz için.
+        NSPhotoLibraryAddUsageDescription: Paylaş menüsünden bir evrak görüntüsünü fotoğraflarınıza kaydetmek isterseniz.
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false, UISceneConfigurations: { UIWindowSceneSessionRoleApplication: [{ UISceneConfigurationName: Ana, UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).Sahne }] } }
+        CFBundleDocumentTypes: [{ CFBundleTypeName: Evrak, CFBundleTypeRole: Viewer, LSHandlerRank: Alternate, LSItemContentTypes: [public.data] }]
+        UTExportedTypeDeclarations: [{ UTTypeIdentifier: net.mutemetkafasi.muhurdar.yedek, UTTypeDescription: Mühürdar yedeği, UTTypeConformsTo: [public.data], UTTypeTagSpecification: { public.filename-extension: [muhurdar] } }]
+  Sinama:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [{ path: Sinama, excludes: [ornek, ortak] }, { path: Sinama/ortak, type: folder, buildPhase: resources }, { path: ../test/ornek, type: folder, buildPhase: resources }]
+    dependencies: [{ target: Muhurdar }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: "YES" } }
+  ArayuzSinama:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ArayuzSinama]
+    dependencies: [{ target: Muhurdar }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: "YES" } }
+schemes:
+  Muhurdar:
+    build: { targets: { Muhurdar: all, Sinama: [test], ArayuzSinama: [test] } }
+    test: { targets: [Sinama, ArayuzSinama], config: Debug }
+    archive: { config: Release }

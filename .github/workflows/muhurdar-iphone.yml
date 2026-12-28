@@ -1,0 +1,58 @@
+name: Mühürdar iPhone
+
+on:
+  push:
+    paths: ["evrak-programi/iphone/**", "evrak-programi/src/**", "evrak-programi/derle.mjs", ".github/workflows/muhurdar-iphone.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: evrak-programi/iphone
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Sayfa ve proje
+        run: |
+          (cd .. && npm ci && npm test && npm run build && cp dist/Muhurdar.html iphone/Kaynak/)
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Kurulacak paket (imzasız)
+        id: paket
+        run: |
+          set -o pipefail
+          xcodebuild -project Muhurdar.xcodeproj -scheme Muhurdar -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning: |BUILD" 
+          mkdir -p "$RUNNER_TEMP/paket/Payload" && cp -R "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/Muhurdar.app" "$RUNNER_TEMP/paket/Payload/"
+          cd "$RUNNER_TEMP/paket" && zip -qry Muhurdar-iPhone-1.0.0.ipa Payload && ls -la
+      - name: Benzetilen iPhone'da sınama
+        run: |
+          mkdir -p "$RUNNER_TEMP/resim"
+          UD=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; l=[(k,x['udid'],x['name']) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'SE' not in x['name']]; l.sort(key=lambda a:[int(n) for n in a[0].split('iOS-')[1].split('-')]); print(l[-1][1]); print(l[-1],file=sys.stderr)")
+          xcrun simctl boot "$UD"; xcrun simctl bootstatus "$UD" -b | tail -1
+          export TEST_RUNNER_CIKTI="$RUNNER_TEMP/resim"
+          for t in ArayuzSinama Sinama; do
+            xcodebuild test -project Muhurdar.xcodeproj -scheme Muhurdar -destination "id=$UD" -derivedDataPath "$RUNNER_TEMP/dt" -parallel-testing-enabled NO -only-testing:$t 2>&1 | tee "$RUNNER_TEMP/$t.txt" | grep -E "error:|tamam|passed|failed|TEST " || true
+            grep -q "TEST SUCCEEDED" "$RUNNER_TEMP/$t.txt" || HATA=1
+          done
+          [ -z "$HATA" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-goruntuler
+          path: |
+            ${{ runner.temp }}/resim/*.png
+            ${{ runner.temp }}/*Sinama.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muhurdar-iPhone
+          path: ${{ runner.temp }}/paket/*.ipa
+          compression-level: 0

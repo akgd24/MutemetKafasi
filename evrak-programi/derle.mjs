@@ -27,7 +27,7 @@ const css = yazi('bricolage-grotesque', 'Bricolage Grotesque', '200 800') + yazi
 const csp = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob: data:; img-src blob: data:; media-src blob: mediastream:; frame-src blob:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'";
 const simge = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#c4107a"/><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="16" cy="16" r="11.500"/><path d="M9 20v-8l7 6 7-6v8"/></g></svg>');
 const html = `<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mühürdar</title><link rel="icon" href="${simge}">
+<html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Mühürdar</title><link rel="icon" href="${simge}">
 <style>${css}</style>
 <!-- Açık kaynak bileşenler: pdf.js, tesseract.js (Apache-2.0); fflate, tur dil verisi (MIT); Bricolage Grotesque, Instrument Sans (OFL-1.1). -->
 ${gomulu}
