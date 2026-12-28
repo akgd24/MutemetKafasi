@@ -2,6 +2,8 @@ import * as C from './cekirdek.js';
 import * as D from './depo.js';
 import * as O from './okuyucu.js';
 import { muhurSvg, ozet } from './muhur.js';
+import bekci from '../windows/bekci.ps1';
+import kur from '../windows/kur.ps1';
 
 /* ================= Araçlar ================= */
 const $ = (s, k = document) => k.querySelector(s);
@@ -53,8 +55,8 @@ const secim = (degerler, deger, oz = {}) => h('select', { ...oz, value: deger ??
 
 /* ================= Durum ================= */
 const S = { kisi: new Map(), evrak: new Map(), hatirlatma: new Map(), ayar: null, bd: null, kilitli: false };
-const AYAR0 = { id: 'ayar', tur: 'sistem', kurum: '', bolumler: C.VARSAYILAN_BOLUMLER, saat: '09:00', ozet: { siklik: 'isgunu', saat: '09:00', haftaGunu: 1 }, ses: true, gizliAd: false, kilitDk: 15, sonYedek: '', sayac: 0 };
-const BD0 = { id: 'bildirim', tur: 'sistem', gonderilen: {}, tamam: {}, ertelenen: {}, gecmis: [], sonOzet: '' };
+const AYAR0 = { id: 'ayar', tur: 'sistem', kurum: '', bolumler: C.VARSAYILAN_BOLUMLER, saat: '09:00', ozet: { siklik: 'isgunu', saat: '09:00', haftaGunu: 1 }, ses: true, gizliAd: false, bekci: false, kilitDk: 15, sonYedek: '', sayac: 0 };
+const BD0 = { id: 'bildirim', tur: 'sistem', gonderilen: {}, tamam: {}, ertelenen: {}, gecmis: [], sonOzet: '', plan: null };
 const liste = (t) => [...S[t].values()];
 const kisiler = () => liste('kisi').sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
 const kisiAdi = (id) => S.kisi.get(id)?.ad || '';
@@ -62,8 +64,10 @@ async function kaydet(k, dosya) {
   try { await D.yaz(k, dosya); if (S[k.tur] instanceof Map) S[k.tur].set(k.id, k); degisti(); return true; }
   catch (e) { bilgi(e?.name === 'QuotaExceededError' ? 'Diskte yer kalmadı; kayıt yapılamadı.' : `Kayıt yapılamadı: ${e?.message || e}`, { hata: true }); return false; }
 }
+let planBekliyor = 0;
+const planIste = () => { clearTimeout(planBekliyor); planBekliyor = setTimeout(() => { if (is.bekleyen) planIste(); else planGonder(); }, 15000); };
 const ayarKaydet = () => kaydet(S.ayar); const bdKaydet = () => kaydet(S.bd);
-let olayBellek; const degisti = () => { olayBellek = null; };
+let olayBellek; const degisti = () => { olayBellek = null; planIste(); };
 const olaylar = () => (olayBellek ||= C.olaylar({ kisiler: liste('kisi'), evraklar: liste('evrak'), hatirlatmalar: liste('hatirlatma'), bolumler: S.ayar.bolumler, tamam: S.bd.tamam }, bugun()));
 const kayitTuru = { kisi: 1, evrak: 1, hatirlatma: 1 };
 async function durumOku() {
@@ -167,7 +171,7 @@ function bildir(baslik, govde, hedef, etiket) {
   cal(); return masaustu;
 }
 const hedefi = (o) => (o.evrakId ? `evrak/${o.evrakId}` : o.kisiId ? `kisi/${o.kisiId}` : 'bildirimler');
-let sonGunu = '';
+let sonGunu = ''; let sonPlanGunu = '';
 /** Yarım dakikada bir: vadesi gelenleri ve düzenli özeti gönderir. */
 async function tik() {
   if (!S.bd) return; const simdi = new Date(); const b = S.bd; let oldu = false;
@@ -193,7 +197,7 @@ async function tik() {
     for (const k in b.gonderilen) if (b.gonderilen[k] < esik) delete b.gonderilen[k];
     await bdKaydet(); if (!S.kilitli && ['masa', 'bildirimler'].includes(rota()[0])) ciz();
   }
-  const acil = S.kilitli ? 0 : olaylar().filter((o) => o.tarih <= bugun()).length; document.title = `${acil ? `(${acil}) ` : ''}Mühürdar`;
+  const acil = S.kilitli ? 0 : olaylar().filter((o) => o.tarih <= bugun()).length; if (sonPlanGunu !== bugun()) { sonPlanGunu = bugun(); planIste(); } document.title = `${acil ? `(${acil}) ` : ''}Mühürdar`;
 }
 const yedekGecikti = () => (S.evrak.size + S.kisi.size > 0) && (!S.ayar.sonYedek || C.gunFarki(S.ayar.sonYedek, bugun()) >= 7);
 async function izinIste() {
@@ -211,6 +215,24 @@ async function ertele(o) {
   if (!gun) return; S.bd.ertelenen[o.anahtar] = gun; for (const k in S.bd.gonderilen) if (k.startsWith(`${o.anahtar}@`)) delete S.bd.gonderilen[k];
   await bdKaydet(); ciz(); bilgi(`Bildirim ${C.tarihYaz(gun)} gününe ertelendi.`);
 }
+/* Program kapalıyken: Windows yardımcısı ve ona giden bildirim listesi. */
+function yardimciIndir() {
+  // Hem toplu iş hem PowerShell dosyası: ilk satırlar, dosyanın kendi içindeki betiği çalıştırır.
+  const bas = ['@echo off', 'chcp 65001 >nul', 'title Muhurdar bildirimleri', 'set "MUHURDAR=%~f0"', `powershell -NoProfile -ExecutionPolicy Bypass -Command "[Console]::OutputEncoding=[Text.Encoding]::UTF8; $t=[IO.File]::ReadAllText($env:MUHURDAR,[Text.Encoding]::UTF8); Invoke-Expression $t.Substring($t.IndexOf('#PS'+'1'))"`, 'echo.', 'pause', 'exit /b', ''].join('\n');
+  indir(`${bas}#PS1\n$bekci = @'\n${bekci.trim()}\n'@\n${kur}`.replace(/\r?\n/g, '\r\n'), 'Muhurdar-Bildirim-Kur.cmd');
+}
+/** Tarihler değiştiyse listeyi İndirilenler'e bırakır; yardımcı oradan alıp siler. */
+async function planGonder(zorla) {
+  if (!S.ayar?.bekci) return; const simdi = new Date(); const son = C.gunEkle(bugun(), 365);
+  const o = C.olaylar({ kisiler: liste('kisi'), evraklar: liste('evrak'), hatirlatmalar: liste('hatirlatma'), bolumler: S.ayar.bolumler, tamam: S.bd.tamam }, bugun(), 365, true);
+  const l = C.planUret(o, { saat: S.ayar.saat, ozet: S.ayar.ozet, ertelenen: S.bd.ertelenen, simdi, son, metin: (x) => (S.ayar.gizliAd && !/^(Evrak özetiniz|Mühürdar)/.test(x) ? 'Takip ettiğiniz bir evrak için hatırlatma' : x) });
+  const y = { gun: bugun(), son, liste: l, ayar: JSON.stringify([S.ayar.ozet, S.ayar.saat, S.ayar.gizliAd]) }; if (!zorla && !C.planDegisti(S.bd.plan, y, simdi)) return;
+  indir(JSON.stringify({ tur: 'muhurdar-plan', surumNo: String(Date.now()), liste: l.map((x) => ({ ...x, z: x.z.replace('T', ' ') })) }), 'muhurdar-plan.json', 'application/json');
+  S.bd.plan = y; await bdKaydet(); if (zorla) bilgi('Bildirim listesi gönderildi. Yardımcı en geç 5 dakika içinde alır.');
+}
+const kapaliyken = () => h('section', h('h2', 'Program kapalıyken'), S.ayar.bekci
+  ? [h('p.durum.granted', 'Windows yardımcısı açık.'), h('p.ipucu', `Tarihler değişince "muhurdar-plan" adlı küçük bir dosya kendiliğinden iner; yardımcı onu 5 dakika içinde alıp siler.${S.bd.plan ? ` Son gönderim: ${C.tarihYaz(S.bd.plan.gun)}.` : ''} Mühürdar açıkken aynı bildirim iki kez gelebilir.`), h('div.dizi', dugme('Listeyi yeniden gönder', () => planGonder(true)), dugme('Yardımcıyı yeniden indir', yardimciIndir), dugme('Kapat', async () => { S.ayar.bekci = false; await ayarKaydet(); ciz(); bilgi('Liste gönderimi durdu. Bildirimleri tümüyle kesmek için kurulum dosyasını yeniden açıp K yazın.', { sure: 12000 }); }))]
+  : [h('p', 'Windows yardımcısını bir kez kurun; tarayıcı kapalı olsa da bildirimler masaüstüne gelir.'), h('ol.adim', h('li', dugme('Yardımcıyı indir', yardimciIndir, { ik: 'indir' })), h('li', 'İnen "Muhurdar-Bildirim-Kur" dosyasına çift tıklayın. Windows uyarırsa "Ek bilgi", ardından "Yine de çalıştır" deyin.'), h('li', 'Deneme bildirimi gelince: ', dugme('Bildirim geldi, başlat', async () => { S.ayar.bekci = true; await ayarKaydet(); await planGonder(true); ciz(); }, { tur: 'ana', ik: 'tik' }))), h('p.ipucu', 'Bilgisayar kapalıysa bildirim, oturum açıldığında gelir. Mac ve telefon için "Takvime aktar"ı kullanın.')]);
 async function takvimeAktar() {
   const sonuc = await pencere('Takvime aktar', (k) => {
     const g = h('input', { type: 'checkbox', checked: true }); const oz = h('input', { type: 'checkbox', checked: true });
@@ -429,7 +451,7 @@ function bildirimEkrani() {
       z.siklik === 'hafta' && alan('Gün', secim({ 1: 'Pazartesi', 2: 'Salı', 3: 'Çarşamba', 4: 'Perşembe', 5: 'Cuma', 6: 'Cumartesi', 0: 'Pazar' }, z.haftaGunu, { onchange: (e) => degis(() => { z.haftaGunu = +e.target.value; }) })),
       alan('Süre bildirimlerinin saati', h('input', { type: 'time', required: true, value: a.saat, onchange: (e) => e.target.value && degis(() => { a.saat = e.target.value; }) }), 'Son gün, geçerlilik ve kişi tarihleri bu saatte haber verilir.'),
       h('label.tik', h('input', { type: 'checkbox', checked: a.ses, onchange: (e) => degis(() => { a.ses = e.target.checked; }) }), 'Sesli uyar'), h('label.tik', h('input', { type: 'checkbox', checked: a.gizliAd, onchange: (e) => degis(() => { a.gizliAd = e.target.checked; }) }), 'Bildirimde ad ve evrak bilgisi gösterme'),
-      h('p.ipucu', 'Masaüstü bildirimi için bu sekme açık kalmalı (simge durumunda olabilir). Kapalıyken kaçanlar açılışta topluca gelir. Kapalıyken de haber almak için "Takvime aktar"ı kullanın.')),
+      h('p.ipucu', 'Masaüstü bildirimi için bu sekme açık kalmalı (simge durumunda olabilir). Kapalıyken kaçanlar açılışta topluca gelir. Kapalıyken de haber almak için aşağıdaki yardımcıyı kurun.')), kapaliyken(),
     h('section', h('h2', 'Gönderilenler'), S.bd.gecmis.length ? h('ul.sade', S.bd.gecmis.slice(0, 25).map((g) => h('li', h('a', { href: `#/${g.hedef}` }, h('strong', g.baslik), h('small', `${new Date(g.z).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · ${g.alt}`))))) : h('p.bos', 'Henüz bildirim gönderilmedi.')))));
 }
 

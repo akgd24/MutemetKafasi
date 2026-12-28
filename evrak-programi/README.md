@@ -28,6 +28,15 @@ npm ci && npm test && npm run build
 | `src/uygulama.js`, `src/stil.css` | Arayüz |
 | `derle.mjs` | Her şeyi tek dosyaya gömer |
 
+## Program kapalıyken bildirim (Windows)
+
+Bildirimler ekranındaki "Yardımcıyı indir" düğmesi `Muhurdar-Bildirim-Kur.cmd` dosyasını verir. Dosya, yönetici izni istemeden
+5 dakikada bir çalışan bir zamanlanmış görev kurar (`windows/kur.ps1`, `windows/bekci.ps1`). Tarihler değişince program
+İndirilenler'e `muhurdar-plan.json` bırakır; yardımcı bunu alır, Windows hesabına bağlı şifrelemeyle (DPAPI) saklar ve inen dosyayı siler.
+Kaldırmak için kurulum dosyasını yeniden açıp K yazın.
+Sınama: `pwsh -File test/yardimci.ps1 <kurulum.cmd> <geçici klasör>`. Zamanlama gerçek PowerShell 7 ile sınanır; Windows
+komutları taklittir, Windows üzerinde denenmemiştir.
+
 ## Okunan biçimler
 
 PDF (taranmış olanlar dâhil), DOCX, XLSX, PPTX, ODT/ODS/ODP, UDF, EYP, EPUB, ZIP, EML, HTML/MHT, RTF, CSV, düz metin,

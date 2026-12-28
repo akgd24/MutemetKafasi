@@ -229,7 +229,7 @@ export function tekrarGunleri(bas, tekrar, a, b) {
  * Veriden, bugünün çevresindeki olayları üretir.
  * Olay: { anahtar, tarih, saat?, baslik, alt, kisiId, evrakId, hatId, once:[gün], tur, gecikir }
  */
-export function olaylar({ kisiler, evraklar, hatirlatmalar, bolumler, tamam = {} }, bugun, ufuk = 365) {
+export function olaylar({ kisiler, evraklar, hatirlatmalar, bolumler, tamam = {} }, bugun, ufuk = 365, hepsiniAc = false) {
   const cikan = []; const bas = gunEkle(bugun, -400); const son = gunEkle(bugun, ufuk);
   const ad = new Map(kisiler.map((k) => [k.id, k.ad]));
   const koy = (o) => { if (gecerliGun(o.tarih) && o.tarih >= bas && o.tarih <= son && !tamam[o.anahtar]) cikan.push(o); };
@@ -254,7 +254,7 @@ export function olaylar({ kisiler, evraklar, hatirlatmalar, bolumler, tamam = {}
     if (h.kapali) continue;
     const hepsi = tekrarGunleri(h.tarih, h.tekrar, bas, son);
     const gecmis = hepsi.filter((g) => g < bugun).slice(-1);
-    for (const g of [...gecmis, ...hepsi.filter((x) => x >= bugun).slice(0, h.tekrar === 'gun' ? 7 : 12)]) {
+    for (const g of [...gecmis, ...hepsi.filter((x) => x >= bugun).slice(0, hepsiniAc ? undefined : h.tekrar === 'gun' ? 7 : 12)]) {
       koy({ anahtar: `h:${h.id}:${g}`, tarih: g, saat: h.saat, baslik: h.baslik, alt: [ad.get(h.kisiId), h.tekrar && h.tekrar !== 'yok' ? TEKRARLAR[h.tekrar] : ''].filter(Boolean).join(' · '), kisiId: h.kisiId, evrakId: h.evrakId, hatId: h.id, once: h.once?.length ? h.once : [0], tur: 'hatirlatma', gecikir: true });
     }
   }
@@ -291,6 +291,39 @@ export function sonOzetVakti(ayar, simdi) {
     if (olur && `${g}T${ayar.saat}` <= an) return `${g}T${ayar.saat}`;
   }
   return '';
+}
+
+/**
+ * Program kapalıyken Windows yardımcısının göstereceği bildirimlerin zamanlı listesi.
+ * Ekrandaki kurallarla aynıdır: eşikler, bir hafta süren gecikme uyarıları, erteleme ve düzenli özet.
+ */
+export function planUret(olayListesi, { saat = '09:00', ozet, ertelenen = {}, simdi, son, metin = (x) => x }) {
+  const an = simdiYaz(simdi); const bugun = gunYaz(simdi); const cikan = [];
+  const koy = (z, b, a, k) => { if (z > an && z.slice(0, 10) <= son) cikan.push({ z, b: metin(b), a, ...(k ? { k } : { ozet: true }) }); };
+  const sonraki = new Map(); // tekrarlayan işte gecikme uyarısı bir sonraki güne taşmaz
+  for (const o of olayListesi) if (o.hatId) { const l = sonraki.get(o.hatId) || []; l.push(o.tarih); sonraki.set(o.hatId, l); }
+  for (const o of olayListesi) {
+    const er = ertelenen[o.anahtar] > bugun ? ertelenen[o.anahtar] : ''; const gunler = new Map();
+    for (const e of o.once) gunler.set(gunEkle(o.tarih, -e), e === 0 && o.saat ? o.saat : saat);
+    if (o.gecikir) { const sinir = sonraki.get(o.hatId)?.find((t) => t > o.tarih); for (let g = 1; g <= 7; g++) { const t = gunEkle(o.tarih, g); if (sinir && t >= sinir) break; gunler.set(t, saat); } }
+    if (er && !gunler.has(er)) gunler.set(er, saat);
+    for (const [g, s] of gunler) if (!er || g >= er) koy(`${g}T${s}`, o.baslik, `${tarihYaz(o.tarih)} · ${kalanYaz(g, o.tarih)}`, o.anahtar);
+  }
+  if (ozet && ozet.siklik !== 'kapali') for (let g = bugun; g <= son; g = gunEkle(g, 1)) {
+    const [sa, dk] = ozet.saat.split(':').map(Number); const v = gunOku(g); v.setHours(sa, dk);
+    if (sonOzetVakti(ozet, v) !== `${g}T${ozet.saat}`) continue;
+    const f = olayListesi.map((o) => gunFarki(g, o.tarih)); const say = (k) => f.filter(k).length;
+    const gec = olayListesi.filter((o) => o.gecikir && gunFarki(g, o.tarih) < 0 && !sonraki.get(o.hatId)?.some((t) => t > o.tarih && t <= g)).length;
+    koy(`${g}T${ozet.saat}`, 'Evrak özetiniz', [gec && `${gec} geciken`, `bugün ${say((x) => x === 0)}`, `7 gün içinde ${say((x) => x > 0 && x <= 7)}`].filter(Boolean).join(' · '));
+  }
+  koy(`${gunEkle(son, -30)}T${saat}`, 'Mühürdar\'ı açın', 'Bildirim listesinin süresi doluyor; program açılınca yenilenir.');
+  return cikan.sort((a, b) => a.z.localeCompare(b.z));
+}
+/** Listenin yeniden gönderilmesi gerekir mi? Özet sayıları ve ufkun ilerlemesi değişiklik sayılmaz. */
+export function planDegisti(eski, yeni, simdi) {
+  if (!eski) return true;
+  const an = simdiYaz(simdi); const f = (l) => JSON.stringify(l.filter((x) => !x.ozet && x.z > an && x.z.slice(0, 10) <= eski.son).map((x) => [x.z, x.b, x.k]));
+  return eski.ayar !== yeni.ayar || gunFarki(eski.gun, yeni.gun) >= 30 || f(eski.liste) !== f(yeni.liste);
 }
 
 /* ---------- Takvim dosyası (.ics) ---------- */
