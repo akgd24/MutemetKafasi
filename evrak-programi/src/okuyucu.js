@@ -169,6 +169,11 @@ export async function oku(b, ad, { ocr = true, ilerle = () => {}, sayfaSiniri = 
     return son('', 'yok', /password/i.test(m + e?.name) ? 'PDF parolalı; metni okunamadı, dosya saklandı.' : `Metin okunamadı (${m.slice(0, 120)}); dosya saklandı.`);
   }
 }
+/** İlk sayfanın küçük resmi. */
+export async function pdfKapak(b, en = 640) {
+  const d = await pdfAc(b);
+  try { const p = await d.getPage(1); const v = p.getViewport({ scale: en / p.getViewport({ scale: 1 }).width }); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; await p.render({ canvas: c, canvasContext: c.getContext('2d'), viewport: v }).promise; return c; } finally { d.loadingTask.destroy?.(); }
+}
 async function pdfOku(b, { ocr, ilerle, sayfaSiniri, son }) {
   const d = await pdfAc(b);
   try {

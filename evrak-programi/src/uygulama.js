@@ -28,7 +28,7 @@ function h(tarif, oz, ...cocuk) {
 const IKON = {
   masa: 'M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z', evrak: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.5 3.5-7 8-7s8 2.500 8 7',
   zil: 'M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4', suzgec: 'M3 5h18l-7 8v7l-4-2v-5z', ayar: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6', arti: 'M12 5v14M5 12h14', kilit: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',
-  ara: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21', indir: 'M12 4v11M7 11l5 5 5-5M4 20h16', kamera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z', klasor: 'M3 6h6l2 2h10v11H3z', pano: 'M8 5H5v16h14V5h-3M9 3h6v4H9z', geri: 'M15 5l-7 7 7 7', cop: 'M5 7h14M10 7V4h4v3M7 7l1 14h8l1-14', yazdir: 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', tik: 'M5 12.500l4.500 4.500L19 7.500', takvim: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  ara: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500 21 21', indir: 'M12 4v11M7 11l5 5 5-5M4 20h16', kamera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z', klasor: 'M3 6h6l2 2h10v11H3z', pano: 'M8 5H5v16h14V5h-3M9 3h6v4H9z', geri: 'M15 5l-7 7 7 7', ileri: 'M9 5l7 7-7 7', liste: 'M4 6h16M4 12h16M4 18h16', kapak: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', cop: 'M5 7h14M10 7V4h4v3M7 7l1 14h8l1-14', yazdir: 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', tik: 'M5 12.500l4.500 4.500L19 7.500', takvim: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
 };
 const ikon = (ad) => h('span.ikon', { svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IKON[ad]}"/></svg>` });
 const dugme = (yazi, on, { tur = '', ik, ...ek } = {}) => h(`button.dugme${tur ? `.${tur}` : ''}`, { type: 'button', onclick: on, ...ek }, ik && ikon(ik), yazi);
@@ -41,8 +41,8 @@ function indir(veri, ad, tur = 'application/octet-stream') {
   const u = URL.createObjectURL(new Blob([veri], { type: tur })); const a = h('a', { href: u, download: ad }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
 function bilgi(yazi, { hata = false, eylem, sure = 5000 } = {}) {
-  const t = h(`div.not${hata ? '.hata' : ''}`, { role: hata ? 'alert' : 'status' }, h('span', yazi), eylem && h('button', { type: 'button', onclick: () => { t.remove(); eylem[1](); } }, eylem[0]));
-  $('#notlar').append(t); setTimeout(() => t.remove(), hata ? 9000 : sure);
+  const t = h(`div.not${hata ? '.hata' : ''}`, { 'data-ac': eylem?.[0] === 'Aç' ? '1' : null, role: hata ? 'alert' : 'status' }, h('span', yazi), eylem && h('button', { type: 'button', onclick: () => { t.remove(); eylem[1](); } }, eylem[0]));
+  const n = $('#notlar'); n.append(t); /* Yer açmak için önce hatırlatmalar kalkar; işlem sonucu ve "Geri al" kalır. */ while (n.children.length > 3) { const eski = [...n.children].slice(0, -1); (eski.find((x) => x.dataset.ac) || eski[0]).remove(); } setTimeout(() => t.remove(), hata ? 9000 : sure);
 }
 /** Pencere açar; `kapat(deger)` ile çözülür, Esc ve çarpı undefined verir. */
 function pencere(baslik, icerik, { genis } = {}) {
@@ -317,20 +317,21 @@ const kisiSec = (deger, oz = {}) => secim(Object.fromEntries([['', 'Kişi seçil
 /* ================= Yönlendirme ve çerçeve ================= */
 const rota = () => (location.hash.slice(2) || 'masa').split('/').map(decodeURIComponent);
 const git = (r) => { if (location.hash === `#/${r}`) ciz(); else location.hash = `#/${r}`; };
-const MENU = [['masa', 'Masa'], ['evraklar', 'Evraklar', 'evrak'], ['kisiler', 'Kişiler', 'kisi'], ['bildirimler', 'Bildirimler', 'zil'], ['suzgec', 'Web süzgeci'], ['ayarlar', 'Ayarlar', 'ayar']];
+const MENU = [['masa', 'Masa'], ['evraklar', 'Arşiv', 'klasor'], ['kisiler', 'Kişiler', 'kisi'], ['bildirimler', 'Bildirimler', 'zil'], ['suzgec', 'Web süzgeci'], ['ayarlar', 'Ayarlar', 'ayar']];
 let urller = []; let arama = '';
 function cerceve() {
   document.body.replaceChildren(h('a.atla', { href: '#icerik', onclick: (e) => { e.preventDefault(); $('#icerik').focus(); } }, 'İçeriğe geç'),
-    h('div.kabuk', h('aside', h('a.marka', { href: '#/masa' }, muhur('c4107a3d0a2f8e51b79a04d6f2137c5e9b60a8d4e3f1257c8896ab4d0e71f3c2', 46), h('span', h('b', 'Mühürdar'), h('small', S.ayar.kurum || 'Dijital evrak'))),
-      h('nav', { 'aria-label': 'Bölümler' }, MENU.map(([r, a, i]) => h('a', { href: `#/${r}`, 'data-r': r }, ikon(i || r), h('span', a)))), h('button.kilitle', { type: 'button', onclick: kilitle }, ikon('kilit'), h('span', 'Kilitle'))),
-    h('div.sag', h('header', h('div.ara', ikon('ara'), h('input', { type: 'search', id: 'ara', placeholder: 'Evrakta, kişide, belge içinde ara', 'aria-label': 'Ara', value: arama, oninput: (e) => { arama = e.target.value; if (rota()[0] !== 'evraklar') git('evraklar'); else listeCiz(); } })), h('span.is', { id: 'is', hidden: true, role: 'status' }), dugme('Evrak al', () => pencere('Evrak al', (k) => { const m = birakKutusu(); m.addEventListener('click', (e) => e.target.closest('button') && k()); return m; }), { tur: 'ana', ik: 'arti' })), h('main', { id: 'icerik', tabindex: -1 }))),
+    h('div.kabuk', h('header', h('a.marka', { href: '#/masa' }, h('b', 'Mühürdar'), h('small', S.ayar.kurum || 'Dijital arşiv')),
+      h('div.ara', ikon('ara'), h('input', { type: 'search', id: 'ara', placeholder: 'Arşivde ara: ad, sayı, kişi ya da belgenin içindeki bir söz', 'aria-label': 'Arşivde ara', value: arama, oninput: (e) => { arama = e.target.value; if (rota()[0] !== 'evraklar') git('evraklar'); else listeCiz(); } })),
+      h('span.is', { id: 'is', hidden: true, role: 'status' }), dugme('Evrak al', () => pencere('Evrak al', (k) => { const m = birakKutusu(); m.addEventListener('click', (e) => e.target.closest('button') && k()); return m; }), { tur: 'al', ik: 'arti' }), h('button.kilitle', { type: 'button', onclick: kilitle }, ikon('kilit'), h('span', 'Kilitle'))),
+      h('nav', { 'aria-label': 'Bölümler' }, MENU.map(([r, a, i]) => h('a', { href: `#/${r}`, 'data-r': r }, ikon(i || r), h('span', a)))), h('main', { id: 'icerik', tabindex: -1 })),
     h('div', { id: 'notlar' }), h('div.birak-perde', { id: 'perde', hidden: true }, h('strong', 'Bırakın, mühürleyelim')));
 }
 let listeCiz = () => {};
 function ciz() {
   if (S.kilitli || !$('#icerik')) return; urller.forEach((u) => URL.revokeObjectURL(u)); urller = [];
   const [s, id] = rota(); const ana = $('#icerik'); const kaydir = ana.dataset.r === location.hash ? window.scrollY : 0; ana.dataset.r = location.hash;
-  const aktif = { evrak: 'evraklar', kisi: 'kisiler' }[s] || s; document.querySelectorAll('aside nav a').forEach((a) => (a.dataset.r === aktif ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  const aktif = { evrak: 'evraklar', kisi: 'kisiler' }[s] || s; document.querySelectorAll('nav a').forEach((a) => (a.dataset.r === aktif ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const S_ = { masa: masaEkrani, evraklar: evraklarEkrani, evrak: () => evrakEkrani(id), kisiler: kisilerEkrani, kisi: () => kisiEkrani(id), bildirimler: bildirimEkrani, suzgec: suzgecEkrani, ayarlar: ayarEkrani }[s] || masaEkrani;
   ana.replaceChildren(S_()); window.scrollTo(0, kaydir);
 }
@@ -350,35 +351,74 @@ function serit(l) {
   return h('div.serit', { role: 'group', 'aria-label': 'Önümüzdeki 60 gün' }, h('div.yol', hafta, Object.entries(g).map(([t, os]) => h(`a.igne.${aciliyet(t)}`, { href: os.length === 1 ? `#/${hedefi(os[0])}` : '#/bildirimler', style: `left:${x(t)}%`, title: `${C.tarihYaz(t)}\n${os.map((o) => o.baslik).join('\n')}`, 'aria-label': `${C.tarihYaz(t)}: ${os.map((o) => o.baslik).join(', ')}` }, os.length > 1 ? os.length : ''))));
 }
 function masaEkrani() {
-  const o = olaylar(); const yakin = o.filter((x) => C.gunFarki(bugun(), x.tarih) <= 30); const g = o.filter((x) => x.tarih < bugun()).length; const masada = liste('evrak').filter((e) => e.masada).sort((a, b) => b.eklenme.localeCompare(a.eklenme));
-  const bos = !S.evrak.size && !S.kisi.size;
-  return h('div', baslik(new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }), g ? `${g} işin süresi geçti.` : yakin.length ? `30 gün içinde ${yakin.length} tarih var.` : 'Yaklaşan bir tarih yok.'),
-    yedekGecikti() && S.evrak.size > 4 && h('div.serit-uyari', h('span', S.ayar.sonYedek ? `Son yedek: ${C.tarihYaz(S.ayar.sonYedek)}.` : 'Henüz yedek almadınız. Evraklar yalnızca bu ' + (TEL ? 'telefonda' : 'bilgisayarda') + ' duruyor.'), dugme('Yedek al', yedekle)),
-    serit(o),
+  const o = olaylar(); const f = (x) => C.gunFarki(bugun(), x.tarih); const yakin = o.filter((x) => f(x) <= 30); const masada = liste('evrak').filter((e) => e.masada).sort((a, b) => b.eklenme.localeCompare(a.eklenme)); const geciken = yakin.filter((x) => f(x) < 0).length;
+  const bos = !S.evrak.size && !S.kisi.size; const obek = [['Süresi geçenler', yakin.filter((x) => f(x) < 0)], ['Bu hafta', yakin.filter((x) => f(x) >= 0 && f(x) <= 7)], ['Sonraki üç hafta', yakin.filter((x) => f(x) > 7)]].filter(([, l]) => l.length);
+  return h('div.masa', baslik(new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }), bos ? 'Arşiviniz boş. İlk evrakı ekleyerek başlayın.' : `Arşivde ${S.evrak.size} evrak ve ${S.kisi.size} kişi var. ${geciken ? `${geciken} işin süresi geçti.` : yakin.length ? `30 gün içinde ${yakin.length} tarih var.` : 'Yaklaşan bir tarih yok.'}`),
+    yedekGecikti() && S.evrak.size > 4 && h('div.serit-uyari', h('span', S.ayar.sonYedek ? `Son yedek: ${C.tarihYaz(S.ayar.sonYedek)}.` : `Henüz yedek almadınız. Evraklar yalnızca bu ${TEL ? 'telefonda' : 'bilgisayarda'} duruyor.`), dugme('Yedek al', yedekle)),
     bos ? h('div.baslangic', birakKutusu(), h('div.dizi', dugme('İlk kişiyi ekle', () => yeniKisi(), { ik: 'kisi' }), dugme('Örnek verilerle dolaş', ornekYukle)))
-      : h('div.iki-sutun', h('section', h('h2', 'Yapılacaklar'), yakin.length ? h('ul.olaylar', yakin.map(olaySatiri)) : h('p.bos', 'Önümüzdeki 30 günde iş yok. Evraka son gün ya da kişiye tarih girdiğinizde burada görünür.')),
-        h('section', h('h2', `Masada bekleyen${masada.length ? ` (${masada.length})` : ''}`), masada.length ? h('ul.kagitlar', masada.slice(0, 12).map(kagit)) : h('p.bos', 'Tüm evraklar dosyalanmış.'), birakKutusu())));
+      : [serit(o), h('div.masa-duzen', h('section', h('h2', 'Süreler'), obek.length ? obek.map(([ad, l]) => h('div.obek', h('h3', ad, h('span', String(l.length))), h('ul.olaylar', l.map(olaySatiri)))) : h('p.bos', 'Önümüzdeki 30 günde iş yok. Evraka son gün ya da kişiye tarih girdiğinizde burada görünür.')),
+        h('section.bekleyen', h('h2', 'Dosyalanmayı bekleyen', masada.length > 0 && h('span', String(masada.length))), masada.length ? h('ul.kapaklar', masada.slice(0, 9).map(kapak)) : h('p.bos', 'Tüm evraklar dosyalanmış.'), masada.length > 9 && dugme('Tümünü arşivde göster', () => suzVeGit({ durum: 'masa' })), birakKutusu()))]);
 }
-const kagit = (e) => h('li', h('a.kagit', { href: `#/evrak/${e.id}` }, muhur(e.dosya?.hash, 44), h('span', h('strong', e.ad), h('small', [C.turBul(e.evrakTuru).ad, kisiAdi(e.kisiId) || 'kişi seçilmedi', e.no].join(' · ')))));
+const kagit = (e) => h('li', h('a.kagit', { href: `#/evrak/${e.id}` }, yaprak(e), h('span', h('strong', e.ad), h('small', [e.no, C.turBul(e.evrakTuru).ad, C.tarihYaz(e.tarih || e.gelis)].join(' · ')))));
+const kapak = (e) => h('li', h('a.kapak', { href: `#/evrak/${e.id}` }, yaprak(e, true), h('strong', e.ad), h('small', kisiAdi(e.kisiId) || 'Kişi seçilmedi'), h('small.no', e.no)));
+/** Evrakın küçük görünümü: görüntüyse kendisi, değilse okunan yazısından bir sayfa. */
+const gorunce = new IntersectionObserver((l) => l.forEach(async (g) => {
+  if (!g.isIntersecting) return; gorunce.unobserve(g.target); const e = S.evrak.get(g.target.dataset.id); const b = e && await D.dosyaOku(e.id).catch(() => null); if (!b || !g.target.isConnected) return;
+  const u = URL.createObjectURL(new Blob([b], { type: e.dosya.tip || 'image/png' })); urller.push(u); g.target.prepend(h('img', { src: u, alt: '', onerror: (x) => x.target.remove() }));
+}));
+function yaprak(e, buyuk) {
+  const y = h(`span.yaprak${buyuk ? '.buyuk' : ''}`, { 'aria-hidden': 'true', 'data-id': e.id }, h('span.yaprak-yazi', (e.metin || '').trim().slice(0, buyuk ? 700 : 160)), h('span.bicim', O.uzanti(e.dosya?.ad || '').slice(0, 4).toUpperCase() || '?'));
+  if (O.gorselMi(e.dosya?.ad || '') && !/\.(tiff?|heic|heif)$/i.test(e.dosya.ad)) gorunce.observe(y); return y;
+}
 
 /* ================= Evraklar ================= */
-const suzme = { tur: '', kisi: '', durum: '' };
+const suzme = { durum: '', tur: '', kisi: '', yil: '' }; let gorunum = 'liste'; let sirala = 'yeni'; let secili = ''; let sonListe = [];
+const suzVeGit = (x) => { Object.assign(suzme, { durum: '', tur: '', kisi: '', yil: '' }, x); arama = ''; const a = $('#ara'); if (a) a.value = ''; git('evraklar'); };
+const evrakYili = (e) => (e.tarih || e.gelis || '').slice(0, 4);
+const DURUM = { masa: ['Dosyalanmayı bekleyen', (e) => e.masada], sureli: ['Süresi olan', (e) => e.sonGun || e.gecerlilik], dolmus: ['Geçerliliği dolmuş', (e) => e.gecerlilik && e.gecerlilik < bugun()] };
+const SIRA = { yeni: ['Son eklenen', (a, b) => b.eklenme.localeCompare(a.eklenme)], tarih: ['Evrak tarihi', (a, b) => (b.tarih || b.gelis).localeCompare(a.tarih || a.gelis)], sure: ['Süresi en yakın', (a, b) => (enYakin(a) || '9').localeCompare(enYakin(b) || '9')], ad: ['Ada göre', (a, b) => a.ad.localeCompare(b.ad, 'tr')] };
+const enYakin = (e) => [e.sonGun, e.gecerlilik].filter(Boolean).sort()[0];
+const sureYaz = (e) => { const s = enYakin(e); return s ? h(`span.sure.${aciliyet(s)}`, C.kalanYaz(bugun(), s)) : null; };
+const saklamaSonu = (e) => { const t = C.turBul(e.evrakTuru); return t.saklama ? +(e.tarih || e.gelis).slice(0, 4) + t.saklama.yil : 0; };
 function evraklarEkrani() {
-  const govde = h('div'); let sinir = 100;
-  const bul = () => {
-    const q = C.sade(arama).split(' ').filter(Boolean);
-    return liste('evrak').map((e) => ({ e, a: q.length ? C.sade([e.ad, e.no, e.sayi, e.konu, e.kurum, e.etiket, e.aciklama, kisiAdi(e.kisiId), C.turBul(e.evrakTuru).ad].join(' ')) : '' })).filter(({ e, a }) => (!suzme.tur || e.evrakTuru === suzme.tur) && (!suzme.kisi || e.kisiId === suzme.kisi)
-      && (!suzme.durum || (suzme.durum === 'masa' ? e.masada : suzme.durum === 'sureli' ? e.sonGun || e.gecerlilik : e.gecerlilik && e.gecerlilik < bugun())) && (!q.length || q.every((p) => a.includes(p)) || (() => { const m = C.sade(e.metin); return q.every((p) => a.includes(p) || m.includes(p)); })())).map((x) => x.e).sort((x, y) => y.eklenme.localeCompare(x.eklenme));
-  };
+  const sonuc = h('div.sonuc'); const sol = h('div.faset-ic'); const sag = h('aside.onbakis', { 'aria-label': 'Seçili evrak' }); let sinir = 100; let hepsi = false; let l = [];
+  const genis = matchMedia('(min-width:1240px)');
   const alinti = (e) => { const q = C.sade(arama).split(' ')[0]; if (!q || q.length < 3) return ''; const m = (e.metin || '').replace(/\s+/g, ' '); const i = C.sade(m).indexOf(q); return i < 0 ? '' : `…${m.slice(Math.max(0, i - 40), i + 70)}…`; };
-  listeCiz = () => {
-    const l = bul(); const q = C.sade(arama); const ks = q ? kisiler().filter((k) => C.sade([k.ad, ...Object.values(k.d || {}).filter((v) => typeof v === 'string')].join(' ')).includes(q)).slice(0, 8) : [];
-    govde.replaceChildren(ks.length ? h('div.dizi.kisi-sonuc', ks.map((k) => h('a.cip', { href: `#/kisi/${k.id}` }, ikon('kisi'), k.ad))) : '',
-      l.length ? h('div.tablo', h('table', h('thead', h('tr', ['', 'Evrak', 'Kişi', 'Tür', 'Tarih', 'Süre'].map((x) => h('th', { scope: 'col' }, x)))), h('tbody', l.slice(0, sinir).map((e) => { const s = [e.sonGun, e.gecerlilik].filter(Boolean).sort()[0]; const al = alinti(e); return h('tr', { onclick: (o) => { if (!o.target.closest('a')) git(`evrak/${e.id}`); } }, h('td', muhur(e.dosya?.hash, 34)), h('td', h('a', { href: `#/evrak/${e.id}` }, e.ad), h('small', [e.no, e.sayi && `Sayı ${e.sayi}`, e.masada && 'masada'].filter(Boolean).join(' · ')), al && h('small.alinti', al)), h('td', kisiAdi(e.kisiId) || '–'), h('td', C.turBul(e.evrakTuru).ad), h('td.no', C.tarihYaz(e.tarih || e.gelis)), h('td.no', s ? h(`span.sure.${aciliyet(s)}`, C.kalanYaz(bugun(), s)) : '–')); }))), l.length > sinir && dugme(`${l.length - sinir} evrak daha göster`, () => { sinir += 200; listeCiz(); }))
-        : h('p.bos', S.evrak.size ? 'Bu ölçütlere uyan evrak yok.' : 'Henüz evrak yok. "Evrak al" ile ilk dosyayı ekleyin.'));
+  const uyar = { durum: (e, v) => DURUM[v][1](e), tur: (e, v) => e.evrakTuru === v, kisi: (e, v) => (v === '-' ? !e.kisiId : e.kisiId === v), yil: (e, v) => evrakYili(e) === v };
+  const ad = { durum: (v) => DURUM[v][0], tur: (v) => C.turBul(v).ad, kisi: (v) => (v === '-' ? 'Kişi seçilmemiş' : kisiAdi(v)), yil: (v) => v };
+  const degis = (k, v) => { suzme[k] = suzme[k] === v ? '' : v; sinir = 100; listeCiz(); };
+  /** Her süzgecin yanındaki sayı, öteki seçimlere uyan evrak sayısıdır. */
+  const faset = (bas, k, esles, deger, sirali) => {
+    const say = new Map(); for (const e of esles) if (Object.keys(uyar).every((a) => a === k || !suzme[a] || uyar[a](e, suzme[a]))) for (const v of deger(e)) say.set(v, (say.get(v) || 0) + 1);
+    if (suzme[k] && !say.has(suzme[k])) say.set(suzme[k], 0); let g = [...say]; if (!g.length) return null; g.sort(sirali || ((a, b) => b[1] - a[1] || ad[k](a[0]).localeCompare(ad[k](b[0]), 'tr'))); const cok = k === 'kisi' && !hepsi && g.length > 8; const kalan = g.length - 8; if (cok) g = g.filter(([v], i) => i < 8 || v === suzme[k]);
+    return h('fieldset', h('legend', bas), g.map(([v, n]) => h('button', { type: 'button', 'aria-pressed': String(suzme[k] === v), onclick: () => degis(k, v) }, h('span', ad[k](v)), h('b', String(n)))), cok && h('button.baglanti', { type: 'button', onclick: () => { hepsi = true; listeCiz(); } }, `${kalan} kişi daha`));
   };
-  const f = (ad, deg) => secim(deg, suzme[ad], { 'aria-label': deg[''], onchange: (e) => { suzme[ad] = e.target.value; listeCiz(); } });
-  const e = h('div', baslik('Evraklar', `${S.evrak.size} evrak kayıtlı`, dugme('Excel\'den al', excelAl, { ik: 'klasor' }), dugme('Excel\'e aktar', () => excelVer('evrak'), { ik: 'indir' })), h('div.suzgecler', f('tur', { '': 'Tüm türler', ...Object.fromEntries(C.TURLER.map((t) => [t.id, t.ad])) }), f('kisi', { '': 'Tüm kişiler', ...Object.fromEntries(kisiler().map((k) => [k.id, k.ad])) }), f('durum', { '': 'Tüm durumlar', masa: 'Masada bekleyen', sureli: 'Süresi olan', dolmus: 'Geçerliliği dolmuş' })), govde);
+  const goster = (e) => {
+    secili = e?.id || ''; sonuc.querySelectorAll('[data-id].satir-e').forEach((x) => x.classList.toggle('secili', x.dataset.id === secili)); if (!genis.matches) return;
+    if (!e) return sag.replaceChildren(h('p.bos', 'Bir evrak seçin; özeti burada görünür.'));
+    const y = yaprak(e, true); const bilgiler = [['Arşiv no', e.no], ['Kişi', kisiAdi(e.kisiId) || 'Seçilmedi'], ['Tür', C.turBul(e.evrakTuru).ad], ['Tarih', C.tarihYaz(e.tarih || e.gelis)], ['Sayı', e.sayi], ['Kurum', e.kurum], ['Son işlem günü', e.sonGun && C.tarihYaz(e.sonGun)], ['Geçerlilik', e.gecerlilik && C.tarihYaz(e.gecerlilik)], ['Saklama', saklamaSonu(e) && `${saklamaSonu(e)} sonuna kadar`]].filter(([, v]) => v);
+    sag.replaceChildren(h('a.onbakis-yaprak', { href: `#/evrak/${e.id}`, 'aria-label': `${e.ad}, aç` }, y), h('h2', e.ad), sureYaz(e), h('dl', bilgiler.map(([a, v]) => [h('dt', a), h('dd', v)])), h('div.dizi', h('a.dugme.ana', { href: `#/evrak/${e.id}` }, 'Evrakı aç'), dugme(TEL ? 'Paylaş' : 'İndir', async () => indir(await D.dosyaOku(e.id), e.dosya.ad, e.dosya.tip), { ik: 'indir' })));
+    if (O.uzanti(e.dosya.ad) === 'pdf') setTimeout(async () => { if (secili !== e.id || !y.isConnected) return; try { const c = await O.pdfKapak(await D.dosyaOku(e.id)); if (y.isConnected) y.prepend(c); } catch { /* yazılı görünüm kalır */ } }, 180);
+  };
+  const sec = (e) => (o) => { if (o.target.closest('a,button')) return; if (genis.matches) goster(e); else git(`evrak/${e.id}`); };
+  listeCiz = () => {
+    const q = C.sade(arama).split(' ').filter(Boolean);
+    const esles = liste('evrak').filter((e) => { if (!q.length) return true; const a = C.sade([e.ad, e.no, e.sayi, e.konu, e.kurum, e.etiket, e.aciklama, kisiAdi(e.kisiId), C.turBul(e.evrakTuru).ad].join(' ')); if (q.every((p) => a.includes(p))) return true; const m = C.sade(e.metin); return q.every((p) => a.includes(p) || m.includes(p)); });
+    l = esles.filter((e) => Object.keys(uyar).every((k) => !suzme[k] || uyar[k](e, suzme[k]))).sort(SIRA[sirala][1]); sonListe = l.map((e) => e.id);
+    const fas = [faset('Durum', 'durum', esles, (e) => Object.keys(DURUM).filter((d) => DURUM[d][1](e))), faset('Tür', 'tur', esles, (e) => [C.turBul(e.evrakTuru).id]), faset('Kişi', 'kisi', esles, (e) => [e.kisiId && S.kisi.has(e.kisiId) ? e.kisiId : '-']), faset('Yıl', 'yil', esles, (e) => [evrakYili(e)], (a, b) => b[0].localeCompare(a[0]))].filter(Boolean); sol.replaceChildren(...fas);
+    const ks = q.length ? kisiler().filter((k) => { const a = C.sade([k.ad, ...Object.values(k.d || {}).filter((v) => typeof v === 'string')].join(' ')); return q.every((p) => a.includes(p)); }).slice(0, 8) : [];
+    const secilen = Object.keys(uyar).filter((k) => suzme[k]); const dugum = (g, i) => h('button', { type: 'button', 'aria-pressed': String(gorunum === g), 'aria-label': i, title: i, onclick: () => { gorunum = g; listeCiz(); } }, ikon(g));
+    const parca = l.slice(0, sinir);
+    sonuc.replaceChildren(h('div.sonuc-bas', h('p', { role: 'status' }, h('b', `${l.length} evrak`), arama.trim() && ` “${arama.trim()}” için`), secilen.map((k) => h('button.secilen', { type: 'button', 'aria-label': `${ad[k](suzme[k])} süzgecini kaldır`, onclick: () => degis(k, suzme[k]) }, ad[k](suzme[k]), h('span', '×'))), secilen.length > 1 && h('button.baglanti', { type: 'button', onclick: () => { secilen.forEach((k) => { suzme[k] = ''; }); listeCiz(); } }, 'Temizle'),
+      h('div.gorunum', secim(Object.fromEntries(Object.entries(SIRA).map(([k, [a]]) => [k, a])), sirala, { 'aria-label': 'Sıralama', onchange: (e) => { sirala = e.target.value; listeCiz(); } }), h('div.ikiz', dugum('liste', 'Liste görünümü'), dugum('kapak', 'Kapak görünümü')))),
+    ks.length ? h('div.dizi.kisi-sonuc', ks.map((k) => h('a.cip', { href: `#/kisi/${k.id}` }, ikon('kisi'), k.ad))) : '',
+    !l.length ? h('p.bos', S.evrak.size ? 'Bu ölçütlere uyan evrak yok. Bir süzgeci kaldırmayı deneyin.' : 'Henüz evrak yok. "Evrak al" ile ilk dosyayı ekleyin.')
+      : gorunum === 'kapak' ? h('ul.kapaklar.genis', parca.map(kapak))
+        : h('table', h('thead', h('tr', ['Arşiv no', 'Evrak', 'Kişi', 'Tarih', 'Süre'].map((x) => h('th', { scope: 'col' }, x)))), h('tbody', parca.map((e) => { const al = alinti(e); return h('tr.satir-e', { 'data-id': e.id, onclick: sec(e), ondblclick: () => git(`evrak/${e.id}`) }, h('td.no', e.no), h('td', h('div.ad-hucre', yaprak(e), h('span', h('a', { href: `#/evrak/${e.id}` }, e.ad), h('small', [C.turBul(e.evrakTuru).ad, e.sayi && `Sayı ${e.sayi}`, e.masada && 'dosyalanmadı'].filter(Boolean).join(' · ')), al && h('small.alinti', al)))), h('td', e.kisiId && S.kisi.has(e.kisiId) ? h('a.duz', { href: `#/kisi/${e.kisiId}` }, kisiAdi(e.kisiId)) : '–'), h('td.no', C.tarihYaz(e.tarih || e.gelis)), h('td.no', sureYaz(e) || '–')); }))),
+    l.length > sinir ? dugme(`${l.length - sinir} evrak daha göster`, () => { sinir += 200; listeCiz(); }) : '');
+    sag.hidden = !l.length; sag.parentElement?.classList.toggle('kapakli', gorunum === 'kapak'); goster(l.find((e) => e.id === secili) || (genis.matches ? l[0] : null));
+  };
+  const e = h('div.arsiv', baslik('Arşiv', '', dugme('Excel\'den al', excelAl, { ik: 'klasor' }), dugme('Excel\'e aktar', () => excelVer('evrak'), { ik: 'indir' })), h(`div.arsiv-duzen${gorunum === 'kapak' ? '.kapakli' : ''}`, h('details.fasetler', { open: innerWidth > 900 }, h('summary', 'Süzgeçler'), sol), sonuc, sag));
   listeCiz(); return e;
 }
 async function excelVer(...parca) {
@@ -410,8 +450,12 @@ function evrakEkrani(id) {
   const ks = kisiSec(e.kisiId, { onchange: async (x) => { if (x.target.value === '+') { const k = await yeniKisi('', false); if (k) await yaz('kisiId', k.id); ciz(); } else { await yaz('kisiId', x.target.value); ciz(); } } }); ks.append(h('option', { value: '+' }, '+ Yeni kişi ekle')); ks.value = e.kisiId || '';
   const s = C.suz(e.metin, e.gelis); const saklama = t.saklama && `En az ${t.saklama.yil} yıl (${t.saklama.dayanak}), yani ${+(e.tarih || e.gelis).slice(0, 4) + t.saklama.yil} sonuna kadar. Kurumunuzun saklama planı daha uzun süre öngörebilir.`;
   const onizleme = h('div.onizleme', h('p.soluk', 'Açılıyor…')); onizle(e, onizleme);
-  return h('div', baslik(e.ad, `${e.no} · ${e.dosya.ad} · ${boyutYaz(e.dosya.boyut)}`, h('a.dugme', { href: '#/evraklar' }, ikon('geri'), 'Liste'), dugme(TEL ? 'Paylaş' : 'İndir', async () => indir(await D.dosyaOku(e.id), e.dosya.ad, e.dosya.tip), { ik: 'indir' }), dugme('Sil', async () => { if (!await onay('Evrak silinsin mi?', `"${e.ad}" ve dosyası kalıcı olarak silinir${S.ayar.ortak ? ', ortak çalışan bilgisayarlardan da kalkar' : ''}. Geri alınamaz.`)) return; await kaldir(e); git('evraklar'); bilgi('Evrak silindi.'); }, { ik: 'cop' })),
-    h('div.evrak-duzen', h('div', onizleme),
+  const sira = sonListe.indexOf(id); const komsu = (n, ad_, ik) => { const x = sira >= 0 && S.evrak.has(sonListe[sira + n]) ? sonListe[sira + n] : ''; return sonListe.length > 1 && sira >= 0 && h('a.dugme.kare', { ...(x ? { href: `#/evrak/${x}` } : { 'aria-disabled': 'true' }), 'aria-label': ad_, title: ad_ }, ikon(ik)); };
+  const yer = h('nav.yer', { 'aria-label': 'Arşivdeki yeri' }, h('button', { type: 'button', onclick: () => suzVeGit({}) }, 'Arşiv'), kisiAdi(e.kisiId) && h('a', { href: `#/kisi/${e.kisiId}` }, kisiAdi(e.kisiId)), h('button', { type: 'button', onclick: () => suzVeGit({ kisi: S.kisi.has(e.kisiId) ? e.kisiId : '', tur: t.id }) }, t.ad), h('span', e.no));
+  const omur = [['Geldi', e.gelis, C.tarihYaz(e.gelis)], ['Son işlem', e.sonGun, C.tarihYaz(e.sonGun)], ['Geçerlilik', e.gecerlilik, C.tarihYaz(e.gecerlilik)], ['Saklama sonu', saklamaSonu(e) && `${saklamaSonu(e)}-12-31`, saklamaSonu(e)]].filter(([, g]) => g).sort((a, b) => a[1].localeCompare(b[1]));
+  return h('div.evrak-ekran', yer, baslik(e.ad, `${e.dosya.ad} · ${boyutYaz(e.dosya.boyut)}`, komsu(-1, 'Önceki evrak', 'geri'), komsu(1, 'Sonraki evrak', 'ileri'), dugme(TEL ? 'Paylaş' : 'İndir', async () => indir(await D.dosyaOku(e.id), e.dosya.ad, e.dosya.tip), { ik: 'indir' }), dugme('Sil', async () => { if (!await onay('Evrak silinsin mi?', `"${e.ad}" ve dosyası kalıcı olarak silinir${S.ayar.ortak ? ', ortak çalışan bilgisayarlardan da kalkar' : ''}. Geri alınamaz.`)) return; await kaldir(e); git('evraklar'); bilgi('Evrak silindi.'); }, { ik: 'cop' })),
+    omur.length > 1 && h('ol.omur', { 'aria-label': 'Evrakın süreleri' }, omur.map(([a, g, v]) => h(`li${g < bugun() ? '.gecmis' : ''}`, h('small', a), h('b', String(v)), g >= bugun() && a !== 'Geldi' && h('small', C.kalanYaz(bugun(), g))))),
+    h('div.evrak-duzen', h('div.okuma', onizleme),
       h('div.kunye', e.masada && h('div.dosyala', h('p', 'Okunan bilgiler aşağıya yazıldı. Kontrol edip dosyalayın.'), dugme('Dosyala', async () => { await yaz('masada', false); const s2 = liste('evrak').find((x) => x.masada); git(s2 ? `evrak/${s2.id}` : 'masa'); bilgi(s2 ? 'Dosyalandı. Sıradaki evrak açıldı.' : 'Dosyalandı. Masanız boş.'); }, { tur: 'ana', ik: 'tik' })),
         h('section', h('div.bas', h('h2', 'Künye'), durum), g('Evrak adı', 'ad', { maxlength: 200 }), h('div.ikili', alan('Kişi', ks), alan('Tür', secim(Object.fromEntries(C.TURLER.map((x) => [x.id, x.ad])), e.evrakTuru, { onchange: async (x) => { await yaz('evrakTuru', x.target.value); ciz(); } }))),
           h('div.ikili', g('Son işlem günü', 'sonGun', { type: 'date' }), g('Geçerlilik bitişi', 'gecerlilik', { type: 'date' })), t.not && h('p.ipucu', t.not), saklama && h('p.ipucu', `Saklama: ${saklama}`),
@@ -449,10 +493,12 @@ async function onizle(e, kutu) {
 function yeniKisi(ad = '', gitsin = true) {
   return pencere('Yeni kişi', (k) => { const a = h('input', { required: true, value: ad, maxlength: 120, autocomplete: 'off' }); return h('form', { onsubmit: async (e) => { e.preventDefault(); const y = { id: D.yeniId(), tur: 'kisi', ad: a.value.trim(), d: {}, eklenme: new Date().toISOString() }; if (y.ad && await kaydet(y)) k(y); } }, alan('Ad soyad', a), h('div.dizi.son', h('button.dugme.ana', { type: 'submit' }, 'Kişiyi ekle'))); }).then((k) => { if (k && gitsin) git(`kisi/${k.id}`); return k; });
 }
-const kisiMuhru = (k, boy) => muhur([...k.id].map((c, i) => ((c.charCodeAt(0) * 37 + i * 91) % 256).toString(16).padStart(2, '0')).join('').repeat(2).slice(0, 64), boy);
+const basHarf = (k) => h('span.bas-harf', { 'aria-hidden': 'true' }, k.ad.split(/\s+/).filter(Boolean).map((x) => x[0]).slice(0, 2).join('').toLocaleUpperCase('tr'));
 function kisilerEkrani() {
   const say = {}; const mas = {}; liste('evrak').forEach((e) => { say[e.kisiId] = (say[e.kisiId] || 0) + 1; }); olaylar().forEach((o) => { if (o.kisiId) mas[o.kisiId] ||= o; }); const l = kisiler();
-  const kutu = h('ul.kisiler'); const doldur = (q = '') => kutu.replaceChildren(...l.filter((k) => C.sade(`${k.ad} ${k.d?.unvan || ''} ${k.d?.birim || ''} ${k.d?.sicil || ''}`).includes(C.sade(q))).map((k) => h('li', h('a', { href: `#/kisi/${k.id}` }, kisiMuhru(k, 48), h('span', h('strong', k.ad), h('small', [k.d?.unvan, k.d?.birim].filter(Boolean).join(' · ') || 'Görev bilgisi girilmedi'), h('small', `${say[k.id] || 0} evrak`)), mas[k.id] && h(`span.sure.${aciliyet(mas[k.id].tarih)}`, { title: mas[k.id].baslik }, C.kalanYaz(bugun(), mas[k.id].tarih)))))); doldur();
+  const kutu = h('div.kisi-dizin'); const harf = (k) => (k.ad[0] || '#').toLocaleUpperCase('tr'); const satir = (k) => h('li', h('a', { href: `#/kisi/${k.id}` }, basHarf(k), h('strong', k.ad), h('span.gorev', [k.d?.unvan, k.d?.birim].filter(Boolean).join(', ') || 'Görev bilgisi girilmedi'), h('span.no', k.d?.sicil ? `Sicil ${k.d.sicil}` : ''), h('span.no', `${say[k.id] || 0} evrak`), h('span.no', mas[k.id] && h(`span.sure.${aciliyet(mas[k.id].tarih)}`, { title: mas[k.id].baslik }, C.kalanYaz(bugun(), mas[k.id].tarih)))));
+  const doldur = (q = '') => { const g = new Map(); for (const k of l) if (C.sade(`${k.ad} ${k.d?.unvan || ''} ${k.d?.birim || ''} ${k.d?.sicil || ''}`).includes(C.sade(q))) g.set(harf(k), [...(g.get(harf(k)) || []), k]);
+    kutu.replaceChildren(g.size > 3 ? h('div.harfler', { role: 'group', 'aria-label': 'Harfe git' }, [...g.keys()].map((x) => h('button', { type: 'button', onclick: () => $(`#harf-${x.codePointAt(0)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, x))) : '', ...[...g].map(([x, ks]) => h('section.harf', { id: `harf-${x.codePointAt(0)}` }, h('h2', x), h('ul.kisiler', ks.map(satir)))), g.size ? '' : h('p.bos', 'Bu ada uyan kişi yok.')); }; doldur();
   return h('div', baslik('Kişiler', `${l.length} kişi`, dugme('Excel\'den al', excelAl, { ik: 'klasor' }), dugme('Excel\'e aktar', () => excelVer('kisi'), { ik: 'indir' }), dugme('Yeni kişi', () => yeniKisi(), { tur: 'ana', ik: 'arti' })), l.length ? [h('input.liste-ara', { type: 'search', placeholder: 'Ada, unvana, sicile göre süz', 'aria-label': 'Kişileri süz', oninput: (e) => doldur(e.target.value) }), kutu] : h('p.bos', 'Kişi ekleyin ya da Excel/CSV listenizi "Excel\'den al" ile bir kerede alın.'));
 }
 const GIRDI = { metin: {}, uzun: {}, tarih: { type: 'date' }, sayi: { type: 'number', step: 'any' }, para: { inputmode: 'decimal' }, tckn: { inputmode: 'numeric', maxlength: 11 }, iban: { maxlength: 32 }, tel: { type: 'tel' }, eposta: { type: 'email' } };
@@ -470,15 +516,16 @@ function kisiEkrani(id) {
   const k = S.kisi.get(id); if (!k) return h('p.bos', 'Bu kişi bulunamadı. Silinmiş olabilir.'); k.d ||= {};
   const durum = h('span.soluk', { role: 'status' }); const yaz = async () => { if (await kaydet(k)) { durum.textContent = 'Kaydedildi'; tik(); } };
   const bolum = (b) => {
-    if (!b.tekrarli) return h('section.bolum', h('h2', b.ad), h('div.izgara', b.alanlar.map((f) => alanGirdisi(f, k.d[f.id], (v) => { k.d[f.id] = v; yaz(); }))));
-    const sat = (k.d[b.id] ||= []); return h('section.bolum', h('div.bas', h('h2', b.ad), dugme('Satır ekle', () => { sat.push({ _id: D.yeniId() }); yaz(); ciz(); }, { ik: 'arti' })), sat.length ? sat.map((s) => h('div.satir', h('div.izgara', b.alanlar.map((f) => alanGirdisi(f, s[f.id], (v) => { s[f.id] = v; yaz(); }))), h('button.kucuk', { type: 'button', 'aria-label': 'Satırı sil', onclick: () => { const i = sat.indexOf(s); sat.splice(i, 1); yaz(); ciz(); bilgi('Satır silindi.', { eylem: ['Geri al', () => { sat.splice(i, 0, s); yaz(); ciz(); }] }); } }, 'Satırı sil'))) : h('p.bos', 'Kayıt yok.'));
+    if (!b.tekrarli) return h('section.bolum', { id: `b-${b.id}` }, h('h2', b.ad), h('div.izgara', b.alanlar.map((f) => alanGirdisi(f, k.d[f.id], (v) => { k.d[f.id] = v; yaz(); }))));
+    const sat = (k.d[b.id] ||= []); return h('section.bolum', { id: `b-${b.id}` }, h('div.bas', h('h2', b.ad), dugme('Satır ekle', () => { sat.push({ _id: D.yeniId() }); yaz(); ciz(); }, { ik: 'arti' })), sat.length ? sat.map((s) => h('div.satir', h('div.izgara', b.alanlar.map((f) => alanGirdisi(f, s[f.id], (v) => { s[f.id] = v; yaz(); }))), h('button.kucuk', { type: 'button', 'aria-label': 'Satırı sil', onclick: () => { const i = sat.indexOf(s); sat.splice(i, 1); yaz(); ciz(); bilgi('Satır silindi.', { eylem: ['Geri al', () => { sat.splice(i, 0, s); yaz(); ciz(); }] }); } }, 'Satırı sil'))) : h('p.bos', 'Kayıt yok.'));
   };
   const ev = liste('evrak').filter((e) => e.kisiId === id).sort((a, b) => b.eklenme.localeCompare(a.eklenme)); const ol = olaylar().filter((o) => o.kisiId === id);
-  return h('div.kisi-ekran', h('div.ekran-bas', h('div.kisi-ad', kisiMuhru(k, 84), h('div', h('input.ad', { value: k.ad, 'aria-label': 'Ad soyad', maxlength: 120, onchange: (e) => { const v = e.target.value.trim(); if (!v) { e.target.value = k.ad; return; } k.ad = v; yaz(); } }), h('p', [k.d.unvan, k.d.birim].filter(Boolean).join(' · ') || 'Görev bilgisi girilmedi', ' ', durum))),
+  return h('div.kisi-ekran', h('div.ekran-bas', h('div.kisi-ad', basHarf(k), h('div', h('input.ad', { value: k.ad, 'aria-label': 'Ad soyad', maxlength: 120, onchange: (e) => { const v = e.target.value.trim(); if (!v) { e.target.value = k.ad; return; } k.ad = v; yaz(); } }), h('p', [k.d.unvan, k.d.birim].filter(Boolean).join(' · ') || 'Görev bilgisi girilmedi', ' ', durum))),
     h('div.dizi', dugme('Hatırlatma', () => hatirlatmaPenceresi({ kisiId: id }), { ik: 'zil' }), !TEL && dugme('Yazdır', () => window.print(), { ik: 'yazdir' }), dugme('Sil', async () => { if (!await onay('Kişi silinsin mi?', `${k.ad} ve girilen tüm bilgileri silinir. ${ev.length} evrakı silinmez, kişisiz kalır.`)) return; for (const e of ev) { e.kisiId = ''; await kaydet(e); } for (const r of liste('hatirlatma').filter((x) => x.kisiId === id)) { r.kisiId = ''; await kaydet(r); } await kaldir(k); git('kisiler'); bilgi('Kişi silindi.'); }, { ik: 'cop' }))),
-    ol.length ? h('section.bolum', h('h2', 'Yaklaşan tarihler'), h('ul.olaylar', ol.slice(0, 8).map(olaySatiri))) : null,
-    S.ayar.bolumler.map(bolum), h('p.ipucu', 'Bölüm ve alanları ', h('a', { href: '#/ayarlar' }, 'Ayarlar'), ' ekranından ekleyip değiştirebilirsiniz. Zil işaretli tarihler bildirim gönderir.'),
-    h('section.bolum', h('div.bas', h('h2', `Evrakları (${ev.length})`), dugme('Bu kişiye evrak al', () => girdiSec(), { ik: 'arti' })), ev.length ? h('ul.kagitlar', ev.map(kagit)) : h('p.bos', 'Bu kişiye bağlı evrak yok. Dosyayı bu sayfaya sürükleyip bırakabilirsiniz.')));
+    h('div.kisi-duzen', h('div.icindekiler-kisi', { role: 'group', 'aria-label': 'Dosyanın bölümleri' }, [['b-evrak', 'Evrakları', ev.length], ol.length && ['b-tarih', 'Yaklaşan tarihler', ol.length], ...S.ayar.bolumler.map((b) => [`b-${b.id}`, b.ad, b.tekrarli ? (k.d[b.id] || []).length : ''])].filter(Boolean).map(([i, a, n]) => h('button', { type: 'button', onclick: () => document.getElementById(i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, h('span', a), n !== '' && h('b', String(n))))), h('div',
+    h('section.bolum', { id: 'b-evrak' }, h('div.bas', h('h2', 'Evrakları'), dugme('Bu kişiye evrak al', () => girdiSec(), { ik: 'arti' })), ev.length ? h('ul.kagitlar', ev.map(kagit)) : h('p.bos', TEL ? 'Bu kişiye bağlı evrak yok.' : 'Bu kişiye bağlı evrak yok. Dosyayı bu sayfaya sürükleyip bırakabilirsiniz.')),
+    ol.length ? h('section.bolum', { id: 'b-tarih' }, h('h2', 'Yaklaşan tarihler'), h('ul.olaylar', ol.slice(0, 8).map(olaySatiri))) : null,
+    S.ayar.bolumler.map(bolum), h('p.ipucu', 'Bölüm ve alanları ', h('a', { href: '#/ayarlar' }, 'Ayarlar'), ' ekranından ekleyip değiştirebilirsiniz. Zil işaretli tarihler bildirim gönderir.'))));
 }
 /* ================= Bildirimler ================= */
 function bildirimEkrani() {
@@ -554,7 +601,7 @@ function bolumDuzenle() {
 }
 function ayarEkrani() {
   const a = S.ayar; const yuz = h('input', { type: 'checkbox', onchange: async () => { yuz.checked = await M.yuzKilidi(yuz.checked); } }); if (TEL) M.yuzKilidi().then((v) => { yuz.checked = v; }); const ornek = [...liste('kisi'), ...liste('evrak'), ...liste('hatirlatma')].filter((x) => x.ornek);
-  return h('div', baslik('Ayarlar'), h('section', h('h2', 'Kişi bölümleri'), h('p.soluk', 'Her kişinin sayfasında görünecek bölümleri ve alanları siz belirlersiniz. Tarih alanlarına bildirim bağlayabilir, kaç gün önce haber verileceğini virgülle yazabilirsiniz.'), bolumDuzenle()),
+  return h('div.ayar-ekran', baslik('Ayarlar'), h('section', h('h2', 'Kişi bölümleri'), h('p.soluk', 'Her kişinin sayfasında görünecek bölümleri ve alanları siz belirlersiniz. Tarih alanlarına bildirim bağlayabilir, kaç gün önce haber verileceğini virgülle yazabilirsiniz.'), bolumDuzenle()),
     h('div.iki-sutun', h('section', h('h2', 'Gizlilik ve kilit'), h('p', parolali ? 'Parola açık. Evraklar parolanız olmadan okunamaz.' : TEL ? 'Ek parola yok. Evraklar bu telefonun Anahtar Zinciri ile şifrelidir.' : 'Parola yok. Bu Windows hesabını kullanan herkes evrakları açabilir.'), TEL && h('label.tik', yuz, 'Açarken Face ID, Touch ID ya da telefon parolasını sor'), h('div.dizi', TEL && parolali && dugme('Şimdi kilitle', kilitle, { ik: 'kilit' }), dugme(parolali ? 'Parolayı değiştir' : 'Parola koy', async () => { if (parolali && !await mevcutParola()) return; const p = await yeniParola(parolali ? 'Yeni parola' : 'Parola koy', 'Kaydet'); if (!p) return; await D.parolaDegistir(p); parolali = true; ciz(); bilgi('Parola kaydedildi. Eski yedekler eski hâliyle açılır; yeni bir yedek alın.'); }, { tur: parolali ? '' : 'ana', ik: 'kilit' }), parolali && dugme('Parolayı kaldır', async () => { if (await mevcutParola()) { await D.parolaDegistir(''); parolali = false; ciz(); } })), parolali && alan('Kendiliğinden kilitlenme', secim({ 5: '5 dakika sonra', 15: '15 dakika sonra', 60: '1 saat sonra', 0: 'Kilitlenme' }, a.kilitDk, { onchange: (e) => { a.kilitDk = +e.target.value; ayarKaydet(); } }), TEL ? 'Uygulama iki dakikadan uzun arka planda kalırsa da kilitlenir.' : 'Windows kilitlenince Mühürdar da kilitlenir. Kilitliyken bildirimler ad vermeden gelir.')),
       h('section', h('h2', 'Yedek'), h('p', a.sonYedek ? `Son yedek: ${C.tarihYaz(a.sonYedek)}` : 'Henüz yedek alınmadı.'), h('p.soluk', TEL ? 'Her şey yalnızca bu telefonda durur; iCloud yedeği evrakları başka telefonda açamaz. Telefon kaybolursa ya da uygulama silinirse evraklar yalnızca yedekten döner. Bilgisayardaki Mühürdar\'ın yedeği burada, buranınki orada açılır.' : 'Her şey yalnızca bu bilgisayarda, bu Windows hesabında açılacak biçimde durur. Bilgisayar bozulursa ya da Windows yeniden kurulursa evraklar yalnızca yedekten döner; haftada bir yedek alıp başka bir diske koyun.'), h('div.dizi', dugme('Yedek al', yedekle, { tur: 'ana', ik: 'indir' }), dugme('Yedekten dön', yedektenDon)))),
     h('div.iki-sutun', ortakBolumu(), h('section', h('h2', 'Excel'), h('p', 'Kişileri, bölüm satırlarını, evrak defterini ve hatırlatmaları tek Excel dosyası olarak alın. Excel\'de düzenleyip geri yükleyebilirsiniz.'), h('div.dizi', dugme('Tümünü Excel\'e aktar', () => excelVer('kisi', 'evrak', 'hatirlatma'), { tur: 'ana', ik: 'indir' }), dugme('Excel\'den al', excelAl, { ik: 'klasor' })))),
@@ -571,7 +618,8 @@ async function ornekYukle() {
 }
 
 /* ================= Kilit ve açılış ================= */
-const kilitIcerik = (...x) => { document.body.replaceChildren(h('div.giris', h('div.giris-muhur', muhur('c4107a3d0a2f8e51b79a04d6f2137c5e9b60a8d4e3f1257c8896ab4d0e71f3c2', 420)), h('div.giris-kutu', h('h1', 'Mühürdar'), ...x)), h('div', { id: 'notlar' })); };
+const RAF = ['Bordro', 'İzin ve rapor', 'İcra', 'Terfi', 'Sözleşme', 'Yolluk', 'Aile', 'Resmî yazı'];
+const kilitIcerik = (...x) => { document.body.replaceChildren(h('div.giris', h('div.raf', { 'aria-hidden': 'true' }, RAF.map((a, i) => h('div.klasor', { style: `--i:${i}` }, h('span', a)))), h('div.giris-kutu', h('h1', 'Mühürdar'), h('p.alt-ad', 'Dijital arşiv'), ...x)), h('div', { id: 'notlar' })); };
 function parolaEkrani(acinca) {
   const p = h('input', { type: 'password', required: true, autocomplete: 'current-password' }); const u = h('p.uyari', { role: 'alert' });
   const f = h('form', { onsubmit: async (e) => { e.preventDefault(); const d = $('button', f); d.disabled = true; u.textContent = ''; const m = await D.anahtarOku(); if (await D.kilitAc(m, p.value)) acinca(); else { u.textContent = 'Parola yanlış.'; d.disabled = false; p.select(); } } }, alan('Parola', p), u, h('button.dugme.ana', { type: 'submit' }, 'Aç'));

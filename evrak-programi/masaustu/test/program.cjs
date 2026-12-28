@@ -19,7 +19,7 @@ let sonSayfa;
   if (F) {
     await p.click('header >> text=Evrak al'); const [s] = await Promise.all([p.waitForEvent('filechooser'), p.click('dialog >> text=Dosya seç')]); const d = fs.readdirSync(F).map((x) => join(F, x)); await s.setFiles(d);
     await p.waitForSelector(`text=${d.length} evrak mühürlendi`, { timeout: 120000 }); await p.waitForFunction(() => !window.KOTU); tamam(`${d.length} dosya alındı`);
-    await p.click('nav >> text=Evraklar'); await p.waitForSelector('tbody a'); const bag = await p.$$eval('tbody a', (a) => a.map((x) => x.getAttribute('href'))); for (const x of bag) { await p.evaluate((y) => { location.hash = y; }, x); if (await p.waitForSelector('iframe', { timeout: 1200 }).catch(() => null)) break; } await p.waitForSelector('iframe', { timeout: 3000 }); await bekle(1500); await goruntu('3-pdf');
+    await p.click('nav >> text=Arşiv'); await p.waitForSelector('tbody a'); const bag = await p.$$eval('tbody a', (a) => a.map((x) => x.getAttribute('href'))); for (const x of bag) { await p.evaluate((y) => { location.hash = y; }, x); if (await p.waitForSelector('iframe', { timeout: 1200 }).catch(() => null)) break; } await p.waitForSelector('iframe', { timeout: 3000 }); await bekle(1500); await goruntu('3-pdf');
   }
   await p.click('nav >> text=Bildirimler'); await p.click('text=Deneme bildirimi gönder'); await bekle(300); assert.match(gelen(), /Deneme bildirimi/); await goruntu('4-bildirimler');
   // gizlilik
@@ -32,7 +32,7 @@ let sonSayfa;
   const Y = join(C, 'y.muhurdar'); await u.evaluate(({ dialog }, y) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: y }); }, Y);
   await p.click('nav >> text=Ayarlar'); await p.click('text=/^Yedek al$/'); await p.waitForSelector('text=Şifreli yedek kaydedildi'); assert.ok(!fs.readFileSync(Y).includes('Mehmet')); assert.ok(!fs.readFileSync(Y).includes('kasa'));
   // kilit: ad vermeden bildirir, sayfada iz kalmaz
-  await p.click('aside >> text=Kilitle'); await p.waitForSelector('text=Evraklarınız kilitli'); await p.fill('input[type=password]', 'yanlis'); await p.click('text=/^Aç$/'); await p.waitForSelector('text=Parola yanlış'); await p.fill('input[type=password]', PAROLA); await p.click('text=/^Aç$/'); await p.waitForSelector('nav'); tamam('kilit');
+  await p.click('header >> text=Kilitle'); await p.waitForSelector('text=Evraklarınız kilitli'); await p.fill('input[type=password]', 'yanlis'); await p.click('text=/^Aç$/'); await p.waitForSelector('text=Parola yanlış'); await p.fill('input[type=password]', PAROLA); await p.click('text=/^Aç$/'); await p.waitForSelector('nav'); tamam('kilit');
   // pencere kapalıyken bildirim
   await bekle(1200); await pencere(u, 'close'); assert.equal(await pencere(u, 'isVisible'), false); const z = an(new Date(Date.now() + 60000));
   await p.evaluate((v) => window.masaustu.plan({ liste: [{ z: v, b: 'Pencere kapalı', a: 'alt', k: 'x', h: 'masa' }], parolali: true, ses: true }), z); for (let i = 0; i < 80 && !gelen().includes('Pencere kapalı'); i++) await bekle(1000); assert.match(gelen(), /Pencere kapalı\|alt/); tamam('pencere kapalıyken bildirim geldi');
