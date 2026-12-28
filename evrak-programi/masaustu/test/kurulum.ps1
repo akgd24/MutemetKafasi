@@ -11,6 +11,8 @@ Start-Process $y; Start-Sleep 10; Goruntu 'masaustu'
 Olmali 'açıldı' (Get-Process Muhurdar | Where-Object MainWindowTitle -like '*Mühürdar*')
 $r = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'; Olmali 'Windows ile başlama kaydı' ($r.Muhurdar -like '*--gizli*'); $r.Muhurdar
 $a = Get-NetTCPConnection -OwningProcess (Get-Process Muhurdar).Id -ErrorAction SilentlyContinue; Olmali 'açık ağ bağlantısı yok' (-not $a)
+[void](Get-Process Muhurdar | Where-Object MainWindowTitle -like '*Mühürdar*').CloseMainWindow(); Start-Sleep 3; Goruntu 'bildirim'
+Olmali 'pencere kapanınca çalışmaya devam eder' (Get-Process Muhurdar -ErrorAction SilentlyContinue)
 Get-Process Muhurdar | Stop-Process -Force; Start-Sleep 2
 Start-Process (Get-ChildItem (Split-Path $y) -Filter 'Uninstall*.exe').FullName '/S' -Wait; for ($i = 0; $i -lt 20 -and (Test-Path $y); $i++) { Start-Sleep 1 }
 Olmali 'kaldırıldı' (-not (Test-Path $y))
