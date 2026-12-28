@@ -18,6 +18,7 @@ Astro 5 statik site, Netlify'da yayında. Site sahibiyle Türkçe ve sade dille 
 ## Yayın düzeni
 
 - Netlify yalnızca son commit mesajında `[yayinla]` geçen main gönderimlerini derler (`netlify.toml` → `ignore`). Taslak önizlemeleri her zaman derlenir.
+- Taslak önizlemesi için Netlify panelinde `taslak` dalının dal yayını (Branch deploys) açık olmalıdır; ayar bir sonraki gönderimde devreye girer.
 - GitHub Actions her gönderimde `npm run build` ile derleme kontrolü yapar (kredi harcamaz).
 
 ## İçerik
