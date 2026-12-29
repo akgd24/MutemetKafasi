@@ -38,7 +38,7 @@ Kamu kaynağını yönetmenin ağırlığını taşımak.
 
 ### Görevde yükselme ve unvan değişikliği
 
-Kamu kurumlarında **Görevde Yükselme ve Unvan Değişikliği** sınavları ile şef, müdür yardımcısı gibi üst kadrolara geçiş mümkündür. Bu sınavlarda genellikle şu konular sorulur:
+Kamu kurumlarında **görevde yükselme** sınavı ile şef, müdür yardımcısı gibi üst kadrolara geçiş mümkündür. Sınav konularını kurum belirler ve sınav duyurusunda ilan eder. Duyurularda sık görülen konular şunlardır:
 
 - Anayasa ve genel mevzuat,
 - **657 sayılı Kanun,**
@@ -46,7 +46,7 @@ Kamu kurumlarında **Görevde Yükselme ve Unvan Değişikliği** sınavları il
 - Kurumun kendi mevzuatı,
 - Resmî yazışma kuralları.
 
-Mutemetlik deneyimi, özellikle 657 ve 5018 sorularında size büyük avantaj sağlar.
+Mutemetlik deneyimi, 657 sorularında ve duyuruda yer alıyorsa 5018 sorularında size avantaj sağlar. Her kadroda 5018 sorulmaz; kendi kurumunuzun duyurusuna bakın.
 
 ### Mali hizmetler alanı
 
@@ -92,3 +92,8 @@ Kariyer basamaklarında deneyiminizin görünür olması önemlidir:
 Mutemetlik, kamu mali yönetiminin okuludur. Bu okulda geçirdiğiniz her yıl, kariyerinizde size kapı açabilecek bilgi ve beceriler kazandırır. Mutemetliği "katlanılacak bir görev" değil, "değerli bir deneyim" olarak görmek, bu kapıları görmenizi kolaylaştırır.
 
 > *Bu yazı kişisel görüş ve deneyimlere dayanır. Kariyer olanakları kurumdan kuruma farklılık gösterir.*
+
+## Kaynaklar
+
+- [Kamu Kurum ve Kuruluşlarında Görevde Yükselme ve Unvan Değişikliği Esaslarına Dair Genel Yönetmelik](https://www.mevzuat.gov.tr/MevzuatMetin/21.5.9912647.pdf), md. 12 ([Resmî Gazete: 31.08.2013, sayı 28751](https://www.resmigazete.gov.tr/eskiler/2013/08/20130831-25-1.pdf))
+- Örnek konu listeleri: [Adalet Bakanlığı, memur](https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/21082025143526Ek-2K%20Memur%20%28merkez%20te%C5%9Fkilat%29.pdf) ve [Çalışma ve Sosyal Güvenlik Bakanlığı, 2026](https://www.csgb.gov.tr/Media/5goliar1/3-ek-gyud_k%C4%B1lavuz_v3.pdf)
