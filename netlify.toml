@@ -11,6 +11,16 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Güvenlik başlıkları (tüm sayfalar). İçerik güvenlik politikası (CSP) src/layouts/Base.astro içinde
+# meta etiketi olarak durur; böylece /admin (Decap CMS) ve /takvim etkilenmez.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
 [[headers]]
   for = "/admin/*"
   [headers.values]
