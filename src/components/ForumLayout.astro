@@ -2,6 +2,7 @@
 // Forum sayfalarının ortak iskeleti: başlık, üye durumu çubuğu, "hazırlanıyor" durumu ve ortak stiller.
 import Base from '../layouts/Base.astro';
 import { FORUM } from '../site.config';
+import SoruKanallari from './SoruKanallari.astro';
 interface Props { title: string; description?: string; noindex?: boolean; aktif?: 'konular' | 'yeni' | 'kurallar' | 'giris' | 'yonetim' }
 const { title, description = 'MutemetKafası Forum: kamu çalışanlarının maaş, haklar, emeklilik ve mali işlemler üzerine soru sorup cevap aradığı tartışma alanı.', noindex = false, aktif } = Astro.props;
 const hazir = Boolean(FORUM.supabaseUrl && FORUM.supabaseAnonKey);
@@ -22,7 +23,8 @@ const hazir = Boolean(FORUM.supabaseUrl && FORUM.supabaseAnonKey);
         <span class="f-badge">Hazırlanıyor</span>
         <h1>Forum çok yakında açılıyor</h1>
         <p>Kamu çalışanlarının maaş, haklar, emeklilik ve mali işlemler hakkında soru sorup birbirine cevap verebileceği bir alan hazırlıyoruz.</p>
-        <p class="muted">O zamana kadar sorularınızı <a href="/iletisim">iletişim sayfasından</a> gönderebilir, <a href="/blog">rehber yazılara</a> göz atabilirsiniz.</p>
+        <p class="muted">O zamana kadar sorularınızı aşağıdaki yollardan gönderebilir, <a href="/blog">rehber yazılara</a> göz atabilirsiniz.</p>
+        <SoruKanallari baslik="Sorunuzu bize iletin" form="/bordro-sorusu" />
       </section>
     )}
   </div>

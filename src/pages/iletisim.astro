@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
 import VeriUyarisi from '../components/VeriUyarisi.astro';
+import SoruKanallari from '../components/SoruKanallari.astro';
 ---
 <Base title="İletişim" description="MutemetKafası ile iletişime geçin: fikir, öneri, düzeltme ya da iş birliği için mesaj bırakın. Bordro sorularınız için isimsiz soru formunu kullanabilirsiniz.">
   <div class="narrow section">
@@ -19,7 +20,7 @@ import VeriUyarisi from '../components/VeriUyarisi.astro';
       <p class="kvkk muted">Gönderdiğiniz bilgiler yalnızca mesajınızı yanıtlamak için kullanılır. Ayrıntılar: <a href="/gizlilik">Gizlilik ve KVKK aydınlatma metni</a>.</p>
       <button class="btn" type="submit">Gönder</button>
     </form>
-    {SITE.social.email && <p class="muted" style="margin-top:32px">Veya doğrudan: <a href={`mailto:${SITE.social.email}`}>{SITE.social.email}</a></p>}
+    <SoruKanallari baslik="Ya da doğrudan yazın" form="/bordro-sorusu" />
   </div>
 </Base>
 <style>

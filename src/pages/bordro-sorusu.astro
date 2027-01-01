@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import VeriUyarisi from '../components/VeriUyarisi.astro';
+import SoruKanallari from '../components/SoruKanallari.astro';
 ---
 <Base title="Bordro Sorunuzu Sorun" description="Maaş, bordro, emeklilik, yolluk ya da vergiyle ilgili sorunuzu isim vermeden gönderin. Seçilen sorular her ay 'Okur Soruları' yazısında yanıtlanır.">
   <div class="narrow section">
@@ -9,10 +10,12 @@ import VeriUyarisi from '../components/VeriUyarisi.astro';
     <p class="lede muted">Bordronuzda anlamadığınız bir kalem mi var? Maaşınız neden eksik yattı, ikramiyeniz nasıl hesaplanır, yolluğunuz doğru mu ödendi? Sorunuzu <strong>isim vermeden</strong> gönderin.</p>
 
     <ol class="adim">
-      <li>Sorunuzu yazın. Ad, e-posta istemiyoruz.</li>
+      <li>Sorunuzu aşağıdaki formla isim vermeden, ya da e-posta veya Instagram mesajıyla gönderin.</li>
       <li>Her ay gelen sorulardan seçilenler, sorana ait hiçbir bilgi olmadan <strong>"Okur Soruları"</strong> yazısında yanıtlanır.</li>
       <li>Yazı yayımlandığında <a href="/kategori/okur-sorulari">Okur Soruları</a> sayfasından ve <a href="/rss.xml">RSS</a>'ten takip edebilirsiniz.</li>
     </ol>
+
+    <SoruKanallari baslik="Sorunuzu üç yoldan gönderebilirsiniz" form="#form" />
 
     <div class="uyari" role="note">
       <strong>Kişisel bilgi yazmayın.</strong> T.C. kimlik numarası, IBAN, sicil numarası, ad soyad, kurum adı ya da bordronuzun fotoğrafını <strong>göndermeyin</strong>. Rakamları yuvarlayarak yazmanız yeterli: "net maaşım yaklaşık 52 bin TL" gibi.
@@ -58,7 +61,7 @@ import VeriUyarisi from '../components/VeriUyarisi.astro';
       <button class="btn" type="submit">Soruyu gönder</button>
     </form>
 
-    <p class="muted not">Yanıtlar genel bilgilendirme amaçlıdır. Kişisel durumunuza dair kesin işlem için kurumunuzun mutemetliğine danışın. Her soruya yanıt verilemeyebilir; benzer sorular birleştirilerek yanıtlanır. Acil ve kişisel bir sorununuz varsa <a href="/iletisim">iletişim formunu</a> kullanın.</p>
+    <p class="muted not">Yanıtlar genel bilgilendirme amaçlıdır. Kişisel durumunuza dair kesin işlem için kurumunuzun mutemetliğine danışın. Her soruya yanıt verilemeyebilir; benzer sorular birleştirilerek yanıtlanır. Size özel yanıt almak isterseniz sorunuzu e-postayla ya da Instagram mesajıyla gönderin.</p>
   </div>
 </Base>
 <script>

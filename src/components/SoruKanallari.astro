@@ -1,0 +1,43 @@
+---
+// Okurların soru gönderebileceği üç yol: site formu, e-posta, Instagram mesajı.
+import { SITE } from '../site.config';
+interface Props { baslik?: string; form?: string }
+const { baslik = 'Sorunuzu size uygun yoldan gönderin', form } = Astro.props;
+const eposta = SITE.social.email;
+const ig = SITE.social.instagram;
+const igKullanici = ig ? ig.replace(/\/+$/, '').split('/').pop() : '';
+const konu = encodeURIComponent('MutemetKafası okur sorusu');
+---
+<section class="kanallar" aria-label="Soru gönderme yolları">
+  <h2>{baslik}</h2>
+  <div class="kanal-liste">
+    {form && (
+      <a class="kanal" href={form}>
+        <strong>📝 Site formu</strong>
+        <span>İsim vermeden yazın. Seçilen sorular sitede yanıtlanır.</span>
+      </a>
+    )}
+    {eposta && (
+      <a class="kanal" href={`mailto:${eposta}?subject=${konu}`}>
+        <strong>✉️ E-posta</strong>
+        <span>{eposta}<br />Yanıtı doğrudan e-postanıza alırsınız.</span>
+      </a>
+    )}
+    {igKullanici && (
+      <a class="kanal" href={`https://ig.me/m/${igKullanici}`} target="_blank" rel="noopener">
+        <strong>📷 Instagram mesajı</strong>
+        <span>@{igKullanici} hesabına doğrudan mesaj (DM) atın.</span>
+      </a>
+    )}
+  </div>
+  <p class="muted kucuk">Hangi yolu seçerseniz seçin T.C. kimlik no, IBAN, sağlık bilgisi ya da bordronuzun fotoğrafını göndermeyin; rakamları yuvarlayarak yazmanız yeterli.</p>
+</section>
+<style>
+  .kanallar { margin: 28px 0; }
+  .kanallar h2 { font-size: 1.15rem; margin: 0 0 12px; }
+  .kanal-liste { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .kanal { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--border, #ddd); border-radius: 12px; text-decoration: none; color: inherit; background: var(--surface, transparent); }
+  .kanal:hover { border-color: var(--accent, #0a7); }
+  .kanal span { font-size: .92rem; color: var(--muted, #666); overflow-wrap: anywhere; }
+  .kucuk { font-size: .85rem; margin-top: 10px; }
+</style>
